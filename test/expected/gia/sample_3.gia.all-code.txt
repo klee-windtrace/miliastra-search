@@ -44,6 +44,9 @@ struct           "Structure_1"                      defined guid=1077936130 fiel
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741829' 'Structs'
+
 # limits
 
 top graphs by node count:

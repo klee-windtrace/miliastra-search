@@ -12,6 +12,15 @@
 
 ---
 
+## unused resources
+
+ENTITY\_NODE\_GRAPH guid='`1073741829`' '*New Node Graph*' \[`codetest_1.gia`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*Graph*' \[`data_order.gia`\]<br>
+STATUS\_NODE\_GRAPH guid='`1073741830`' '<u>\<status\></u>*Status*' \[`codetest_2.gia`\]<br>
+INTEGER\_FILTER\_GRAPH guid='`1082130436`' '<u>\<filter\></u>*New Filter Node Graph*' \[`codetest_1.gia`\]
+
+---
+
 ## limits
 
 composites: 12/1000 declared<br>

@@ -1,0 +1,308 @@
+# INFO
+# FILE filters_a.gil
+format                 gil
+detected_by            header
+file_size              52909
+container_file_type    gil
+engine_version         7.2.0
+mode                   beyond
+level_name             filters_a
+node_db_version        7.2.0
+export_tag             null
+resources              81
+graphs                 20
+nodes                  20
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 0
+unresolved_node_types  0
+CLASS OBJECT class=1 count=13
+CLASS OBJECT_ENTITY class=3 count=1
+CLASS TERRAIN_ENTITY class=5 count=1
+CLASS PRESET_POINT class=6 count=1
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=10
+CLASS CAMERA class=13 count=1
+CLASS UI_CONTROL class=15 count=14
+CLASS CLASS class=17 count=1
+CLASS PLAYER_TEMPLATE class=18 count=1
+CLASS CHARACTER_TEMPLATE class=19 count=1
+CLASS INTERFACE_LAYOUT class=20 count=6
+CLASS PROJECTILE class=25 count=3
+CLASS SCAN_TAG class=45 count=3
+CLASS INTEGER_FILTER_GRAPH class=47 count=10
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
+CLASS GIL_CHARACTER_ENTITY class=- count=1
+CLASS GIL_GROWTH_CURVE class=- count=1
+CLASS GIL_INVENTORY_TEMPLATE class=- count=1
+CLASS GIL_LEVEL_ENTITY class=- count=1
+CLASS GIL_PLAYER_ENTITY class=- count=9
+CLASS GIL_RESPAWN_POINT class=- count=1
+SECTION root.4 resources=18 description='templates: prefabs, player and character templates, creation templates'
+SECTION root.5 resources=12 description='entities placed in the level, plus the stage, player and character entities'
+SECTION root.7 resources=1 description='terrains'
+SECTION root.9 resources=20 description='UI: layouts and their controls'
+SECTION root.10.1 resources=20 description='node graphs (entity, status, class, item, skill, filter, creation graphs)'
+SECTION root.11.3 resources=1 description='respawn points'
+SECTION root.11.5 resources=1 description='preset points'
+SECTION root.15 resources=7 description='configs: unit statuses, classes, skills, items and the like'
+SECTION root.18 resources=1 description='cameras'
+FOLDER /(default)/ graphs=20 resources=10
+
+# DUMP
+GRAPH /(default)/'<filter>Bubble_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130439' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>CharDis_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130453' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>CreaDis_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130452' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Hit_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130444' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Loot_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130443' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Nameplate_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130440' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Proj_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130447' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Tab_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130433' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>VFX_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130448' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Bubble_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130438' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>CharDis_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130450' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>CreaDis_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130451' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Hit_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130445' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Loot_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130442' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Nameplate_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130441' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Proj_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130446' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Tab_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130434' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>VFX_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130449' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
+RESOURCE "Proj1" PROJECTILE class=25 guid='1077936140' section=root.4
+RESOURCE "Proj2" PROJECTILE class=25 guid='1077936141' section=root.4
+MOUNT '<filter>Proj_Bool' -> PROJECTILE "Proj2" filter
+RESOURCE "Proj3" PROJECTILE class=25 guid='1077936142' section=root.4
+MOUNT '<filter>Proj_Int' -> PROJECTILE "Proj3" filter
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
+RESOURCE "Scan1" SCAN_TAG class=45 guid='1161822209' section=root.15
+RESOURCE "Scan2" SCAN_TAG class=45 guid='1161822210' section=root.15
+MOUNT '<filter>Scan_Bool' -> SCAN_TAG "Scan2" filter
+RESOURCE "Scan3" SCAN_TAG class=45 guid='1161822211' section=root.15
+MOUNT '<filter>Scan_Int' -> SCAN_TAG "Scan3" filter
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825' section=root.18
+RESOURCE /(default)/"Tab" OBJECT class=1 guid='1077936129' parent=(entities: 0) section=root.4
+MOUNT '<filter>Tab_Bool' -> OBJECT "Tab" filter
+MOUNT '<filter>Tab_Int' -> OBJECT "Tab" filter
+RESOURCE /(default)/"Nothing" OBJECT class=1 guid='1077936130' parent=(entities: 0) section=root.4
+RESOURCE /(default)/"Scan" OBJECT class=1 guid='1077936131' parent=(entities: 0) section=root.4
+RESOURCE /(default)/"Bubble" OBJECT class=1 guid='1077936132' parent=(entities: 0) section=root.4
+MOUNT '<filter>Bubble_Int' -> OBJECT "Bubble" filter
+MOUNT '<filter>Bubble_Bool' -> OBJECT "Bubble" filter
+RESOURCE /(default)/"Nameplate" OBJECT class=1 guid='1077936133' parent=(entities: 0) section=root.4
+MOUNT '<filter>Nameplate_Int' -> OBJECT "Nameplate" filter
+MOUNT '<filter>Nameplate_Bool' -> OBJECT "Nameplate" filter
+RESOURCE /(default)/"Hit1" OBJECT class=1 guid='1077936137' parent=(entities: 0) section=root.4
+RESOURCE /(default)/"Hit2" OBJECT class=1 guid='1077936138' parent=(entities: 0) section=root.4
+MOUNT '<filter>Hit_Bool' -> OBJECT "Hit2" filter
+RESOURCE /(default)/"Hit3" OBJECT class=1 guid='1077936139' parent=(entities: 0) section=root.4
+MOUNT '<filter>Hit_Int' -> OBJECT "Hit3" filter
+RESOURCE /(default)/"VFX" OBJECT class=1 guid='1077936143' parent=(entities: 0) section=root.4
+MOUNT '<filter>VFX_Bool' -> OBJECT "VFX" filter
+MOUNT '<filter>VFX_Int' -> OBJECT "VFX" filter
+RESOURCE /(default)/"Disruptor" OBJECT class=1 guid='1077936144' parent=(entities: 0) section=root.4
+MOUNT '<filter>CreaDis_Int' -> OBJECT "Disruptor" filter
+MOUNT '<filter>CreaDis_Bool' -> OBJECT "Disruptor" filter
+MOUNT '<filter>CharDis_Int' -> OBJECT "Disruptor" filter
+MOUNT '<filter>CharDis_Bool' -> OBJECT "Disruptor" filter
+RESOURCE "Loot1" OBJECT class=1 guid='1077936134' parent=(entities: 0) section=root.4
+RESOURCE "Loot2" OBJECT class=1 guid='1077936135' parent=(entities: 0) section=root.4
+MOUNT '<filter>Loot_Bool' -> OBJECT "Loot2" filter
+RESOURCE "Loot3" OBJECT class=1 guid='1077936136' parent=(entities: 0) section=root.4
+MOUNT '<filter>Loot_Int' -> OBJECT "Loot3" filter
+RESOURCE "Name" OBJECT_ENTITY class=3 guid='1077936146' parent=(20001010) section=root.5
+MOUNT '<filter>Nameplate_Int' -> OBJECT_ENTITY "Name" filter
+MOUNT '<filter>Nameplate_Bool' -> OBJECT_ENTITY "Name" filter
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825' section=root.7
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741840' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741841' section=root.9
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741842' section=root.9
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741843' section=root.9
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741844' section=root.9
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033' section=root.15
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825' section=root.11.5
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324737' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324738' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324739' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324740' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324741' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324742' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324743' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324744' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324745' section=root.5
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519041' section=root.5
+RESOURCE "Custom Growth Curve" GIL_GROWTH_CURVE class=- guid='1094713345' section=root.15
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+
+# REFS
+mount            '<filter>Bubble_Bool'              1 filter: OBJECT:"Bubble"
+mount            '<filter>CharDis_Bool'             1 filter: OBJECT:"Disruptor"
+mount            '<filter>CreaDis_Bool'             1 filter: OBJECT:"Disruptor"
+mount            '<filter>Hit_Bool'                 1 filter: OBJECT:"Hit2"
+mount            '<filter>Loot_Bool'                1 filter: OBJECT:"Loot2"
+mount            '<filter>Nameplate_Bool'           2 filter: OBJECT:"Nameplate"; OBJECT_ENTITY:"Name"
+mount            '<filter>Proj_Bool'                1 filter: PROJECTILE:"Proj2"
+mount            '<filter>Scan_Bool'                1 filter: SCAN_TAG:"Scan2"
+mount            '<filter>Tab_Bool'                 1 filter: OBJECT:"Tab"
+mount            '<filter>VFX_Bool'                 1 filter: OBJECT:"VFX"
+mount            '<filter>Bubble_Int'               1 filter: OBJECT:"Bubble"
+mount            '<filter>CharDis_Int'              1 filter: OBJECT:"Disruptor"
+mount            '<filter>CreaDis_Int'              1 filter: OBJECT:"Disruptor"
+mount            '<filter>Hit_Int'                  1 filter: OBJECT:"Hit3"
+mount            '<filter>Loot_Int'                 1 filter: OBJECT:"Loot3"
+mount            '<filter>Nameplate_Int'            2 filter: OBJECT:"Nameplate"; OBJECT_ENTITY:"Name"
+mount            '<filter>Proj_Int'                 1 filter: PROJECTILE:"Proj3"
+mount            '<filter>Scan_Int'                 1 filter: SCAN_TAG:"Scan3"
+mount            '<filter>Tab_Int'                  1 filter: OBJECT:"Tab"
+mount            '<filter>VFX_Int'                  1 filter: OBJECT:"VFX"
+
+# WARNS
+# findings
+(no findings)
+
+# unused resources
+OBJECT (prefab) guid='1077936129' "Tab"
+OBJECT (prefab) guid='1077936130' "Nothing"
+OBJECT (prefab) guid='1077936131' "Scan"
+OBJECT (prefab) guid='1077936132' "Bubble"
+OBJECT (prefab) guid='1077936133' "Nameplate"
+OBJECT (prefab) guid='1077936137' "Hit1"
+OBJECT (prefab) guid='1077936138' "Hit2"
+OBJECT (prefab) guid='1077936139' "Hit3"
+OBJECT (prefab) guid='1077936143' "VFX"
+OBJECT (prefab) guid='1077936144' "Disruptor"
+OBJECT (prefab) guid='1077936134' "Loot1"
+OBJECT (prefab) guid='1077936135' "Loot2"
+OBJECT (prefab) guid='1077936136' "Loot3"
+
+# limits
+prefabs (OBJECT): 13/1000
+dynamic entities (OBJECT_ENTITY): 1/3000
+PRESET_POINT: 1/2000
+ENVIRONMENT_CONFIGURATION: 1/50
+CLASS: 1/100
+TERRAIN_ENTITY: 1/1200
+
+top graphs by node count:
+'<filter>Bubble_Bool': 1/3000 nodes
+'<filter>CharDis_Bool': 1/3000 nodes
+'<filter>CreaDis_Bool': 1/3000 nodes
+'<filter>Hit_Bool': 1/3000 nodes
+'<filter>Loot_Bool': 1/3000 nodes
+'<filter>Nameplate_Bool': 1/3000 nodes
+'<filter>Proj_Bool': 1/3000 nodes
+'<filter>Scan_Bool': 1/3000 nodes
+'<filter>Tab_Bool': 1/3000 nodes
+'<filter>VFX_Bool': 1/3000 nodes
+'<filter>Bubble_Int': 1/3000 nodes
+'<filter>CharDis_Int': 1/3000 nodes
+'<filter>CreaDis_Int': 1/3000 nodes
+'<filter>Hit_Int': 1/3000 nodes
+'<filter>Loot_Int': 1/3000 nodes
+'<filter>Nameplate_Int': 1/3000 nodes
+'<filter>Proj_Int': 1/3000 nodes
+'<filter>Scan_Int': 1/3000 nodes
+'<filter>Tab_Int': 1/3000 nodes
+'<filter>VFX_Int': 1/3000 nodes
+
+# CODE
+GRAPH '<filter>Bubble_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130439)
+'<filter>Bubble_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>Bubble_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>Bubble_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>CharDis_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130453)
+'<filter>CharDis_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>CharDis_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>CharDis_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>CreaDis_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130452)
+'<filter>CreaDis_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>CreaDis_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>CreaDis_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>Hit_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130444)
+'<filter>Hit_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>Hit_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>Hit_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>Loot_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130443)
+'<filter>Loot_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>Loot_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>Loot_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>Nameplate_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130440)
+'<filter>Nameplate_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>Nameplate_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>Nameplate_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>Proj_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130447)
+'<filter>Proj_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>Proj_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>Proj_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130435)
+'<filter>Scan_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>Scan_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>Scan_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>Tab_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130433)
+'<filter>Tab_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>Tab_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>Tab_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>VFX_Bool' BOOLEAN_FILTER_GRAPH (guid 1082130448)
+'<filter>VFX_Bool'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>VFX_Bool'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>VFX_Bool'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>Bubble_Int' INTEGER_FILTER_GRAPH (guid 1082130438)
+'<filter>Bubble_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>Bubble_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>Bubble_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)
+GRAPH '<filter>CharDis_Int' INTEGER_FILTER_GRAPH (guid 1082130450)
+'<filter>CharDis_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>CharDis_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>CharDis_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)
+GRAPH '<filter>CreaDis_Int' INTEGER_FILTER_GRAPH (guid 1082130451)
+'<filter>CreaDis_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>CreaDis_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>CreaDis_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)
+GRAPH '<filter>Hit_Int' INTEGER_FILTER_GRAPH (guid 1082130445)
+'<filter>Hit_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>Hit_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>Hit_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)
+GRAPH '<filter>Loot_Int' INTEGER_FILTER_GRAPH (guid 1082130442)
+'<filter>Loot_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>Loot_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>Loot_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)
+GRAPH '<filter>Nameplate_Int' INTEGER_FILTER_GRAPH (guid 1082130441)
+'<filter>Nameplate_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>Nameplate_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>Nameplate_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)
+GRAPH '<filter>Proj_Int' INTEGER_FILTER_GRAPH (guid 1082130446)
+'<filter>Proj_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>Proj_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>Proj_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)
+GRAPH '<filter>Scan_Int' INTEGER_FILTER_GRAPH (guid 1082130436)
+'<filter>Scan_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>Scan_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>Scan_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)
+GRAPH '<filter>Tab_Int' INTEGER_FILTER_GRAPH (guid 1082130434)
+'<filter>Tab_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>Tab_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>Tab_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)
+GRAPH '<filter>VFX_Int' INTEGER_FILTER_GRAPH (guid 1082130449)
+'<filter>VFX_Int'/[1] Node Graph End (Integer) (200122) @(0,0)
+'<filter>VFX_Int'/[1] Node Graph End (Integer) (200122) in#0 "Output Result (Integer)" = 0 : Int (default)
+'<filter>VFX_Int'/[1] Node Graph End (Integer) (200122) in#1 "Filter Return Type" = enum:10000011«Return Integer» : Enum (default)

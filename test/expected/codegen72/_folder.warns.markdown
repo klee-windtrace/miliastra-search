@@ -13,6 +13,17 @@ Scanned 1 file:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name |
+| --- | --- | --- |
+| ENTITY\_NODE\_GRAPH | '`1073741827`' | '*Composite with event*' |
+| ENTITY\_NODE\_GRAPH | '`1073741826`' | '*Cycle with no entry*' |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*Dead composite*' |
+| ENTITY\_NODE\_GRAPH | '`1073741828`' | '*Nested event*' |
+
+---
+
 ## Limits
 
 | Resource | Used / max |

@@ -1,6 +1,9 @@
 # findings
 (no findings)
 
+# unused resources
+(no unused graphs or prefabs)
+
 # limits
 composites: 7/1000 declared
 dynamic entities (OBJECT_ENTITY): 3/3000

@@ -1,0 +1,21 @@
+# findings
+(no findings)
+
+# unused resources
+(no unused graphs or prefabs)
+
+# limits
+UNIT_STATUS: 3/1000
+
+top graphs by node count:
+'<filter>Attack DMG Adjustment': 1/3000 nodes
+'<filter>Character Hidden': 1/3000 nodes
+'<filter>Creation Invisible': 1/3000 nodes
+'<filter>DMG Taken Adjustment': 1/3000 nodes
+'<filter>Enable Outline Effect': 1/3000 nodes
+'<filter>Enable Transparency Effect': 1/3000 nodes
+'<filter>Looped_Bool': 1/3000 nodes
+'<filter>Object Invisible': 1/3000 nodes
+'<filter>Scan_Bool': 1/3000 nodes
+'<filter>Timed_Bool': 1/3000 nodes
+'<filter>Scan_Int': 1/3000 nodes

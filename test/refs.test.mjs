@@ -1,5 +1,6 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { parseBundle } from '../src/model.mjs';
@@ -66,15 +67,18 @@ test('signals: sent-never-listened is reported', () => {
   assert.ok(f.some((x) => x.key === 'Signal_1'));
 });
 
-test('composite calls and definitions; never-called composite is flagged', () => {
+test('composite calls and definitions; a composite nobody calls is an unused resource', () => {
   const { refs } = buildRefs([bundle('sample_1.gia')], db);
   const c = refs.filter((r) => r.kind === 'composite' && r.key === 'Create Composite Node');
   assert.equal(c.filter((r) => r.mode === 'definition').length, 1);
   assert.equal(c.filter((r) => r.role === 'call').length, 2);
   const b = bundle('sample_1.gia');
   b.resources[0].graph.nodes = b.resources[0].graph.nodes.filter((n) => n.shell.id !== 1610612737);
-  const f = buildRefs([b], db).findings.filter((x) => x.type === 'composite-never-called');
-  assert.deepEqual(f.map((x) => x.key), ['Create Composite Node']);
+  const { findings, unused } = buildRefs([b], db);
+  assert.ok(!findings.some((x) => x.type === 'composite-never-called'), 'a composite nobody calls is no finding');
+  const c2 = unused.filter((u) => u.resource === 'Composite node');
+  assert.deepEqual(c2.map((u) => u.graph), ['<composite>Create Composite Node']);
+  assert.equal(buildRefs([bundle('sample_1.gia')], db).unused.filter((u) => u.resource === 'Composite node').length, 0, 'a called composite is not listed');
 });
 
 test('structs: definition, assemble/split/modify, field-type usage', () => {
@@ -346,4 +350,25 @@ test('literal ids are matched inside their own id space only (ID_SPACES), not by
   const out = run(['refs', '--kind', 'literal_id', path.join('test', 'cases', 'composites', 'test_composite.gil'), '--format', 'text']);
   assert.match(out, /"Int: 1073741825" \(INTERFACE_LAYOUT:/, 'the same number is also the guid of a respawn point, which an integer id cannot refer to');
   assert.doesNotMatch(out, /GIL_RESPAWN_POINT|CAMERA/);
+});
+
+test('a prefab named by a literal id is used, also when the id is held in a variable', () => {
+  const b = parseBundle(readFileSync(path.join(here, 'cases', 'codegen', 'codetest_1.gia')), { file: 'codetest_1.gia' });
+  const named = b.resources.find((r) => r.className === 'OBJECT' && r.name === 'Empty Model');
+  assert.ok(!buildRefs([b], db).unused.some((u) => u.guid === named.guid), 'named by a node pin');
+
+  const spare = { ...named, guid: 4242, name: 'Spare' };
+  const idValue = { k: 'id', ty: 'Pfb', v: 4242, set: true };
+  const holder = b.resources.find((r) => r.kind === 'graph' && r.graph.kind !== 21002);
+  b.resources.push(spare);
+  assert.ok(buildRefs([b], db).unused.some((u) => u.guid === 4242), 'nothing names it yet');
+
+  holder.graph.variables.push({ name: 'Spawn', typeId: 17, structId: null, isPublic: false, value: idValue });
+  const { refs, unused } = buildRefs([b], db);
+  assert.ok(!unused.some((u) => u.guid === 4242), 'a graph variable value names it');
+  const r = refs.find((x) => x.kind === 'literal_id' && x.key === 'Pfb:4242');
+  assert.equal(r.role, 'graph_variable');
+  assert.equal(r.varName, 'Spawn');
+  assert.equal(r.resolvedName != null, true);
+  assert.equal(r.graph.includes(holder.graph.name), true);
 });

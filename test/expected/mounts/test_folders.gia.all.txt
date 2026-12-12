@@ -117,8 +117,28 @@ signal           "Signal_Name"                      0 listen: [], 0 send: []
 # WARNS
 # findings
 INFO  signal-never-used: signal "Signal_Name" is declared but never sent or listened to in the scanned graphs
-INFO  composite-never-called: composite "Composite in custom" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "Composite in default" is defined but never called in the scanned graphs
+
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741827' 'Saved to custom (New Folder)'
+ENTITY_NODE_GRAPH guid='1073741825' 'Saved to default (Uncategorized Tab)'
+STATUS_NODE_GRAPH guid='1073741830' '<status>Status, saved to custom (New Folder)'
+STATUS_NODE_GRAPH guid='1073741829' '<status>Status, saved to default (Uncategorized Tab)'
+CLASS_NODE_GRAPH guid='1073741832' '<class>Class, saved to custom (New Folder)'
+CLASS_NODE_GRAPH guid='1073741831' '<class>Class, saved to default (Uncategorized Tab)'
+ITEM_NODE_GRAPH guid='1073741834' 'Item, saved to custom (New Folder)'
+ITEM_NODE_GRAPH guid='1073741833' 'Item, saved to default (Uncategorized Tab)'
+SKILL_NODE_GRAPH guid='1082130434' '<skill>Character skill, custom'
+SKILL_NODE_GRAPH guid='1082130433' '<skill>Character skill, default'
+CREATION_SKILL_GRAPH guid='1082130436' '<creation>Creation skill, custom'
+CREATION_SKILL_GRAPH guid='1082130435' '<creation>Creation skill, default'
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130442' '<skill>Character control, custom'
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130441' '<skill>Character control, default'
+BOOLEAN_FILTER_GRAPH guid='1082130444' '<filter>Boolean filter, custom'
+BOOLEAN_FILTER_GRAPH guid='1082130443' '<filter>Boolean filter, default'
+INTEGER_FILTER_GRAPH guid='1082130446' '<filter>Integer filter, custom'
+INTEGER_FILTER_GRAPH guid='1082130445' '<filter>Integer filter, default'
+Composite node guid='1610612738' '<composite>Composite in custom'
+Composite node guid='1610612737' '<composite>Composite in default'
 
 # limits
 composites: 2/1000 declared

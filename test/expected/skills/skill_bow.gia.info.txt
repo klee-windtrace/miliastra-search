@@ -1,0 +1,21 @@
+# FILE skill_bow.gia
+format                 gia
+detected_by            header
+file_size              17310
+container_file_type    gia
+engine_version         7.2.0
+mode                   beyond
+export_name            skill_bow.gia
+node_db_version        7.2.0
+resources              17
+primary                2
+dependencies           15
+graphs                 15
+nodes                  82
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 21
+unresolved_node_types  0
+CLASS SKILL class=8 count=2
+CLASS SKILL_NODE_GRAPH class=11 count=15

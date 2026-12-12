@@ -1,0 +1,38 @@
+GRAPH '<skill>1' SKILL_NODE_GRAPH guid='1082130433' nodes=1 role=dependency
+GRAPH '<skill>2' SKILL_NODE_GRAPH guid='1082130437' nodes=1 role=dependency
+GRAPH '<skill>3' SKILL_NODE_GRAPH guid='1082130435' nodes=1 role=dependency
+GRAPH '<skill>4' SKILL_NODE_GRAPH guid='1082130434' nodes=1 role=dependency
+GRAPH '<skill>5' SKILL_NODE_GRAPH guid='1082130438' nodes=1 role=dependency
+GRAPH '<skill>6' SKILL_NODE_GRAPH guid='1082130436' nodes=1 role=dependency
+GRAPH '<skill>Bow Charged Rapid Shot 01' SKILL_NODE_GRAPH guid='1082130452' nodes=6 role=dependency
+GRAPH '<skill>Bow Charged Rapid Shot 02' SKILL_NODE_GRAPH guid='1082130453' nodes=6 role=dependency
+GRAPH '<skill>Bow Combo: Turn Towards Target' SKILL_NODE_GRAPH guid='1082130448' nodes=16 role=dependency
+GRAPH '<skill>Bow Rapid Shot 01' SKILL_NODE_GRAPH guid='1082130445' nodes=12 role=dependency
+GRAPH '<skill>Bow Rapid Shot 02' SKILL_NODE_GRAPH guid='1082130446' nodes=12 role=dependency
+GRAPH '<skill>Bow Rapid Shot 03' SKILL_NODE_GRAPH guid='1082130447' nodes=12 role=dependency
+GRAPH '<skill>Charge Effect_Pyro 01' SKILL_NODE_GRAPH guid='1082130449' nodes=4 role=dependency
+GRAPH '<skill>Charge Effect_Pyro 02' SKILL_NODE_GRAPH guid='1082130450' nodes=4 role=dependency
+GRAPH '<skill>Charge Effect_Pyro 03' SKILL_NODE_GRAPH guid='1082130451' nodes=4 role=dependency
+RESOURCE "Bow Combo" SKILL guid='1098907656' parent=[combo]
+MOUNT '<skill>1' -> SKILL "Bow Combo" skill
+MOUNT '<skill>2' -> SKILL "Bow Combo" skill
+MOUNT '<skill>3' -> SKILL "Bow Combo" skill
+MOUNT '<skill>Bow Combo: Turn Towards Target' -> SKILL "Bow Combo" skill
+MOUNT '<skill>Bow Rapid Shot 01' -> SKILL "Bow Combo" skill
+MOUNT '<skill>Bow Rapid Shot 02' -> SKILL "Bow Combo" skill
+MOUNT '<skill>4' -> SKILL "Bow Combo" skill
+MOUNT '<skill>5' -> SKILL "Bow Combo" skill
+MOUNT '<skill>6' -> SKILL "Bow Combo" skill
+MOUNT '<skill>Bow Rapid Shot 03' -> SKILL "Bow Combo" skill
+RESOURCE "Bow Aiming" SKILL guid='1098907657' parent=[aiming]
+MOUNT '<skill>Charge Effect_Pyro 01' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>1' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>2' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>3' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>Charge Effect_Pyro 02' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>4' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>5' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>6' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>Charge Effect_Pyro 03' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>Bow Charged Rapid Shot 01' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>Bow Charged Rapid Shot 02' -> SKILL "Bow Aiming" skill

@@ -180,6 +180,16 @@ Scanned 1 file:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name |
+| --- | --- | --- |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' |
+| STATUS\_NODE\_GRAPH | '`1073741826`' | '<u>\<status\></u>*New Node Graph\_1*' |
+| SKILL\_NODE\_GRAPH | '`1082130433`' | '<u>\<skill\></u>*New Character Skill Node Graph*' |
+
+---
+
 ## Limits
 
 | Resource | Used / max |

@@ -1,6 +1,9 @@
 # findings
 (no findings)
 
+# unused resources
+STATUS_NODE_GRAPH guid='1073741830' '<status>Status'
+
 # limits
 composites: 10/1000 declared
 

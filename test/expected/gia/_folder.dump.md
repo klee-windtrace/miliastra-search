@@ -68,9 +68,9 @@
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
 **RESOURCE** "**Custom Class**" CLASS guid='`1090519041`'<br>
-**RESOURCE** "**Custom Skill**" SKILL guid='`1098907649`'<br>
-**RESOURCE** "**Control Skill**" CONTROL\_SKILL guid='`1228931073`'<br>
-**RESOURCE** "**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL guid='`1191182337`'<br>
+**RESOURCE** "**Custom Skill**" SKILL guid='`1098907649`' parent=\[normal\]<br>
+**RESOURCE** "**Control Skill**" CONTROL\_SKILL guid='`1228931073`' parent=\[control\_normal\]<br>
+**RESOURCE** "**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL guid='`1191182337`' parent=\[creation\_instant\]<br>
 **RESOURCE** "**Skill Variable**" SKILL\_VARIABLE guid='`1207959553`'<br>
 **RESOURCE** "**New Skill Resource**" SKILL\_RESOURCE guid='`1103101953`'<br>
 **RESOURCE** "**New Status**" UNIT\_STATUS guid='`1077936129`'<br>

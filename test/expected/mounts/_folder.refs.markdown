@@ -53,20 +53,33 @@ Scanned 5 files:
 | "**Tab B - 06**" | **0** |
 | "**Tab C - 05**" | **0** |
 
+### `literal_id` (5)
+
+| literal\_id | Variables |
+| --- | --- |
+| "**Pfb:10005029**" | **1**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**" |
+| "**Pfb:10005076**" | **1**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**" |
+| "**Pfb:10005077**" | **1**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**" |
+| "**Pfb:20001849**" | **1**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**" |
+| "**Pfb:20002302**" | **1**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**" |
+
 ### `mount` (10)
 
-| mount | entity | character | player | status |
-| --- | --- | --- | --- | --- |
-| '*Saved to folder (My)*' | **8**<br>OBJECT\_ENTITY:"**Wireframe Cuboid**" (x6); OBJECT\_ENTITY:"**Wireframe Cube**" (x2) |   |   |   |
-| '*Mounted\_Character*' |   | **2**<br>CHARACTER\_TEMPLATE:"**With\_CharacterGraph(Edit Character)**"; CHARACTER\_TEMPLATE:"**With\_Both\_And\_Common(Edit Character)**" |   |   |
-| '*Mounted\_Creation*' | **1**<br>CREATION\_ENTITY:"**Pyro Slime**" |   |   |   |
-| '*Mounted\_Entity*' | **1**<br>OBJECT\_ENTITY:"**Entity\_Graphs**" |   |   |   |
-| '*Mounted\_Everywhere*' | **4**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**"; OBJECT:"**Prefab\_Graphs**"; OBJECT\_ENTITY:"**Entity\_Graphs**"; CREATION\_ENTITY:"**Pyro Slime**" | **1**<br>CHARACTER\_TEMPLATE:"**With\_Both\_And\_Common(Edit Character)**" | **1**<br>PLAYER\_TEMPLATE:"**With\_Both\_And\_Common**" |   |
-| '*Mounted\_Player*' |   |   | **2**<br>PLAYER\_TEMPLATE:"**With\_PlayerGraph**"; PLAYER\_TEMPLATE:"**With\_Both\_And\_Common**" |   |
-| '*Mounted\_Prefab*' | **1**<br>OBJECT:"**Prefab\_Graphs**" |   |   |   |
-| '<u>\<status\></u>*Mounted\_Status*' |   |   |   | **1**<br>UNIT\_STATUS:"**Status\_Mounted**" |
-| '<u>\<class\></u>*Mounted\_Class\_Character*' |   | **2**<br>CLASS:"**Class\_Character**"; CLASS:"**Class\_Both\_On\_Both**" | **1**<br>CLASS:"**Class\_Both\_On\_Both**" |   |
-| '<u>\<class\></u>*Mounted\_Class\_Player*' |   | **1**<br>CLASS:"**Class\_Both\_On\_Both**" | **2**<br>CLASS:"**Class\_Player**"; CLASS:"**Class\_Both\_On\_Both**" |   |
+| mount | entity | player | character |
+| --- | --- | --- | --- |
+| '*Saved to folder (My)*' | **8**<br>OBJECT\_ENTITY:"**Wireframe Cuboid**" (x6)<br>OBJECT\_ENTITY:"**Wireframe Cube**" (x2) |   |   |
+| '*Mounted\_Character*' |   |   | **2**<br>CHARACTER\_TEMPLATE:"**With\_CharacterGraph(Edit Character)**"<br>CHARACTER\_TEMPLATE:"**With\_Both\_And\_Common(Edit Character)**" |
+| '*Mounted\_Creation*' | **1**<br>CREATION\_ENTITY:"**Pyro Slime**" |   |   |
+| '*Mounted\_Entity*' | **1**<br>OBJECT\_ENTITY:"**Entity\_Graphs**" |   |   |
+| '*Mounted\_Everywhere*' | **4**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**"<br>OBJECT:"**Prefab\_Graphs**"<br>OBJECT\_ENTITY:"**Entity\_Graphs**"<br>CREATION\_ENTITY:"**Pyro Slime**" | **1**<br>PLAYER\_TEMPLATE:"**With\_Both\_And\_Common**" | **1**<br>CHARACTER\_TEMPLATE:"**With\_Both\_And\_Common(Edit Character)**" |
+| '*Mounted\_Player*' |   | **2**<br>PLAYER\_TEMPLATE:"**With\_PlayerGraph**"<br>PLAYER\_TEMPLATE:"**With\_Both\_And\_Common**" |   |
+| '*Mounted\_Prefab*' | **1**<br>OBJECT:"**Prefab\_Graphs**" |   |   |
+| '<u>\<class\></u>*Mounted\_Class\_Character*' |   | **1**<br>CLASS:"**Class\_Both\_On\_Both**" | **2**<br>CLASS:"**Class\_Character**"<br>CLASS:"**Class\_Both\_On\_Both**" |
+| '<u>\<class\></u>*Mounted\_Class\_Player*' |   | **2**<br>CLASS:"**Class\_Player**"<br>CLASS:"**Class\_Both\_On\_Both**" | **1**<br>CLASS:"**Class\_Both\_On\_Both**" |
+
+| mount | status |
+| --- | --- |
+| '<u>\<status\></u>*Mounted\_Status*' | **1**<br>UNIT\_STATUS:"**Status\_Mounted**" |
 
 ### `signal` (1)
 

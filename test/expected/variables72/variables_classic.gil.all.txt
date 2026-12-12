@@ -172,12 +172,19 @@ VARIABLE Character 1090519041:"Default Template(Edit Character)" 'Faction_Dict' 
 VARIABLE Character 1090519041:"Default Template(Edit Character)" 'Entity_Dict' : Dict<Ety,Str> = {}
 
 # REFS
+literal_id       "Cfg:1"                            18 Variables: PLAYER_TEMPLATE:"Default Template" "Config_Dict"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Config"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Config_2" (x2); CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Config_Dict"; GIL_PLAYER_ENTITY:"Default Template" "Config_Dict" (x9); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Config"; GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Config_2" (x2); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Config_Dict"
+literal_id       "Fct:1"                            18 Variables: PLAYER_TEMPLATE:"Default Template" "Faction_Dict"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction_2" (x2); CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction_Dict"; GIL_PLAYER_ENTITY:"Default Template" "Faction_Dict" (x9); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Faction"; GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Faction_2" (x2); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Faction_Dict"
+literal_id       "Gid:1"                            18 Variables: PLAYER_TEMPLATE:"Default Template" "GUID_Dict"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "GUID"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "GUID_2" (x2); CHARACTER_TEMPLATE:"Default Template(Edit Character)" "GUID_Dict"; GIL_PLAYER_ENTITY:"Default Template" "GUID_Dict" (x9); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "GUID"; GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "GUID_2" (x2); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "GUID_Dict"
+literal_id       "Pfb:1"                            18 Variables: PLAYER_TEMPLATE:"Default Template" "Prefab_Dict"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Prefab"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Prefab_2" (x2); CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Prefab_Dict"; GIL_PLAYER_ENTITY:"Default Template" "Prefab_Dict" (x9); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Prefab"; GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Prefab_2" (x2); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Prefab_Dict"
 struct           "Struct"                           defined guid=1077936129 fields=Add variable 1|Add variable 2|Add variable 3|Add variable 4
 
 # WARNS
 # findings
 INFO  custom-variable-type-conflict: custom variable "String" is declared with 2 different types: Dict<Str,Str> on "Stage Entity"; Str on "Default Template", "Default Template(Edit Character)"
 INFO  custom-variable-type-conflict: custom variable "Struct" is declared with 2 different types: Dict<Str,Struct> on "Stage Entity"; Struct struct=Struct on "Default Template", "Default Template(Edit Character)"
+
+# unused resources
+(no unused graphs or prefabs)
 
 # limits
 PRESET_POINT: 1/2000

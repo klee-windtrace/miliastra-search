@@ -1,6 +1,9 @@
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741832' 'Graph'
+
 # limits
 
 top graphs by node count:

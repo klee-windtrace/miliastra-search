@@ -65,6 +65,12 @@ CLASS SKILL\_NODE\_GRAPH class=11 count=1
 
 ---
 
+## unused resources
+
+SKILL\_NODE\_GRAPH guid='`1082130433`' '<u>\<skill\></u>*client\_var\_types*'
+
+---
+
 ## limits
 
 ---

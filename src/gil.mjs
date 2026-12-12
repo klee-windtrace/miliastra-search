@@ -15,6 +15,7 @@
 
 import { decodeMessage } from './decode.mjs';
 import { scanLevel, FOLDER_BY_SERVICE, FOLDER_BY_CLASS, folderKey, COMPOSITE_FAMILY, DEFAULT_TAB_RANK } from './mounts.mjs';
+import { SKILL_BY_CONFIG_TYPE } from './skills.mjs';
 
 const GRAPH_CLASS_BY_SERVICE = { 20000: 9, 20001: 10, 20002: 11, 20003: 22, 20004: 23, 20005: 46, 20006: 47, 20007: 51, 20008: 52, 20009: 53, 20010: 64 };
 
@@ -34,7 +35,7 @@ const componentName = (comps) => (comps || []).find((c) => c.kind === 1)?.name?.
 
 // The `slot` of a mount says which kind of host a graph is mounted on: 'entity' (entities, prefabs, stage entity),
 // 'player' / 'character' (the two template halves; a class says it per mounted graph, by its PlayerBP / AvatarBP label),
-// 'status' (a status config). The two tables below give the slot of a template and of a class graph.
+// 'status' (a status config), 'skill' (a skill: the graphs its timeline calls). The two tables below give the slot of a template and of a class graph.
 const TEMPLATE_SLOT_BY_BAND = { 3: 'player', 4: 'character' };
 const CLASS_SLOT_BY_LABEL = { PlayerBP: 'player', AvatarBP: 'character' };
 const CONFIG_TYPE_STATUS = 1, CONFIG_TYPE_CLASS = 4;
@@ -64,7 +65,7 @@ function saveVariables(g) {
   return out;
 }
 
-/** Every non-graph resource in root order. Each: { section, classId|null, className|null, guid, name, mounts?, dynamic? }. */
+/** Every non-graph resource in root order. Each: { section, classId|null, className|null, guid, name, mounts?, filters?, dynamic? }. */
 function listOpaque(g, raw) {
   const out = [];
   const add = (section, classId, className, guid, name, extra) => out.push({ section, classId, className, guid: guid ?? null, name: name ?? '', ...extra });
@@ -75,17 +76,18 @@ function listOpaque(g, raw) {
   for (const t of g.templates?.entries || []) {
     const cls = t.config_id === PROJECTILE_BASE_CONFIG && band(t.guid) === 1 ? 25 : TEMPLATE_CLASS_BY_BAND[band(t.guid)];
     const slot = TEMPLATE_SLOT_BY_BAND[band(t.guid)] || 'entity';
-    add('root.4', cls ?? 0, cls == null ? 'UNKNOWN_TYPE' : null, t.guid, componentName(t.components), { mounts: graphMounts(raw.templates.get(t.guid), () => slot), variables: (cls === 18 ? withSaves : (x) => x)(raw.templates.get(t.guid)?.variables ?? null) });
+    add('root.4', cls ?? 0, cls == null ? 'UNKNOWN_TYPE' : null, t.guid, componentName(t.components), { mounts: graphMounts(raw.templates.get(t.guid), () => slot), filters: raw.templates.get(t.guid)?.filters ?? [], variables: (cls === 18 ? withSaves : (x) => x)(raw.templates.get(t.guid)?.variables ?? null) });
   }
   for (const e of g.entities?.entries || []) {
     const b = band(e.guid);
     const info = raw.entities.get(e.guid);
-    // Player / character entities mirror their template (same name, same graphs): the mounts are reported on the template only.
-    const mounts = ENTITY_EXTRA_BY_BAND[b] === 'GIL_PLAYER_ENTITY' || ENTITY_EXTRA_BY_BAND[b] === 'GIL_CHARACTER_ENTITY' ? [] : graphMounts(info, () => 'entity');
+    // Player / character entities mirror their template (same name, same graphs): the mounts and filters are reported on the template only.
+    const mirror = ENTITY_EXTRA_BY_BAND[b] === 'GIL_PLAYER_ENTITY' || ENTITY_EXTRA_BY_BAND[b] === 'GIL_CHARACTER_ENTITY';
+    const mounts = mirror ? [] : graphMounts(info, () => 'entity'), filters = mirror ? [] : info?.filters ?? [];
     // An object entity is STATIC unless it carries the dynamic component list (see mounts.mjs). Creation entities are always dynamic.
-    if (b === 1) add('root.5', 3, info?.dynamic === false ? 'STATIC_ENTITY' : null, e.guid, componentName(e.components), { mounts, dynamic: info?.dynamic !== false, parent: info?.parent ?? null, variables: info?.variables ?? null });
-    else if (ENTITY_CLASS_BY_BAND[b]) add('root.5', ENTITY_CLASS_BY_BAND[b], null, e.guid, componentName(e.components), { mounts, parent: info?.parent ?? null, variables: info?.variables ?? null });
-    else add('root.5', null, ENTITY_EXTRA_BY_BAND[b] || 'UNKNOWN_TYPE', e.guid, componentName(e.components), { mounts, parent: info?.parent ?? null, variables: (ENTITY_EXTRA_BY_BAND[b] === 'GIL_PLAYER_ENTITY' ? withSaves : (x) => x)(info?.variables ?? null) });
+    if (b === 1) add('root.5', 3, info?.dynamic === false ? 'STATIC_ENTITY' : null, e.guid, componentName(e.components), { mounts, filters, dynamic: info?.dynamic !== false, parent: info?.parent ?? null, variables: info?.variables ?? null });
+    else if (ENTITY_CLASS_BY_BAND[b]) add('root.5', ENTITY_CLASS_BY_BAND[b], null, e.guid, componentName(e.components), { mounts, filters, parent: info?.parent ?? null, variables: info?.variables ?? null });
+    else add('root.5', null, ENTITY_EXTRA_BY_BAND[b] || 'UNKNOWN_TYPE', e.guid, componentName(e.components), { mounts, filters, parent: info?.parent ?? null, variables: (ENTITY_EXTRA_BY_BAND[b] === 'GIL_PLAYER_ENTITY' ? withSaves : (x) => x)(info?.variables ?? null) });
   }
   for (const t of g.terrains?.entries || []) add('root.7', 5, null, t.guid, t.info?.name);
   for (const u of g.ui?.entries || []) {
@@ -103,8 +105,10 @@ function listOpaque(g, raw) {
     let mounts = [];
     if (c.config_type === CONFIG_TYPE_STATUS && info?.statusGraph) mounts = [{ slot: 'status', graph: info.statusGraph.guid, service: info.statusGraph.service, edits: [] }];
     if (c.config_type === CONFIG_TYPE_CLASS) mounts = graphMounts(info, (r) => CLASS_SLOT_BY_LABEL[r.label] || 'entity');
-    if (CONFIG_CLASS[c.config_type]) add('root.15', CONFIG_CLASS[c.config_type], null, c.guid, name, { mounts });
-    else add('root.15', null, CONFIG_EXTRA[c.config_type] || `GIL_CONFIG_${c.config_type}`, c.guid, name, { mounts });
+    const family = SKILL_BY_CONFIG_TYPE.get(c.config_type);
+    if (family && info?.skill) mounts = info.skill.graphs.map((guid) => ({ slot: 'skill', graph: guid, service: family.service, edits: [] }));
+    if (CONFIG_CLASS[c.config_type]) add('root.15', CONFIG_CLASS[c.config_type], null, c.guid, name, { mounts, filters: info?.filters ?? [], skillType: info?.skill?.type });
+    else add('root.15', null, CONFIG_EXTRA[c.config_type] || `GIL_CONFIG_${c.config_type}`, c.guid, name, { mounts, filters: info?.filters ?? [] });
   }
   for (const c of g.cameras?.entries || []) add('root.18', 13, null, c.guid, c.info?.name);
   for (const u of g.unit_tags?.entries || []) add('root.30', 44, null, u.guid, u.name);
@@ -119,7 +123,7 @@ function listOpaque(g, raw) {
 
 /**
  * Decode a .gil payload. Returns an AssetBundle-shaped object (`resources` only, no `dependencies`: a level has no
- * primary/dependency split) plus `level` metadata. Every entry carries `_gil` = { section, folder?, folderRank?, folderPos?, mounts?, dynamic?, parent?, variables? }, and
+ * primary/dependency split) plus `level` metadata. Every entry carries `_gil` = { section, folder?, folderRank?, folderPos?, mounts?, filters?, dynamic?, parent?, variables?, skillType? }, and
  * { classId, className } when the class is not the plain numeric `resource_class`.
  */
 export function decodeGil(payload, root, census) {
@@ -164,7 +168,7 @@ export function decodeGil(payload, root, census) {
   for (const o of listOpaque(g, raw)) {
     const where = FOLDER_BY_CLASS[o.classId];
     resources.push({ identity: { asset_guid: o.guid ?? undefined }, internal_name: o.name, resource_class: o.classId ?? 0,
-      _gil: { section: o.section, className: o.className, classId: o.classId, mounts: o.mounts || [], dynamic: o.dynamic, parent: o.parent ?? null, variables: o.variables ?? null,
+      _gil: { section: o.section, className: o.className, classId: o.classId, mounts: o.mounts || [], filters: o.filters || [], dynamic: o.dynamic, parent: o.parent ?? null, variables: o.variables ?? null, skillType: o.skillType ?? null,
         ...(where && o.guid != null ? folderOf(raw, folderKey(where, o.guid)) : {}) } });
   }
   return {

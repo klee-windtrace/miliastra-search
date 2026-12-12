@@ -2,7 +2,7 @@
 // declarations a listing leaves out.
 import { typeName } from './model.mjs';
 import { Resolver } from './resolve.mjs';
-import { mountsOf } from './mounts.mjs';
+import { mountsOf, filtersOf } from './mounts.mjs';
 
 export function pinTypeLabel(pin, graph) {
   const backend = graph.service === 20000 || [20003, 20004, 20005].includes(graph.service) ? 1 : 2;
@@ -59,7 +59,7 @@ export function taggedGraphLabel(res, dupNames, R) {
 
 /**
  * Phase 1 of the dump: everything that needs the whole file before anything is printed. Resolves every node name
- * (which also collects the unresolved node types), numbers duplicate graph names, and joins graph mounts with their hosts.
+ * (which also collects the unresolved node types), numbers duplicate graph names, and joins graph mounts and local filter references with their hosts.
  * The reports (`dump`, `code`, `info`, `check`) all read this and do not change it.
  */
 export function analyzeBundle(bundle, db) {
@@ -70,6 +70,8 @@ export function analyzeBundle(bundle, db) {
   const mounts = mountsOf(bundle);
   const mountsOfHost = new Map();  // host resource -> its mounts
   for (const m of mounts) { if (!mountsOfHost.has(m.host)) mountsOfHost.set(m.host, []); mountsOfHost.get(m.host).push(m); }
+  const filtersOfHost = new Map(); // host resource -> its local filter references (shown by `dump` only; they are no mounts)
+  for (const m of filtersOf(bundle)) { if (!filtersOfHost.has(m.host)) filtersOfHost.set(m.host, []); filtersOfHost.get(m.host).push(m); }
   const nodeLabel = new Map(); // graph -> Map(index -> info)
   // First pass: resolve names so edges can refer to targets by name.
   for (const r of graphs) {
@@ -77,7 +79,7 @@ export function analyzeBundle(bundle, db) {
     for (const n of g.nodes) m.set(n.index, R.node(g, n, `${graphLabel(r, dup, R)}/[${n.index}]`));
     nodeLabel.set(g, m);
   }
-  return { R, graphs, dup, mounts, mountsOfHost, nodeLabel };
+  return { R, graphs, dup, mounts, mountsOfHost, filtersOfHost, nodeLabel };
 }
 
 /**

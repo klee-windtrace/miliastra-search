@@ -1,6 +1,10 @@
 # findings
 (no findings)
 
+# unused resources
+OBJECT (prefab) guid='1077936131' "Prefab_NotPlaced"
+OBJECT (prefab) guid='1077936132' "Prefab_Placed"
+
 # limits
 prefabs (OBJECT): 5/1000
 dynamic entities (OBJECT_ENTITY): 5/3000

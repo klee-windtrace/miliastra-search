@@ -1,0 +1,11 @@
+literal_id       "Pfb:1077936132"                   1 Ref: ['<skill>Bow Charged Rapid Shot 01']
+mount            '<skill>1'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>2'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>3'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>4'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>5'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>6'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>Bow Charged Rapid Shot 01' 1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Bow Charged Rapid Shot 02' 1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Bow Combo: Turn Towards Target' 1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 01'         1 skill: SKILL:"Bow Combo"

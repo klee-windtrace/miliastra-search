@@ -33,6 +33,10 @@ graph_variable   "Graph_Var" (Ety)                  ['Graph']: 1 get, 0 set
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073742366' 'Graph'
+STATUS_NODE_GRAPH guid='1073742384' '<status>Empty'
+
 # limits
 
 top graphs by node count:

@@ -1,7 +1,8 @@
 ﻿# Warnings and limits
 
-Scanned 5 files:
+Scanned 6 files:
 
+- `refs_variable.gil`
 - `variables_beyond.gia`
 - `variables_classic.gil`
 - `variables_graph.gia`
@@ -12,6 +13,7 @@ Scanned 5 files:
 
 | Level | Type | Message | File |
 | --- | --- | --- | --- |
+| *INFO* | declared-but-unused | graph variable "**Variable\_1**" in graph '*New Node Graph*' is declared but no node references it by literal name | `refs_variable.gil` |
 | *INFO* | declared-but-unused | graph variable "**String**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
 | *INFO* | declared-but-unused | graph variable "**Integer**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
 | *INFO* | declared-but-unused | graph variable "**Faction**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
@@ -26,16 +28,26 @@ Scanned 5 files:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name | File |
+| --- | --- | --- | --- |
+| OBJECT (prefab) | '`1077936129`' | "**Prefab\_no\_edits**" | `variables_graph.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `refs_variable.gil` |
+| STATUS\_NODE\_GRAPH | '`1073741827`' | '<u>\<status\></u>*Status*' | `variables_graph.gia` |
+
+---
+
 ## Limits
 
 | Resource | Used / max |
 | --- | ---: |
-| prefabs (OBJECT) | 5/1000 |
-| dynamic entities (OBJECT\_ENTITY) | 11/3000 |
-| PRESET\_POINT | 3/2000 |
-| ENVIRONMENT\_CONFIGURATION | 3/50 |
-| CLASS | 3/100 |
-| TERRAIN\_ENTITY | 3/1200 |
+| prefabs (OBJECT) | 6/1000 |
+| dynamic entities (OBJECT\_ENTITY) | 12/3000 |
+| PRESET\_POINT | 4/2000 |
+| ENVIRONMENT\_CONFIGURATION | 4/50 |
+| CLASS | 4/100 |
+| TERRAIN\_ENTITY | 4/1200 |
 
 ---
 
@@ -44,6 +56,7 @@ Scanned 5 files:
 | Graph | Effective nodes | File |
 | --- | ---: | --- |
 | '*Player*' | 8/3000 | `variables_save.gil` |
+| '*New Node Graph*' | 0/3000 | `refs_variable.gil` |
 | '*New Node Graph*' | 0/3000 | `variables_graph.gia` |
 | '*Test5*' | 0/3000 | `variables_graph.gia` |
 | '<u>\<status\></u>*Status*' | 0/3000 | `variables_graph.gia` |

@@ -236,39 +236,48 @@ composite        "H3"                               0 call: []
 composite        "I1"                               0 call: []
 composite        "I2"                               0 call: []
 composite        "I3"                               0 call: []
+literal_id       "Pfb:10005029"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:10005076"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:10005077"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:20001849"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:20002302"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
 
 # WARNS
 # findings
-INFO  composite-never-called: composite "01" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "02" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "03" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "A1" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "A2" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "A3" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "B1" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "B2" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "B3" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "C1" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "C2" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "C3" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "D1" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "D2" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "D3" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "E1" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "E2" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "E3" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "F1" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "F2" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "F3" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "G1" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "G2" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "G3" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "H1" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "H2" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "H3" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "I1" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "I2" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "I3" is defined but never called in the scanned graphs
+(no findings)
+
+# unused resources
+OBJECT (prefab) guid='1077936264' "Collision_Wall"
+Composite node guid='1610612838' '<composite>01'
+Composite node guid='1610612862' '<composite>02'
+Composite node guid='1610612842' '<composite>03'
+Composite node guid='1610612750' '<composite>A1'
+Composite node guid='1610612751' '<composite>A2'
+Composite node guid='1610612752' '<composite>A3'
+Composite node guid='1610612741' '<composite>B1'
+Composite node guid='1610612748' '<composite>B2'
+Composite node guid='1610612747' '<composite>B3'
+Composite node guid='1610612749' '<composite>C1'
+Composite node guid='1610612835' '<composite>C2'
+Composite node guid='1610612794' '<composite>C3'
+Composite node guid='1073741938' '<composite>D1'
+Composite node guid='1073741920' '<composite>D2'
+Composite node guid='1073741926' '<composite>D3'
+Composite node guid='1610612899' '<composite>E1'
+Composite node guid='1610612840' '<composite>E2'
+Composite node guid='1073742077' '<composite>E3'
+Composite node guid='1073742200' '<composite>F1'
+Composite node guid='1073742074' '<composite>F2'
+Composite node guid='1610612760' '<composite>F3'
+Composite node guid='1610612763' '<composite>G1'
+Composite node guid='1073742030' '<composite>G2'
+Composite node guid='1073742076' '<composite>G3'
+Composite node guid='1073742064' '<composite>H1'
+Composite node guid='1073742057' '<composite>H2'
+Composite node guid='1073742048' '<composite>H3'
+Composite node guid='1610612797' '<composite>I1'
+Composite node guid='1610612755' '<composite>I2'
+Composite node guid='1610612826' '<composite>I3'
 
 # limits
 composites: 30/1000 declared

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>warns variables_beyond.gia, variables_classic.gil, variables_graph.gia, variables_ref.gil, variables_save.gil</title>
+<title>warns refs_variable.gil, variables_beyond.gia, variables_classic.gil, variables_graph.gia, variables_ref.gil, variables_save.gil</title>
 <style>
 :root{color-scheme:dark;--bg:#0C0C0C;--panel:#161616;--line:#2e2e2e;--fg:#CCCCCC;--muted:#767676;--accent:#61D6D6}
 *{box-sizing:border-box}
@@ -92,7 +92,8 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <main>
 <h1>Warnings and limits</h1>
 <h2><span class="section">findings</span></h2>
-<pre class="lines"><span class="info">INFO</span>  <span class="findingType">declared-but-unused</span>: graph variable "<span class="key">String</span>" in graph '<span class="graphName">New Node Graph</span>' is declared but no node references it by literal name [<span class="fileName">variables_graph.gia</span>]
+<pre class="lines"><span class="info">INFO</span>  <span class="findingType">declared-but-unused</span>: graph variable "<span class="key">Variable_1</span>" in graph '<span class="graphName">New Node Graph</span>' is declared but no node references it by literal name [<span class="fileName">refs_variable.gil</span>]
+<span class="info">INFO</span>  <span class="findingType">declared-but-unused</span>: graph variable "<span class="key">String</span>" in graph '<span class="graphName">New Node Graph</span>' is declared but no node references it by literal name [<span class="fileName">variables_graph.gia</span>]
 <span class="info">INFO</span>  <span class="findingType">declared-but-unused</span>: graph variable "<span class="key">Integer</span>" in graph '<span class="graphName">New Node Graph</span>' is declared but no node references it by literal name [<span class="fileName">variables_graph.gia</span>]
 <span class="info">INFO</span>  <span class="findingType">declared-but-unused</span>: graph variable "<span class="key">Faction</span>" in graph '<span class="graphName">New Node Graph</span>' is declared but no node references it by literal name [<span class="fileName">variables_graph.gia</span>]
 <span class="info">INFO</span>  <span class="findingType">declared-but-unused</span>: graph variable "<span class="key">Float</span>" in graph '<span class="graphName">New Node Graph</span>' is declared but no node references it by literal name [<span class="fileName">variables_graph.gia</span>]
@@ -104,16 +105,22 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="info">INFO</span>  <span class="findingType">custom-variable-type-conflict</span>: custom variable "<span class="key">String</span>" is declared with <span class="count">2</span> different types: <span class="typeName">Dict&lt;Str,Str&gt;</span> on "<span class="declName">Stage Entity</span>"; <span class="typeName">Str</span> on "<span class="declName">Default Template</span>", "<span class="declName">Default Template(Edit Character)</span>" [<span class="fileName">variables_classic.gil</span>]
 <span class="info">INFO</span>  <span class="findingType">custom-variable-type-conflict</span>: custom variable "<span class="key">Struct</span>" is declared with <span class="count">2</span> different types: <span class="typeName">Dict&lt;Str,Struct&gt;</span> on "<span class="declName">Stage Entity</span>"; <span class="typeName">Struct</span> struct=<span class="structName">Struct</span> on "<span class="declName">Default Template</span>", "<span class="declName">Default Template(Edit Character)</span>" [<span class="fileName">variables_classic.gil</span>]</pre>
 <hr>
+<h2><span class="section">unused resources</span></h2>
+<pre class="lines">OBJECT (prefab) <span class="metaKey">guid</span>='<span class="guid">1077936129</span>' "<span class="declName">Prefab_no_edits</span>" [<span class="fileName">variables_graph.gia</span>]
+ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' '<span class="graphName">New Node Graph</span>' [<span class="fileName">refs_variable.gil</span>]
+STATUS_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741827</span>' '<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>' [<span class="fileName">variables_graph.gia</span>]</pre>
+<hr>
 <h2><span class="section">limits</span></h2>
-<pre class="lines">prefabs (OBJECT): <span class="limitOk">5/1000</span>
-dynamic entities (OBJECT_ENTITY): <span class="limitOk">11/3000</span>
-PRESET_POINT: <span class="limitOk">3/2000</span>
-ENVIRONMENT_CONFIGURATION: <span class="limitOk">3/50</span>
-CLASS: <span class="limitOk">3/100</span>
-TERRAIN_ENTITY: <span class="limitOk">3/1200</span></pre>
+<pre class="lines">prefabs (OBJECT): <span class="limitOk">6/1000</span>
+dynamic entities (OBJECT_ENTITY): <span class="limitOk">12/3000</span>
+PRESET_POINT: <span class="limitOk">4/2000</span>
+ENVIRONMENT_CONFIGURATION: <span class="limitOk">4/50</span>
+CLASS: <span class="limitOk">4/100</span>
+TERRAIN_ENTITY: <span class="limitOk">4/1200</span></pre>
 <hr>
 <h2><span class="section">top graphs by node count</span>:</h2>
 <pre class="lines">'<span class="graphName">Player</span>': <span class="limitOk">8/3000</span> nodes [<span class="fileName">variables_save.gil</span>]
+'<span class="graphName">New Node Graph</span>': <span class="limitOk">0/3000</span> nodes [<span class="fileName">refs_variable.gil</span>]
 '<span class="graphName">New Node Graph</span>': <span class="limitOk">0/3000</span> nodes [<span class="fileName">variables_graph.gia</span>]
 '<span class="graphName">Test5</span>': <span class="limitOk">0/3000</span> nodes [<span class="fileName">variables_graph.gia</span>]
 '<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>': <span class="limitOk">0/3000</span> nodes [<span class="fileName">variables_graph.gia</span>]</pre>

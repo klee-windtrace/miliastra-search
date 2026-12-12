@@ -1,6 +1,9 @@
 # findings
 (no findings)
 
+# unused resources
+(no unused graphs or prefabs)
+
 # limits
 prefabs (OBJECT): 1/1000
 PRESET_POINT: 1/2000

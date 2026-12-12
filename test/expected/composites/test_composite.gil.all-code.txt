@@ -58,7 +58,7 @@ RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
 RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
-RESOURCE /(default)/"test_skill" SKILL class=8 guid='1098907649' section=root.15
+RESOURCE /(default)/"test_skill" SKILL class=8 guid='1098907649' parent=[normal] section=root.15
 RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
 RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825' section=root.18
 RESOURCE /(default)/"prefab_test" OBJECT class=1 guid='1077936129' parent=(entities: 1) section=root.4
@@ -112,6 +112,9 @@ literal_id       "Pfb:10005018"                     1 Ref: ['New Node Graph']
 # WARNS
 # findings
 (no findings)
+
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
 
 # limits
 composites: 2/1000 declared

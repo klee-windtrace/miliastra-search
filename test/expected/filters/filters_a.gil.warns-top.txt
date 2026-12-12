@@ -1,0 +1,29 @@
+# findings
+(no findings)
+
+# unused resources
+OBJECT (prefab) guid='1077936129' "Tab"
+OBJECT (prefab) guid='1077936130' "Nothing"
+OBJECT (prefab) guid='1077936131' "Scan"
+OBJECT (prefab) guid='1077936132' "Bubble"
+OBJECT (prefab) guid='1077936133' "Nameplate"
+OBJECT (prefab) guid='1077936137' "Hit1"
+OBJECT (prefab) guid='1077936138' "Hit2"
+OBJECT (prefab) guid='1077936139' "Hit3"
+OBJECT (prefab) guid='1077936143' "VFX"
+OBJECT (prefab) guid='1077936144' "Disruptor"
+OBJECT (prefab) guid='1077936134' "Loot1"
+OBJECT (prefab) guid='1077936135' "Loot2"
+OBJECT (prefab) guid='1077936136' "Loot3"
+
+# limits
+prefabs (OBJECT): 13/1000
+dynamic entities (OBJECT_ENTITY): 1/3000
+PRESET_POINT: 1/2000
+ENVIRONMENT_CONFIGURATION: 1/50
+CLASS: 1/100
+TERRAIN_ENTITY: 1/1200
+
+top graphs by node count:
+'<filter>Bubble_Bool': 1/3000 nodes
+'<filter>CharDis_Bool': 1/3000 nodes

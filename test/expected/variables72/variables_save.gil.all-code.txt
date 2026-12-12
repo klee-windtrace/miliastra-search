@@ -121,6 +121,9 @@ struct           "Structure_Save_2"                 defined guid=1077936131 fiel
 # findings
 (no findings)
 
+# unused resources
+(no unused graphs or prefabs)
+
 # limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50

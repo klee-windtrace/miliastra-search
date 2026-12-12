@@ -1,0 +1,22 @@
+literal_id       "Cfg:10002007"                     1 Ref: ['<skill>Charge Effect_Pyro 01']
+literal_id       "Cfg:10002008"                     1 Ref: ['<skill>Charge Effect_Pyro 02']
+literal_id       "Cfg:10002009"                     1 Ref: ['<skill>Charge Effect_Pyro 03']
+literal_id       "Pfb:1077936129"                   3 Ref: ['<skill>Bow Rapid Shot 01'; '<skill>Bow Rapid Shot 02'; '<skill>Bow Rapid Shot 03']
+literal_id       "Pfb:1077936130"                   3 Ref: ['<skill>Bow Rapid Shot 01'; '<skill>Bow Rapid Shot 02'; '<skill>Bow Rapid Shot 03']
+literal_id       "Pfb:1077936131"                   1 Ref: ['<skill>Bow Charged Rapid Shot 02']
+literal_id       "Pfb:1077936132"                   1 Ref: ['<skill>Bow Charged Rapid Shot 01']
+mount            '<skill>1'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>2'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>3'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>4'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>5'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>6'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>Bow Charged Rapid Shot 01' 1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Bow Charged Rapid Shot 02' 1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Bow Combo: Turn Towards Target' 1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 01'         1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 02'         1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 03'         1 skill: SKILL:"Bow Combo"
+mount            '<skill>Charge Effect_Pyro 01'     1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Charge Effect_Pyro 02'     1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Charge Effect_Pyro 03'     1 skill: SKILL:"Bow Aiming"

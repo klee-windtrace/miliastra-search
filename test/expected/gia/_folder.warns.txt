@@ -4,6 +4,37 @@ INFO  catch-all-listener: [1] When Custom Variable Changes in graph 'Variables' 
 INFO  catch-all-listener: [3] When Node Graph Variable Changes in graph 'Variables' also runs code for every name: [5] Set Node Graph Variable runs for every name (not a name switch) [sample_5.gia]
 INFO  signal-never-used: signal "Signal_1" is declared but never sent or listened to in the scanned graphs [sample_9.gia]
 
+# unused resources
+OBJECT (prefab) guid='1077936131' "Arrow Sign" [sample_9.gia]
+OBJECT (prefab) guid='1077936132' "Wooden Bridge" [sample_9.gia]
+OBJECT (prefab) guid='1077936133' "Challenge Coin Loot" [sample_9.gia]
+ENTITY_NODE_GRAPH guid='1073742366' 'Graph' [sample_0_main.gia]
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph' [sample_1.gia]
+ENTITY_NODE_GRAPH guid='1073741828' 'Both' [sample_2.gia]
+ENTITY_NODE_GRAPH guid='1073741826' 'Receive' [sample_2.gia]
+ENTITY_NODE_GRAPH guid='1073741827' 'Send' [sample_2.gia]
+ENTITY_NODE_GRAPH guid='1073741829' 'Structs' [sample_3.gia]
+ENTITY_NODE_GRAPH guid='1073741830' 'Lists' [sample_4.gia]
+ENTITY_NODE_GRAPH guid='1073741831' 'Variables' [sample_5.gia]
+ENTITY_NODE_GRAPH guid='1073741827' 'New Node Graph' [sample_6.gia]
+ENTITY_NODE_GRAPH guid='1073741832' 'Graph' [sample_8.gia]
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph' [sample_9.gia]
+STATUS_NODE_GRAPH guid='1073742384' '<status>Empty' [sample_0_main.gia]
+STATUS_NODE_GRAPH guid='1073741826' '<status>New Node Graph_1' [sample_9.gia]
+CLASS_NODE_GRAPH guid='1073741827' '<class>New Node Graph_2' [sample_9.gia]
+ITEM_NODE_GRAPH guid='1073741828' 'New Node Graph_1' [sample_6.gia]
+ITEM_NODE_GRAPH guid='1073741828' 'New Node Graph_3' [sample_9.gia]
+SKILL_NODE_GRAPH guid='1082130433' '<skill>New Character Skill Node Graph' [sample_7.gia]
+SKILL_NODE_GRAPH guid='1082130433' '<skill>New Character Skill Node Graph' [sample_9.gia]
+CREATION_SKILL_GRAPH guid='1082130434' '<creation>New Creation Skill Node Graph' [sample_7.gia]
+CREATION_SKILL_GRAPH guid='1082130434' '<creation>New Creation Skill Node Graph' [sample_9.gia]
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130437' '<skill>New Character Control Skill Node Graph' [sample_7.gia]
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130437' '<skill>New Character Control Skill Node Graph' [sample_9.gia]
+BOOLEAN_FILTER_GRAPH guid='1082130438' '<filter>New Filter Node Graph' [sample_7.gia]
+BOOLEAN_FILTER_GRAPH guid='1082130438' '<filter>New Filter Node Graph' [sample_9.gia]
+INTEGER_FILTER_GRAPH guid='1082130439' '<filter>New Filter Node Graph_1' [sample_7.gia]
+INTEGER_FILTER_GRAPH guid='1082130439' '<filter>New Filter Node Graph_1' [sample_9.gia]
+
 # limits
 composites: 2/1000 declared
 signals: 2/99 declared

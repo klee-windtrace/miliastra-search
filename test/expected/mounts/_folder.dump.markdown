@@ -208,18 +208,18 @@
 | "**Default Template**" | PLAYER\_TEMPLATE | '`1086324737`' |   |   |
 | "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | '`1090519041`' |   |   |
 | "**Custom Class**" | CLASS | '`1090519041`' |   |   |
-| "**A in 1st - 01**" | SKILL | '`1098907651`' |   | /char skill tab 1/ |
-| "**B in 1st - 02**" | SKILL | '`1098907650`' |   | /char skill tab 1/ |
-| "**D in 2nd - 03**" | SKILL | '`1098907653`' |   | /char skill tab 2/ |
-| "**C in 2nd - 04**" | SKILL | '`1098907654`' |   | /char skill tab 2/ |
-| "**D in def - 05**" | SKILL | '`1098907649`' |   | /(default)/ |
-| "**C in def - 06**" | SKILL | '`1098907652`' |   | /(default)/ |
-| "**Control Skill in 1**" | CONTROL\_SKILL | '`1228931075`' |   | /Control skill tab 1/ |
-| "**Control Skill in 2**" | CONTROL\_SKILL | '`1228931076`' |   | /Control skill tab 2/ |
-| "**Control Skill**" | CONTROL\_SKILL | '`1228931073`' |   | /(default)/ |
-| "**Custom Creation Skill in 1**" | CUSTOM\_CREATION\_SKILL | '`1191182338`' |   | /Custom Creation Skill Tab 1/ |
-| "**Custom Creation Skill in 2**" | CUSTOM\_CREATION\_SKILL | '`1191182339`' |   | /Custom Creation Skill Tab 2/ |
-| "**Custom Creation Skill**" | CUSTOM\_CREATION\_SKILL | '`1191182337`' |   | /(default)/ |
+| "**A in 1st - 01**" | SKILL | '`1098907651`' | \[normal\] | /char skill tab 1/ |
+| "**B in 1st - 02**" | SKILL | '`1098907650`' | \[normal\] | /char skill tab 1/ |
+| "**D in 2nd - 03**" | SKILL | '`1098907653`' | \[normal\] | /char skill tab 2/ |
+| "**C in 2nd - 04**" | SKILL | '`1098907654`' | \[normal\] | /char skill tab 2/ |
+| "**D in def - 05**" | SKILL | '`1098907649`' | \[normal\] | /(default)/ |
+| "**C in def - 06**" | SKILL | '`1098907652`' | \[normal\] | /(default)/ |
+| "**Control Skill in 1**" | CONTROL\_SKILL | '`1228931075`' | \[control\_normal\] | /Control skill tab 1/ |
+| "**Control Skill in 2**" | CONTROL\_SKILL | '`1228931076`' | \[control\_normal\] | /Control skill tab 2/ |
+| "**Control Skill**" | CONTROL\_SKILL | '`1228931073`' | \[control\_normal\] | /(default)/ |
+| "**Custom Creation Skill in 1**" | CUSTOM\_CREATION\_SKILL | '`1191182338`' | \[creation\_instant\] | /Custom Creation Skill Tab 1/ |
+| "**Custom Creation Skill in 2**" | CUSTOM\_CREATION\_SKILL | '`1191182339`' | \[creation\_instant\] | /Custom Creation Skill Tab 2/ |
+| "**Custom Creation Skill**" | CUSTOM\_CREATION\_SKILL | '`1191182337`' | \[creation\_instant\] | /(default)/ |
 | "**B in 1st - 01**" | UNIT\_STATUS | '`1077936129`' |   | /First status tab/ |
 | "**A in 1st - 02**" | UNIT\_STATUS | '`1077936132`' |   | /First status tab/ |
 | "**B in 2nd - 03**" | UNIT\_STATUS | '`1077936133`' |   | /Second status tab/ |

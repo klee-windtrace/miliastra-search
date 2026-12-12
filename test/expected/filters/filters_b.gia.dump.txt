@@ -1,0 +1,30 @@
+GRAPH '<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH guid='1082130461' nodes=1
+GRAPH '<filter>Character Hidden' BOOLEAN_FILTER_GRAPH guid='1082130458' nodes=1
+GRAPH '<filter>Creation Invisible' BOOLEAN_FILTER_GRAPH guid='1082130456' nodes=1
+GRAPH '<filter>DMG Taken Adjustment' BOOLEAN_FILTER_GRAPH guid='1082130462' nodes=1
+GRAPH '<filter>Enable Outline Effect' BOOLEAN_FILTER_GRAPH guid='1082130459' nodes=1
+GRAPH '<filter>Enable Transparency Effect' BOOLEAN_FILTER_GRAPH guid='1082130460' nodes=1
+GRAPH '<filter>Looped_Bool' BOOLEAN_FILTER_GRAPH guid='1082130455' nodes=1
+GRAPH '<filter>Object Invisible' BOOLEAN_FILTER_GRAPH guid='1082130457' nodes=1
+GRAPH '<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH guid='1082130435' nodes=1
+GRAPH '<filter>Timed_Bool' BOOLEAN_FILTER_GRAPH guid='1082130454' nodes=1
+GRAPH '<filter>Scan_Int' INTEGER_FILTER_GRAPH guid='1082130436' nodes=1
+RESOURCE "Status_Crea" UNIT_STATUS guid='1077936129'
+MOUNT '<filter>Creation Invisible' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>Enable Outline Effect' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>Enable Transparency Effect' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>Attack DMG Adjustment' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>DMG Taken Adjustment' -> UNIT_STATUS "Status_Crea" filter
+RESOURCE "Status_Char" UNIT_STATUS guid='1077936130'
+MOUNT '<filter>Character Hidden' -> UNIT_STATUS "Status_Char" filter
+RESOURCE "Status_Obj" UNIT_STATUS guid='1077936131'
+MOUNT '<filter>Object Invisible' -> UNIT_STATUS "Status_Obj" filter
+RESOURCE "Scan1" SCAN_TAG guid='1161822209'
+RESOURCE "Scan2" SCAN_TAG guid='1161822210'
+MOUNT '<filter>Scan_Bool' -> SCAN_TAG "Scan2" filter
+RESOURCE "Scan3" SCAN_TAG guid='1161822211'
+MOUNT '<filter>Scan_Int' -> SCAN_TAG "Scan3" filter
+RESOURCE "Tool_Timed" VFX_TOOL guid='1199570945'
+MOUNT '<filter>Timed_Bool' -> VFX_TOOL "Tool_Timed" filter
+RESOURCE "Tool_Looped" VFX_TOOL guid='1199570946'
+MOUNT '<filter>Looped_Bool' -> VFX_TOOL "Tool_Looped" filter

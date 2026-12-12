@@ -105,6 +105,11 @@ timer            "* (listener for any name)"        1 listen: ['Send']
 # findings
 INFO  catch-all-listener: [5] When Timer Is Triggered in graph 'Send' also runs code for every name: [4] Send Signal runs for every name (not a name switch)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741827' 'Both'
+ENTITY_NODE_GRAPH guid='1073741825' 'Receive'
+ENTITY_NODE_GRAPH guid='1073741826' 'Send'
+
 # limits
 signals: 2/99 declared
 PRESET_POINT: 1/2000

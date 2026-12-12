@@ -12,7 +12,7 @@ import { NodeDb } from '../src/nodedb.mjs';
 import { parseBundle } from '../src/model.mjs';
 import { fileCode } from '../src/code.mjs';
 import { codeBlocks } from '../src/present/code.mjs';
-import { buildRefs, buildOverviewRows, referenceJson, findingJson, limitsJson } from '../src/refs.mjs';
+import { buildRefs, buildOverviewRows, referenceJson, findingJson, limitsJson, unusedJson } from '../src/refs.mjs';
 import { refsReport, refsDetailReport } from '../src/present/refs.mjs';
 import { warnsReport, warnsDetailReport } from '../src/present/warns.mjs';
 import { fileInfo } from '../src/info.mjs';
@@ -57,10 +57,10 @@ test('theme: every style used anywhere in dump/refs output is defined in theme.m
   for (const cat of categories()) for (const f of fixtures(cat)) {
     const bundle = parseBundle(fs.readFileSync(path.join(casesDir, cat, f)), { file: f });
     walk(codeBlocks(fileCode(bundle, db), { allPins: true }));
-    const { refs, findings, limits } = buildRefs([bundle], db);
+    const { refs, findings, limits, unused } = buildRefs([bundle], db);
     walk(refsReport(buildOverviewRows(refs), { files: [f] }));
     walk(refsDetailReport(refs.map(referenceJson), { multi: false, files: [f], what: 'x' }));
-    walk(warnsReport({ findings: findings.map(findingJson), limits: limitsJson(limits, 3), files: [f], multi: false }));
+    walk(warnsReport({ findings: findings.map(findingJson), unused: unused.map(unusedJson), limits: limitsJson(limits, 3), files: [f], multi: false }));
     walk(warnsDetailReport(findings.map(findingJson), { multi: false, files: [f], what: 'x' }));
     walk(infoBlocks(fileInfo(bundle, db), { showTag: true }));
     for (const x of findings) collect(toRich(x.message));

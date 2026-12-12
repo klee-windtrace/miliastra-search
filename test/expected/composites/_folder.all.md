@@ -217,7 +217,7 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 **GRAPH** '*New Node Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=7<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612900`' kind=21002 service=20000 nodes=4 role=dependency decl='`1610613134`'<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612901`' kind=21002 service=20000 nodes=1 role=dependency decl='`1610613135`'<br>
-**RESOURCE** "**test\_skill**" SKILL class=8 guid='`1098907649`'<br>
+**RESOURCE** "**test\_skill**" SKILL class=8 guid='`1098907649`' parent=\[normal\]<br>
 **RESOURCE** "**prefab\_test**" OBJECT class=1 guid='`1077936129`' parent=(entities: **1**)<br>
 **RESOURCE** "**entity\_test**" OBJECT\_ENTITY class=3 guid='`1077936131`' parent=(1077936129:"**prefab\_test**")<br>
 **RESOURCE** "**Default Layout**" INTERFACE\_LAYOUT class=20 guid='`1073741825`'<br>
@@ -246,7 +246,7 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
 **RESOURCE** "**Custom Class**" CLASS class=17 guid='`1090519041`' section=root.15<br>
-**RESOURCE** /(default)/"**test\_skill**" SKILL class=8 guid='`1098907649`' section=root.15<br>
+**RESOURCE** /(default)/"**test\_skill**" SKILL class=8 guid='`1098907649`' parent=\[normal\] section=root.15<br>
 **RESOURCE** "**Inventory Template**" GIL\_INVENTORY\_TEMPLATE class=- guid='`1119879169`' section=root.15<br>
 **RESOURCE** "**Custom Camera**" CAMERA class=13 guid='`1073741825`' section=root.18<br>
 **RESOURCE** /(default)/"**prefab\_test**" OBJECT class=1 guid='`1077936129`' parent=(entities: **1**) section=root.4<br>
@@ -359,6 +359,15 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 
 **WARN**  composite-definition-count-anomaly: composite "**Create Composite Node**" has **3** definition(s) in the scanned files (expected exactly 1) – guid=1610612745; guid=1610613134; guid=1610613134; this points to a structural bug in the GIL/GIA or in how this tool parsed it \[`test_All_Composite.gia`\]<br>
 **WARN**  composite-definition-count-anomaly: composite "**Create Composite Node(1)**" has **3** definition(s) in the scanned files (expected exactly 1) – guid=1610612746; guid=1610613135; guid=1610613135; this points to a structural bug in the GIL/GIA or in how this tool parsed it \[`test_All_Composite.gia`\]
+
+---
+
+## unused resources
+
+ENTITY\_NODE\_GRAPH guid='`1073741826`' '*All\_Composite*' \[`test_All_Composite.gia`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`test_composite.gia`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`test_composite.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741841`' '*VAR\_TEST*' \[`var_change.gia`\]
 
 ---
 

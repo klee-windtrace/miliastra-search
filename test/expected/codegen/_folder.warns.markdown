@@ -20,6 +20,17 @@ Scanned 3 files:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name | File |
+| --- | --- | --- | --- |
+| ENTITY\_NODE\_GRAPH | '`1073741829`' | '*New Node Graph*' | `codetest_1.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*Graph*' | `data_order.gia` |
+| STATUS\_NODE\_GRAPH | '`1073741830`' | '<u>\<status\></u>*Status*' | `codetest_2.gia` |
+| INTEGER\_FILTER\_GRAPH | '`1082130436`' | '<u>\<filter\></u>*New Filter Node Graph*' | `codetest_1.gia` |
+
+---
+
 ## Limits
 
 | Resource | Used / max |

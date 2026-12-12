@@ -1,3 +1,4 @@
+INFO  declared-but-unused: graph variable "Variable_1" in graph 'New Node Graph' is declared but no node references it by literal name [refs_variable.gil]
 INFO  declared-but-unused: graph variable "String" in graph 'New Node Graph' is declared but no node references it by literal name [variables_graph.gia]
 INFO  declared-but-unused: graph variable "Integer" in graph 'New Node Graph' is declared but no node references it by literal name [variables_graph.gia]
 INFO  declared-but-unused: graph variable "Faction" in graph 'New Node Graph' is declared but no node references it by literal name [variables_graph.gia]

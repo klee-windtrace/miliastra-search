@@ -1,6 +1,13 @@
 # findings
 (no findings)
 
+# unused resources
+SKILL_NODE_GRAPH guid='1082130433' '<skill>New Character Skill Node Graph'
+CREATION_SKILL_GRAPH guid='1082130434' '<creation>New Creation Skill Node Graph'
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130437' '<skill>New Character Control Skill Node Graph'
+BOOLEAN_FILTER_GRAPH guid='1082130438' '<filter>New Filter Node Graph'
+INTEGER_FILTER_GRAPH guid='1082130439' '<filter>New Filter Node Graph_1'
+
 # limits
 
 top graphs by node count:

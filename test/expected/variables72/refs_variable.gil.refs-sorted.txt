@@ -1,0 +1,2 @@
+graph_variable   "Variable_1" (Pfb)                 ['New Node Graph']: 0 get, 0 set
+literal_id       "Pfb:1077936129" (OBJECT:"Stone Functional Platform") 2 Variables: 'New Node Graph' "Variable_1"; OBJECT_ENTITY:"Stone Functional Platform" "Add variable 1"

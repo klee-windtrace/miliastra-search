@@ -326,7 +326,7 @@
 
 | Name | Class | Class id | Guid | Section | Parent |
 | --- | --- | ---: | --- | --- | --- |
-| "**test\_skill**" | SKILL | 8 | '`1098907649`' |   |   |
+| "**test\_skill**" | SKILL | 8 | '`1098907649`' |   | \[normal\] |
 | "**prefab\_test**" | OBJECT | 1 | '`1077936129`' |   | (entities: **1**) |
 | "**entity\_test**" | OBJECT\_ENTITY | 3 | '`1077936131`' |   | (1077936129:"**prefab\_test**") |
 | "**Default Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741825`' |   |   |
@@ -369,7 +369,7 @@
 | "**Default Template**" | PLAYER\_TEMPLATE | 18 | '`1086324737`' | root.4 |   |   |
 | "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519041`' | root.4 |   |   |
 | "**Custom Class**" | CLASS | 17 | '`1090519041`' | root.15 |   |   |
-| "**test\_skill**" | SKILL | 8 | '`1098907649`' | root.15 |   | /(default)/ |
+| "**test\_skill**" | SKILL | 8 | '`1098907649`' | root.15 | \[normal\] | /(default)/ |
 | "**Inventory Template**" | GIL\_INVENTORY\_TEMPLATE | - | '`1119879169`' | root.15 |   |   |
 | "**Custom Camera**" | CAMERA | 13 | '`1073741825`' | root.18 |   |   |
 | "**prefab\_test**" | OBJECT | 1 | '`1077936129`' | root.4 | (entities: **1**) | /(default)/ |
@@ -554,6 +554,17 @@ Scanned 5 files:
 | --- | --- | --- | --- |
 | **WARN** | composite-definition-count-anomaly | composite "**Create Composite Node**" has **3** definition(s) in the scanned files (expected exactly 1) – guid=1610612745; guid=1610613134; guid=1610613134; this points to a structural bug in the GIL/GIA or in how this tool parsed it | `test_All_Composite.gia` |
 | **WARN** | composite-definition-count-anomaly | composite "**Create Composite Node(1)**" has **3** definition(s) in the scanned files (expected exactly 1) – guid=1610612746; guid=1610613135; guid=1610613135; this points to a structural bug in the GIL/GIA or in how this tool parsed it | `test_All_Composite.gia` |
+
+---
+
+## Unused resources
+
+| Resource | Guid | Name | File |
+| --- | --- | --- | --- |
+| ENTITY\_NODE\_GRAPH | '`1073741826`' | '*All\_Composite*' | `test_All_Composite.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `test_composite.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `test_composite.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741841`' | '*VAR\_TEST*' | `var_change.gia` |
 
 ---
 

@@ -31,6 +31,9 @@ literal_id       "Pfb:20"                           1 Ref: ['Lists']
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741830' 'Lists'
+
 # limits
 
 top graphs by node count:

@@ -59,6 +59,12 @@ timer            "Delay" (onetime)                  3 start: ['Nested event'], 0
 INFO  dynamic-reference: [1] Set Custom Variable in#1 "Variable Name" in graph 'Dead composite': name is computed at runtime (Data Type Conversion output "Output" is computed at runtime); cannot be resolved statically
 INFO  dynamic-reference: [2] Get Custom Variable in#1 "Variable Name" in graph 'Dead composite': name is computed at runtime (Data Type Conversion output "Output" is computed at runtime); cannot be resolved statically
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741827' 'Composite with event'
+ENTITY_NODE_GRAPH guid='1073741826' 'Cycle with no entry'
+ENTITY_NODE_GRAPH guid='1073741825' 'Dead composite'
+ENTITY_NODE_GRAPH guid='1073741828' 'Nested event'
+
 # limits
 composites: 3/1000 declared
 

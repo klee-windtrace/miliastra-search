@@ -185,18 +185,18 @@
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
 **RESOURCE** "**Custom Class**" CLASS guid='`1090519041`'<br>
-**RESOURCE** /char skill tab 1/"**A in 1st - 01**" SKILL guid='`1098907651`'<br>
-**RESOURCE** /char skill tab 1/"**B in 1st - 02**" SKILL guid='`1098907650`'<br>
-**RESOURCE** /char skill tab 2/"**D in 2nd - 03**" SKILL guid='`1098907653`'<br>
-**RESOURCE** /char skill tab 2/"**C in 2nd - 04**" SKILL guid='`1098907654`'<br>
-**RESOURCE** /(default)/"**D in def - 05**" SKILL guid='`1098907649`'<br>
-**RESOURCE** /(default)/"**C in def - 06**" SKILL guid='`1098907652`'<br>
-**RESOURCE** /Control skill tab 1/"**Control Skill in 1**" CONTROL\_SKILL guid='`1228931075`'<br>
-**RESOURCE** /Control skill tab 2/"**Control Skill in 2**" CONTROL\_SKILL guid='`1228931076`'<br>
-**RESOURCE** /(default)/"**Control Skill**" CONTROL\_SKILL guid='`1228931073`'<br>
-**RESOURCE** /Custom Creation Skill Tab 1/"**Custom Creation Skill in 1**" CUSTOM\_CREATION\_SKILL guid='`1191182338`'<br>
-**RESOURCE** /Custom Creation Skill Tab 2/"**Custom Creation Skill in 2**" CUSTOM\_CREATION\_SKILL guid='`1191182339`'<br>
-**RESOURCE** /(default)/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL guid='`1191182337`'<br>
+**RESOURCE** /char skill tab 1/"**A in 1st - 01**" SKILL guid='`1098907651`' parent=\[normal\]<br>
+**RESOURCE** /char skill tab 1/"**B in 1st - 02**" SKILL guid='`1098907650`' parent=\[normal\]<br>
+**RESOURCE** /char skill tab 2/"**D in 2nd - 03**" SKILL guid='`1098907653`' parent=\[normal\]<br>
+**RESOURCE** /char skill tab 2/"**C in 2nd - 04**" SKILL guid='`1098907654`' parent=\[normal\]<br>
+**RESOURCE** /(default)/"**D in def - 05**" SKILL guid='`1098907649`' parent=\[normal\]<br>
+**RESOURCE** /(default)/"**C in def - 06**" SKILL guid='`1098907652`' parent=\[normal\]<br>
+**RESOURCE** /Control skill tab 1/"**Control Skill in 1**" CONTROL\_SKILL guid='`1228931075`' parent=\[control\_normal\]<br>
+**RESOURCE** /Control skill tab 2/"**Control Skill in 2**" CONTROL\_SKILL guid='`1228931076`' parent=\[control\_normal\]<br>
+**RESOURCE** /(default)/"**Control Skill**" CONTROL\_SKILL guid='`1228931073`' parent=\[control\_normal\]<br>
+**RESOURCE** /Custom Creation Skill Tab 1/"**Custom Creation Skill in 1**" CUSTOM\_CREATION\_SKILL guid='`1191182338`' parent=\[creation\_instant\]<br>
+**RESOURCE** /Custom Creation Skill Tab 2/"**Custom Creation Skill in 2**" CUSTOM\_CREATION\_SKILL guid='`1191182339`' parent=\[creation\_instant\]<br>
+**RESOURCE** /(default)/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL guid='`1191182337`' parent=\[creation\_instant\]<br>
 **RESOURCE** /First status tab/"**B in 1st - 01**" UNIT\_STATUS guid='`1077936129`'<br>
 **RESOURCE** /First status tab/"**A in 1st - 02**" UNIT\_STATUS guid='`1077936132`'<br>
 **RESOURCE** /Second status tab/"**B in 2nd - 03**" UNIT\_STATUS guid='`1077936133`'<br>

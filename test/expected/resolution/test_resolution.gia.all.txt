@@ -66,6 +66,11 @@ WARN  used-but-undeclared: graph variable "gvar1" is referenced in graph 'Static
 WARN  used-but-undeclared: graph variable "gvar3" is referenced in graph 'Static' but not declared there
 WARN  used-but-undeclared: graph variable "gvar4" is referenced in graph 'Static' but not declared there
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741826' 'Dynamic'
+ENTITY_NODE_GRAPH guid='1073741827' 'Indirect'
+ENTITY_NODE_GRAPH guid='1073741825' 'Static'
+
 # limits
 composites: 2/1000 declared
 

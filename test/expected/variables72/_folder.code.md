@@ -1,4 +1,9 @@
-﻿# FILE `variables_beyond.gia`
+﻿# FILE `refs_variable.gil`
+
+**GRAPH** '*New Node Graph*' ENTITY\_NODE\_GRAPH (guid 1073741825)<br>
+'*New Node Graph*'/VAR **Variable\_1** : *Pfb* public=false = id:1077936129
+
+# FILE `variables_beyond.gia`
 
 # FILE `variables_classic.gil`
 

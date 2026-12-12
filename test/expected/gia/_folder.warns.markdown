@@ -24,6 +24,42 @@ Scanned 10 files:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name | File |
+| --- | --- | --- | --- |
+| OBJECT (prefab) | '`1077936131`' | "**Arrow Sign**" | `sample_9.gia` |
+| OBJECT (prefab) | '`1077936132`' | "**Wooden Bridge**" | `sample_9.gia` |
+| OBJECT (prefab) | '`1077936133`' | "**Challenge Coin Loot**" | `sample_9.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073742366`' | '*Graph*' | `sample_0_main.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `sample_1.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741828`' | '*Both*' | `sample_2.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741826`' | '*Receive*' | `sample_2.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741827`' | '*Send*' | `sample_2.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741829`' | '*Structs*' | `sample_3.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741830`' | '*Lists*' | `sample_4.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741831`' | '*Variables*' | `sample_5.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741827`' | '*New Node Graph*' | `sample_6.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741832`' | '*Graph*' | `sample_8.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `sample_9.gia` |
+| STATUS\_NODE\_GRAPH | '`1073742384`' | '<u>\<status\></u>*Empty*' | `sample_0_main.gia` |
+| STATUS\_NODE\_GRAPH | '`1073741826`' | '<u>\<status\></u>*New Node Graph\_1*' | `sample_9.gia` |
+| CLASS\_NODE\_GRAPH | '`1073741827`' | '<u>\<class\></u>*New Node Graph\_2*' | `sample_9.gia` |
+| ITEM\_NODE\_GRAPH | '`1073741828`' | '*New Node Graph\_1*' | `sample_6.gia` |
+| ITEM\_NODE\_GRAPH | '`1073741828`' | '*New Node Graph\_3*' | `sample_9.gia` |
+| SKILL\_NODE\_GRAPH | '`1082130433`' | '<u>\<skill\></u>*New Character Skill Node Graph*' | `sample_7.gia` |
+| SKILL\_NODE\_GRAPH | '`1082130433`' | '<u>\<skill\></u>*New Character Skill Node Graph*' | `sample_9.gia` |
+| CREATION\_SKILL\_GRAPH | '`1082130434`' | '<u>\<creation\></u>*New Creation Skill Node Graph*' | `sample_7.gia` |
+| CREATION\_SKILL\_GRAPH | '`1082130434`' | '<u>\<creation\></u>*New Creation Skill Node Graph*' | `sample_9.gia` |
+| CHARACTER\_CONTROL\_SKILL\_GRAPH | '`1082130437`' | '<u>\<skill\></u>*New Character Control Skill Node Graph*' | `sample_7.gia` |
+| CHARACTER\_CONTROL\_SKILL\_GRAPH | '`1082130437`' | '<u>\<skill\></u>*New Character Control Skill Node Graph*' | `sample_9.gia` |
+| BOOLEAN\_FILTER\_GRAPH | '`1082130438`' | '<u>\<filter\></u>*New Filter Node Graph*' | `sample_7.gia` |
+| BOOLEAN\_FILTER\_GRAPH | '`1082130438`' | '<u>\<filter\></u>*New Filter Node Graph*' | `sample_9.gia` |
+| INTEGER\_FILTER\_GRAPH | '`1082130439`' | '<u>\<filter\></u>*New Filter Node Graph\_1*' | `sample_7.gia` |
+| INTEGER\_FILTER\_GRAPH | '`1082130439`' | '<u>\<filter\></u>*New Filter Node Graph\_1*' | `sample_9.gia` |
+
+---
+
 ## Limits
 
 | Resource | Used / max |

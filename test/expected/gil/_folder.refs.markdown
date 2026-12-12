@@ -54,10 +54,10 @@ Scanned 8 files:
 
 | struct | Definition | modify | field-type | assemble | split |
 | --- | --- | --- | --- | --- | --- |
-| "**Structure**" | guid=1077936129 fields=Add variable 1 | **1**<br>'*Structs*' | **2**<br>Structure\_1.Add variable 3; Structure\_1.Add variable 4 | **1**<br>'*Structs*' | **1**<br>'*Structs*' |
+| "**Structure**" | guid=1077936129 fields=Add variable 1 | **1**<br>'*Structs*' | **2**<br>Structure\_1.Add variable 3<br>Structure\_1.Add variable 4 | **1**<br>'*Structs*' | **1**<br>'*Structs*' |
 | "**Structure\_1**" | guid=1077936130 fields=Add variable 1\|Add variable 2\|Add variable 3\|Add variable 4 | **1**<br>'*Structs*' |   | **1**<br>'*Structs*' | **1**<br>'*Structs*' |
 | "**Structure\_2**" | guid=1077936131 fields= |   |   |   |   |
-| "**Structure**" | guid=1077936129 fields=Add variable 1 | **1**<br>'*Structs*' | **2**<br>Structure\_1.Add variable 3; Structure\_1.Add variable 4 | **1**<br>'*Structs*' | **1**<br>'*Structs*' |
+| "**Structure**" | guid=1077936129 fields=Add variable 1 | **1**<br>'*Structs*' | **2**<br>Structure\_1.Add variable 3<br>Structure\_1.Add variable 4 | **1**<br>'*Structs*' | **1**<br>'*Structs*' |
 | "**Structure\_1**" | guid=1077936130 fields=Add variable 1\|Add variable 2\|Add variable 3\|Add variable 4 | **1**<br>'*Structs*' |   | **1**<br>'*Structs*' | **1**<br>'*Structs*' |
 | "**Structure**" | guid=1077936129 fields= |   |   |   |   |
 

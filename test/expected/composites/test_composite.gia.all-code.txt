@@ -34,7 +34,7 @@ CLASS INTERFACE_LAYOUT class=20 count=1
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH '<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1610612900' kind=21002 service=20000 nodes=4 role=dependency decl='1610613134'
 GRAPH '<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1610612901' kind=21002 service=20000 nodes=1 role=dependency decl='1610613135'
-RESOURCE "test_skill" SKILL class=8 guid='1098907649'
+RESOURCE "test_skill" SKILL class=8 guid='1098907649' parent=[normal]
 RESOURCE "prefab_test" OBJECT class=1 guid='1077936129' parent=(entities: 1)
 RESOURCE "entity_test" OBJECT_ENTITY class=3 guid='1077936131' parent=(1077936129:"prefab_test")
 RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825'
@@ -66,6 +66,9 @@ literal_id       "Pfb:10005018"                     1 Ref: ['New Node Graph']
 # WARNS
 # findings
 (no findings)
+
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
 
 # limits
 composites: 2/1000 declared

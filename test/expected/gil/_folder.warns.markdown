@@ -26,6 +26,63 @@ Scanned 8 files:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name | File |
+| --- | --- | --- | --- |
+| OBJECT (prefab) | '`1077936131`' | "**Wooden Bridge**" | `stage_012379.gil` |
+| OBJECT (prefab) | '`1077936130`' | "**Arrow Sign**" | `stage_012379.gil` |
+| OBJECT (prefab) | '`1077936132`' | "**Challenge Coin Loot**" | `stage_012379.gil` |
+| OBJECT (prefab) | '`1077936131`' | "**Wooden Bridge**" | `stage_9.gil` |
+| OBJECT (prefab) | '`1077936130`' | "**Arrow Sign**" | `stage_9.gil` |
+| OBJECT (prefab) | '`1077936132`' | "**Challenge Coin Loot**" | `stage_9.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*Graph*' | `stage_0.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741832`' | '*Both*' | `stage_012379.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*Graph*' | `stage_012379.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741827`' | '*New Node Graph*' | `stage_012379.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741834`' | '*New Node Graph\_2*' | `stage_012379.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741830`' | '*Receive*' | `stage_012379.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741831`' | '*Send*' | `stage_012379.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741833`' | '*Structs*' | `stage_012379.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `stage_1.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741827`' | '*Both*' | `stage_2.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*Receive*' | `stage_2.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741826`' | '*Send*' | `stage_2.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*Structs*' | `stage_3.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `stage_6.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `stage_9.gil` |
+| STATUS\_NODE\_GRAPH | '`1073741826`' | '<u>\<status\></u>*Empty*' | `stage_0.gil` |
+| STATUS\_NODE\_GRAPH | '`1073741826`' | '<u>\<status\></u>*Empty*' | `stage_012379.gil` |
+| STATUS\_NODE\_GRAPH | '`1073741835`' | '<u>\<status\></u>*New Node Graph\_1*' | `stage_012379.gil` |
+| STATUS\_NODE\_GRAPH | '`1073741826`' | '<u>\<status\></u>*New Node Graph\_1*' | `stage_9.gil` |
+| CLASS\_NODE\_GRAPH | '`1073741836`' | '<u>\<class\></u>*New Node Graph\_2\_1*' | `stage_012379.gil` |
+| CLASS\_NODE\_GRAPH | '`1073741827`' | '<u>\<class\></u>*New Node Graph\_2*' | `stage_9.gil` |
+| ITEM\_NODE\_GRAPH | '`1073741837`' | '*New Node Graph\_3*' | `stage_012379.gil` |
+| ITEM\_NODE\_GRAPH | '`1073741826`' | '*New Node Graph\_1*' | `stage_6.gil` |
+| ITEM\_NODE\_GRAPH | '`1073741828`' | '*New Node Graph\_3*' | `stage_9.gil` |
+| SKILL\_NODE\_GRAPH | '`1082130435`' | '<u>\<skill\></u>*New Character Skill Node Graph*' | `stage_012379.gil` |
+| SKILL\_NODE\_GRAPH | '`1082130442`' | '<u>\<skill\></u>*New Character Skill Node Graph\_1*' | `stage_012379.gil` |
+| SKILL\_NODE\_GRAPH | '`1082130435`' | '<u>\<skill\></u>*New Character Skill Node Graph*' | `stage_7.gil` |
+| SKILL\_NODE\_GRAPH | '`1082130435`' | '<u>\<skill\></u>*New Character Skill Node Graph*' | `stage_9.gil` |
+| CREATION\_SKILL\_GRAPH | '`1082130436`' | '<u>\<creation\></u>*New Creation Skill Node Graph*' | `stage_012379.gil` |
+| CREATION\_SKILL\_GRAPH | '`1082130443`' | '<u>\<creation\></u>*New Creation Skill Node Graph\_1*' | `stage_012379.gil` |
+| CREATION\_SKILL\_GRAPH | '`1082130436`' | '<u>\<creation\></u>*New Creation Skill Node Graph*' | `stage_7.gil` |
+| CREATION\_SKILL\_GRAPH | '`1082130436`' | '<u>\<creation\></u>*New Creation Skill Node Graph*' | `stage_9.gil` |
+| CHARACTER\_CONTROL\_SKILL\_GRAPH | '`1082130438`' | '<u>\<skill\></u>*New Character Control Skill Node Graph*' | `stage_012379.gil` |
+| CHARACTER\_CONTROL\_SKILL\_GRAPH | '`1082130445`' | '<u>\<skill\></u>*New Character Control Skill Node Graph\_1*' | `stage_012379.gil` |
+| CHARACTER\_CONTROL\_SKILL\_GRAPH | '`1082130438`' | '<u>\<skill\></u>*New Character Control Skill Node Graph*' | `stage_7.gil` |
+| CHARACTER\_CONTROL\_SKILL\_GRAPH | '`1082130438`' | '<u>\<skill\></u>*New Character Control Skill Node Graph*' | `stage_9.gil` |
+| BOOLEAN\_FILTER\_GRAPH | '`1082130433`' | '<u>\<filter\></u>*New Filter Node Graph*' | `stage_012379.gil` |
+| BOOLEAN\_FILTER\_GRAPH | '`1082130440`' | '<u>\<filter\></u>*New Filter Node Graph\_2*' | `stage_012379.gil` |
+| BOOLEAN\_FILTER\_GRAPH | '`1082130433`' | '<u>\<filter\></u>*New Filter Node Graph*' | `stage_7.gil` |
+| BOOLEAN\_FILTER\_GRAPH | '`1082130433`' | '<u>\<filter\></u>*New Filter Node Graph*' | `stage_9.gil` |
+| INTEGER\_FILTER\_GRAPH | '`1082130434`' | '<u>\<filter\></u>*New Filter Node Graph\_1*' | `stage_012379.gil` |
+| INTEGER\_FILTER\_GRAPH | '`1082130441`' | '<u>\<filter\></u>*New Filter Node Graph\_1\_1*' | `stage_012379.gil` |
+| INTEGER\_FILTER\_GRAPH | '`1082130434`' | '<u>\<filter\></u>*New Filter Node Graph\_1*' | `stage_7.gil` |
+| INTEGER\_FILTER\_GRAPH | '`1082130434`' | '<u>\<filter\></u>*New Filter Node Graph\_1*' | `stage_9.gil` |
+
+---
+
 ## Limits
 
 | Resource | Used / max |

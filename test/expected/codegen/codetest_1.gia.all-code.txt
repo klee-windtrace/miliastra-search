@@ -49,6 +49,10 @@ INFO  custom-variable-undeclared: custom variable "Test" is used in ['New Node G
 INFO  custom-variable-undeclared: custom variable "test" is used in ['<creation>New Creation Status Decision Node Graph'] but no entity, prefab or template declares it
 INFO  custom-variable-undeclared: custom variable "list" is used in ['<filter>New Filter Node Graph'] but no entity, prefab or template declares it
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741829' 'New Node Graph'
+INTEGER_FILTER_GRAPH guid='1082130436' '<filter>New Filter Node Graph'
+
 # limits
 prefabs (OBJECT): 1/1000
 

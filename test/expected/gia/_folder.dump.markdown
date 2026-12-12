@@ -138,9 +138,9 @@
 | "**Default Template**" | PLAYER\_TEMPLATE | '`1086324737`' |   |
 | "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | '`1090519041`' |   |
 | "**Custom Class**" | CLASS | '`1090519041`' |   |
-| "**Custom Skill**" | SKILL | '`1098907649`' |   |
-| "**Control Skill**" | CONTROL\_SKILL | '`1228931073`' |   |
-| "**Custom Creation Skill**" | CUSTOM\_CREATION\_SKILL | '`1191182337`' |   |
+| "**Custom Skill**" | SKILL | '`1098907649`' | \[normal\] |
+| "**Control Skill**" | CONTROL\_SKILL | '`1228931073`' | \[control\_normal\] |
+| "**Custom Creation Skill**" | CUSTOM\_CREATION\_SKILL | '`1191182337`' | \[creation\_instant\] |
 | "**Skill Variable**" | SKILL\_VARIABLE | '`1207959553`' |   |
 | "**New Skill Resource**" | SKILL\_RESOURCE | '`1103101953`' |   |
 | "**New Status**" | UNIT\_STATUS | '`1077936129`' |   |

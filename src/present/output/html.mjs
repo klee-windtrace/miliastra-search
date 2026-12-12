@@ -1,7 +1,7 @@
 ﻿// HTML formatter: a standalone dark-theme page. All CSS is static and sits in one <style> at the top; identifier
 // colors are generated from the `ansi` entries of src/theme.mjs (same palette as the console) and applied through one class per style:
 //   .graphName/.graphTag, .key, .pinName, .string, .count, ... (every name in STYLES).
-import { flat, splitGraphTag, plain } from '../doc.mjs';
+import { flat, splitGraphTag, plain, tableParts } from '../doc.mjs';
 import { STYLES, styleCss, fractionStyle, BROWSER_BLACK } from '../theme.mjs';
 
 export const htmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -96,7 +96,7 @@ export function makeHtmlFormatter() {
           case 'hr': body.push('<hr>'); break;
           case 'table': {
             const al = (c) => (c.align ? ` class="${c.align}"` : '');
-            body.push(`<div class="tablewrap"><table><thead><tr>${b.cols.map((c) => `<th${al(c)}>${cell(c.title)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${b.cols.map((c, i) => `<td${al(c)}>${cell(r[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+            for (const t of tableParts(b)) body.push(`<div class="tablewrap"><table><thead><tr>${t.cols.map((c) => `<th${al(c)}>${cell(c.title)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${t.cols.map((c, i) => `<td${al(c)}>${cell(r[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
             break;
           }
           default: break;

@@ -20,7 +20,8 @@ const SIGNAL_CATEGORIES = new Set(['SEND_SIGNAL', 'LISTEN_SIGNAL']);
 const folderSpan = (f) => (f == null ? '' : S('folderName', f)); // printed as /name/ right before the quoted name
 const hostSpans = (h) => [S('className', h.class_name), ' ', S('key', h.name), sep(), S('metaValue', h.slot)];
 const mountedSpans = (m) => (m.graph ? G(m.graph) : S('flag', `<missing graph ${m.graph_guid}>`));
-const parentSpans = (x) => (x.parent ? ['(', S('metaValue', x.parent.id), x.parent.name != null ? [':', S('key', x.parent.name)] : '', ')'] : x.entities != null ? ['(entities: ', S('count', x.entities), ')'] : '');
+// the Parent column: the template an entity was made from, the number of entities a template has, the type of a skill: [normal]
+const parentSpans = (x) => (x.parent ? ['(', S('metaValue', x.parent.id), x.parent.name != null ? [':', S('key', x.parent.name)] : '', ')'] : x.entities != null ? ['(entities: ', S('count', x.entities), ')'] : x.skill_type != null ? ['[', S('metaValue', x.skill_type), ']'] : '');
 
 /** A table (and its heading) for a run of graphs. `details` = the numeric columns. */
 function graphsBlocks(rows, details) {

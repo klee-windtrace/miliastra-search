@@ -7,6 +7,12 @@ INFO  custom-variable-undeclared: custom variable "Test" is used in ['New Node G
 INFO  custom-variable-undeclared: custom variable "test" is used in ['<creation>New Creation Status Decision Node Graph'] but no entity, prefab or template declares it [codetest_1.gia]
 INFO  custom-variable-undeclared: custom variable "list" is used in ['<filter>New Filter Node Graph'] but no entity, prefab or template declares it [codetest_1.gia]
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741829' 'New Node Graph' [codetest_1.gia]
+ENTITY_NODE_GRAPH guid='1073741825' 'Graph' [data_order.gia]
+STATUS_NODE_GRAPH guid='1073741830' '<status>Status' [codetest_2.gia]
+INTEGER_FILTER_GRAPH guid='1082130436' '<filter>New Filter Node Graph' [codetest_1.gia]
+
 # limits
 composites: 12/1000 declared
 prefabs (OBJECT): 1/1000

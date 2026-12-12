@@ -35,6 +35,10 @@ GRAPH 'New Node Graph_1' ITEM_NODE_GRAPH class=46 guid='1073741828' kind=21001 s
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741827' 'New Node Graph'
+ITEM_NODE_GRAPH guid='1073741828' 'New Node Graph_1'
+
 # limits
 
 top graphs by node count:

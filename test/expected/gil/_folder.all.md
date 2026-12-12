@@ -582,9 +582,9 @@ FOLDER /(default)/ graphs=11 resources=7
 **RESOURCE** "**Default Template\_1(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519042`' section=root.4<br>
 **RESOURCE** "**Custom Class**" CLASS class=17 guid='`1090519041`' section=root.15<br>
 **RESOURCE** "**Custom Class\_1**" CLASS class=17 guid='`1090519042`' section=root.15<br>
-**RESOURCE** /Import Assets/"**Custom Skill**" SKILL class=8 guid='`1098907649`' section=root.15<br>
-**RESOURCE** /Import Assets/"**Control Skill**" CONTROL\_SKILL class=65 guid='`1228931073`' section=root.15<br>
-**RESOURCE** /Import Assets/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL class=54 guid='`1191182337`' section=root.15<br>
+**RESOURCE** /Import Assets/"**Custom Skill**" SKILL class=8 guid='`1098907649`' parent=\[normal\] section=root.15<br>
+**RESOURCE** /Import Assets/"**Control Skill**" CONTROL\_SKILL class=65 guid='`1228931073`' parent=\[control\_normal\] section=root.15<br>
+**RESOURCE** /Import Assets/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL class=54 guid='`1191182337`' parent=\[creation\_instant\] section=root.15<br>
 **RESOURCE** "**Skill Variable**" SKILL\_VARIABLE class=60 guid='`1207959553`' section=root.15<br>
 **RESOURCE** "**New Skill Resource**" SKILL\_RESOURCE class=16 guid='`1103101953`' section=root.15<br>
 **RESOURCE** /Import Assets/"**New Status**" UNIT\_STATUS class=7 guid='`1077936129`' section=root.15<br>
@@ -924,9 +924,9 @@ FOLDER /(default)/ graphs=11 resources=7
 **RESOURCE** "**Default Template(Редактор персонажа)**" CHARACTER\_TEMPLATE class=19 guid='`1090519042`' section=root.4<br>
 **RESOURCE** "**Настраиваемый класс**" CLASS class=17 guid='`1090519041`' section=root.15<br>
 **RESOURCE** "**Custom Class**" CLASS class=17 guid='`1090519042`' section=root.15<br>
-**RESOURCE** /(default)/"**Custom Skill**" SKILL class=8 guid='`1098907649`' section=root.15<br>
-**RESOURCE** /(default)/"**Control Skill**" CONTROL\_SKILL class=65 guid='`1228931073`' section=root.15<br>
-**RESOURCE** /(default)/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL class=54 guid='`1191182337`' section=root.15<br>
+**RESOURCE** /(default)/"**Custom Skill**" SKILL class=8 guid='`1098907649`' parent=\[normal\] section=root.15<br>
+**RESOURCE** /(default)/"**Control Skill**" CONTROL\_SKILL class=65 guid='`1228931073`' parent=\[control\_normal\] section=root.15<br>
+**RESOURCE** /(default)/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL class=54 guid='`1191182337`' parent=\[creation\_instant\] section=root.15<br>
 **RESOURCE** "**Skill Variable**" SKILL\_VARIABLE class=60 guid='`1207959553`' section=root.15<br>
 **RESOURCE** "**New Skill Resource**" SKILL\_RESOURCE class=16 guid='`1103101953`' section=root.15<br>
 **RESOURCE** /(default)/"**New Status**" UNIT\_STATUS class=7 guid='`1077936129`' section=root.15<br>
@@ -1067,6 +1067,61 @@ FOLDER /(default)/ graphs=11 resources=7
 **WARN**  composite-definition-count-anomaly: composite "**Create Composite Node(1)**" has **2** definition(s) in the scanned files (expected exactly 1) – guid=1073741826; guid=1073741826; this points to a structural bug in the GIL/GIA or in how this tool parsed it \[`stage_012379.gil`\]<br>
 *INFO*  custom-variable-undeclared: custom variable "**test**" is used in \['<u>\<filter\></u>*New Filter Node Graph\_1*'\] but no entity, prefab or template declares it \[`stage_012379.gil`\]<br>
 *INFO*  custom-variable-undeclared: custom variable "**test**" is used in \['<u>\<filter\></u>*New Filter Node Graph\_1*'\] but no entity, prefab or template declares it \[`stage_7.gil`\]
+
+---
+
+## unused resources
+
+OBJECT (prefab) guid='`1077936131`' "**Wooden Bridge**" \[`stage_012379.gil`\]<br>
+OBJECT (prefab) guid='`1077936130`' "**Arrow Sign**" \[`stage_012379.gil`\]<br>
+OBJECT (prefab) guid='`1077936132`' "**Challenge Coin Loot**" \[`stage_012379.gil`\]<br>
+OBJECT (prefab) guid='`1077936131`' "**Wooden Bridge**" \[`stage_9.gil`\]<br>
+OBJECT (prefab) guid='`1077936130`' "**Arrow Sign**" \[`stage_9.gil`\]<br>
+OBJECT (prefab) guid='`1077936132`' "**Challenge Coin Loot**" \[`stage_9.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*Graph*' \[`stage_0.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741832`' '*Both*' \[`stage_012379.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*Graph*' \[`stage_012379.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741827`' '*New Node Graph*' \[`stage_012379.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741834`' '*New Node Graph\_2*' \[`stage_012379.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741830`' '*Receive*' \[`stage_012379.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741831`' '*Send*' \[`stage_012379.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741833`' '*Structs*' \[`stage_012379.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`stage_1.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741827`' '*Both*' \[`stage_2.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*Receive*' \[`stage_2.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741826`' '*Send*' \[`stage_2.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*Structs*' \[`stage_3.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`stage_6.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`stage_9.gil`\]<br>
+STATUS\_NODE\_GRAPH guid='`1073741826`' '<u>\<status\></u>*Empty*' \[`stage_0.gil`\]<br>
+STATUS\_NODE\_GRAPH guid='`1073741826`' '<u>\<status\></u>*Empty*' \[`stage_012379.gil`\]<br>
+STATUS\_NODE\_GRAPH guid='`1073741835`' '<u>\<status\></u>*New Node Graph\_1*' \[`stage_012379.gil`\]<br>
+STATUS\_NODE\_GRAPH guid='`1073741826`' '<u>\<status\></u>*New Node Graph\_1*' \[`stage_9.gil`\]<br>
+CLASS\_NODE\_GRAPH guid='`1073741836`' '<u>\<class\></u>*New Node Graph\_2\_1*' \[`stage_012379.gil`\]<br>
+CLASS\_NODE\_GRAPH guid='`1073741827`' '<u>\<class\></u>*New Node Graph\_2*' \[`stage_9.gil`\]<br>
+ITEM\_NODE\_GRAPH guid='`1073741837`' '*New Node Graph\_3*' \[`stage_012379.gil`\]<br>
+ITEM\_NODE\_GRAPH guid='`1073741826`' '*New Node Graph\_1*' \[`stage_6.gil`\]<br>
+ITEM\_NODE\_GRAPH guid='`1073741828`' '*New Node Graph\_3*' \[`stage_9.gil`\]<br>
+SKILL\_NODE\_GRAPH guid='`1082130435`' '<u>\<skill\></u>*New Character Skill Node Graph*' \[`stage_012379.gil`\]<br>
+SKILL\_NODE\_GRAPH guid='`1082130442`' '<u>\<skill\></u>*New Character Skill Node Graph\_1*' \[`stage_012379.gil`\]<br>
+SKILL\_NODE\_GRAPH guid='`1082130435`' '<u>\<skill\></u>*New Character Skill Node Graph*' \[`stage_7.gil`\]<br>
+SKILL\_NODE\_GRAPH guid='`1082130435`' '<u>\<skill\></u>*New Character Skill Node Graph*' \[`stage_9.gil`\]<br>
+CREATION\_SKILL\_GRAPH guid='`1082130436`' '<u>\<creation\></u>*New Creation Skill Node Graph*' \[`stage_012379.gil`\]<br>
+CREATION\_SKILL\_GRAPH guid='`1082130443`' '<u>\<creation\></u>*New Creation Skill Node Graph\_1*' \[`stage_012379.gil`\]<br>
+CREATION\_SKILL\_GRAPH guid='`1082130436`' '<u>\<creation\></u>*New Creation Skill Node Graph*' \[`stage_7.gil`\]<br>
+CREATION\_SKILL\_GRAPH guid='`1082130436`' '<u>\<creation\></u>*New Creation Skill Node Graph*' \[`stage_9.gil`\]<br>
+CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130438`' '<u>\<skill\></u>*New Character Control Skill Node Graph*' \[`stage_012379.gil`\]<br>
+CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130445`' '<u>\<skill\></u>*New Character Control Skill Node Graph\_1*' \[`stage_012379.gil`\]<br>
+CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130438`' '<u>\<skill\></u>*New Character Control Skill Node Graph*' \[`stage_7.gil`\]<br>
+CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130438`' '<u>\<skill\></u>*New Character Control Skill Node Graph*' \[`stage_9.gil`\]<br>
+BOOLEAN\_FILTER\_GRAPH guid='`1082130433`' '<u>\<filter\></u>*New Filter Node Graph*' \[`stage_012379.gil`\]<br>
+BOOLEAN\_FILTER\_GRAPH guid='`1082130440`' '<u>\<filter\></u>*New Filter Node Graph\_2*' \[`stage_012379.gil`\]<br>
+BOOLEAN\_FILTER\_GRAPH guid='`1082130433`' '<u>\<filter\></u>*New Filter Node Graph*' \[`stage_7.gil`\]<br>
+BOOLEAN\_FILTER\_GRAPH guid='`1082130433`' '<u>\<filter\></u>*New Filter Node Graph*' \[`stage_9.gil`\]<br>
+INTEGER\_FILTER\_GRAPH guid='`1082130434`' '<u>\<filter\></u>*New Filter Node Graph\_1*' \[`stage_012379.gil`\]<br>
+INTEGER\_FILTER\_GRAPH guid='`1082130441`' '<u>\<filter\></u>*New Filter Node Graph\_1\_1*' \[`stage_012379.gil`\]<br>
+INTEGER\_FILTER\_GRAPH guid='`1082130434`' '<u>\<filter\></u>*New Filter Node Graph\_1*' \[`stage_7.gil`\]<br>
+INTEGER\_FILTER\_GRAPH guid='`1082130434`' '<u>\<filter\></u>*New Filter Node Graph\_1*' \[`stage_9.gil`\]
 
 ---
 

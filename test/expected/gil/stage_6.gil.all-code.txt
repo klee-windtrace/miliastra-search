@@ -94,6 +94,10 @@ RESOURCE "Очередь подсказок голосового чата" UI_CO
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
+ITEM_NODE_GRAPH guid='1073741826' 'New Node Graph_1'
+
 # limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50

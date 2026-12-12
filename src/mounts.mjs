@@ -17,11 +17,16 @@
 //     itself says which one it is.
 //   * Status graph (config type 1): component kind 6 -> field 21 -> 1 -> 1 -> 2 = { 1: 1, 2: <guid>, 501: 20003 };
 //     a status without a graph has the same message with only `501: 20003`.
+//   * Skill (config types 6, 28, 36; .gia classes 8, 54, 65): the graphs its timeline calls, in timeline order, and its type; see skills.mjs.
+//   * Local filter reference (entities, prefabs, projectiles, scan tag configs): a component of a kind that offers a Boolean / integer filter
+//       carries `{ 1: 1, 2: <graph guid> }` at a fixed place of its payload and the filter type next to it (see FILTER_SITES); a filter that is not
+//       selected is an empty message, or absent. These references are read apart from the graph mounts (`filters`, `filtersOf`).
 //   * Dynamic entity: the entry carries an extra list of "dynamic" components (entity field 7, template field 8:
 //     hit effects, unit status, ...). A static entity has none, or only a kind-1 component. Base config ids do not tell them apart (a static
 //     entity converted to dynamic keeps its static config id), the extra list does.
 import { walkRaw } from './decode.mjs';
 import { scanVariables, readVariable } from './varscan.mjs';
+import { scanSkill, SKILL_BY_CONFIG_TYPE, SKILL_BY_CLASS } from './skills.mjs';
 
 const safe = (b) => { try { return walkRaw(b); } catch { return []; } };
 const first = (items, f) => items.find((x) => x.field === f);
@@ -47,8 +52,10 @@ const GIA_ENTITY_CLASSES = new Set([3, 4]), GIA_TEMPLATE_CLASSES = new Set([1, 2
  * `12 -> 1 = { 1: guid, 2: { 1: parent id, 2: 1 }, 5: [components], 6: [components], 7: [dynamic components], 8: base config }`,
  * i.e. the very layout of a root-5 entry of a .gil; a template has its dynamic components in field 8 instead of 7, like a root-4 entry.
  * Returns one value per resource in the order the decoder lists them (all `resources`, then all `dependencies`):
- * `{ dynamic, parent, variables, graphs }` for an entity and `{ dynamic: null, parent: null, variables, graphs }` for a template (`dynamic` is only
- * told for an object entity: a creation entity is always dynamic; `graphs` = the mounted graphs as in scanSection), null for everything else.
+ * `{ dynamic, parent, variables, graphs, filters }` for an entity and `{ dynamic: null, parent: null, variables, graphs, filters }` for a template (`dynamic` is only
+ * told for an object entity: a creation entity is always dynamic; `graphs` = the mounted graphs as in scanSection), `{ ..., variables: null, graphs, skillType }`
+ * for a skill (class 8, 54 or 65; `graphs` = the graphs its timeline calls, see skills.mjs), `{ ..., variables: null, graphs: [], filters }` for any other config that uses
+ * a filter (scan tag, unit status, effect tool), null for everything else.
  */
 export function scanGiaDefinitions(payload) {
   const root = walkRaw(payload);
@@ -56,13 +63,22 @@ export function scanGiaDefinitions(payload) {
   return entries.map((e) => {
     const f = safe(e.value);
     const cls = first(f, 5)?.value;
+    const family = SKILL_BY_CLASS.get(cls);
+    if (family) { // a skill: its config is `15 -> 1`, laid out like a root-15 entry of a .gil
+      const cfg = safe(first(safe(first(f, 15)?.value ?? new Uint8Array()), 1)?.value ?? new Uint8Array());
+      const skill = scanSkill(cfg, [4], family);
+      return { dynamic: null, parent: null, variables: null, graphs: skill.graphs.map((guid) => ({ guid, service: family.service, label: null, edits: [] })), filters: [], skillType: skill.type };
+    }
     const entity = GIA_ENTITY_CLASSES.has(cls);
-    if (!entity && !GIA_TEMPLATE_CLASSES.has(cls)) return null;
+    if (!entity && !GIA_TEMPLATE_CLASSES.has(cls)) { // any other config (scan tag, unit status, effect tool, ...): its config is `15 -> 1` too
+      const filters = filtersIn(safe(first(safe(first(f, 15)?.value ?? new Uint8Array()), 1)?.value ?? new Uint8Array()), [4, 5], 'config');
+      return filters.length ? { dynamic: null, parent: null, variables: null, graphs: [], filters } : null;
+    }
     const def = first(safe(first(f, entity ? 12 : 11)?.value ?? new Uint8Array()), 1);
     if (def?.wire !== 2) return null;
     const d = safe(def.value);
-    if (!entity) return { dynamic: null, parent: null, variables: scanVariables(d, 8), graphs: mountsIn(d, [6, 7, 8]) };
-    return { dynamic: cls === 3 ? isDynamic(d, 7) : null, parent: parentOf(d), variables: scanVariables(d, 7), graphs: mountsIn(d, [5, 6, 7]) };
+    if (!entity) return { dynamic: null, parent: null, variables: scanVariables(d, 8), graphs: mountsIn(d, [6, 7, 8]), filters: filtersIn(d, [6, 7, 8], 'entity') };
+    return { dynamic: cls === 3 ? isDynamic(d, 7) : null, parent: parentOf(d), variables: scanVariables(d, 7), graphs: mountsIn(d, [5, 6, 7]), filters: filtersIn(d, [5, 6, 7], 'entity') };
   });
 }
 
@@ -97,14 +113,67 @@ function mountsIn(f, compFields) {
   return graphs.filter((g) => { const k = `${g.guid}/${g.label}`; return seen.has(k) ? false : (seen.add(k), true); });
 }
 
+// Local filters. The components below hold a reference to a filter graph per filtered item: `ref` is the message `{ 1: 1, 2: <guid> }`.
+// `items` is the path (repeated fields) from the component payload to the message that holds the reference (empty: the payload itself),
+// `ref` the path from there to the reference, `type` the field next to it with the type of filter that was selected, which is the folder family of
+// the graph (13 Boolean filters, 57 integer filters; FOLDER_BY_SERVICE) and so tells the graph's service domain. A site without `type` accepts one kind of
+// filter only, the domain of which is `service`.
+// `space`: the component kinds of entities, prefabs and projectiles (`entity`) and of root-15 configs (`config`) are numbered apart.
+const FILTER_SITES = [
+  { what: 'tab',                 space: 'entity', kind: 17, payload: 27, items: [2],        ref: [6],   type: 504 },
+  { what: 'text bubble',         space: 'entity', kind: 28, payload: 39, items: [501],      ref: [504], type: 605 },
+  { what: 'nameplate',           space: 'entity', kind: 27, payload: 38, items: [501],      ref: [504], type: 605 },
+  { what: 'on-hit detection',    space: 'entity', kind: 12, payload: 22, items: [],         ref: [6],   type: 503 },
+  { what: 'loot',                space: 'entity', kind: 36, payload: 47, items: [],         ref: [3],   type: 501 },
+  { what: 'effect player',       space: 'entity', kind: 6,  payload: 16, items: [1],        ref: [8],   type: 507 },
+  { what: 'character disruptor', space: 'entity', kind: 15, payload: 25, items: [1],        ref: [5],   type: 505 },
+  { what: 'creation disruptor',  space: 'entity', kind: 48, payload: 58, items: [1],        ref: [3],   type: 505 },
+  { what: 'scan tag',            space: 'config', kind: 55, payload: 67, items: [1, 501],   ref: [501], type: 512 },
+  { what: 'unit status effect',  space: 'config', kind: 6,  payload: 21, items: [1, 3, 1, 2], ref: [12], service: 20001 },
+  { what: 'effect tool track',   space: 'config', kind: 90, payload: 82, items: [1, 1, 11, 3, 12], ref: [3], type: 2 },
+];
+const FILTER_SERVICE_BY_TYPE = { 13: 20001, 57: 20006 };
+const children = (bufs, field) => bufs.flatMap((b) => safe(b).filter((x) => x.field === field && x.wire === 2).map((x) => x.value));
+
+/**
+ * The local filters a definition `f` (its decoded fields) refers to: [{ guid, service }] over the kinds of FILTER_SITES found in the component lists
+ * `compFields`, in the order of the file, a filter listed once. `service` = the service domain implied by the selected filter type (null when the file
+ * does not say). `space` = which numbering of component kinds the lists use (FILTER_SITES).
+ */
+export function filtersIn(f, compFields, space) {
+  const out = [], seen = new Set();
+  for (const c of f.filter((x) => compFields.includes(x.field) && x.wire === 2)) {
+    const comp = safe(c.value);
+    const kind = first(comp, 1)?.value;
+    const site = FILTER_SITES.find((s) => s.space === space && s.kind === kind);
+    const payload = site ? first(comp, site.payload) : null;
+    if (payload?.wire !== 2) continue;
+    let items = [payload.value];
+    for (const field of site.items) items = children(items, field);
+    for (const item of items) {
+      let refs = [item];
+      for (const field of site.ref) refs = children(refs, field);
+      const type = first(safe(item), site.type)?.value;
+      for (const ref of refs) {
+        const guid = first(safe(ref), 2)?.value;
+        if (guid == null) continue;
+        const service = (site.type != null ? FILTER_SERVICE_BY_TYPE[type] : site.service) ?? null, key = `${guid}/${service}`;
+        if (!seen.has(key)) { seen.add(key); out.push({ guid, service }); }
+      }
+    }
+  }
+  return out;
+}
+
 /**
  * Raw facts per entry of one root section.
  * @param compFields  which fields of an entry are component lists (graph mounts are searched in all of them)
  * @param dynField    the field holding the dynamic component list (null if the section has none)
- * Returns Map(guid -> { graphs: [{guid, service, label, edits}], dynamic: boolean|null, parent: id|null, statusGraph: {guid,service}|null|undefined,
- *   variables: [custom variable] | null (a section without a dynamic list: see varscan.mjs) }).
+ * @param configs     the section holds configs (root 15): their status graph and skill timeline are read too
+ * Returns Map(guid -> { graphs: [{guid, service, label, edits}], filters: [{guid, service}] (see filtersIn), dynamic: boolean|null, parent: id|null, statusGraph: {guid,service}|null|undefined,
+ *   variables: [custom variable] | null (a section without a dynamic list: see varscan.mjs), skill: { type, graphs: [guid] } | undefined (a skill config, see skills.mjs) }).
  */
-export function scanSection(rootItems, section, { compFields, dynField = null, status = false }) {
+export function scanSection(rootItems, section, { compFields, dynField = null, configs = false }) {
   const out = new Map();
   for (const sec of rootItems.filter((x) => x.field === section && x.wire === 2)) {
     for (const e of safe(sec.value)) {
@@ -115,14 +184,15 @@ export function scanSection(rootItems, section, { compFields, dynField = null, s
       for (const c of f.filter((x) => compFields.includes(x.field) && x.wire === 2)) {
         const comp = safe(c.value);
         const kind = first(comp, 1)?.value;
-        if (status && kind === 6) {
+        if (configs && kind === 6) {
           const p = first(comp, 21);
           const ref = p?.wire === 2 ? first(safe(first(safe(first(safe(p.value), 1)?.value ?? new Uint8Array()), 1)?.value ?? new Uint8Array()), 2) : null;
           if (ref?.wire === 2) { const r = safe(ref.value); const g = first(r, 2)?.value; statusGraph = g != null ? { guid: g, service: first(r, 501)?.value ?? null } : null; }
         }
       }
       const dynamic = dynField == null ? null : isDynamic(f, dynField);
-      out.set(guid, { parent: parentOf(f), graphs: mountsIn(f, compFields), dynamic, statusGraph,
+      const family = configs ? SKILL_BY_CONFIG_TYPE.get(first(f, 2)?.value) : null;
+      out.set(guid, { parent: parentOf(f), graphs: mountsIn(f, compFields), filters: filtersIn(f, compFields, configs ? 'config' : 'entity'), dynamic, statusGraph, skill: family ? scanSkill(f, compFields, family) : undefined,
         variables: dynField == null ? null : scanVariables(f, dynField) });
     }
   }
@@ -227,7 +297,7 @@ export function scanLevel(payload) {
   return {
     templates: scanSection(root, 4, { compFields: [6, 7, 8], dynField: 8 }),
     entities: scanSection(root, 5, { compFields: [5, 6, 7], dynField: 7 }),
-    configs: scanSection(root, 15, { compFields: [4, 5], status: true }),
+    configs: scanSection(root, 15, { compFields: [4, 5], configs: true }),
     folders: scanFolderIndex(root),
     compositeFolders: scanCompositeFolders(root, compositeRanks),
     compositeRanks,
@@ -245,6 +315,21 @@ export function mountsOf(bundle) {
   for (const host of bundle.resources) for (const m of host.mounts || []) {
     const graph = graphs.find((g) => g.guid === m.graph && (m.service == null || g.graph.service === m.service)) ?? null;
     out.push({ host, slot: m.slot, guid: m.graph, service: m.service, graph, edits: m.edits ?? [] });
+  }
+  return out;
+}
+
+/**
+ * Every local filter reference of a bundle, joined to the graph resource: [{ host, slot: 'filter', guid, service, graph|null }]; the graph is looked up by
+ * GUID and service domain like a mount's (`service` is null when the file does not tell the filter type: any domain). `graph` is null when the file has no
+ * such graph. Filters are not graph mounts: `mountsOf`, and with it the reference index and the usage of graphs, does not see them.
+ */
+export function filtersOf(bundle) {
+  const graphs = bundle.resources.filter((r) => r.kind === 'graph' && r.graph && r.graph.kind !== 21002);
+  const out = [];
+  for (const host of bundle.resources) for (const f of host.filters || []) {
+    const graph = graphs.find((g) => g.guid === f.guid && (f.service == null || g.graph.service === f.service)) ?? null;
+    out.push({ host, slot: 'filter', guid: f.guid, service: f.service, graph });
   }
   return out;
 }

@@ -38,6 +38,9 @@ custom_variable  "Var2" (Str)                       0 get: [], 0 set: [], 1 trig
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741841' 'VAR_TEST'
+
 # limits
 composites: 3/1000 declared
 

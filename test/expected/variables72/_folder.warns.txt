@@ -1,4 +1,5 @@
 # findings
+INFO  declared-but-unused: graph variable "Variable_1" in graph 'New Node Graph' is declared but no node references it by literal name [refs_variable.gil]
 INFO  declared-but-unused: graph variable "String" in graph 'New Node Graph' is declared but no node references it by literal name [variables_graph.gia]
 INFO  declared-but-unused: graph variable "Integer" in graph 'New Node Graph' is declared but no node references it by literal name [variables_graph.gia]
 INFO  declared-but-unused: graph variable "Faction" in graph 'New Node Graph' is declared but no node references it by literal name [variables_graph.gia]
@@ -11,16 +12,22 @@ INFO  custom-variable-type-conflict: custom variable "On_Prefab" is declared wit
 INFO  custom-variable-type-conflict: custom variable "String" is declared with 2 different types: Dict<Str,Str> on "Stage Entity"; Str on "Default Template", "Default Template(Edit Character)" [variables_classic.gil]
 INFO  custom-variable-type-conflict: custom variable "Struct" is declared with 2 different types: Dict<Str,Struct> on "Stage Entity"; Struct struct=Struct on "Default Template", "Default Template(Edit Character)" [variables_classic.gil]
 
+# unused resources
+OBJECT (prefab) guid='1077936129' "Prefab_no_edits" [variables_graph.gia]
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph' [refs_variable.gil]
+STATUS_NODE_GRAPH guid='1073741827' '<status>Status' [variables_graph.gia]
+
 # limits
-prefabs (OBJECT): 5/1000
-dynamic entities (OBJECT_ENTITY): 11/3000
-PRESET_POINT: 3/2000
-ENVIRONMENT_CONFIGURATION: 3/50
-CLASS: 3/100
-TERRAIN_ENTITY: 3/1200
+prefabs (OBJECT): 6/1000
+dynamic entities (OBJECT_ENTITY): 12/3000
+PRESET_POINT: 4/2000
+ENVIRONMENT_CONFIGURATION: 4/50
+CLASS: 4/100
+TERRAIN_ENTITY: 4/1200
 
 top graphs by node count:
 'Player': 8/3000 nodes [variables_save.gil]
+'New Node Graph': 0/3000 nodes [refs_variable.gil]
 'New Node Graph': 0/3000 nodes [variables_graph.gia]
 'Test5': 0/3000 nodes [variables_graph.gia]
 '<status>Status': 0/3000 nodes [variables_graph.gia]

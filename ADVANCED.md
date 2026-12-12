@@ -44,7 +44,7 @@ applies to; an option that does not apply to a mode is ignored.
 | `dump` | An overview: one line per graph and declaration, and a list of every other resource in the stage (with where each graph is mounted), then the variables of the graphs, the custom variables of the prefabs and what entities change in them. |
 | `code` | The code: every graph node by node, with its pins, values and wires (or as pseudocode). |
 | `refs` | The reference index: for every named thing, who uses it and how. |
-| `warns` | Findings (likely problems), resource and graph-size limits, and the largest graphs. |
+| `warns` | Findings (likely problems), unused resources, resource and graph-size limits, and the largest graphs. |
 | `check` | Whether the tool understood the whole file: unknown fields and node types it has no name for. |
 | `raw` | A schema-less dump of one file, for when the game has changed and nothing else works. |
 | `all` | `info`, `dump`, `refs` and `warns` one after the other, each under its own heading (`# INFO`, ...). Add `--with-code` for `code` too (a lot of text, so it is off by default). It takes the options of every mode. |
@@ -131,7 +131,17 @@ one line per graph and resource (a table in the `markdown` / `html` formats); a 
 `code` and `refs`).
 
 A prefab line ends with `parent=(entities: N)`, the number of entities placed from it; an entity line with the prefab it was created from, `parent=(GUID:"name")`, or just `parent=(GUID)` when that is a native
-object of the game or unknown. The `markdown` / `html` tables have this as a **Parent** column.
+object of the game or unknown; a skill line with its type, `parent=[normal]`. The `markdown` / `html` tables have this as a **Parent** column.
+
+A skill (`SKILL`, `CONTROL_SKILL`, `CUSTOM_CREATION_SKILL`) lists the graphs its timeline calls as mounts with the slot `skill`, each graph once. The types are `instant`, `hold`, `normal`, `combo`, `aiming`, `set`
+and `air` for a character skill, with the prefix `control_` for a character control skill (`control_instant`, `control_normal`) and `creation_` for a custom creation skill (`creation_instant`, `creation_normal`);
+a type this tool does not know is shown as `type#N`. The graphs are in the order they come on the skill's timeline as far as the file tells it: the animation slots one after the other, in a slot the graphs called
+at its start, then those called at a moment of it (by time), then those called at its end. The length of an animation is not stored, so the order of a skill with loops or many branches is a reading order
+rather than a clock. A skill whose timeline calls no graph has no mounts.
+
+A resource that uses a Boolean or integer filter graph (the **local filter** of a tab, scan tag, text bubble, nameplate, on-hit detection, loot, effect player, character / creation disruptor device, unit status effect or VFX tool track) lists it like a mount with the slot `filter`:
+`MOUNT '<filter>Tab_Bool' -> OBJECT "Tab" filter`, and `filter: '<filter>Tab_Bool'` in the *Mounted graphs* column. It does not say which component or item uses the filter, and a filter used several times is listed once.
+A filter that was chosen with the wrong type, or whose graph is not in the file, is shown as `<missing graph GUID>`. The filters are no graph mounts for `info`; `refs` lists them as `mount` references of the role `filter`, and a filter graph that nothing chooses is an unused graph.
 
 Add `--details` for the numeric values the editor does not show (`class=`, `section=`, and for graphs `kind=`, `service=`, `decl=` (the GUID of a composite's declaration), entry slot, evaluation interval).
 `all` always shows them. Add `--dedup` to list resources that only differ in their GUID once: resources without a folder that have the same name, class (and section with `--details`), parent and mounted graphs
@@ -196,8 +206,8 @@ Good to know:
   of the pin or variable: `Gid` (GUID) with entities (OBJECT_ENTITY, CREATION_ENTITY) and with the stage and the players (GIL_LEVEL_ENTITY, GIL_PLAYER_ENTITY), `Pfb` (Prefab ID) with PROJECTILE / OBJECT /
   CREATION, `Cfg` (Configuration ID) with classes, skills, statuses, items ..., and a big plain `Int` (Index) with shop templates, tags, deployment groups, layouts, paths ... Other resources (timers, cameras ...)
   are referred to by name, never by id.
-* **Mounts:** a `.gil` records which graph is attached to which host (prefab, entity, creation, stage entity, player or character template, status, class). `refs` has a `mount` kind (listed in the order of the
-  graphs) and `dump` prints `MOUNT` lines.
+* **Mounts:** a file records which graph is attached to which host (prefab, entity, creation, stage entity, player or character template, status, class) and which graphs a skill calls. `refs` has a `mount` kind
+  (listed in the order of the graphs; one column per slot: `entity`, `player`, `character`, `status`, `skill`, `filter`; the Rich formats (`markdown`, `html`) split the table into one table per group of columns, `mount | entity | player | character`, `mount | status`, `mount | skill`, `mount | filter`, a small gap apart) and `dump` prints `MOUNT` lines.
 * Names and ids are local to one file, so signals and structs are matched by name, and a finding such as "signal sent but never listened to" only knows the files you passed in.
 
 ## Problems and limits: `warns`
@@ -206,13 +216,16 @@ Good to know:
 $ node miliastra-search.mjs warns exports/
 # findings
 INFO  catch-all-listener: [5] When Timer Is Triggered in graph 'Send' also runs code for every name: …
+# unused resources
+OBJECT (prefab) guid='1077936131' "Wooden Bridge"
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
 # limits
 signals: 2/99 declared
 top graphs by node count:
 'Both': 4/3000 nodes
 ```
 
-Findings are `WARN` (probably wrong) or `INFO` (worth a look). `--kind` / `--name` keep only matching findings (and print no limits); `--top-graphs N` sets how many graphs are listed (default 20). Limit lines
+Findings are `WARN` (probably wrong) or `INFO` (worth a look). `--kind` / `--name` keep only matching findings (and print no unused resources and no limits); `--top-graphs N` sets how many graphs are listed (default 20). Limit lines
 appear only when something is counted against them.
 
 ### Findings
@@ -224,7 +237,6 @@ appear only when something is counted against them.
 | `signal-sent-never-listened` | warn | A signal that is sent and has no listener in the scanned files. |
 | `signal-listened-never-sent` | info | A signal that is listened to and never sent. |
 | `signal-never-used` | info | A signal that is declared and neither sent nor listened to. |
-| `composite-never-called` | info | A composite that no scanned graph calls. |
 | `composite-definition-count-anomaly` | warn | A composite name with other than exactly one definition: a structural problem of the file. |
 | `composite-circular-call` | warn | Composites that call each other in a circle. |
 | `custom-variable-type-conflict` | info | A custom variable name declared with different types by entities / prefabs / templates (once per name; a dictionary counts by its key and value types, a struct by the struct). Two declarations of one name will do as long as they agree. |
@@ -233,9 +245,16 @@ appear only when something is counted against them.
 | `catch-all-listener` | info | A listener that also runs code for every name. |
 | `listener-no-handlers` | info | A listener with no name switch and no code after it. |
 | `dynamic-reference` | info | A name that is computed at runtime, so it cannot be checked. |
+| `missing-graph-mount` | warn | A host (entity, prefab, template, class, status) mounts a graph, or a skill calls one, that the file does not have. |
+| `missing-filter-graph` | warn | A component chooses a local filter graph that the file does not have. |
+| `missing-prefab-reference` | warn | A prefab id (a `Pfb` pin or variable value, or the prefab an entity is made from) with the shape of an editable id that no prefab, creation or projectile of the file has. |
+| `missing-entity-reference` | warn | An entity id (a `Gid` pin or variable value) with the shape of an editable id that no entity of the file has. |
+| `missing-config-reference` | warn | A config id (a `Cfg` pin or variable value) with the shape of an editable id that no config or graph of the file has. The message names the config type the number belongs to. |
 | `duplicate-branch-value` | warn | A `Multiple Branches` lists a value twice: the game then always takes `Default`. |
 | `graph-node-count-exceeded` | warn | The effective node count (own nodes plus the nodes of every composite it calls) is over the editor limit. |
 | `stale-suppression-comment` | warn | A node comment silences a finding that no longer applies; see below. |
+
+Either the stage is broken or the tool cannot read a part of it, so every `missing-*` finding is worth a look. Integer values are never judged, nor is a number outside the editable range (1073741824 to 1610612735; see [FORMAT.md](FORMAT.md), "Id numbers"). A `.gia` that exports part of a stage (a skill that spawns a prefab it does not carry, say) lists the references to what it left out. These findings cannot be silenced by a comment.
 
 The custom variables of a file are checked against its graphs whenever the file holds entities, prefabs or templates (a `.gia` of graphs only declares nothing to check against). The game decides at run time which
 entity a node reads, so these checks go by name and cannot tell which declaration is meant. Only names the tool can read statically are checked, as in `refs`.
@@ -245,6 +264,18 @@ entity a node reads, so these checks go by name and cannot tell which declaratio
 Write the finding's name (for example `catch-all-listener`) anywhere in the **comment of that node** in the editor, with any text around it (`catch-all-listener: intentional, see TODO-12`). It works for
 `catch-all-listener`, `listener-no-handlers`, `dynamic-reference`, `signal-sent-never-listened`, `signal-listened-never-sent`, `duplicate-branch-value`, `used-but-undeclared`, `custom-variable-undeclared` and
 `custom-variable-type-mismatch`. If the problem goes away while the comment stays, you get a `stale-suppression-comment` warning, so comments cannot silently go out of date.
+
+### Unused resources
+
+The `# unused resources` section lists what nothing in the scanned files uses, as a table of **Resource**, **Guid** and **Name** (and **File** when several files are scanned), or says `(no unused graphs or prefabs)`:
+
+* first the prefabs (`OBJECT (prefab)`), a prefab being used when an entity was created from it or when a literal id names it (a `Pfb` value on a node pin or in a variable), wherever that id stands, also in an unused composite or on an unused prefab;
+* then the graphs, grouped by their class (`ENTITY_NODE_GRAPH`, `STATUS_NODE_GRAPH`, `CLASS_NODE_GRAPH`, `ITEM_NODE_GRAPH`, `SKILL_NODE_GRAPH`, `CREATION_SKILL_GRAPH`, `CHARACTER_CONTROL_SKILL_GRAPH`, `BOOLEAN_FILTER_GRAPH`, `INTEGER_FILTER_GRAPH`): a graph is used
+  when it is mounted on anything (also on a prefab nothing uses), mounted on a status or a class, chosen as a local filter, or called by a skill. Whether a skill itself is used is not checked, so every graph a skill calls counts as used;
+* last the composites nobody calls (`Composite node`), which are no finding: importing a library of composites and calling only some of them is usual.
+
+Graphs of the other kinds (creation status and status decision graphs) are not listed, since what uses them is not counted. A file that only holds graphs, such as an export of a
+few graphs, has no hosts, so all its graphs are listed.
 
 ### Limits
 

@@ -5,7 +5,7 @@ RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
 RESOURCE "Custom Class" CLASS guid='1090519041'
-RESOURCE /(default)/"test_skill" SKILL guid='1098907649'
+RESOURCE /(default)/"test_skill" SKILL guid='1098907649' parent=[normal]
 RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE guid='1119879169'
 RESOURCE "Custom Camera" CAMERA guid='1073741825'
 RESOURCE /(default)/"prefab_test" OBJECT guid='1077936129' parent=(entities: 1)

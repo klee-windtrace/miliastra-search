@@ -1,0 +1,16 @@
+# findings
+INFO  declared-but-unused: graph variable "Variable_1" in graph 'New Node Graph' is declared but no node references it by literal name
+
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
+
+# limits
+prefabs (OBJECT): 1/1000
+dynamic entities (OBJECT_ENTITY): 1/3000
+PRESET_POINT: 1/2000
+ENVIRONMENT_CONFIGURATION: 1/50
+CLASS: 1/100
+TERRAIN_ENTITY: 1/1200
+
+top graphs by node count:
+'New Node Graph': 0/3000 nodes

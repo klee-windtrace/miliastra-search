@@ -91,11 +91,14 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <body>
 <main>
 <h1>Warnings and limits</h1>
-<nav class="toc"><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#top-graphs-by-node-count">Top graphs by node count</a></nav>
+<nav class="toc"><a href="#findings">Findings</a><a href="#unused-resources">Unused resources</a><a href="#limits">Limits</a><a href="#top-graphs-by-node-count">Top graphs by node count</a></nav>
 <p>Scanned 1 file:</p>
 <ul><li><span class="fileName">codetest_3.gia</span></li></ul>
 <h2 id="findings">Findings</h2>
 <div class="tablewrap"><table><thead><tr><th>Level</th><th>Type</th><th>Message</th></tr></thead><tbody><tr><td><span class="info">INFO</span></td><td><span class="findingType">dynamic-reference</span></td><td><span class="nodeIndex">[1]</span> <span class="nodeName">Set Custom Variable</span> <span class="pinLabel">in#1</span> "<span class="pinName">Variable Name</span>" in graph '<span class="graphName">Dead composite</span>': name is computed at runtime (Data Type Conversion output "<span class="pinName">Output</span>" is computed at runtime); cannot be resolved statically</td></tr><tr><td><span class="info">INFO</span></td><td><span class="findingType">dynamic-reference</span></td><td><span class="nodeIndex">[2]</span> <span class="nodeName">Get Custom Variable</span> <span class="pinLabel">in#1</span> "<span class="pinName">Variable Name</span>" in graph '<span class="graphName">Dead composite</span>': name is computed at runtime (Data Type Conversion output "<span class="pinName">Output</span>" is computed at runtime); cannot be resolved statically</td></tr></tbody></table></div>
+<hr>
+<h2 id="unused-resources">Unused resources</h2>
+<div class="tablewrap"><table><thead><tr><th>Resource</th><th>Guid</th><th>Name</th></tr></thead><tbody><tr><td>ENTITY_NODE_GRAPH</td><td>'<span class="guid">1073741827</span>'</td><td>'<span class="graphName">Composite with event</span>'</td></tr><tr><td>ENTITY_NODE_GRAPH</td><td>'<span class="guid">1073741826</span>'</td><td>'<span class="graphName">Cycle with no entry</span>'</td></tr><tr><td>ENTITY_NODE_GRAPH</td><td>'<span class="guid">1073741825</span>'</td><td>'<span class="graphName">Dead composite</span>'</td></tr><tr><td>ENTITY_NODE_GRAPH</td><td>'<span class="guid">1073741828</span>'</td><td>'<span class="graphName">Nested event</span>'</td></tr></tbody></table></div>
 <hr>
 <h2 id="limits">Limits</h2>
 <div class="tablewrap"><table><thead><tr><th>Resource</th><th class="right">Used / max</th></tr></thead><tbody><tr><td>composites (declared)</td><td class="right"><span class="limitOk">3/1000</span></td></tr></tbody></table></div>

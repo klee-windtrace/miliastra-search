@@ -1,0 +1,81 @@
+GRAPH '<skill>1' SKILL_NODE_GRAPH guid='1082130433' nodes=1
+GRAPH '<skill>2' SKILL_NODE_GRAPH guid='1082130437' nodes=1
+GRAPH '<skill>3' SKILL_NODE_GRAPH guid='1082130435' nodes=1
+GRAPH '<skill>4' SKILL_NODE_GRAPH guid='1082130434' nodes=1
+GRAPH '<skill>5' SKILL_NODE_GRAPH guid='1082130438' nodes=1
+GRAPH '<skill>6' SKILL_NODE_GRAPH guid='1082130436' nodes=1
+GRAPH '<creation>Creation1' CREATION_SKILL_GRAPH guid='1082130439' nodes=1
+GRAPH '<creation>Creation2' CREATION_SKILL_GRAPH guid='1082130441' nodes=1
+GRAPH '<creation>Creation3' CREATION_SKILL_GRAPH guid='1082130440' nodes=1
+GRAPH '<skill>Control1' CHARACTER_CONTROL_SKILL_GRAPH guid='1082130442' nodes=1
+GRAPH '<skill>Control2' CHARACTER_CONTROL_SKILL_GRAPH guid='1082130444' nodes=1
+GRAPH '<skill>Control3' CHARACTER_CONTROL_SKILL_GRAPH guid='1082130443' nodes=1
+RESOURCE "Instant" SKILL guid='1098907650' parent=[instant]
+MOUNT '<skill>1' -> SKILL "Instant" skill
+MOUNT '<skill>2' -> SKILL "Instant" skill
+MOUNT '<skill>3' -> SKILL "Instant" skill
+MOUNT '<skill>4' -> SKILL "Instant" skill
+MOUNT '<skill>5' -> SKILL "Instant" skill
+MOUNT '<skill>6' -> SKILL "Instant" skill
+RESOURCE "Combo" SKILL guid='1098907651' parent=[combo]
+MOUNT '<skill>1' -> SKILL "Combo" skill
+MOUNT '<skill>2' -> SKILL "Combo" skill
+MOUNT '<skill>3' -> SKILL "Combo" skill
+MOUNT '<skill>4' -> SKILL "Combo" skill
+MOUNT '<skill>5' -> SKILL "Combo" skill
+MOUNT '<skill>6' -> SKILL "Combo" skill
+RESOURCE "Normal" SKILL guid='1098907652' parent=[normal]
+MOUNT '<skill>1' -> SKILL "Normal" skill
+MOUNT '<skill>2' -> SKILL "Normal" skill
+MOUNT '<skill>3' -> SKILL "Normal" skill
+MOUNT '<skill>4' -> SKILL "Normal" skill
+MOUNT '<skill>5' -> SKILL "Normal" skill
+MOUNT '<skill>6' -> SKILL "Normal" skill
+RESOURCE "Aiming" SKILL guid='1098907653' parent=[aiming]
+MOUNT '<skill>1' -> SKILL "Aiming" skill
+MOUNT '<skill>2' -> SKILL "Aiming" skill
+MOUNT '<skill>3' -> SKILL "Aiming" skill
+MOUNT '<skill>4' -> SKILL "Aiming" skill
+MOUNT '<skill>5' -> SKILL "Aiming" skill
+MOUNT '<skill>6' -> SKILL "Aiming" skill
+RESOURCE "Set" SKILL guid='1098907654' parent=[set]
+MOUNT '<skill>1' -> SKILL "Set" skill
+MOUNT '<skill>2' -> SKILL "Set" skill
+MOUNT '<skill>3' -> SKILL "Set" skill
+MOUNT '<skill>4' -> SKILL "Set" skill
+MOUNT '<skill>5' -> SKILL "Set" skill
+MOUNT '<skill>6' -> SKILL "Set" skill
+RESOURCE "Air" SKILL guid='1098907655' parent=[air]
+MOUNT '<skill>1' -> SKILL "Air" skill
+MOUNT '<skill>2' -> SKILL "Air" skill
+MOUNT '<skill>3' -> SKILL "Air" skill
+MOUNT '<skill>4' -> SKILL "Air" skill
+MOUNT '<skill>5' -> SKILL "Air" skill
+MOUNT '<skill>6' -> SKILL "Air" skill
+RESOURCE "Hold" SKILL guid='1098907649' parent=[hold]
+MOUNT '<skill>1' -> SKILL "Hold" skill
+MOUNT '<skill>2' -> SKILL "Hold" skill
+MOUNT '<skill>3' -> SKILL "Hold" skill
+MOUNT '<skill>4' -> SKILL "Hold" skill
+MOUNT '<skill>5' -> SKILL "Hold" skill
+MOUNT '<skill>6' -> SKILL "Hold" skill
+RESOURCE "Control_Hold" CONTROL_SKILL guid='1228931075' parent=[control_hold]
+MOUNT '<skill>Control1' -> CONTROL_SKILL "Control_Hold" skill
+MOUNT '<skill>Control2' -> CONTROL_SKILL "Control_Hold" skill
+MOUNT '<skill>Control3' -> CONTROL_SKILL "Control_Hold" skill
+RESOURCE "Control_Instant" CONTROL_SKILL guid='1228931073' parent=[control_instant]
+MOUNT '<skill>Control1' -> CONTROL_SKILL "Control_Instant" skill
+MOUNT '<skill>Control2' -> CONTROL_SKILL "Control_Instant" skill
+MOUNT '<skill>Control3' -> CONTROL_SKILL "Control_Instant" skill
+RESOURCE "Control_Normal" CONTROL_SKILL guid='1228931074' parent=[control_normal]
+MOUNT '<skill>Control1' -> CONTROL_SKILL "Control_Normal" skill
+MOUNT '<skill>Control2' -> CONTROL_SKILL "Control_Normal" skill
+MOUNT '<skill>Control3' -> CONTROL_SKILL "Control_Normal" skill
+RESOURCE "Creation_Normal" CUSTOM_CREATION_SKILL guid='1191182337' parent=[creation_normal]
+MOUNT '<creation>Creation1' -> CUSTOM_CREATION_SKILL "Creation_Normal" skill
+MOUNT '<creation>Creation2' -> CUSTOM_CREATION_SKILL "Creation_Normal" skill
+MOUNT '<creation>Creation3' -> CUSTOM_CREATION_SKILL "Creation_Normal" skill
+RESOURCE "Creation_Instant" CUSTOM_CREATION_SKILL guid='1191182338' parent=[creation_instant]
+MOUNT '<creation>Creation1' -> CUSTOM_CREATION_SKILL "Creation_Instant" skill
+MOUNT '<creation>Creation2' -> CUSTOM_CREATION_SKILL "Creation_Instant" skill
+MOUNT '<creation>Creation3' -> CUSTOM_CREATION_SKILL "Creation_Instant" skill

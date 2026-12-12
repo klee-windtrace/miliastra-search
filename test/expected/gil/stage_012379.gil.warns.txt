@@ -3,6 +3,32 @@ INFO  catch-all-listener: [5] When Timer Is Triggered in graph 'Send' also runs 
 INFO  signal-never-used: signal "Signal_3" is declared but never sent or listened to in the scanned graphs
 INFO  custom-variable-undeclared: custom variable "test" is used in ['<filter>New Filter Node Graph_1'] but no entity, prefab or template declares it
 
+# unused resources
+OBJECT (prefab) guid='1077936131' "Wooden Bridge"
+OBJECT (prefab) guid='1077936130' "Arrow Sign"
+OBJECT (prefab) guid='1077936132' "Challenge Coin Loot"
+ENTITY_NODE_GRAPH guid='1073741832' 'Both'
+ENTITY_NODE_GRAPH guid='1073741825' 'Graph'
+ENTITY_NODE_GRAPH guid='1073741827' 'New Node Graph'
+ENTITY_NODE_GRAPH guid='1073741834' 'New Node Graph_2'
+ENTITY_NODE_GRAPH guid='1073741830' 'Receive'
+ENTITY_NODE_GRAPH guid='1073741831' 'Send'
+ENTITY_NODE_GRAPH guid='1073741833' 'Structs'
+STATUS_NODE_GRAPH guid='1073741826' '<status>Empty'
+STATUS_NODE_GRAPH guid='1073741835' '<status>New Node Graph_1'
+CLASS_NODE_GRAPH guid='1073741836' '<class>New Node Graph_2_1'
+ITEM_NODE_GRAPH guid='1073741837' 'New Node Graph_3'
+SKILL_NODE_GRAPH guid='1082130435' '<skill>New Character Skill Node Graph'
+SKILL_NODE_GRAPH guid='1082130442' '<skill>New Character Skill Node Graph_1'
+CREATION_SKILL_GRAPH guid='1082130436' '<creation>New Creation Skill Node Graph'
+CREATION_SKILL_GRAPH guid='1082130443' '<creation>New Creation Skill Node Graph_1'
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130438' '<skill>New Character Control Skill Node Graph'
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130445' '<skill>New Character Control Skill Node Graph_1'
+BOOLEAN_FILTER_GRAPH guid='1082130433' '<filter>New Filter Node Graph'
+BOOLEAN_FILTER_GRAPH guid='1082130440' '<filter>New Filter Node Graph_2'
+INTEGER_FILTER_GRAPH guid='1082130434' '<filter>New Filter Node Graph_1'
+INTEGER_FILTER_GRAPH guid='1082130441' '<filter>New Filter Node Graph_1_1'
+
 # limits
 composites: 2/1000 declared
 signals: 3/99 declared

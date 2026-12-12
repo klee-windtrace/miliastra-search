@@ -5,7 +5,7 @@ A guide for anyone who wants to parse these files. Everything here was observed 
 [`schema/gia.merged.proto`](schema/gia.merged.proto), which is the machine-readable companion of this document. Conventions: "root N" = top-level
 protobuf field N of a payload; `a.b.c` = nested field numbers; all container integers are big-endian, protobuf is standard (little-endian fixed-width).
 
-Not decoded by this project's reader (listed at the end): the interior of most non-graph resources, struct default values, skill tracks, factions.
+Not decoded by this project's reader (listed at the end): the interior of most non-graph resources, struct default values, the animations, branches and status events of a skill timeline, factions.
 
 ## 1. Two files, one container
 
@@ -86,6 +86,52 @@ Server domains are 20000, 20003, 20004, 20005; every other graph domain is clien
   declaration), 15 struct, and values such as 1 / 2 / 8 / 9 for prefab / entity / UI / preset point.
 * `asset_guid` (4) points at a savable asset; `runtime_id` (5) is a logic-level id. For user assets they are equal; for built-in nodes only
   `runtime_id` exists and is the node's id. Rule of thumb: if the thing can be spawned in a scene it has a guid; if it is logic or a definition it has an id.
+
+### Id numbers
+
+An id the editor shows (a graph, config or prefab id, the guid of an entity) is a 32-bit number: bit 31 = 0, bit 30 = 1, bit 29 = 0, bits 22-28 the type, bits 16-21 the section of the shared creation mode, bits 0-15 a counter. The editable range is therefore 1073741824 (`0x40000000`) to 1610612735 (`0x5FFFFFFF`); every type owns a block of 4194304 numbers (first id = 1073741824 + type * 4194304). There is one type table for configs and one for entities.
+
+| Config type | Meaning | First id |
+|---|---|---|
+| 0 | Invalid | 1073741824 |
+| 1 | Unit status | 1077936128 |
+| 2 | Client node graph | 1082130432 |
+| 4 | Class | 1090519040 |
+| 5 | Class growth curve | 1094713344 |
+| 6 | Custom skill | 1098907648 |
+| 7 | Energy | 1103101952 |
+| 8 | Normal item, equipment item | 1107296256 |
+| 10 | Resource and currency | 1115684864 |
+| 11 | Item inventory | 1119879168 |
+| 12 | Equipment type | 1124073472 |
+| 13 | Equipment tag | 1128267776 |
+| 14 | Equipment affix | 1132462080 |
+| 15 | Shop template | 1136656384 |
+| 19 | Equipment template | 1153433600 |
+| 20 | Shield | 1157627904 |
+| 21 | Scan template | 1161822208 |
+| 24 | Paid DLC | 1174405120 |
+| 25 | Free DLC | 1178599424 |
+| 26 | Ambient light source | 1182793728 |
+| 27 | Environment | 1186988032 |
+| 28 | Creation skill | 1191182336 |
+| 30 | VFX tool | 1199570944 |
+| 31 | Skill attribute group | 1203765248 |
+| 32 | Skill variable | 1207959552 |
+| 33 | Reward DLC | 1212153856 |
+| 34 | Stage objective | 1216348160 |
+| 35 | Custom mini-map | 1220542464 |
+| 36 | Custom mini-map image resource | 1224736768 |
+| 37 | Character control skill | 1228931072 |
+
+| Entity type | Meaning | First id |
+|---|---|---|
+| 0 | Invalid | 1073741824 |
+| 1 | Object (including prefabs) | 1077936128 |
+| 2 | Creation | 1082130432 |
+| 5 | Stage | 1094713344 |
+
+The resources of a level carry these numbers as their guids. Observed in games 7.0.0 to 7.2.0: the entities of a player and of a character use the types 3 and 4, and server graphs, interface layouts and preset points use type 0 although the tables call it invalid. The ids of native (built-in) objects are small numbers outside the range.
 
 ## 4. Node graphs
 
@@ -242,7 +288,7 @@ are user/exporter data: in one observed file the modify-structure flag pins are 
 | 11 | level settings: `3.2` respawn points `{2 guid, 501 name}`, `5.1` preset points `{1 guid, 501 name}` | factions and score settings not decoded |
 | 12 | global timers `{1 name}` | **no GUID** |
 | 15 | configs: `{1 guid, 2 config type, 4 components[]}` | skills, statuses, items, classes, … (type table below) |
-| 16 | skill event tracks | same GUIDs as 15; not decoded |
+| 16 | skill timelines | same GUIDs as 15, one entry per skill; repeats the skill's timeline component of root 15 (see "Skills"); not read |
 | 18 / 30 / 32 / 33 | cameras / unit tags / paths / deployment groups | named entries |
 | 31 | `1 {1 guid, 2 {1: 1, 2 slot*, 501 name}}` (in-game saves), `3 {1 guid, 100 {1 {501 name}}}` (temporary in-game save data) | see "In-game saves" |
 | 44 | scene-generation templates `{13 name, 14 guid}`: field 1 = kind A, field 2 = kind B | |
@@ -283,7 +329,7 @@ differs in the stored names of default resources.
 
 Entities, templates and configs hold **component lists** (several repeated fields per entry: root 4 uses 6/7/8, root 5 uses 5/6/7, root 15 uses
 4/5). A component is `{1: kind, <payload field>: payload}`, where the payload field depends on the kind: kind 1 → 11, kind 3 → 13, kind 6 → 21.
-Observed kinds: 1 (name), 3 (graph mount), 6 (status), and in dynamic lists 14, 18, 19, 40, … (hit effects, unit status, …; meanings not decoded).
+Observed kinds: 1 (name), 3 (graph mount), 6 (status), 21 / 73 (skill config), 35 (skill timeline), and in dynamic lists 14, 18, 19, 40, … (hit effects, unit status, …; meanings not decoded).
 
 ### Graph mounts
 
@@ -310,6 +356,65 @@ A **mount** says which graph is attached to which host. It is a component of kin
   * A zero value is a stored entry with an empty payload (`Faction` = 0 is `27: {}`), not an absent entry.
   * Neither a private variable nor a variable the graph does not have is listed; the Entity type cannot be given a value, so it is not listed.
   * The mount of a `.gia` entity or template is in the same lists as in a `.gil` (entity `12 → 1`: lists 5 / 6 / 7; template `11 → 1`: 6 / 7 / 8); a player / character template of a `.gia` (classes 18 / 19) says which side its graphs are on.
+
+### Local filters
+
+A **local filter** is a Boolean or integer filter graph (service domains 20001 and 20006, resource classes 10 and 47) that a component of an entity, prefab or projectile, or a
+scan tag, unit status or VFX tool config, uses to decide whether a feature applies. The component stores a reference `{1: 1, 2: <graph guid>}`; a filter that is not chosen is an empty message or
+absent. Next to the reference is the **type of filter** that was selected, `13` (Boolean) or `57` (integer): the folder family of the graph (section 9), so it tells the graph's
+service domain, which the reference itself does not carry. The GUID of the reference and that domain identify the graph, as for a mount. An integer filter's list of accepted
+integers is stored in the same item (packed varints) and is not read.
+
+Component kinds are numbered per list: in the lists of entities and templates (root 5 / 4) kind 6 is an effect player, in a config (root 15) kind 6 is a status. Observed in game 7.2.0:
+
+| Component | Kind → payload field | Item holding a reference | Reference | Type |
+|---|---|---|---|---|
+| Tab | 17 → 27 | each `2` (one per tab) | `6` | `504` |
+| Text bubble | 28 → 39 | each `501` (one per bubble) | `504` | `605` |
+| Nameplate | 27 → 38 | each `501` (one per nameplate) | `504` | `605` |
+| On-hit detection (prefab, projectile) | 12 → 22 | the payload | `6` | `503` |
+| Loot | 36 → 47 | the payload | `3` | `501` |
+| Effect player | 6 → 16 | each `1` (one per effect) | `8` | `507` |
+| Character disruptor device | 15 → 25 | each `1` (one per device) | `5` | `505` |
+| Creation disruptor device | 48 → 58 | each `1` (one per device) | `3` | `505` |
+| Scan tag (root 15 config) | 55 → 67 | `1` → `501` | `501` | `512` |
+| Unit status effect (root 15 config) | 6 → 21 | `1` → `3` → `1` (one per effect; `2` is its settings) | `12` | none: Boolean only (20001) |
+| VFX tool track (root 15 config) | 90 → 82 | `1` → `1` → `11` → `3` (one per track) | `12` of the item, `3` of the track item | `2` |
+
+* Scan tags are configs of the level, not components: each one is a root-15 entry whose component list (field 4) holds the scan component.
+* The same filter can be chosen in several items of one component; every host lists it once.
+* Player and character entities repeat the filters of their template, like the mounts.
+* A site without a type field accepts one kind of filter only (a unit status effect: Boolean); the service domain is then fixed by the site.
+* A VFX tool's tracks can choose the same filter; the tool lists it once.
+* In a `.gia` the config is at resource field `15 → 1` and has the same layout as a root-15 entry, so scan tags, statuses and VFX tools give the same filters as in a `.gil`.
+
+### Skills
+
+A skill is a config (root 15 type 6 character skill, 36 character control skill, 28 custom creation skill; `.gia` classes 8, 65, 54, where the config is at
+resource field `15 → 1`, laid out like a root-15 entry). The graphs a skill calls are not a mount: they are the node graph events of its timeline, in two components.
+
+* **Skill config** (component kind 21, payload field 30, for a character or control skill; kind 73, payload field 78, for a creation skill). The payload is `{1: config}`.
+  * Character and control skills: `config.1.4` is the skill type: character 1 hold, 2 normal, 3 combo, 4 aiming, 5 set, 6 air; control 1 hold, 2 normal. An **instant**
+    skill has no such field.
+    `config.1.7` is 20001 for every type.
+  * An **instant** skill has no animation and no timeline entries; its graphs are the events `config.5 = [{1: graph guid, 2: event id}]` (character and control) or
+    `config.4` (creation).
+  * A creation skill has no type field that separates instant from normal; `config.1.1` is 20001 for a normal and 20023 for an instant one, and an instant skill has no
+    animation slot. This project goes by the slots.
+* **Timeline** (component kind 35, payload field 45): `{1: timeline}`, in the timeline
+  * `2` = tracks `{1: name, 2: kind (1 node graph event track, 2 status track), 6: track id, ...}`; a track that is a loop segment also has `7: 1`, `8: start`, `9: duration`, `11: loop count`.
+  * `3` = **animation slots**, in the order the timeline lists them: `{1: index within its branch, 2: animation id, 5: branch id, 6: slot id}`. A slot of the main line has no `5`;
+    slots of a branch carry the branch's id (`11` = branches `{1: id, 2: name}`, `14` = the branch track). The length of a slot is the length of its animation, an asset of the game: not in the file.
+  * `4` = **start events** `{1: graph guid, 3: event id, 4: slot id}`: node graphs called when the slot begins.
+  * `5` = **end events** (same layout): called when the slot ends.
+  * `6` = **node graph events** `{1: graph guid, 4: time (float, ms) within the slot, 5: event id, 6: slot id, 7: track id}`: called at that moment of the slot.
+  * `7` = status events (no graph), `8` / `13` = combo transitions and the combo track, `9` / `10` / `12` / `16` / `17` = settings; not read.
+  * Event ids and slot ids are allocated in creation order (steps of 7 from 268435457 for slots, 1073741825 for events), so they do not give the timeline order.
+* Every graph a skill calls is one of the events above; the same graph may be called several times (every call is its own event). A skill's `reference_list` (a `.gia`) names the same graphs unordered.
+* The graphs of a character skill are in domain 20002, of a control skill 20010, of a creation skill 20008.
+
+The order that reads naturally for a person is the slots in list order, and inside a slot the start events, the node graph events by time, the end events. Different slots cannot be put on one clock, since
+their lengths are not stored.
 
 ### Custom variables
 
@@ -429,7 +534,7 @@ Families seen, with the type code of their items:
 ## 10. Known gaps and uncertainties
 
 * Struct field **default values** (`TypeDef3` fields 21 / 35 / 36) and map/struct typed defaults: kept as raw bytes.
-* The interior of non-graph resources (prefabs, terrain, skills, UI, cameras, …): only name, class and GUID are read, plus mounts, the dynamic flag and the custom variables of entities and templates.
+* The interior of non-graph resources (prefabs, terrain, UI, cameras, …): only name, class and GUID are read, plus mounts, local filters, the dynamic flag and the custom variables of entities and templates. Of a skill only the type and the graph calls of its timeline are read (see "Skills").
 * `val_struct` / `val_map` literal *pin values* are implemented from the schema but no observed file contains one, so that path is untested; so are
   struct-typed graph variables and client-side composite/struct usage.
 * The projectile-versus-object split rests on one observed base-config id. Class 41 (save data) has no name in the `.gia` enum.

@@ -1,6 +1,10 @@
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741825' 'Graph'
+STATUS_NODE_GRAPH guid='1073741826' '<status>Empty'
+
 # limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50

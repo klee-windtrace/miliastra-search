@@ -7,6 +7,15 @@
 
 ---
 
+## unused resources
+
+ENTITY\_NODE\_GRAPH guid='`1073741826`' '*All\_Composite*' \[`test_All_Composite.gia`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`test_composite.gia`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`test_composite.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741841`' '*VAR\_TEST*' \[`var_change.gia`\]
+
+---
+
 ## limits
 
 composites: 40/1000 declared<br>

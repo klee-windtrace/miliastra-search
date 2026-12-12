@@ -3,9 +3,10 @@ import { Resolver } from './resolve.mjs';
 import { StaticResolver } from './staticres.mjs';
 import { baseGraphName, graphLabel, taggedGraphLabel, pinTypeLabel } from './analyze.mjs';
 import { S, graph, key as keySpan, T, Tjoin, toRich, graphRef, countEqual } from './present/doc.mjs';
-import { typeName, pinKindName, variableTypeKey } from './model.mjs';
-import { mountsOf } from './mounts.mjs';
+import { typeName, pinKindName, variableTypeKey, GRAPH_ORDER } from './model.mjs';
+import { mountsOf, filtersOf } from './mounts.mjs';
 import { host } from './host.mjs';
+import { isEditorId, idTypeName } from './ids.mjs';
 
 /** The bundled data/ref-rules.json; `extra` (the parsed data/overlay.json) may add `refRules.namedPins`. */
 export function loadRules(extra) {
@@ -41,7 +42,15 @@ export const ID_SPACES = {
   ConfigurationID: { pinType: 'Cfg', classes: ['CLASS', 'SKILL', 'CONTROL_SKILL', 'CUSTOM_CREATION_SKILL', 'SKILL_VARIABLE', 'SKILL_RESOURCE', 'UNIT_STATUS', 'ITEM', 'VFX_TOOL', 'SHIELD'] },
 };
 const ID_SPACE_BY_PIN_TYPE = new Map(Object.values(ID_SPACES).map((sp) => [sp.pinType, new Set(sp.classes)]));
+// The id types that must lead to a resource of the file when the number has the shape of an editable id (ids.mjs): a Cfg may be any resource that is not an entity.
+const CHECKED_ID_TYPES = { Pfb: 'missing-prefab-reference', Gid: 'missing-entity-reference', Cfg: 'missing-config-reference' };
+const ENTITY_SPACE_CLASSES = new Set([...ID_SPACES.GUID.classes, ...ID_SPACES.PrefabID.classes]);
 const COMPOSITE_BODY_KIND = 21002;
+const ENTITY_CLASS_IDS = new Set([3, 4]); // object entity, creation entity
+// The graph domains whose graphs the `unused` list can judge: a graph is used when a host mounts it, a host chooses it as a local filter or a skill calls it.
+// The other domains (creation status and status decision graphs) are referenced in ways that are not read, so their graphs are not listed.
+const UNUSED_GRAPH_DOMAINS = new Set([20000, 20003, 20004, 20005, 20002, 20008, 20010, 20001, 20006]);
+const UNUSED_PREFAB = 'OBJECT (prefab)', UNUSED_COMPOSITE = 'Composite node';
 // whether `struct-never-used` is raised (see the check in buildRefs)
 const STRUCT_NEVER_USED_REPORTED = false;
 /** Key of the entry that stands for a "When … Changes/Triggered" listener reacting to every name. */
@@ -86,6 +95,17 @@ export function literalResource(index, val) {
   return null;
 }
 
+/** The literals of a value that can name a resource, as `{ key, ty, v }`: typed ids and plain Ints big enough to be taken for one; lists, structs and maps are walked. */
+export function* idLeaves(val) {
+  if (!val) return;
+  if (val.k === 'poly') yield* idLeaves(val.inner);
+  else if (val.k === 'list' || val.k === 'struct') for (const i of val.items) yield* idLeaves(i);
+  else if (val.k === 'map') for (const i of val.pairs) yield* idLeaves(i);
+  else if (val.k === 'pair') { yield* idLeaves(val.key); yield* idLeaves(val.value); }
+  else if (val.k === 'id' && val.set !== false && val.v !== 0 && val.ty !== 'Ety') yield { key: `${val.ty || 'id'}:${val.v}`, ty: val.ty, v: val.v, isId: true };
+  else if (val.k === 'int' && val.set !== false && val.ty === 'Int' && Math.abs(val.v) > 1000000000) yield { key: `Int: ${val.v}`, ty: 'Int', v: val.v, isId: false };
+}
+
 /** The resource a literal id of pin type `ty` points at: only resources of a class of that id space count (see ID_SPACES). */
 function resolveResourceName(resourceIndex, ty, guid) {
   const hit = resourceIndex.get(`${ty}:${guid}`);
@@ -94,7 +114,8 @@ function resolveResourceName(resourceIndex, ty, guid) {
 }
 
 /**
- * Build the reference index and the lint findings of the given bundles. Returns { refs, findings, limits }.
+ * Build the reference index and the lint findings of the given bundles. Returns { refs, findings, limits, unused }.
+ * unused: [{ file, resource, guid, graph, name }] the prefabs, graphs and composites nothing uses, in the order the report lists them (see `unusedJson`).
  * refs: [{ file, kind, key, scope, graph, graphGuid, graphKindNum, node, nodeName, nodeId, pin, mode, role, note, ... }]
  * mode: literal | dynamic | unset | declaration | definition | usage
  * A name check found inside a composite body gets one copy per real calling graph (marked viaComposite), since an
@@ -106,6 +127,9 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
   const refs = [];
   const findings = [];
   const graphSizes = []; // { file, graph, nodes } effective node count (own + expanded composite calls) per real graph
+  const unused = [];     // { file, rank, resource, guid, graph, name }: prefabs, graphs and composites nothing uses (`rank` orders them, see below)
+  const prefabsMadeFrom = new Map(); // bundle -> guids of the prefabs an entity is made from
+  const compositeDecls = []; // { file, name, guid, graph }: every composite, to be judged by name once all files are read
   const ruleByNode = new Map();
   for (const r of rules.namedPins) { if (!ruleByNode.has(r.node)) ruleByNode.set(r.node, []); ruleByNode.get(r.node).push(r); }
   // Comment-based lint suppression (see ADVANCED.md, "Silencing a finding you accept"): a node whose comment contains the finding's `type` silences it.
@@ -118,6 +142,22 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
     for (const r of graphs) { const n = baseGraphName(r, R); if (seen.has(n)) dup.add(n); seen.set(n, 1); }
     const graphGuids = new Map(graphs.filter((r) => r.graph.kind !== COMPOSITE_BODY_KIND).map((r) => [r.guid, r]));
     const resourceGuidIndex = resourceGuidIndexOf(b);
+    // every resource by guid (graphs too), to tell whether an id-shaped number of a typed id leads anywhere in the file
+    const classesByGuid = new Map();
+    for (const r of b.resources) if (r.guid != null) { if (!classesByGuid.has(r.guid)) classesByGuid.set(r.guid, new Set()); classesByGuid.get(r.guid).add(r.className); }
+    const idLeadsNowhere = (ty, v) => {
+      if (!(ty in CHECKED_ID_TYPES) || !isEditorId(v)) return false;
+      const classes = classesByGuid.get(v);
+      if (!classes) return true;
+      const ok = ty === 'Cfg' ? (c) => !ENTITY_SPACE_CLASSES.has(c) : (c) => ID_SPACES[ty === 'Pfb' ? 'PrefabID' : 'GUID'].classes.includes(c);
+      return ![...classes].some(ok);
+    };
+    const missingIdFinding = (ty, v, where) => {
+      const space = ty === 'Cfg' ? 'config' : 'entity', tn = idTypeName(space, v);
+      const what = { Pfb: 'prefab id', Gid: 'entity id', Cfg: 'config id' }[ty];
+      findings.push({ level: 'warn', type: CHECKED_ID_TYPES[ty], kind: 'literal_id', key: `${ty}:${v}`, file: b.file, ...(where.graph ? { graph: where.graph } : {}),
+        message: T`${where.text} holds the ${what} ${S('number', String(v))}${tn ? ` (id type: ${tn})` : ''}, which no resource of this file has` });
+    };
 
     const SR = new StaticResolver(b, R, graphs);
     const add = (o) => refs.push({ file: b.file, node: null, nodeName: null, nodeId: null, pin: null, role: null, note: null, ...o });
@@ -191,14 +231,61 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
       if (r.kind === 'struct' && r.struct) for (const v of r.struct.vars) if (v.refStructId) add({ kind: 'struct', key: R.structName(v.refStructId) ?? `<struct#${v.refStructId}>`, scope: b.file, graph: null, mode: 'usage', role: 'field-type', note: `${r.struct.name}.${v.name}` });
     }
 
-    // --- graph mounts: which graph is attached to which prefab / entity / template / class / status ---
+    // --- graph mounts: which graph is attached to which prefab / entity / template / class / status, and which filter graph a host chooses (slot `filter`) ---
     // key = the graph's plain name (so --name works), graphTagged = the label with its <class>/<status>/... tag for display.
-    for (const m of mountsOf(b)) {
+    const mounts = mountsOf(b), filters = filtersOf(b);
+    for (const m of [...mounts, ...filters]) {
       const key = m.graph ? graphLabel(m.graph, dup, R) : `graph#${m.guid}`;
       // order = where the graph stands in the (editor-ordered) resource list; a mount of a missing graph goes last
       const order = bundles.indexOf(b) * 1e6 + (m.graph ? b.resources.indexOf(m.graph) : 1e6 - 1);
+      if (!m.graph) {
+        const filter = m.slot === 'filter';
+        findings.push({ level: 'warn', type: filter ? 'missing-filter-graph' : 'missing-graph-mount', kind: 'mount', key, file: b.file,
+          message: T`${S('className', m.host.className)} ${S('key', m.host.name ?? '')} ${filter ? 'chooses the local filter' : m.slot === 'skill' ? 'calls the graph' : `mounts (${m.slot}) the graph`} with guid ${S('number', String(m.guid))}${m.service != null ? ` (service ${m.service})` : ''}, which this file does not have` });
+      }
       add({ kind: 'mount', key, order, graphTagged: m.graph ? taggedGraphLabel(m.graph, dup, R) : key, scope: b.file, graph: null, mode: 'usage', role: m.slot,
         hostClass: m.host.className, hostName: m.host.name, hostGuid: m.host.guid, note: m.graph ? null : `no graph with guid ${m.guid} (service ${m.service}) in this file` });
+    }
+
+    // --- ids held in variables: the default of a graph variable, a value a host sets for a published one, the value of a custom variable ---
+    // Each is a literal id reference whose location is the holder; the variable is the pin.
+    const varIds = (v, role, loc) => {
+      for (const leaf of idLeaves(v.value)) {
+        const tgt = leaf.isId ? graphGuids.get(leaf.v) : null;
+        const resolvedName = resolveResourceName(resourceGuidIndex, leaf.ty, leaf.v);
+        if (!leaf.isId && !resolvedName) continue;
+        if (leaf.isId && !tgt && idLeadsNowhere(leaf.ty, leaf.v)) {
+          const owner = loc.graph ? T`graph variable ${S('key', v.name)} of graph ${G(loc.graph)}` : T`${S('className', loc.hostClass)} ${S('key', loc.hostName ?? '')} variable ${S('key', v.name)}`;
+          missingIdFinding(leaf.ty, leaf.v, { text: owner, graph: loc.graph });
+        }
+        add({ kind: 'literal_id', key: leaf.key, scope: 'global', pin: T`${S('keyword', 'VAR')} ${S('key', v.name)}`, mode: 'literal', role, resolvedName, varName: v.name, ...loc,
+          note: tgt ? T`matches guid of graph ${G(taggedGraphLabel(tgt, dup, R))} in this file` : null });
+      }
+    };
+    for (const r of graphs) {
+      if (r.graph.kind === COMPOSITE_BODY_KIND) continue;
+      for (const v of r.graph.variables) varIds(v, 'graph_variable', { graph: taggedGraphLabel(r, dup, R), graphGuid: r.guid, graphKindNum: r.graph.kind, graphClass: r.className });
+    }
+    for (const m of mounts) for (const v of m.edits) varIds(v, 'graph_variable', { hostClass: m.host.className, hostName: m.host.name, hostGuid: m.host.guid, editGraph: m.graph ? taggedGraphLabel(m.graph, dup, R) : null });
+    for (const r of b.resources) if (r.variables) for (const v of r.variables) varIds(v, 'custom_variable', { hostClass: r.className, hostName: r.name, hostGuid: r.guid });
+
+    // --- resources nothing uses ---
+    // A prefab is used by an entity made from it or by a literal id (a node pin or a variable value) that names it, a graph by being mounted on a host or called by a skill (also when that host is unused itself).
+    const mountedGraphs = new Set([...mounts, ...filters].map((m) => m.graph).filter(Boolean));
+    const madeFrom = new Set(b.resources.filter((r) => r.kind === 'opaque' && ENTITY_CLASS_IDS.has(r.classId) && r.parentId != null).map((r) => r.parentId));
+    prefabsMadeFrom.set(b, madeFrom);
+    for (const r of b.resources) {
+      if (r.kind !== 'opaque' || !ENTITY_CLASS_IDS.has(r.classId) || r.parentId == null || !idLeadsNowhere('Pfb', r.parentId)) continue;
+      missingIdFinding('Pfb', r.parentId, { text: T`${S('className', r.className)} ${S('key', r.name ?? '')} (made from the prefab)` });
+    }
+    for (const r of graphs) {
+      if (r.graph.kind === COMPOSITE_BODY_KIND || !UNUSED_GRAPH_DOMAINS.has(r.graph.service) || mountedGraphs.has(r)) continue;
+      unused.push({ file: b.file, rank: GRAPH_ORDER.indexOf(r.graph.service), resource: r.className, guid: r.guid, graph: taggedGraphLabel(r, dup, R), name: null });
+    }
+    for (const r of b.resources) {
+      if (r.kind !== 'interface' || r.iface?.category !== 1000) continue;
+      const name = r.iface.name || r.name, body = bodyResByDeclGuid.get(r.guid);
+      compositeDecls.push({ file: b.file, name, guid: body?.guid ?? r.guid, graph: body ? taggedGraphLabel(body, dup, R) : `<composite>${name}` });
     }
 
     for (const r of graphs) {
@@ -348,21 +435,13 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
         }
         // literal IDs (typed id: Cfg/Pfb/Gid/Fct/…) and big plain-Int literals that happen to be a resource guid
         const walkVal = (val, pl) => {
-          if (!val) return;
-          if (val.k === 'poly') return walkVal(val.inner, pl);
-          if (val.k === 'list') return val.items.forEach((i) => walkVal(i, pl));
-          if (val.k === 'struct') return val.items.forEach((i) => walkVal(i, pl));
-          if (val.k === 'map') return val.pairs.forEach((i) => walkVal(i, pl));
-          if (val.k === 'pair') { walkVal(val.key, pl); walkVal(val.value, pl); return; }
-          if (val.k === 'id' && val.set && val.v !== 0 && val.ty !== 'Ety') {
-            const tgt = graphGuids.get(val.v);
-            // only the id spaces of ID_SPACES are matched against resources (a "Fct" faction id is a small ordinal, for one)
-            const resolvedName = resolveResourceName(resourceGuidIndex, val.ty, val.v);
-            add({ ...nctx, kind: 'literal_id', key: `${val.ty || 'id'}:${val.v}`, scope: 'global', pin: pl, mode: 'literal', role: 'Ref', resolvedName, note: tgt ? T`matches guid of graph ${G(taggedGraphLabel(tgt, dup, R))} in this file` : null });
-          }
-          if (val.k === 'int' && val.set && val.ty === 'Int' && Math.abs(val.v) > 1000000000) {
-            const resolvedName = resolveResourceName(resourceGuidIndex, 'Int', val.v);
-            if (resolvedName) add({ ...nctx, kind: 'literal_id', key: `Int: ${val.v}`, scope: 'global', pin: pl, mode: 'literal', role: 'Ref', resolvedName });
+          for (const leaf of idLeaves(val)) {
+            const resolvedName = resolveResourceName(resourceGuidIndex, leaf.ty, leaf.v);
+            if (leaf.isId) {
+              const tgt = graphGuids.get(leaf.v);
+              if (!tgt && idLeadsNowhere(leaf.ty, leaf.v)) missingIdFinding(leaf.ty, leaf.v, { graph: nctx.graph, text: T`${S('nodeIndex', `[${n.index}]`)} ${S('nodeName', info.name)} ${pl} in graph ${G(nctx.graph)}` });
+              add({ ...nctx, kind: 'literal_id', key: leaf.key, scope: 'global', pin: pl, mode: 'literal', role: 'Ref', resolvedName, note: tgt ? T`matches guid of graph ${G(taggedGraphLabel(tgt, dup, R))} in this file` : null });
+            } else if (resolvedName) add({ ...nctx, kind: 'literal_id', key: leaf.key, scope: 'global', pin: pl, mode: 'literal', role: 'Ref', resolvedName });
           }
         };
         for (const p of n.pins) {
@@ -431,8 +510,18 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
   for (const name of compNames) {
     const defs = refs.filter((r) => r.kind === 'composite' && r.mode === 'definition' && r.key === name);
     if (defs.length !== 1) findings.push({ level: 'warn', type: 'composite-definition-count-anomaly', kind: 'composite', key: name, file: defs[0].file, message: T`composite ${S('key', name)} has ${S('count', defs.length)} definition(s) in the scanned files (expected exactly 1) – ${defs.map((d) => d.note).join('; ')}; this points to a structural bug in the GIL/GIA or in how this tool parsed it` });
-    if (!refs.some((r) => r.kind === 'composite' && r.key === name && r.mode === 'usage')) findings.push({ level: 'info', type: 'composite-never-called', kind: 'composite', key: name, file: defs[0].file, message: T`composite ${S('key', name)} is defined but never called in the scanned graphs` });
   }
+  // a composite nobody calls (by name, like every composite reference) is listed with the unused resources, after the graphs
+  const calledComposites = new Set(refs.filter((r) => r.kind === 'composite' && r.mode === 'usage').map((r) => r.key));
+  for (const c of compositeDecls) if (!calledComposites.has(c.name)) unused.push({ file: c.file, rank: GRAPH_ORDER.length, resource: UNUSED_COMPOSITE, guid: c.guid, graph: c.graph, name: null });
+  // a prefab named by a literal id counts as used wherever that id is (also in an unused composite or on an unused entity)
+  const namedPrefabs = new Set(refs.filter((r) => r.kind === 'literal_id' && r.resolvedName).map((r) => `${r.file}\0${r.key}`));
+  for (const b of bundles) for (const r of b.resources) {
+    if (r.kind !== 'opaque' || r.className !== 'OBJECT' || r.guid == null || prefabsMadeFrom.get(b).has(r.guid) || namedPrefabs.has(`${b.file}\0${ID_SPACES.PrefabID.pinType}:${r.guid}`)) continue;
+    unused.push({ file: b.file, rank: -1, resource: UNUSED_PREFAB, guid: r.guid, graph: null, name: r.name });
+  }
+  // prefabs first, then the graphs by type (GRAPH_ORDER), then the composites; the order of the files and the editor's order inside a file stay
+  unused.sort((a, b) => a.rank - b.rank);
   // `struct-never-used` is not reported (STRUCT_NEVER_USED_REPORTED): a struct can be used in places the graphs do not show, which this analysis does not
   // follow, so "no use found" is no evidence. The check stays for a more complete use analysis.
   for (const r of STRUCT_NEVER_USED_REPORTED ? refs.filter((x) => x.kind === 'struct' && x.mode === 'definition') : []) {
@@ -501,7 +590,7 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
     graphSizes: [...graphSizes].sort((a, b) => b.nodes - a.nodes),
   };
 
-  return { refs, findings, limits };
+  return { refs, findings, limits, unused };
 }
 
 /** Unique graph names referenced by a list of refs, in first-seen order. */
@@ -560,6 +649,9 @@ export function referenceJson(r) {
 /** One finding as a report item. */
 export const findingJson = (f) => ({ level: f.level, type: f.type, kind: f.kind, key: String(f.key), file: f.file, graph: f.graph ? graphRef(f.graph) : null, message: toRich(f.message) });
 
+/** One unused resource as a report item: `graph` (a graph reference) for a graph or composite, `name` for a prefab, the other of the two null. */
+export const unusedJson = (u) => ({ file: u.file, resource: u.resource, guid: u.guid, graph: u.graph ? graphRef(u.graph) : null, name: u.name });
+
 /** The limits section; `topGraphs` = how many of the biggest graphs to keep. */
 export function limitsJson(limits, topGraphs) {
   return {
@@ -617,7 +709,7 @@ export function buildOverviewRows(sel, { sortDesc = false } = {}) {
 function groupEntry({ kind, key, varType, rs }) {
   const row = { kind, key: String(key), key_graph: kind === 'mount' ? graphRef(rs[0].graphTagged) : null, type: null, loop: null, resolved: null, graph: null, definition: null, parts: [] };
   // part: "N role: [graphs]" (graphs = unique graph names) or "N role" (graphs null) or "N role: note text"
-  const P = (list, role, withGraphs = true) => ({ role, count: list.length, graphs: withGraphs ? uniqGraphs(list).map(graphRef) : null, note: null });
+  const P = (list, role, withGraphs = true) => ({ role, count: list.length, graphs: withGraphs ? uniqGraphs(list).map(graphRef) : null, items: null });
   const by = (role) => rs.filter((r) => r.role === role);
   // A "When ... Changes/Triggered" node listens for ANY name; it gets its own line, since a
   // kind-specific format would print zeros for every real role.
@@ -647,17 +739,25 @@ function groupEntry({ kind, key, varType, rs }) {
     case 'literal_id': {
       const resolvedName = rs.find((r) => r.resolvedName)?.resolvedName;
       if (resolvedName) row.resolved = toRich(resolvedName);
-      row.parts = [P(rs, 'Ref')]; // one role for every id type (the type is in the key): the document formats get a single column
+      if (by('Ref').length || !rs.some((r) => r.role !== 'Ref')) row.parts = [P(by('Ref'), 'Ref')]; // one role for every id type (the type is in the key): the document formats get a single column
+      // an id held in a variable: one part, one item per holder variable: `'graph' "variable"` (a graph's default), `CLASS:"host" "variable" {'graph'}` (a value a host sets for a published
+      // variable) or `CLASS:"host" "variable"` (a custom variable of a prefab, template or entity)
+      const held = [...by('graph_variable').filter((h) => h.hostName == null), ...by('graph_variable').filter((h) => h.hostName != null), ...by('custom_variable')];
+      if (held.length) {
+        const items = countEqual(held, (h) => `${h.role}\0${h.hostName != null ? `${h.hostClass}\0${h.hostName}` : h.graph}\0${h.editGraph ?? ''}\0${h.varName}`)
+          .map(({ item: h, n }) => T`${h.hostName != null ? T`${S('className', h.hostClass)}:${keySpan(h.hostName)}` : G(h.graph)} ${keySpan(h.varName)}${h.editGraph ? T` {${G(h.editGraph)}}` : ''}${n > 1 ? ` (x${n})` : ''}`);
+        row.parts.push({ role: 'Variables', count: held.length, graphs: null, items: items.map(toRich) });
+      }
       break;
     }
     case 'node_type': row.parts = [P(rs, 'uses')]; break;
     case 'mount': {
-      // one part per slot (entity / player / character / status), listing the hosts: CLASS:"name"
+      // one part per slot (entity / player / character / status / skill / filter), listing the hosts: CLASS:"name"
       for (const slot of [...new Set(rs.map((r) => r.role))]) {
         const hosts = rs.filter((r) => r.role === slot);
         // identical hosts (same class and name) are listed once with a count: CLASS:"name" (x3)
         const grouped = countEqual(hosts, (h) => `${h.hostClass}\0${h.hostName}`).map(({ item: h, n }) => T`${S('className', h.hostClass)}:${keySpan(h.hostName)}${n > 1 ? ` (x${n})` : ''}`);
-        row.parts.push({ role: slot, count: hosts.length, graphs: null, note: toRich(Tjoin(grouped, '; ')) });
+        row.parts.push({ role: slot, count: hosts.length, graphs: null, items: grouped.map(toRich) });
       }
       break;
     }
@@ -668,11 +768,11 @@ function groupEntry({ kind, key, varType, rs }) {
         const rs2 = rs.filter((r) => r.mode === 'usage' && r.role === role);
         const withGraph = rs2.filter((r) => r.graph), withoutGraph = rs2.filter((r) => !r.graph);
         if (withGraph.length) row.parts.push(P(withGraph, role));
-        if (withoutGraph.length) row.parts.push({ role, count: withoutGraph.length, graphs: null, note: toRich(withoutGraph.map((r) => r.note).filter(Boolean).join('; ') || '(no further context)') });
+        if (withoutGraph.length) row.parts.push({ role, count: withoutGraph.length, graphs: null, items: (withoutGraph.map((r) => r.note).filter(Boolean).length ? withoutGraph.map((r) => r.note).filter(Boolean) : ['(no further context)']).map(toRich) });
       }
       break;
     }
-    default: row.parts = [{ role: 'ref(s)', count: rs.length, graphs: null, note: null }];
+    default: row.parts = [{ role: 'ref(s)', count: rs.length, graphs: null, items: null }];
   }
   return row;
 }

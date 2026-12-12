@@ -6,14 +6,16 @@ import { S, graph, graphLabelOf, key as keySpan, join, plain, gap, pad, sep, fro
 
 const G = (ref) => graph(graphLabelOf(ref)); // a graph reference of the report as a graph span
 // Canonical left-to-right order of role columns in md/html tables; unknown roles follow in first-seen order.
-const ROLE_ORDER = ['get', 'set', 'trigger', 'call', 'start', 'stop', 'pause', 'resume', 'modify', 'get-time', 'listen', 'send'];
+const ROLE_ORDER = ['get', 'set', 'trigger', 'call', 'start', 'stop', 'pause', 'resume', 'modify', 'get-time', 'listen', 'send', 'entity', 'player', 'character', 'status', 'skill', 'filter', 'Ref', 'Variables']; // from `entity`: the slots of a mount (`filter`: a local filter graph)
+// A mount table is printed as one table per group of slots in the table formats: where a graph is attached, which a skill calls, which a status uses, which a host filters by.
+const MOUNT_TABLES = [['entity', 'player', 'character'], ['status'], ['skill'], ['filter']];
 const KIND_COL = 16, KEY_COL = 34;
 
 /** What an overview entry says about its key besides the name: the type of a variable, a timer's looping, what a literal id resolves to. */
 const metaOf = (row) => [row.type ? S('typeName', row.type) : null, row.loop ? S('flag', row.loop) : null, row.resolved ? fromRich(row.resolved) : null].filter(Boolean);
 const entryKey = (row) => (row.key_graph ? G(row.key_graph) : keySpan(row.key)); // a mounted graph is a graph name (with its <tag>), everything else a key
 const graphListSpans = (names) => ['[', join(names.map(G), '; '), ']'];
-const partSpans = (p) => [S('count', p.count), ' ', S('role', p.role), p.graphs ? [': ', graphListSpans(p.graphs)] : p.note != null ? [': ', fromRich(p.note)] : ''];
+const partSpans = (p) => [S('count', p.count), ' ', S('role', p.role), p.graphs ? [': ', graphListSpans(p.graphs)] : p.items ? [': ', join(p.items.map(fromRich), '; ')] : ''];
 const entryKeySpans = (row) => { const meta = metaOf(row); return [entryKey(row), meta.length ? [' (', join(meta, ', '), ')'] : '']; };
 
 /** The console lines (spans) of one overview entry: kind column, key column (padded), then the details. */
@@ -55,14 +57,20 @@ function overviewBlocks(rows) {
         for (const p of parts) {
           lines.push(S('count', p.count));
           if (p.graphs) lines.push(...p.graphs.map(G));
-          else if (p.note != null) lines.push(fromRich(p.note));
+          else if (p.items) lines.push(...p.items.map(fromRich));
         }
         cells.push({ lines });
       }
       return cells;
     });
     blocks.push({ t: 'heading', level: 3, spans: [S('kind', kind), ` (${rs.length})`], text: null });
-    blocks.push({ t: 'table', cols, rows: tableRows, text: rs.flatMap(entryLines) });
+    const table = { t: 'table', cols, rows: tableRows, text: rs.flatMap(entryLines) };
+    if (kind === 'mount') {
+      const lead = cols.length - roles.length, at = (list) => list.map((role) => cols.findIndex((c, i) => i >= lead && c.title === role)).filter((i) => i >= 0);
+      const groups = MOUNT_TABLES.map(at), rest = roles.filter((role) => !MOUNT_TABLES.flat().includes(role));
+      table.split = { lead, groups: [...groups, at(rest)].filter((g) => g.length) };
+    }
+    blocks.push(table);
   }
   return blocks;
 }

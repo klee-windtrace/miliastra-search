@@ -2,6 +2,12 @@
 WARN  composite-definition-count-anomaly: composite "Create Composite Node" has 3 definition(s) in the scanned files (expected exactly 1) – guid=1610612745; guid=1610613134; guid=1610613134; this points to a structural bug in the GIL/GIA or in how this tool parsed it [test_All_Composite.gia]
 WARN  composite-definition-count-anomaly: composite "Create Composite Node(1)" has 3 definition(s) in the scanned files (expected exactly 1) – guid=1610612746; guid=1610613135; guid=1610613135; this points to a structural bug in the GIL/GIA or in how this tool parsed it [test_All_Composite.gia]
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741826' 'All_Composite' [test_All_Composite.gia]
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph' [test_composite.gia]
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph' [test_composite.gil]
+ENTITY_NODE_GRAPH guid='1073741841' 'VAR_TEST' [var_change.gia]
+
 # limits
 composites: 40/1000 declared
 signals: 2/99 declared

@@ -55,6 +55,9 @@ custom_variable  "var_vector_list" (L<Vec>)         1 get: ['<skill>client_var_t
 # findings
 (no findings)
 
+# unused resources
+SKILL_NODE_GRAPH guid='1082130433' '<skill>client_var_types'
+
 # limits
 
 top graphs by node count:

@@ -1,0 +1,47 @@
+# FILE skill_bow.gia
+format                 gia
+detected_by            header
+file_size              17310
+container_file_type    gia
+engine_version         7.2.0
+mode                   beyond
+export_name            skill_bow.gia
+node_db_version        7.2.0
+resources              17
+primary                2
+dependencies           15
+graphs                 15
+nodes                  82
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 21
+unresolved_node_types  0
+CLASS SKILL class=8 count=2
+CLASS SKILL_NODE_GRAPH class=11 count=15
+
+# FILE skill_graphs.gia
+format                 gia
+detected_by            header
+file_size              11675
+container_file_type    gia
+engine_version         7.2.0
+mode                   beyond
+export_name            skill_graphs.gia
+node_db_version        7.2.0
+resources              24
+primary                24
+dependencies           0
+graphs                 12
+nodes                  12
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 57
+unresolved_node_types  0
+CLASS SKILL class=8 count=7
+CLASS SKILL_NODE_GRAPH class=11 count=6
+CLASS CREATION_SKILL_GRAPH class=52 count=3
+CLASS CUSTOM_CREATION_SKILL class=54 count=2
+CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=3
+CLASS CONTROL_SKILL class=65 count=3

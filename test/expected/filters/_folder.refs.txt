@@ -1,0 +1,29 @@
+mount            '<filter>Bubble_Bool'              1 filter: OBJECT:"Bubble"
+mount            '<filter>CharDis_Bool'             1 filter: OBJECT:"Disruptor"
+mount            '<filter>CreaDis_Bool'             1 filter: OBJECT:"Disruptor"
+mount            '<filter>Hit_Bool'                 1 filter: OBJECT:"Hit2"
+mount            '<filter>Loot_Bool'                1 filter: OBJECT:"Loot2"
+mount            '<filter>Nameplate_Bool'           2 filter: OBJECT:"Nameplate"; OBJECT_ENTITY:"Name"
+mount            '<filter>Proj_Bool'                1 filter: PROJECTILE:"Proj2"
+mount            '<filter>Scan_Bool'                3 filter: SCAN_TAG:"Scan2" (x3)
+mount            '<filter>Tab_Bool'                 1 filter: OBJECT:"Tab"
+mount            '<filter>VFX_Bool'                 1 filter: OBJECT:"VFX"
+mount            '<filter>Bubble_Int'               1 filter: OBJECT:"Bubble"
+mount            '<filter>CharDis_Int'              1 filter: OBJECT:"Disruptor"
+mount            '<filter>CreaDis_Int'              1 filter: OBJECT:"Disruptor"
+mount            '<filter>Hit_Int'                  1 filter: OBJECT:"Hit3"
+mount            '<filter>Loot_Int'                 1 filter: OBJECT:"Loot3"
+mount            '<filter>Nameplate_Int'            2 filter: OBJECT:"Nameplate"; OBJECT_ENTITY:"Name"
+mount            '<filter>Proj_Int'                 1 filter: PROJECTILE:"Proj3"
+mount            '<filter>Scan_Int'                 3 filter: SCAN_TAG:"Scan3" (x3)
+mount            '<filter>Tab_Int'                  1 filter: OBJECT:"Tab"
+mount            '<filter>VFX_Int'                  1 filter: OBJECT:"VFX"
+mount            '<filter>Attack DMG Adjustment'    2 filter: UNIT_STATUS:"Status_Crea" (x2)
+mount            '<filter>Character Hidden'         2 filter: UNIT_STATUS:"Status_Char" (x2)
+mount            '<filter>Creation Invisible'       2 filter: UNIT_STATUS:"Status_Crea" (x2)
+mount            '<filter>DMG Taken Adjustment'     2 filter: UNIT_STATUS:"Status_Crea" (x2)
+mount            '<filter>Enable Outline Effect'    2 filter: UNIT_STATUS:"Status_Crea" (x2)
+mount            '<filter>Enable Transparency Effect' 2 filter: UNIT_STATUS:"Status_Crea" (x2)
+mount            '<filter>Looped_Bool'              2 filter: VFX_TOOL:"Tool_Looped" (x2)
+mount            '<filter>Object Invisible'         2 filter: UNIT_STATUS:"Status_Obj" (x2)
+mount            '<filter>Timed_Bool'               2 filter: VFX_TOOL:"Tool_Timed" (x2)

@@ -1,5 +1,78 @@
 ﻿# Info
 
+## File `refs_variable.gil`
+
+## File
+
+| Property | Value |
+| --- | --- |
+| format | gil |
+| detected\_by | header |
+| file\_size | 24193 |
+| container\_file\_type | gil |
+| engine\_version | 7.2.0 |
+| mode | beyond |
+| level\_name | Uncategorized Tab\_Save\_4 |
+| node\_db\_version | 7.2.0 |
+
+## Contents
+
+| Property | Value |
+| --- | --- |
+| resources | 44 |
+| graphs | 1 |
+| nodes | 0 |
+| composite\_bodies | 0 |
+| declarations | 0 |
+| structs | 0 |
+| mounts | 0 |
+| unresolved\_node\_types | 0 |
+
+### Resources by class
+
+| Class | Class id | Count |
+| --- | ---: | ---: |
+| OBJECT | 1 | **1** |
+| OBJECT\_ENTITY | 3 | **1** |
+| TERRAIN\_ENTITY | 5 | **1** |
+| PRESET\_POINT | 6 | **1** |
+| ENTITY\_NODE\_GRAPH | 9 | **1** |
+| CAMERA | 13 | **1** |
+| UI\_CONTROL | 15 | **14** |
+| CLASS | 17 | **1** |
+| PLAYER\_TEMPLATE | 18 | **1** |
+| CHARACTER\_TEMPLATE | 19 | **1** |
+| INTERFACE\_LAYOUT | 20 | **6** |
+| ENVIRONMENT\_CONFIGURATION | 49 | **1** |
+| GIL\_CHARACTER\_ENTITY | - | **1** |
+| GIL\_GROWTH\_CURVE | - | **1** |
+| GIL\_INVENTORY\_TEMPLATE | - | **1** |
+| GIL\_LEVEL\_ENTITY | - | **1** |
+| GIL\_PLAYER\_ENTITY | - | **9** |
+| GIL\_RESPAWN\_POINT | - | **1** |
+
+### Level sections
+
+| Section | Resources | Description |
+| --- | ---: | --- |
+| root.4 | **3** | templates: prefabs, player and character templates, creation templates |
+| root.5 | **12** | entities placed in the level, plus the stage, player and character entities |
+| root.7 | **1** | terrains |
+| root.9 | **20** | UI: layouts and their controls |
+| root.10.1 | **1** | node graphs (entity, status, class, item, skill, filter, creation graphs) |
+| root.11.3 | **1** | respawn points |
+| root.11.5 | **1** | preset points |
+| root.15 | **4** | configs: unit statuses, classes, skills, items and the like |
+| root.18 | **1** | cameras |
+
+### Resource folders
+
+| Folder | Graphs | Resources |
+| --- | ---: | ---: |
+| /(default)/ | **1** | **1** |
+
+---
+
 ## File `variables_beyond.gia`
 
 ## File
@@ -300,6 +373,72 @@
 ---
 
 # Dump
+
+## File `refs_variable.gil`
+
+## Graphs (1)
+
+| Name | Class | Class id | Guid | Kind | Service | Nodes | Folder |
+| --- | --- | ---: | --- | ---: | ---: | ---: | --- |
+| '*New Node Graph*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **0** | /(default)/ |
+
+## Resources (43)
+
+| Name | Class | Class id | Guid | Section | Parent | Folder |
+| --- | --- | ---: | --- | --- | --- | --- |
+| "**Stage Entity**" | GIL\_LEVEL\_ENTITY | - | '`1094713345`' | root.5 |   |   |
+| "**Default Template**" | PLAYER\_TEMPLATE | 18 | '`1086324737`' | root.4 |   |   |
+| "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519041`' | root.4 |   |   |
+| "**Custom Class**" | CLASS | 17 | '`1090519041`' | root.15 |   |   |
+| "**Inventory Template**" | GIL\_INVENTORY\_TEMPLATE | - | '`1119879169`' | root.15 |   |   |
+| "**Custom Camera**" | CAMERA | 13 | '`1073741825`' | root.18 |   |   |
+| "**Stone Functional Platform**" | OBJECT | 1 | '`1077936129`' | root.4 | (entities: **0**) | /(default)/ |
+| "**Stone Functional Platform**" | OBJECT\_ENTITY | 3 | '`1077936131`' | root.5 | (20001274) |   |
+| "**Terrain01**" | TERRAIN\_ENTITY | 5 | '`1073741825`' | root.7 |   |   |
+| "**Default Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741825`' | root.9 |   |   |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741840`' | root.9 |   |   |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741841`' | root.9 |   |   |
+| "**ExclusiveEleGroupHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741842`' | root.9 |   |   |
+| "**ClientUIRootHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741843`' | root.9 |   |   |
+| "**ClientUIPrototypeHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741844`' | root.9 |   |   |
+| "**Environment Configuration**" | ENVIRONMENT\_CONFIGURATION | 49 | '`1186988033`' | root.15 |   |   |
+| "**Create Preset Point**" | PRESET\_POINT | 6 | '`1073741825`' | root.11.5 |   |   |
+| "**Spawn Point1**" | GIL\_RESPAWN\_POINT | - | '`1073741825`' | root.11.3 |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324737`' | root.5 |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324738`' | root.5 |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324739`' | root.5 |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324740`' | root.5 |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324741`' | root.5 |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324742`' | root.5 |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324743`' | root.5 |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324744`' | root.5 |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324745`' | root.5 |   |   |
+| "**Default Template(Edit Character)**" | GIL\_CHARACTER\_ENTITY | - | '`1090519041`' | root.5 |   |   |
+| "**Custom Growth Curve**" | GIL\_GROWTH\_CURVE | - | '`1094713345`' | root.15 |   |   |
+| "**Mini-Map**" | UI\_CONTROL | 15 | '`1073741826`' | root.9 |   |   |
+| "**Skill Area**" | UI\_CONTROL | 15 | '`1073741827`' | root.9 |   |   |
+| "**Team Information**" | UI\_CONTROL | 15 | '`1073741828`' | root.9 |   |   |
+| "**Character HP Bar**" | UI\_CONTROL | 15 | '`1073741829`' | root.9 |   |   |
+| "**Joystick**" | UI\_CONTROL | 15 | '`1073741830`' | root.9 |   |   |
+| "**Creation HP Bar**" | UI\_CONTROL | 15 | '`1073741831`' | root.9 |   |   |
+| "**Exit Button**" | UI\_CONTROL | 15 | '`1073741832`' | root.9 |   |   |
+| "**Voice-Over**" | UI\_CONTROL | 15 | '`1073741833`' | root.9 |   |   |
+| "**Tab**" | UI\_CONTROL | 15 | '`1073741834`' | root.9 |   |   |
+| "**Chat Button**" | UI\_CONTROL | 15 | '`1073741835`' | root.9 |   |   |
+| "**Network Status**" | UI\_CONTROL | 15 | '`1073741836`' | root.9 |   |   |
+| "**Struggle Button**" | UI\_CONTROL | 15 | '`1073741837`' | root.9 |   |   |
+| "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741838`' | root.9 |   |   |
+| "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741839`' | root.9 |   |   |
+
+## Variables
+
+| Graph | Variable | Type | Value |
+| --- | --- | --- | --- |
+| '*New Node Graph*' | '**Variable\_1**' | *Pfb* | id:1077936129 {OBJECT:"**Stone Functional Platform**"} |
+
+| Entity | Prefab | Variable | Change | Value |
+| --- | --- | --- | --- | --- |
+| 1077936131:"**Stone Functional Platform**" | (20001274) | '**Add variable 1**' | add: *Pfb* | id:1077936129 {OBJECT:"**Stone Functional Platform**"} |
 
 ## File `variables_beyond.gia`
 
@@ -677,8 +816,9 @@
 
 ## Reference index
 
-Scanned 5 files:
+Scanned 6 files:
 
+- `refs_variable.gil`
 - `variables_beyond.gia`
 - `variables_classic.gil`
 - `variables_graph.gia`
@@ -694,10 +834,11 @@ Scanned 5 files:
 | "**1\_chip\_1**" | *L\<Struct\>* | **1**<br>'*Player*' | **0** |
 | "**Norm1**" | *L\<Struct\>* | **1**<br>'*Player*' | **0** |
 
-### `graph_variable` (8)
+### `graph_variable` (9)
 
 | graph\_variable | Type | Graph | get | set |
 | --- | --- | --- | --- | --- |
+| "**Variable\_1**" | *Pfb* | '*New Node Graph*' | **0** | **0** |
 | "**Entity**" | *Ety* | '*New Node Graph*' | **0** | **0** |
 | "**Faction**" | *Fct* | '*New Node Graph*' | **0** | **0** |
 | "**Float**" | *Flt* | '*New Node Graph*' | **0** | **0** |
@@ -707,13 +848,27 @@ Scanned 5 files:
 | "**Faction**" | *Fct* | '*Test5*' | **0** | **0** |
 | "**Status**" | *Dict* | '<u>\<status\></u>*Status*' | **0** | **0** |
 
+### `literal_id` (9)
+
+| literal\_id | Resolved | Variables |
+| --- | --- | --- |
+| "**Cfg:1**" |   | **18**<br>PLAYER\_TEMPLATE:"**Default Template**" "**Config\_Dict**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Config**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Config\_2**" (x2)<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Config\_Dict**"<br>GIL\_PLAYER\_ENTITY:"**Default Template**" "**Config\_Dict**" (x9)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Config**"<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Config\_2**" (x2)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Config\_Dict**" |
+| "**Cfg:1090519041**" | CLASS:"**Custom Class**" | **1**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**Config**" |
+| "**Fct:1**" |   | **19**<br>'*New Node Graph*' "**Faction**"<br>PLAYER\_TEMPLATE:"**Default Template**" "**Faction\_Dict**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Faction**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Faction\_2**" (x2)<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Faction\_Dict**"<br>GIL\_PLAYER\_ENTITY:"**Default Template**" "**Faction\_Dict**" (x9)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Faction**"<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Faction\_2**" (x2)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Faction\_Dict**" |
+| "**Fct:200**" |   | **1**<br>OBJECT\_ENTITY:"**Entity\_edited**" "**Faction**" {'*New Node Graph*'} |
+| "**Fct:5**" |   | **2**<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Faction**" {'*New Node Graph*'}<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Faction**" {'*Test5*'} |
+| "**Gid:1**" |   | **18**<br>PLAYER\_TEMPLATE:"**Default Template**" "**GUID\_Dict**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**GUID**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**GUID\_2**" (x2)<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**GUID\_Dict**"<br>GIL\_PLAYER\_ENTITY:"**Default Template**" "**GUID\_Dict**" (x9)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**GUID**"<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**GUID\_2**" (x2)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**GUID\_Dict**" |
+| "**Gid:1094713345**" | GIL\_LEVEL\_ENTITY:"**Stage Entity**" | **2**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**GUID**"<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**Dict**" |
+| "**Pfb:1**" |   | **18**<br>PLAYER\_TEMPLATE:"**Default Template**" "**Prefab\_Dict**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Prefab**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Prefab\_2**" (x2)<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Prefab\_Dict**"<br>GIL\_PLAYER\_ENTITY:"**Default Template**" "**Prefab\_Dict**" (x9)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Prefab**"<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Prefab\_2**" (x2)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Prefab\_Dict**" |
+| "**Pfb:1077936129**" | OBJECT:"**Stone Functional Platform**" | **4**<br>'*New Node Graph*' "**Variable\_1**"<br>OBJECT\_ENTITY:"**Stone Functional Platform**" "**Add variable 1**"<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**Prefab**"<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**Dict**" |
+
 ### `mount` (3)
 
-| mount | player | character | entity |
+| mount | entity | player | character |
 | --- | --- | --- | --- |
-| '*New Node Graph*' | **1**<br>PLAYER\_TEMPLATE:"**Default Template**" | **1**<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" | **6**<br>OBJECT:"**Prefab\_no\_edits**"; OBJECT:"**Prefab\_edited**"; OBJECT\_ENTITY:"**Entity\_no\_edits**"; OBJECT\_ENTITY:"**Prefab\_no\_graph**"; OBJECT\_ENTITY:"**Prefab\_edited**"; OBJECT\_ENTITY:"**Entity\_edited**" |
-| '*Test5*' |   | **1**<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" |   |
-| '*Player*' | **1**<br>PLAYER\_TEMPLATE:"**Default Template**" |   |   |
+| '*New Node Graph*' | **6**<br>OBJECT:"**Prefab\_no\_edits**"<br>OBJECT:"**Prefab\_edited**"<br>OBJECT\_ENTITY:"**Entity\_no\_edits**"<br>OBJECT\_ENTITY:"**Prefab\_no\_graph**"<br>OBJECT\_ENTITY:"**Prefab\_edited**"<br>OBJECT\_ENTITY:"**Entity\_edited**" | **1**<br>PLAYER\_TEMPLATE:"**Default Template**" | **1**<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" |
+| '*Test5*' |   |   | **1**<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" |
+| '*Player*' |   | **1**<br>PLAYER\_TEMPLATE:"**Default Template**" |   |
 
 ### `struct` (7)
 
@@ -723,7 +878,7 @@ Scanned 5 files:
 | "**\<struct#142\>**" | (no definition found in the scanned files) | **2**<br>'*Player*' |   |   |   |
 | "**\<struct#50\>**" | (no definition found in the scanned files) | **2**<br>'*Player*' |   |   |   |
 | "**Structure\_Normal\_1**" | guid=1077936129 fields=Add variable 1\|Add variable 2 |   |   |   |   |
-| "**Structure\_Normal\_2**" | guid=1077936132 fields=test |   | **2**<br>Structure\_Normal\_1.Add variable 1; Structure\_Normal\_1.Add variable 2 |   |   |
+| "**Structure\_Normal\_2**" | guid=1077936132 fields=test |   | **2**<br>Structure\_Normal\_1.Add variable 1<br>Structure\_Normal\_1.Add variable 2 |   |   |
 | "**Structure\_Save\_1**" | guid=1077936130 fields=Add variable 1 |   |   | **2**<br>'*Player*' | **4**<br>'*Player*' |
 | "**Structure\_Save\_2**" | guid=1077936131 fields=Add variable 1\|Add variable 2 |   |   |   |   |
 
@@ -733,8 +888,9 @@ Scanned 5 files:
 
 ## Warnings and limits
 
-Scanned 5 files:
+Scanned 6 files:
 
+- `refs_variable.gil`
 - `variables_beyond.gia`
 - `variables_classic.gil`
 - `variables_graph.gia`
@@ -745,6 +901,7 @@ Scanned 5 files:
 
 | Level | Type | Message | File |
 | --- | --- | --- | --- |
+| *INFO* | declared-but-unused | graph variable "**Variable\_1**" in graph '*New Node Graph*' is declared but no node references it by literal name | `refs_variable.gil` |
 | *INFO* | declared-but-unused | graph variable "**String**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
 | *INFO* | declared-but-unused | graph variable "**Integer**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
 | *INFO* | declared-but-unused | graph variable "**Faction**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
@@ -759,16 +916,26 @@ Scanned 5 files:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name | File |
+| --- | --- | --- | --- |
+| OBJECT (prefab) | '`1077936129`' | "**Prefab\_no\_edits**" | `variables_graph.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `refs_variable.gil` |
+| STATUS\_NODE\_GRAPH | '`1073741827`' | '<u>\<status\></u>*Status*' | `variables_graph.gia` |
+
+---
+
 ## Limits
 
 | Resource | Used / max |
 | --- | ---: |
-| prefabs (OBJECT) | 5/1000 |
-| dynamic entities (OBJECT\_ENTITY) | 11/3000 |
-| PRESET\_POINT | 3/2000 |
-| ENVIRONMENT\_CONFIGURATION | 3/50 |
-| CLASS | 3/100 |
-| TERRAIN\_ENTITY | 3/1200 |
+| prefabs (OBJECT) | 6/1000 |
+| dynamic entities (OBJECT\_ENTITY) | 12/3000 |
+| PRESET\_POINT | 4/2000 |
+| ENVIRONMENT\_CONFIGURATION | 4/50 |
+| CLASS | 4/100 |
+| TERRAIN\_ENTITY | 4/1200 |
 
 ---
 
@@ -777,6 +944,7 @@ Scanned 5 files:
 | Graph | Effective nodes | File |
 | --- | ---: | --- |
 | '*Player*' | 8/3000 | `variables_save.gil` |
+| '*New Node Graph*' | 0/3000 | `refs_variable.gil` |
 | '*New Node Graph*' | 0/3000 | `variables_graph.gia` |
 | '*Test5*' | 0/3000 | `variables_graph.gia` |
 | '<u>\<status\></u>*Status*' | 0/3000 | `variables_graph.gia` |

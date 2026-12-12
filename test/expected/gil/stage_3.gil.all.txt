@@ -105,6 +105,9 @@ struct           "Structure_1"                      defined guid=1077936130 fiel
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741825' 'Structs'
+
 # limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50

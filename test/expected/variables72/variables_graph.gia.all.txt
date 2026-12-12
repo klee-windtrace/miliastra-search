@@ -81,6 +81,9 @@ graph_variable   "Private" (Bol)                    ['New Node Graph']: 0 get, 0
 graph_variable   "String" (Str)                     ['New Node Graph']: 0 get, 0 set
 graph_variable   "Faction" (Fct)                    ['Test5']: 0 get, 0 set
 graph_variable   "Status" (Dict)                    ['<status>Status']: 0 get, 0 set
+literal_id       "Fct:1"                            1 Variables: 'New Node Graph' "Faction"
+literal_id       "Fct:200"                          1 Variables: OBJECT_ENTITY:"Entity_edited" "Faction" {'New Node Graph'}
+literal_id       "Fct:5"                            2 Variables: CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction" {'New Node Graph'}; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction" {'Test5'}
 mount            'New Node Graph'                   1 player: PLAYER_TEMPLATE:"Default Template", 1 character: CHARACTER_TEMPLATE:"Default Template(Edit Character)", 6 entity: OBJECT:"Prefab_no_edits"; OBJECT:"Prefab_edited"; OBJECT_ENTITY:"Entity_no_edits"; OBJECT_ENTITY:"Prefab_no_graph"; OBJECT_ENTITY:"Prefab_edited"; OBJECT_ENTITY:"Entity_edited"
 mount            'Test5'                            1 character: CHARACTER_TEMPLATE:"Default Template(Edit Character)"
 
@@ -94,6 +97,10 @@ INFO  declared-but-unused: graph variable "Entity" in graph 'New Node Graph' is 
 INFO  declared-but-unused: graph variable "Private" in graph 'New Node Graph' is declared but no node references it by literal name
 INFO  declared-but-unused: graph variable "Faction" in graph 'Test5' is declared but no node references it by literal name
 INFO  declared-but-unused: graph variable "Status" in graph '<status>Status' is declared but no node references it by literal name
+
+# unused resources
+OBJECT (prefab) guid='1077936129' "Prefab_no_edits"
+STATUS_NODE_GRAPH guid='1073741827' '<status>Status'
 
 # limits
 prefabs (OBJECT): 3/1000

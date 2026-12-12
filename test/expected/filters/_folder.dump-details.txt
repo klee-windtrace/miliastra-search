@@ -1,0 +1,207 @@
+# FILE filters_a.gil
+GRAPH /(default)/'<filter>Bubble_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130439' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>CharDis_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130453' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>CreaDis_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130452' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Hit_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130444' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Loot_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130443' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Nameplate_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130440' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Proj_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130447' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Tab_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130433' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>VFX_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130448' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Bubble_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130438' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>CharDis_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130450' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>CreaDis_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130451' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Hit_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130445' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Loot_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130442' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Nameplate_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130441' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Proj_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130446' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Tab_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130434' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>VFX_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130449' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
+RESOURCE "Proj1" PROJECTILE class=25 guid='1077936140' section=root.4
+RESOURCE "Proj2" PROJECTILE class=25 guid='1077936141' section=root.4
+MOUNT '<filter>Proj_Bool' -> PROJECTILE "Proj2" filter
+RESOURCE "Proj3" PROJECTILE class=25 guid='1077936142' section=root.4
+MOUNT '<filter>Proj_Int' -> PROJECTILE "Proj3" filter
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
+RESOURCE "Scan1" SCAN_TAG class=45 guid='1161822209' section=root.15
+RESOURCE "Scan2" SCAN_TAG class=45 guid='1161822210' section=root.15
+MOUNT '<filter>Scan_Bool' -> SCAN_TAG "Scan2" filter
+RESOURCE "Scan3" SCAN_TAG class=45 guid='1161822211' section=root.15
+MOUNT '<filter>Scan_Int' -> SCAN_TAG "Scan3" filter
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825' section=root.18
+RESOURCE /(default)/"Tab" OBJECT class=1 guid='1077936129' parent=(entities: 0) section=root.4
+MOUNT '<filter>Tab_Bool' -> OBJECT "Tab" filter
+MOUNT '<filter>Tab_Int' -> OBJECT "Tab" filter
+RESOURCE /(default)/"Nothing" OBJECT class=1 guid='1077936130' parent=(entities: 0) section=root.4
+RESOURCE /(default)/"Scan" OBJECT class=1 guid='1077936131' parent=(entities: 0) section=root.4
+RESOURCE /(default)/"Bubble" OBJECT class=1 guid='1077936132' parent=(entities: 0) section=root.4
+MOUNT '<filter>Bubble_Int' -> OBJECT "Bubble" filter
+MOUNT '<filter>Bubble_Bool' -> OBJECT "Bubble" filter
+RESOURCE /(default)/"Nameplate" OBJECT class=1 guid='1077936133' parent=(entities: 0) section=root.4
+MOUNT '<filter>Nameplate_Int' -> OBJECT "Nameplate" filter
+MOUNT '<filter>Nameplate_Bool' -> OBJECT "Nameplate" filter
+RESOURCE /(default)/"Hit1" OBJECT class=1 guid='1077936137' parent=(entities: 0) section=root.4
+RESOURCE /(default)/"Hit2" OBJECT class=1 guid='1077936138' parent=(entities: 0) section=root.4
+MOUNT '<filter>Hit_Bool' -> OBJECT "Hit2" filter
+RESOURCE /(default)/"Hit3" OBJECT class=1 guid='1077936139' parent=(entities: 0) section=root.4
+MOUNT '<filter>Hit_Int' -> OBJECT "Hit3" filter
+RESOURCE /(default)/"VFX" OBJECT class=1 guid='1077936143' parent=(entities: 0) section=root.4
+MOUNT '<filter>VFX_Bool' -> OBJECT "VFX" filter
+MOUNT '<filter>VFX_Int' -> OBJECT "VFX" filter
+RESOURCE /(default)/"Disruptor" OBJECT class=1 guid='1077936144' parent=(entities: 0) section=root.4
+MOUNT '<filter>CreaDis_Int' -> OBJECT "Disruptor" filter
+MOUNT '<filter>CreaDis_Bool' -> OBJECT "Disruptor" filter
+MOUNT '<filter>CharDis_Int' -> OBJECT "Disruptor" filter
+MOUNT '<filter>CharDis_Bool' -> OBJECT "Disruptor" filter
+RESOURCE "Loot1" OBJECT class=1 guid='1077936134' parent=(entities: 0) section=root.4
+RESOURCE "Loot2" OBJECT class=1 guid='1077936135' parent=(entities: 0) section=root.4
+MOUNT '<filter>Loot_Bool' -> OBJECT "Loot2" filter
+RESOURCE "Loot3" OBJECT class=1 guid='1077936136' parent=(entities: 0) section=root.4
+MOUNT '<filter>Loot_Int' -> OBJECT "Loot3" filter
+RESOURCE "Name" OBJECT_ENTITY class=3 guid='1077936146' parent=(20001010) section=root.5
+MOUNT '<filter>Nameplate_Int' -> OBJECT_ENTITY "Name" filter
+MOUNT '<filter>Nameplate_Bool' -> OBJECT_ENTITY "Name" filter
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825' section=root.7
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741840' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741841' section=root.9
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741842' section=root.9
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741843' section=root.9
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741844' section=root.9
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033' section=root.15
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825' section=root.11.5
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324737' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324738' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324739' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324740' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324741' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324742' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324743' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324744' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324745' section=root.5
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519041' section=root.5
+RESOURCE "Custom Growth Curve" GIL_GROWTH_CURVE class=- guid='1094713345' section=root.15
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+# FILE filters_b.gia
+GRAPH '<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH class=10 guid='1082130461' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>Character Hidden' BOOLEAN_FILTER_GRAPH class=10 guid='1082130458' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>Creation Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130456' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>DMG Taken Adjustment' BOOLEAN_FILTER_GRAPH class=10 guid='1082130462' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>Enable Outline Effect' BOOLEAN_FILTER_GRAPH class=10 guid='1082130459' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>Enable Transparency Effect' BOOLEAN_FILTER_GRAPH class=10 guid='1082130460' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>Looped_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130455' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>Object Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130457' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>Timed_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130454' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+RESOURCE "Status_Crea" UNIT_STATUS class=7 guid='1077936129'
+MOUNT '<filter>Creation Invisible' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>Enable Outline Effect' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>Enable Transparency Effect' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>Attack DMG Adjustment' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>DMG Taken Adjustment' -> UNIT_STATUS "Status_Crea" filter
+RESOURCE "Status_Char" UNIT_STATUS class=7 guid='1077936130'
+MOUNT '<filter>Character Hidden' -> UNIT_STATUS "Status_Char" filter
+RESOURCE "Status_Obj" UNIT_STATUS class=7 guid='1077936131'
+MOUNT '<filter>Object Invisible' -> UNIT_STATUS "Status_Obj" filter
+RESOURCE "Scan1" SCAN_TAG class=45 guid='1161822209'
+RESOURCE "Scan2" SCAN_TAG class=45 guid='1161822210'
+MOUNT '<filter>Scan_Bool' -> SCAN_TAG "Scan2" filter
+RESOURCE "Scan3" SCAN_TAG class=45 guid='1161822211'
+MOUNT '<filter>Scan_Int' -> SCAN_TAG "Scan3" filter
+RESOURCE "Tool_Timed" VFX_TOOL class=58 guid='1199570945'
+MOUNT '<filter>Timed_Bool' -> VFX_TOOL "Tool_Timed" filter
+RESOURCE "Tool_Looped" VFX_TOOL class=58 guid='1199570946'
+MOUNT '<filter>Looped_Bool' -> VFX_TOOL "Tool_Looped" filter
+# FILE filters_c.gil
+GRAPH /(default)/'<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH class=10 guid='1082130461' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Character Hidden' BOOLEAN_FILTER_GRAPH class=10 guid='1082130458' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Creation Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130456' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>DMG Taken Adjustment' BOOLEAN_FILTER_GRAPH class=10 guid='1082130462' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Enable Outline Effect' BOOLEAN_FILTER_GRAPH class=10 guid='1082130459' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Enable Transparency Effect' BOOLEAN_FILTER_GRAPH class=10 guid='1082130460' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Looped_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130455' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Object Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130457' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Timed_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130454' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
+RESOURCE /(default)/"Status_Crea" UNIT_STATUS class=7 guid='1077936129' section=root.15
+MOUNT '<filter>Creation Invisible' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>Enable Outline Effect' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>Enable Transparency Effect' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>Attack DMG Adjustment' -> UNIT_STATUS "Status_Crea" filter
+MOUNT '<filter>DMG Taken Adjustment' -> UNIT_STATUS "Status_Crea" filter
+RESOURCE /(default)/"Status_Char" UNIT_STATUS class=7 guid='1077936130' section=root.15
+MOUNT '<filter>Character Hidden' -> UNIT_STATUS "Status_Char" filter
+RESOURCE /(default)/"Status_Obj" UNIT_STATUS class=7 guid='1077936131' section=root.15
+MOUNT '<filter>Object Invisible' -> UNIT_STATUS "Status_Obj" filter
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
+RESOURCE "Scan1" SCAN_TAG class=45 guid='1161822209' section=root.15
+RESOURCE "Scan2" SCAN_TAG class=45 guid='1161822210' section=root.15
+MOUNT '<filter>Scan_Bool' -> SCAN_TAG "Scan2" filter
+RESOURCE "Scan3" SCAN_TAG class=45 guid='1161822211' section=root.15
+MOUNT '<filter>Scan_Int' -> SCAN_TAG "Scan3" filter
+RESOURCE "Tool_Timed" VFX_TOOL class=58 guid='1199570945' section=root.15
+MOUNT '<filter>Timed_Bool' -> VFX_TOOL "Tool_Timed" filter
+RESOURCE "Tool_Looped" VFX_TOOL class=58 guid='1199570946' section=root.15
+MOUNT '<filter>Looped_Bool' -> VFX_TOOL "Tool_Looped" filter
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825' section=root.18
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825' section=root.7
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741840' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741841' section=root.9
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741842' section=root.9
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741843' section=root.9
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741844' section=root.9
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033' section=root.15
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825' section=root.11.5
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324737' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324738' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324739' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324740' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324741' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324742' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324743' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324744' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324745' section=root.5
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519041' section=root.5
+RESOURCE "Custom Growth Curve" GIL_GROWTH_CURVE class=- guid='1094713345' section=root.15
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9

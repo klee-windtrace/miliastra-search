@@ -36,6 +36,11 @@ composite        "I3"                               0 call: []
 composite        "Tab A - 04"                       0 call: []
 composite        "Tab B - 06"                       0 call: []
 composite        "Tab C - 05"                       0 call: []
+literal_id       "Pfb:10005029"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:10005076"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:10005077"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:20001849"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:20002302"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
 mount            'Saved to folder (My)'             8 entity: OBJECT_ENTITY:"Wireframe Cuboid" (x6); OBJECT_ENTITY:"Wireframe Cube" (x2)
 mount            'Mounted_Character'                2 character: CHARACTER_TEMPLATE:"With_CharacterGraph(Edit Character)"; CHARACTER_TEMPLATE:"With_Both_And_Common(Edit Character)"
 mount            'Mounted_Creation'                 1 entity: CREATION_ENTITY:"Pyro Slime"

@@ -108,6 +108,11 @@ literal_id       "Cfg:2"                            1 Ref: ['New Node Graph']
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
+STATUS_NODE_GRAPH guid='1073741826' '<status>New Node Graph_1'
+SKILL_NODE_GRAPH guid='1082130433' '<skill>New Character Skill Node Graph'
+
 # limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50

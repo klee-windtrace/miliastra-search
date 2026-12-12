@@ -17,6 +17,17 @@ Scanned 5 files:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name | File |
+| --- | --- | --- | --- |
+| ENTITY\_NODE\_GRAPH | '`1073741826`' | '*All\_Composite*' | `test_All_Composite.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `test_composite.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `test_composite.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741841`' | '*VAR\_TEST*' | `var_change.gia` |
+
+---
+
 ## Limits
 
 | Resource | Used / max |

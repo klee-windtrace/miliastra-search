@@ -87,9 +87,9 @@ GRAPH '<filter>New Filter Node Graph_1' INTEGER_FILTER_GRAPH class=47 guid='1082
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
 RESOURCE "Custom Class" CLASS class=17 guid='1090519041'
-RESOURCE "Custom Skill" SKILL class=8 guid='1098907649'
-RESOURCE "Control Skill" CONTROL_SKILL class=65 guid='1228931073'
-RESOURCE "Custom Creation Skill" CUSTOM_CREATION_SKILL class=54 guid='1191182337'
+RESOURCE "Custom Skill" SKILL class=8 guid='1098907649' parent=[normal]
+RESOURCE "Control Skill" CONTROL_SKILL class=65 guid='1228931073' parent=[control_normal]
+RESOURCE "Custom Creation Skill" CUSTOM_CREATION_SKILL class=54 guid='1191182337' parent=[creation_instant]
 RESOURCE "Skill Variable" SKILL_VARIABLE class=60 guid='1207959553'
 RESOURCE "New Skill Resource" SKILL_RESOURCE class=16 guid='1103101953'
 RESOURCE "New Status" UNIT_STATUS class=7 guid='1077936129'
@@ -148,6 +148,20 @@ struct           "Structure"                        defined guid=1077936129 fiel
 # WARNS
 # findings
 INFO  signal-never-used: signal "Signal_1" is declared but never sent or listened to in the scanned graphs
+
+# unused resources
+OBJECT (prefab) guid='1077936131' "Arrow Sign"
+OBJECT (prefab) guid='1077936132' "Wooden Bridge"
+OBJECT (prefab) guid='1077936133' "Challenge Coin Loot"
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
+STATUS_NODE_GRAPH guid='1073741826' '<status>New Node Graph_1'
+CLASS_NODE_GRAPH guid='1073741827' '<class>New Node Graph_2'
+ITEM_NODE_GRAPH guid='1073741828' 'New Node Graph_3'
+SKILL_NODE_GRAPH guid='1082130433' '<skill>New Character Skill Node Graph'
+CREATION_SKILL_GRAPH guid='1082130434' '<creation>New Creation Skill Node Graph'
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130437' '<skill>New Character Control Skill Node Graph'
+BOOLEAN_FILTER_GRAPH guid='1082130438' '<filter>New Filter Node Graph'
+INTEGER_FILTER_GRAPH guid='1082130439' '<filter>New Filter Node Graph_1'
 
 # limits
 signals: 1/99 declared

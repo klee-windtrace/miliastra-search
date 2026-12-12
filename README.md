@@ -7,7 +7,7 @@ Give it the files the editor produces – a `.gia` export or a whole-stage `.gil
 * **The code of every node graph**, as plain text (every node, wire and value, one fact per line to search as text), or it can also be written as JS-alike pseudocode to show your favorite LLM and ask it questions.
 * **A cross-reference** of everything that is named: where a graph variable, custom variable, timer, signal, composite or struct is read, written, started, sent or listened to, and which graphs are attached to which entities, prefabs, templates, statuses and classes.
 * **All main types of resources used**: GUID to name resolution, folders, parent prefabs, all declared variables and their values (including changes made on individual entities).
-* **A list of likely problems**: variables used but never declared, signals sent but never listened to, composites never called, and similar; how close your stage to editor's limits, and top largest graphs.
+* **A list of likely problems**: variables used but never declared, signals sent but never listened to, and similar; the prefabs and graphs nothing uses; how close your stage to editor's limits, and top largest graphs.
 
 Your files are only read, not modified. The type of a file is recognised from its content, so file names do not matter.
 
@@ -41,7 +41,7 @@ The first word says what to print:
 |---|---|
 | `code` | The code of every graph. |
 | `refs` | Who uses each variable, signal, timer, composite, … |
-| `warns` | Likely problems, editor limits and the largest graphs. |
+| `warns` | Likely problems, unused prefabs and graphs, editor limits and the largest graphs. |
 | `dump` | An overview of everything in the stage. |
 | `info` | The file itself: format, game version, name, counts. |
 | `all` | `info`, `dump`, `refs` and `warns` in one report. |

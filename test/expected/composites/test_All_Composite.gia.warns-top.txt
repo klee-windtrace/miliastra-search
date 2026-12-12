@@ -1,6 +1,9 @@
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741826' 'All_Composite'
+
 # limits
 composites: 26/1000 declared
 signals: 2/99 declared

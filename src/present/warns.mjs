@@ -1,4 +1,4 @@
-﻿// The warns report as a document (see doc.mjs): findings, limits, top graphs by effective node count (blocks separated by <hr>).
+﻿// The warns report as a document (see doc.mjs): findings, unused resources, limits, top graphs by effective node count (blocks separated by <hr>).
 // Input: the `warns` object of a warns report (JSON.md). Like the refs report, each block carries the console lines (`text`) and the structure.
 import { S, marker, graph, graphLabelOf, level, frac, fromRich, sep, pad } from './doc.mjs';
 import { scannedBlocks } from './refs.mjs';
@@ -20,12 +20,29 @@ function findingsBlocks(findings, multi) {
   return blocks;
 }
 
-/** The default `warns` report: findings, limits, top graphs by effective node count. */
-export function warnsReport({ findings, limits, files, multi }) {
+/** The prefabs, graphs and composites nothing uses: a table of resource (plain text), guid and name (a graph or a prefab name). */
+function unusedBlocks(unused, multi) {
+  const blocks = [{ t: 'heading', level: 2, spans: 'Unused resources', text: [[marker('# '), S('section', 'unused resources')]] }];
+  if (!unused.length) { blocks.push({ t: 'para', spans: '(no unused graphs or prefabs)', text: [['(no unused graphs or prefabs)']] }); return blocks; }
+  const nameOf = (u) => (u.graph ? G(u.graph) : S('declName', u.name));
+  blocks.push({
+    t: 'table',
+    cols: [{ title: 'Resource' }, { title: 'Guid' }, { title: 'Name' }, ...(multi ? [{ title: 'File' }] : [])],
+    rows: unused.map((u) => [u.resource, S('guid', u.guid), nameOf(u), ...(multi ? [S('fileName', u.file)] : [])]),
+    text: unused.map((u) => [u.resource, sep(), S('metaKey', 'guid'), '=', S('guid', u.guid), sep(), nameOf(u), multi ? [sep(), '[', S('fileName', u.file), ']'] : '']),
+  });
+  return blocks;
+}
+
+/** The default `warns` report: findings, unused resources, limits, top graphs by effective node count. */
+export function warnsReport({ findings, unused, limits, files, multi }) {
   const blocks = [];
   blocks.push({ t: 'title', spans: 'Warnings and limits', text: null });
   blocks.push(...scannedBlocks(files));
   blocks.push(...findingsBlocks(findings, multi));
+
+  blocks.push({ t: 'hr' });
+  blocks.push(...unusedBlocks(unused, multi));
 
   blocks.push({ t: 'hr' });
   blocks.push({ t: 'heading', level: 2, spans: 'Limits', text: [[marker('# '), S('section', 'limits')]] });
@@ -65,13 +82,13 @@ export function warnsDetailReport(findings, { multi, files, what }) {
 /** The warns report as the blocks of one document: the full report, or with --kind / --name only the matching findings. */
 export function warnsDocument(report) {
   const { files, options } = report.header;
-  const { view, findings, limits } = report.warns;
+  const { view, findings, unused, limits } = report.warns;
   const multi = files.length > 1;
   if (view === 'findings') {
     const what = [options.kind ? `kind ${options.kind}` : null, options.name != null ? `name ${JSON.stringify(options.name)}` : null].filter(Boolean).join(' and ');
     return warnsDetailReport(findings, { multi, files, what });
   }
-  return warnsReport({ findings, limits, files, multi });
+  return warnsReport({ findings, unused, limits, files, multi });
 }
 
 /** Print the warns report; whole or only the lines matching --search / --match. */

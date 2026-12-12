@@ -68,6 +68,9 @@ VARIABLE_CHANGE 1082130438:"Complex" (1082130434:"Complex") 'add' add: Str = ''
 # findings
 INFO  custom-variable-type-conflict: custom variable "On_Prefab" is declared with 2 different types: Str on "Empty Model", "Same", "Value", +1 more; Int on "Type"
 
+# unused resources
+(no unused graphs or prefabs)
+
 # limits
 prefabs (OBJECT): 1/1000
 dynamic entities (OBJECT_ENTITY): 6/3000

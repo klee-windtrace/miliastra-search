@@ -28,3 +28,8 @@ composite        "H3"                               0 call: []
 composite        "I1"                               0 call: []
 composite        "I2"                               0 call: []
 composite        "I3"                               0 call: []
+literal_id       "Pfb:10005029"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:10005076"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:10005077"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:20001849"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
+literal_id       "Pfb:20002302"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"

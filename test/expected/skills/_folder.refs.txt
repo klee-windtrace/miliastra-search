@@ -1,0 +1,28 @@
+literal_id       "Cfg:10002007"                     1 Ref: ['<skill>Charge Effect_Pyro 01']
+literal_id       "Cfg:10002008"                     1 Ref: ['<skill>Charge Effect_Pyro 02']
+literal_id       "Cfg:10002009"                     1 Ref: ['<skill>Charge Effect_Pyro 03']
+literal_id       "Pfb:1077936129"                   3 Ref: ['<skill>Bow Rapid Shot 01'; '<skill>Bow Rapid Shot 02'; '<skill>Bow Rapid Shot 03']
+literal_id       "Pfb:1077936130"                   3 Ref: ['<skill>Bow Rapid Shot 01'; '<skill>Bow Rapid Shot 02'; '<skill>Bow Rapid Shot 03']
+literal_id       "Pfb:1077936131"                   1 Ref: ['<skill>Bow Charged Rapid Shot 02']
+literal_id       "Pfb:1077936132"                   1 Ref: ['<skill>Bow Charged Rapid Shot 01']
+mount            '<skill>1'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>2'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>3'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>4'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>5'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>6'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>Bow Charged Rapid Shot 01' 1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Bow Charged Rapid Shot 02' 1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Bow Combo: Turn Towards Target' 1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 01'         1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 02'         1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 03'         1 skill: SKILL:"Bow Combo"
+mount            '<skill>Charge Effect_Pyro 01'     1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Charge Effect_Pyro 02'     1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Charge Effect_Pyro 03'     1 skill: SKILL:"Bow Aiming"
+mount            '<creation>Creation1'              2 skill: CUSTOM_CREATION_SKILL:"Creation_Normal"; CUSTOM_CREATION_SKILL:"Creation_Instant"
+mount            '<creation>Creation2'              2 skill: CUSTOM_CREATION_SKILL:"Creation_Normal"; CUSTOM_CREATION_SKILL:"Creation_Instant"
+mount            '<creation>Creation3'              2 skill: CUSTOM_CREATION_SKILL:"Creation_Normal"; CUSTOM_CREATION_SKILL:"Creation_Instant"
+mount            '<skill>Control1'                  3 skill: CONTROL_SKILL:"Control_Hold"; CONTROL_SKILL:"Control_Instant"; CONTROL_SKILL:"Control_Normal"
+mount            '<skill>Control2'                  3 skill: CONTROL_SKILL:"Control_Hold"; CONTROL_SKILL:"Control_Instant"; CONTROL_SKILL:"Control_Normal"
+mount            '<skill>Control3'                  3 skill: CONTROL_SKILL:"Control_Hold"; CONTROL_SKILL:"Control_Instant"; CONTROL_SKILL:"Control_Normal"

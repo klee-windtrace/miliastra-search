@@ -119,18 +119,18 @@ RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
 RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
-RESOURCE /char skill tab 1/"A in 1st - 01" SKILL class=8 guid='1098907651' section=root.15
-RESOURCE /char skill tab 1/"B in 1st - 02" SKILL class=8 guid='1098907650' section=root.15
-RESOURCE /char skill tab 2/"D in 2nd - 03" SKILL class=8 guid='1098907653' section=root.15
-RESOURCE /char skill tab 2/"C in 2nd - 04" SKILL class=8 guid='1098907654' section=root.15
-RESOURCE /(default)/"D in def - 05" SKILL class=8 guid='1098907649' section=root.15
-RESOURCE /(default)/"C in def - 06" SKILL class=8 guid='1098907652' section=root.15
-RESOURCE /Control skill tab 1/"Control Skill in 1" CONTROL_SKILL class=65 guid='1228931075' section=root.15
-RESOURCE /Control skill tab 2/"Control Skill in 2" CONTROL_SKILL class=65 guid='1228931076' section=root.15
-RESOURCE /(default)/"Control Skill" CONTROL_SKILL class=65 guid='1228931073' section=root.15
-RESOURCE /Custom Creation Skill Tab 1/"Custom Creation Skill in 1" CUSTOM_CREATION_SKILL class=54 guid='1191182338' section=root.15
-RESOURCE /Custom Creation Skill Tab 2/"Custom Creation Skill in 2" CUSTOM_CREATION_SKILL class=54 guid='1191182339' section=root.15
-RESOURCE /(default)/"Custom Creation Skill" CUSTOM_CREATION_SKILL class=54 guid='1191182337' section=root.15
+RESOURCE /char skill tab 1/"A in 1st - 01" SKILL class=8 guid='1098907651' parent=[normal] section=root.15
+RESOURCE /char skill tab 1/"B in 1st - 02" SKILL class=8 guid='1098907650' parent=[normal] section=root.15
+RESOURCE /char skill tab 2/"D in 2nd - 03" SKILL class=8 guid='1098907653' parent=[normal] section=root.15
+RESOURCE /char skill tab 2/"C in 2nd - 04" SKILL class=8 guid='1098907654' parent=[normal] section=root.15
+RESOURCE /(default)/"D in def - 05" SKILL class=8 guid='1098907649' parent=[normal] section=root.15
+RESOURCE /(default)/"C in def - 06" SKILL class=8 guid='1098907652' parent=[normal] section=root.15
+RESOURCE /Control skill tab 1/"Control Skill in 1" CONTROL_SKILL class=65 guid='1228931075' parent=[control_normal] section=root.15
+RESOURCE /Control skill tab 2/"Control Skill in 2" CONTROL_SKILL class=65 guid='1228931076' parent=[control_normal] section=root.15
+RESOURCE /(default)/"Control Skill" CONTROL_SKILL class=65 guid='1228931073' parent=[control_normal] section=root.15
+RESOURCE /Custom Creation Skill Tab 1/"Custom Creation Skill in 1" CUSTOM_CREATION_SKILL class=54 guid='1191182338' parent=[creation_instant] section=root.15
+RESOURCE /Custom Creation Skill Tab 2/"Custom Creation Skill in 2" CUSTOM_CREATION_SKILL class=54 guid='1191182339' parent=[creation_instant] section=root.15
+RESOURCE /(default)/"Custom Creation Skill" CUSTOM_CREATION_SKILL class=54 guid='1191182337' parent=[creation_instant] section=root.15
 RESOURCE /First status tab/"B in 1st - 01" UNIT_STATUS class=7 guid='1077936129' section=root.15
 RESOURCE /First status tab/"A in 1st - 02" UNIT_STATUS class=7 guid='1077936132' section=root.15
 RESOURCE /Second status tab/"B in 2nd - 03" UNIT_STATUS class=7 guid='1077936133' section=root.15
@@ -191,12 +191,41 @@ composite        "Tab C - 05"                       0 call: []
 
 # WARNS
 # findings
-INFO  composite-never-called: composite "AA - 01" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "BB - 02" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "CC - 03" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "Tab A - 04" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "Tab C - 05" is defined but never called in the scanned graphs
-INFO  composite-never-called: composite "Tab B - 06" is defined but never called in the scanned graphs
+(no findings)
+
+# unused resources
+OBJECT (prefab) guid='1077936131' "B in 1st - 01"
+OBJECT (prefab) guid='1077936134' "A in 1st - 02"
+OBJECT (prefab) guid='1077936133' "A in 2nd - 03"
+OBJECT (prefab) guid='1077936132' "B in 2nd - 04"
+OBJECT (prefab) guid='1077936129' "B in def - 05"
+OBJECT (prefab) guid='1077936130' "A in def - 06"
+ENTITY_NODE_GRAPH guid='1073741826' 'A - 01'
+ENTITY_NODE_GRAPH guid='1073741827' 'B - 02'
+ENTITY_NODE_GRAPH guid='1073741825' 'C - 03'
+ENTITY_NODE_GRAPH guid='1073741836' 'In B - 04'
+ENTITY_NODE_GRAPH guid='1073741835' 'In C - 05'
+ENTITY_NODE_GRAPH guid='1073741837' 'In C - 06'
+ENTITY_NODE_GRAPH guid='1073741834' 'In A - 07'
+STATUS_NODE_GRAPH guid='1073741833' '<status>Status Graph - 08'
+STATUS_NODE_GRAPH guid='1073741838' '<status>New Node Graph - 09'
+CLASS_NODE_GRAPH guid='1073741831' '<class>Class Graph - 10'
+CLASS_NODE_GRAPH guid='1073741839' '<class>New Node Graph - 11'
+ITEM_NODE_GRAPH guid='1073741832' 'Item Graph - 12'
+ITEM_NODE_GRAPH guid='1073741840' 'New Node Graph - 13'
+SKILL_NODE_GRAPH guid='1082130433' '<skill>New Character Skill Node Graph - 14'
+SKILL_NODE_GRAPH guid='1082130440' '<skill>New Character Skill Node Graph - 15'
+CREATION_SKILL_GRAPH guid='1082130434' '<creation>New Creation Skill Node Graph - 16'
+CREATION_SKILL_GRAPH guid='1082130441' '<creation>New Creation Skill Node Graph - 17'
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130437' '<skill>New Character Control Skill Node Graph'
+BOOLEAN_FILTER_GRAPH guid='1082130438' '<filter>New Filter Node Graph Bool'
+INTEGER_FILTER_GRAPH guid='1082130439' '<filter>New Filter Node Graph Int'
+Composite node guid='1610612742' '<composite>AA - 01'
+Composite node guid='1610612739' '<composite>BB - 02'
+Composite node guid='1610612738' '<composite>CC - 03'
+Composite node guid='1610612741' '<composite>Tab A - 04'
+Composite node guid='1610612740' '<composite>Tab C - 05'
+Composite node guid='1610612737' '<composite>Tab B - 06'
 
 # limits
 composites: 6/1000 declared

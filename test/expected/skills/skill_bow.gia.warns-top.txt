@@ -1,0 +1,19 @@
+# findings
+WARN  missing-prefab-reference: [2] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Charged Rapid Shot 01' holds the prefab id 1077936132 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [2] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Charged Rapid Shot 02' holds the prefab id 1077936131 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [2] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 01' holds the prefab id 1077936130 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [10] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 01' holds the prefab id 1077936129 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [7] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 02' holds the prefab id 1077936130 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [10] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 02' holds the prefab id 1077936129 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [7] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 03' holds the prefab id 1077936130 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [10] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 03' holds the prefab id 1077936129 (id type: Object (prefab)), which no resource of this file has
+
+# unused resources
+(no unused graphs or prefabs)
+
+# limits
+SKILL: 2/100
+
+top graphs by node count:
+'<skill>Bow Combo: Turn Towards Target': 16/3000 nodes
+'<skill>Bow Rapid Shot 01': 12/3000 nodes

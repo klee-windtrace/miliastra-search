@@ -1,6 +1,9 @@
 # findings
 (no findings)
 
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
+
 # limits
 composites: 2/1000 declared
 

@@ -111,9 +111,9 @@ RESOURCE "Шаблон по умолчанию(Редактор персонаж
 RESOURCE "Default Template(Редактор персонажа)" CHARACTER_TEMPLATE class=19 guid='1090519042' section=root.4
 RESOURCE "Настраиваемый класс" CLASS class=17 guid='1090519041' section=root.15
 RESOURCE "Custom Class" CLASS class=17 guid='1090519042' section=root.15
-RESOURCE /(default)/"Custom Skill" SKILL class=8 guid='1098907649' section=root.15
-RESOURCE /(default)/"Control Skill" CONTROL_SKILL class=65 guid='1228931073' section=root.15
-RESOURCE /(default)/"Custom Creation Skill" CUSTOM_CREATION_SKILL class=54 guid='1191182337' section=root.15
+RESOURCE /(default)/"Custom Skill" SKILL class=8 guid='1098907649' parent=[normal] section=root.15
+RESOURCE /(default)/"Control Skill" CONTROL_SKILL class=65 guid='1228931073' parent=[control_normal] section=root.15
+RESOURCE /(default)/"Custom Creation Skill" CUSTOM_CREATION_SKILL class=54 guid='1191182337' parent=[creation_instant] section=root.15
 RESOURCE "Skill Variable" SKILL_VARIABLE class=60 guid='1207959553' section=root.15
 RESOURCE "New Skill Resource" SKILL_RESOURCE class=16 guid='1103101953' section=root.15
 RESOURCE /(default)/"New Status" UNIT_STATUS class=7 guid='1077936129' section=root.15
@@ -209,6 +209,20 @@ struct           "Structure"                        defined guid=1077936129 fiel
 # WARNS
 # findings
 INFO  signal-never-used: signal "Signal_1" is declared but never sent or listened to in the scanned graphs
+
+# unused resources
+OBJECT (prefab) guid='1077936131' "Wooden Bridge"
+OBJECT (prefab) guid='1077936130' "Arrow Sign"
+OBJECT (prefab) guid='1077936132' "Challenge Coin Loot"
+ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
+STATUS_NODE_GRAPH guid='1073741826' '<status>New Node Graph_1'
+CLASS_NODE_GRAPH guid='1073741827' '<class>New Node Graph_2'
+ITEM_NODE_GRAPH guid='1073741828' 'New Node Graph_3'
+SKILL_NODE_GRAPH guid='1082130435' '<skill>New Character Skill Node Graph'
+CREATION_SKILL_GRAPH guid='1082130436' '<creation>New Creation Skill Node Graph'
+CHARACTER_CONTROL_SKILL_GRAPH guid='1082130438' '<skill>New Character Control Skill Node Graph'
+BOOLEAN_FILTER_GRAPH guid='1082130433' '<filter>New Filter Node Graph'
+INTEGER_FILTER_GRAPH guid='1082130434' '<filter>New Filter Node Graph_1'
 
 # limits
 signals: 1/99 declared

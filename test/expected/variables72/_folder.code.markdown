@@ -1,4 +1,17 @@
-﻿# File `variables_beyond.gia`
+﻿# File `refs_variable.gil`
+
+## Graph '*New Node Graph*'
+
+- **type**: ENTITY\_NODE\_GRAPH
+- **guid**: '`1073741825`'
+
+### Variables
+
+| Name | Type | Public | Struct | Value |
+| --- | --- | --- | --- | --- |
+| **Variable\_1** | *Pfb* | false |   | id:1077936129 |
+
+# File `variables_beyond.gia`
 
 # File `variables_classic.gil`
 

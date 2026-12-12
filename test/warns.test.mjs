@@ -63,7 +63,7 @@ test('warns --kind/--name keep only the matching findings (and print no limits);
   assert.equal(cli('warns', '--sort-desc', s2).stdout, cli('warns', s2).stdout);
 });
 
-test('--format json: refs has the overview and the references, warns has findings and limits (or only the findings of a selection)', () => {
+test('--format json: refs has the overview and the references, warns has findings, unused resources and limits (or only the findings of a selection)', () => {
   const json = (...args) => JSON.parse(spawnSync(process.execPath, [bin, ...args, '--format', 'json'], { encoding: 'utf8', cwd: path.join(here, '..') }).stdout);
   const r = json('refs', s2);
   assert.deepEqual(Object.keys(r), ['header', 'refs']);
@@ -71,10 +71,11 @@ test('--format json: refs has the overview and the references, warns has finding
   assert.equal(json('refs', s2, '--name', 'Signal_1').refs.view, 'detail');
   const w = json('warns', s2);
   assert.deepEqual(Object.keys(w), ['header', 'warns']);
-  assert.deepEqual(Object.keys(w.warns), ['view', 'findings', 'limits']);
-  assert.ok(w.warns.findings.length && w.warns.limits.graph_sizes.length);
+  assert.deepEqual(Object.keys(w.warns), ['view', 'findings', 'unused', 'limits']);
+  assert.ok(w.warns.findings.length && w.warns.limits.graph_sizes.length && Array.isArray(w.warns.unused));
   assert.equal(json('warns', s2, '--top-graphs', '1').warns.limits.graph_sizes.length, 1, 'the option that cuts the list is in the data');
   assert.equal(json('warns', s2, '--kind', 'timer').warns.limits, null, 'a selection lists findings only');
+  assert.equal(json('warns', s2, '--kind', 'timer').warns.unused, null);
   assert.equal(spawnSync(process.execPath, [bin, 'warns', s2, '--format', 'json', '--search', 'x']).status, 2);
 });
 

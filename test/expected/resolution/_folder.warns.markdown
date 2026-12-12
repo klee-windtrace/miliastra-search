@@ -21,6 +21,17 @@ Scanned 2 files:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name | File |
+| --- | --- | --- | --- |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*All\_Static*' | `test_All_Static.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741826`' | '*Dynamic*' | `test_resolution.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741827`' | '*Indirect*' | `test_resolution.gia` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*Static*' | `test_resolution.gia` |
+
+---
+
 ## Limits
 
 | Resource | Used / max |

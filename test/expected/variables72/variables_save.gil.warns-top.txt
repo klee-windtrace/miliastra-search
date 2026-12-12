@@ -1,6 +1,9 @@
 # findings
 (no findings)
 
+# unused resources
+(no unused graphs or prefabs)
+
 # limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50

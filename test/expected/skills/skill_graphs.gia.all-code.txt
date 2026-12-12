@@ -1,0 +1,177 @@
+# INFO
+# FILE skill_graphs.gia
+format                 gia
+detected_by            header
+file_size              11675
+container_file_type    gia
+engine_version         7.2.0
+mode                   beyond
+export_name            skill_graphs.gia
+node_db_version        7.2.0
+export_tag             658181221-1796750874-1073742501-\skill_graphs.gia
+uid                    658181221
+time                   1796750874
+file_id                1073742501
+resources              24
+primary                24
+dependencies           0
+graphs                 12
+nodes                  12
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 57
+unresolved_node_types  0
+CLASS SKILL class=8 count=7
+CLASS SKILL_NODE_GRAPH class=11 count=6
+CLASS CREATION_SKILL_GRAPH class=52 count=3
+CLASS CUSTOM_CREATION_SKILL class=54 count=2
+CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=3
+CLASS CONTROL_SKILL class=65 count=3
+
+# DUMP
+GRAPH '<skill>1' SKILL_NODE_GRAPH class=11 guid='1082130433' kind=21001 service=20002 nodes=1 entry_slot=1
+GRAPH '<skill>2' SKILL_NODE_GRAPH class=11 guid='1082130437' kind=21001 service=20002 nodes=1 entry_slot=1
+GRAPH '<skill>3' SKILL_NODE_GRAPH class=11 guid='1082130435' kind=21001 service=20002 nodes=1 entry_slot=1
+GRAPH '<skill>4' SKILL_NODE_GRAPH class=11 guid='1082130434' kind=21001 service=20002 nodes=1 entry_slot=1
+GRAPH '<skill>5' SKILL_NODE_GRAPH class=11 guid='1082130438' kind=21001 service=20002 nodes=1 entry_slot=1
+GRAPH '<skill>6' SKILL_NODE_GRAPH class=11 guid='1082130436' kind=21001 service=20002 nodes=1 entry_slot=1
+GRAPH '<creation>Creation1' CREATION_SKILL_GRAPH class=52 guid='1082130439' kind=21001 service=20008 nodes=1 entry_slot=1
+GRAPH '<creation>Creation2' CREATION_SKILL_GRAPH class=52 guid='1082130441' kind=21001 service=20008 nodes=1 entry_slot=1
+GRAPH '<creation>Creation3' CREATION_SKILL_GRAPH class=52 guid='1082130440' kind=21001 service=20008 nodes=1 entry_slot=1
+GRAPH '<skill>Control1' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130442' kind=21001 service=20010 nodes=1 entry_slot=1
+GRAPH '<skill>Control2' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130444' kind=21001 service=20010 nodes=1 entry_slot=1
+GRAPH '<skill>Control3' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130443' kind=21001 service=20010 nodes=1 entry_slot=1
+RESOURCE "Instant" SKILL class=8 guid='1098907650' parent=[instant]
+MOUNT '<skill>1' -> SKILL "Instant" skill
+MOUNT '<skill>2' -> SKILL "Instant" skill
+MOUNT '<skill>3' -> SKILL "Instant" skill
+MOUNT '<skill>4' -> SKILL "Instant" skill
+MOUNT '<skill>5' -> SKILL "Instant" skill
+MOUNT '<skill>6' -> SKILL "Instant" skill
+RESOURCE "Combo" SKILL class=8 guid='1098907651' parent=[combo]
+MOUNT '<skill>1' -> SKILL "Combo" skill
+MOUNT '<skill>2' -> SKILL "Combo" skill
+MOUNT '<skill>3' -> SKILL "Combo" skill
+MOUNT '<skill>4' -> SKILL "Combo" skill
+MOUNT '<skill>5' -> SKILL "Combo" skill
+MOUNT '<skill>6' -> SKILL "Combo" skill
+RESOURCE "Normal" SKILL class=8 guid='1098907652' parent=[normal]
+MOUNT '<skill>1' -> SKILL "Normal" skill
+MOUNT '<skill>2' -> SKILL "Normal" skill
+MOUNT '<skill>3' -> SKILL "Normal" skill
+MOUNT '<skill>4' -> SKILL "Normal" skill
+MOUNT '<skill>5' -> SKILL "Normal" skill
+MOUNT '<skill>6' -> SKILL "Normal" skill
+RESOURCE "Aiming" SKILL class=8 guid='1098907653' parent=[aiming]
+MOUNT '<skill>1' -> SKILL "Aiming" skill
+MOUNT '<skill>2' -> SKILL "Aiming" skill
+MOUNT '<skill>3' -> SKILL "Aiming" skill
+MOUNT '<skill>4' -> SKILL "Aiming" skill
+MOUNT '<skill>5' -> SKILL "Aiming" skill
+MOUNT '<skill>6' -> SKILL "Aiming" skill
+RESOURCE "Set" SKILL class=8 guid='1098907654' parent=[set]
+MOUNT '<skill>1' -> SKILL "Set" skill
+MOUNT '<skill>2' -> SKILL "Set" skill
+MOUNT '<skill>3' -> SKILL "Set" skill
+MOUNT '<skill>4' -> SKILL "Set" skill
+MOUNT '<skill>5' -> SKILL "Set" skill
+MOUNT '<skill>6' -> SKILL "Set" skill
+RESOURCE "Air" SKILL class=8 guid='1098907655' parent=[air]
+MOUNT '<skill>1' -> SKILL "Air" skill
+MOUNT '<skill>2' -> SKILL "Air" skill
+MOUNT '<skill>3' -> SKILL "Air" skill
+MOUNT '<skill>4' -> SKILL "Air" skill
+MOUNT '<skill>5' -> SKILL "Air" skill
+MOUNT '<skill>6' -> SKILL "Air" skill
+RESOURCE "Hold" SKILL class=8 guid='1098907649' parent=[hold]
+MOUNT '<skill>1' -> SKILL "Hold" skill
+MOUNT '<skill>2' -> SKILL "Hold" skill
+MOUNT '<skill>3' -> SKILL "Hold" skill
+MOUNT '<skill>4' -> SKILL "Hold" skill
+MOUNT '<skill>5' -> SKILL "Hold" skill
+MOUNT '<skill>6' -> SKILL "Hold" skill
+RESOURCE "Control_Hold" CONTROL_SKILL class=65 guid='1228931075' parent=[control_hold]
+MOUNT '<skill>Control1' -> CONTROL_SKILL "Control_Hold" skill
+MOUNT '<skill>Control2' -> CONTROL_SKILL "Control_Hold" skill
+MOUNT '<skill>Control3' -> CONTROL_SKILL "Control_Hold" skill
+RESOURCE "Control_Instant" CONTROL_SKILL class=65 guid='1228931073' parent=[control_instant]
+MOUNT '<skill>Control1' -> CONTROL_SKILL "Control_Instant" skill
+MOUNT '<skill>Control2' -> CONTROL_SKILL "Control_Instant" skill
+MOUNT '<skill>Control3' -> CONTROL_SKILL "Control_Instant" skill
+RESOURCE "Control_Normal" CONTROL_SKILL class=65 guid='1228931074' parent=[control_normal]
+MOUNT '<skill>Control1' -> CONTROL_SKILL "Control_Normal" skill
+MOUNT '<skill>Control2' -> CONTROL_SKILL "Control_Normal" skill
+MOUNT '<skill>Control3' -> CONTROL_SKILL "Control_Normal" skill
+RESOURCE "Creation_Normal" CUSTOM_CREATION_SKILL class=54 guid='1191182337' parent=[creation_normal]
+MOUNT '<creation>Creation1' -> CUSTOM_CREATION_SKILL "Creation_Normal" skill
+MOUNT '<creation>Creation2' -> CUSTOM_CREATION_SKILL "Creation_Normal" skill
+MOUNT '<creation>Creation3' -> CUSTOM_CREATION_SKILL "Creation_Normal" skill
+RESOURCE "Creation_Instant" CUSTOM_CREATION_SKILL class=54 guid='1191182338' parent=[creation_instant]
+MOUNT '<creation>Creation1' -> CUSTOM_CREATION_SKILL "Creation_Instant" skill
+MOUNT '<creation>Creation2' -> CUSTOM_CREATION_SKILL "Creation_Instant" skill
+MOUNT '<creation>Creation3' -> CUSTOM_CREATION_SKILL "Creation_Instant" skill
+
+# REFS
+mount            '<skill>1'                         7 skill: SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>2'                         7 skill: SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>3'                         7 skill: SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>4'                         7 skill: SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>5'                         7 skill: SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<skill>6'                         7 skill: SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
+mount            '<creation>Creation1'              2 skill: CUSTOM_CREATION_SKILL:"Creation_Normal"; CUSTOM_CREATION_SKILL:"Creation_Instant"
+mount            '<creation>Creation2'              2 skill: CUSTOM_CREATION_SKILL:"Creation_Normal"; CUSTOM_CREATION_SKILL:"Creation_Instant"
+mount            '<creation>Creation3'              2 skill: CUSTOM_CREATION_SKILL:"Creation_Normal"; CUSTOM_CREATION_SKILL:"Creation_Instant"
+mount            '<skill>Control1'                  3 skill: CONTROL_SKILL:"Control_Hold"; CONTROL_SKILL:"Control_Instant"; CONTROL_SKILL:"Control_Normal"
+mount            '<skill>Control2'                  3 skill: CONTROL_SKILL:"Control_Hold"; CONTROL_SKILL:"Control_Instant"; CONTROL_SKILL:"Control_Normal"
+mount            '<skill>Control3'                  3 skill: CONTROL_SKILL:"Control_Hold"; CONTROL_SKILL:"Control_Instant"; CONTROL_SKILL:"Control_Normal"
+
+# WARNS
+# findings
+(no findings)
+
+# unused resources
+(no unused graphs or prefabs)
+
+# limits
+SKILL: 7/100
+
+top graphs by node count:
+'<skill>1': 1/3000 nodes
+'<skill>2': 1/3000 nodes
+'<skill>3': 1/3000 nodes
+'<skill>4': 1/3000 nodes
+'<skill>5': 1/3000 nodes
+'<skill>6': 1/3000 nodes
+'<creation>Creation1': 1/3000 nodes
+'<creation>Creation2': 1/3000 nodes
+'<creation>Creation3': 1/3000 nodes
+'<skill>Control1': 1/3000 nodes
+'<skill>Control2': 1/3000 nodes
+'<skill>Control3': 1/3000 nodes
+
+# CODE
+GRAPH '<skill>1' SKILL_NODE_GRAPH (guid 1082130433)
+'<skill>1'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<skill>2' SKILL_NODE_GRAPH (guid 1082130437)
+'<skill>2'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<skill>3' SKILL_NODE_GRAPH (guid 1082130435)
+'<skill>3'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<skill>4' SKILL_NODE_GRAPH (guid 1082130434)
+'<skill>4'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<skill>5' SKILL_NODE_GRAPH (guid 1082130438)
+'<skill>5'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<skill>6' SKILL_NODE_GRAPH (guid 1082130436)
+'<skill>6'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<creation>Creation1' CREATION_SKILL_GRAPH (guid 1082130439)
+'<creation>Creation1'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<creation>Creation2' CREATION_SKILL_GRAPH (guid 1082130441)
+'<creation>Creation2'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<creation>Creation3' CREATION_SKILL_GRAPH (guid 1082130440)
+'<creation>Creation3'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<skill>Control1' CHARACTER_CONTROL_SKILL_GRAPH (guid 1082130442)
+'<skill>Control1'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<skill>Control2' CHARACTER_CONTROL_SKILL_GRAPH (guid 1082130444)
+'<skill>Control2'/[1] Node Graph Starts (200042/2001) @(0,0)
+GRAPH '<skill>Control3' CHARACTER_CONTROL_SKILL_GRAPH (guid 1082130443)
+'<skill>Control3'/[1] Node Graph Starts (200042/2001) @(0,0)

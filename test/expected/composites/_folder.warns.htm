@@ -95,6 +95,12 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <pre class="lines"><span class="warn">WARN</span>  <span class="findingType">composite-definition-count-anomaly</span>: composite "<span class="key">Create Composite Node</span>" has <span class="count">3</span> definition(s) in the scanned files (expected exactly 1) – guid=1610612745; guid=1610613134; guid=1610613134; this points to a structural bug in the GIL/GIA or in how this tool parsed it [<span class="fileName">test_All_Composite.gia</span>]
 <span class="warn">WARN</span>  <span class="findingType">composite-definition-count-anomaly</span>: composite "<span class="key">Create Composite Node(1)</span>" has <span class="count">3</span> definition(s) in the scanned files (expected exactly 1) – guid=1610612746; guid=1610613135; guid=1610613135; this points to a structural bug in the GIL/GIA or in how this tool parsed it [<span class="fileName">test_All_Composite.gia</span>]</pre>
 <hr>
+<h2><span class="section">unused resources</span></h2>
+<pre class="lines">ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741826</span>' '<span class="graphName">All_Composite</span>' [<span class="fileName">test_All_Composite.gia</span>]
+ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' '<span class="graphName">New Node Graph</span>' [<span class="fileName">test_composite.gia</span>]
+ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' '<span class="graphName">New Node Graph</span>' [<span class="fileName">test_composite.gil</span>]
+ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741841</span>' '<span class="graphName">VAR_TEST</span>' [<span class="fileName">var_change.gia</span>]</pre>
+<hr>
 <h2><span class="section">limits</span></h2>
 <pre class="lines">composites: <span class="limitOk">40/1000</span> declared
 signals: <span class="limitOk">2/99</span> declared

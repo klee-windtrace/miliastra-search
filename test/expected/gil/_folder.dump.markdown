@@ -110,9 +110,9 @@
 | "**Default Template\_1(Edit Character)**" | CHARACTER\_TEMPLATE | '`1090519042`' |   |   |
 | "**Custom Class**" | CLASS | '`1090519041`' |   |   |
 | "**Custom Class\_1**" | CLASS | '`1090519042`' |   |   |
-| "**Custom Skill**" | SKILL | '`1098907649`' |   | /Import Assets/ |
-| "**Control Skill**" | CONTROL\_SKILL | '`1228931073`' |   | /Import Assets/ |
-| "**Custom Creation Skill**" | CUSTOM\_CREATION\_SKILL | '`1191182337`' |   | /Import Assets/ |
+| "**Custom Skill**" | SKILL | '`1098907649`' | \[normal\] | /Import Assets/ |
+| "**Control Skill**" | CONTROL\_SKILL | '`1228931073`' | \[control\_normal\] | /Import Assets/ |
+| "**Custom Creation Skill**" | CUSTOM\_CREATION\_SKILL | '`1191182337`' | \[creation\_instant\] | /Import Assets/ |
 | "**Skill Variable**" | SKILL\_VARIABLE | '`1207959553`' |   |   |
 | "**New Skill Resource**" | SKILL\_RESOURCE | '`1103101953`' |   |   |
 | "**New Status**" | UNIT\_STATUS | '`1077936129`' |   | /Import Assets/ |
@@ -521,9 +521,9 @@
 | "**Default Template(Редактор персонажа)**" | CHARACTER\_TEMPLATE | '`1090519042`' |   |   |
 | "**Настраиваемый класс**" | CLASS | '`1090519041`' |   |   |
 | "**Custom Class**" | CLASS | '`1090519042`' |   |   |
-| "**Custom Skill**" | SKILL | '`1098907649`' |   | /(default)/ |
-| "**Control Skill**" | CONTROL\_SKILL | '`1228931073`' |   | /(default)/ |
-| "**Custom Creation Skill**" | CUSTOM\_CREATION\_SKILL | '`1191182337`' |   | /(default)/ |
+| "**Custom Skill**" | SKILL | '`1098907649`' | \[normal\] | /(default)/ |
+| "**Control Skill**" | CONTROL\_SKILL | '`1228931073`' | \[control\_normal\] | /(default)/ |
+| "**Custom Creation Skill**" | CUSTOM\_CREATION\_SKILL | '`1191182337`' | \[creation\_instant\] | /(default)/ |
 | "**Skill Variable**" | SKILL\_VARIABLE | '`1207959553`' |   |   |
 | "**New Skill Resource**" | SKILL\_RESOURCE | '`1103101953`' |   |   |
 | "**New Status**" | UNIT\_STATUS | '`1077936129`' |   | /(default)/ |

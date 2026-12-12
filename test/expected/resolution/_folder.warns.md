@@ -14,6 +14,15 @@
 
 ---
 
+## unused resources
+
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*All\_Static*' \[`test_All_Static.gia`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741826`' '*Dynamic*' \[`test_resolution.gia`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741827`' '*Indirect*' \[`test_resolution.gia`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*Static*' \[`test_resolution.gia`\]
+
+---
+
 ## limits
 
 composites: 2/1000 declared<br>

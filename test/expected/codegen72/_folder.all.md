@@ -69,6 +69,15 @@ CLASS COMPOSITE\_NODE\_DECL class=12 count=3
 
 ---
 
+## unused resources
+
+ENTITY\_NODE\_GRAPH guid='`1073741827`' '*Composite with event*'<br>
+ENTITY\_NODE\_GRAPH guid='`1073741826`' '*Cycle with no entry*'<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*Dead composite*'<br>
+ENTITY\_NODE\_GRAPH guid='`1073741828`' '*Nested event*'
+
+---
+
 ## limits
 
 composites: 3/1000 declared

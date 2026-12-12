@@ -14,7 +14,7 @@ import { fileDump } from './dump.mjs';
 import { fileCode } from './code.mjs';
 import { rawTree } from './raw.mjs';
 import { analyzeBundle } from './analyze.mjs';
-import { buildRefs, buildOverviewRows, loadRules, referenceJson, findingJson, limitsJson } from './refs.mjs';
+import { buildRefs, buildOverviewRows, loadRules, referenceJson, findingJson, limitsJson, unusedJson } from './refs.mjs';
 import { MODE_OPTIONS, DEFAULT_TOP_GRAPHS, ALL_PARTS } from './present/options.mjs';
 
 export const SOFTWARE = 'miliastra-search';
@@ -47,10 +47,10 @@ function refsPayload({ refs }, options) {
   return { view, entries: view === 'overview' ? buildOverviewRows(sel, { sortDesc: options.sort_desc }) : null, references: sel.map(referenceJson) };
 }
 
-function warnsPayload({ findings, limits }, options) {
+function warnsPayload({ findings, limits, unused }, options) {
   const view = options.kind || options.name != null ? 'findings' : 'report'; // a selection lists its findings only: the limits are not about a key
   const sel = findings.filter((f) => (!options.kind || f.kind === options.kind) && (options.name == null || f.key === options.name));
-  return { view, findings: sel.map(findingJson), limits: view === 'report' ? limitsJson(limits, options.top_graphs) : null };
+  return { view, findings: sel.map(findingJson), unused: view === 'report' ? unused.map(unusedJson) : null, limits: view === 'report' ? limitsJson(limits, options.top_graphs) : null };
 }
 
 /**

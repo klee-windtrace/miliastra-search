@@ -1,7 +1,7 @@
 ﻿// L2: semantic model, independent of protobuf field names.
 //
 //   Bundle   { file, header, fileSize, format, formatDetectedBy, level, engineVersion, modeFlag, exportTag, resources[], census, warnings[] }
-//   Resource { role:'primary'|'dependency', idx, classId, className, section, folder, folderRank, folderPos, parentId, variables[]|null, mounts[], name, guid, identity, refs[],
+//   Resource { role:'primary'|'dependency', idx, classId, className, section, folder, folderRank, folderPos, parentId, variables[]|null, skillType|null, mounts[], name, guid, identity, refs[],
 //              kind:'graph'|'interface'|'struct'|'opaque', graph?, iface?, struct?, gkey? }
 //   Graph    { name, guid, identity, kind, service, nodes[], edges[], anomalies[], variables[], comments[], portMappings[], affiliations[] }
 //   Node     { index, shell:Loc, kernel:Loc|null, x, y, pins[], comment, signalVersion, statusExt, ctxDecl, usingStructs[] }
@@ -305,8 +305,8 @@ export function folderLabel(r) {
   return r.folder ?? null;
 }
 
-// the `slot` of a mount on a player / character template of a .gia (a .gil says it by the GUID band, see gil.mjs)
-const GIA_TEMPLATE_SLOT = { 18: 'player', 19: 'character' };
+// the `slot` of a mount on a player / character template or on a skill of a .gia (a .gil says it by the GUID band or the config type, see gil.mjs)
+const GIA_TEMPLATE_SLOT = { 18: 'player', 19: 'character', 8: 'skill', 54: 'skill', 65: 'skill' };
 
 export function parseBundle(buf, { file = '<memory>', lenient = false, format = null } = {}) {
   const root = loadSchema();
@@ -339,9 +339,13 @@ export function parseBundle(buf, { file = '<memory>', lenient = false, format = 
       parentId: r._gil?.parent ?? giaDefinitions[i]?.parent ?? null,
       // entities and templates only: their custom variables [{ name, typeId, structId, keyType, valueType, value }], null for any other resource (see varscan.mjs)
       variables: (r._gil?.variables ?? giaDefinitions[i]?.variables)?.map(buildVariable) ?? null,
+      // skills only: the type of the skill as shown, `normal`, `control_instant`, `creation_normal`, ... (see skills.mjs)
+      skillType: r._gil?.skillType ?? giaDefinitions[i]?.skillType ?? null,
       // graphs mounted on this resource: [{ slot, graph (guid), service, edits }]; `edits` = the published graph variables the host sets itself, as variables (see mounts.mjs)
       mounts: (r._gil?.mounts ?? giaDefinitions[i]?.graphs?.map((m) => ({ slot: GIA_TEMPLATE_SLOT[r.resource_class] ?? 'entity', graph: m.guid, service: m.service, edits: m.edits })) ?? [])
         .map((m) => ({ ...m, edits: (m.edits ?? []).map(buildVariable) })),
+      // local filters the resource refers to: [{ guid, service }] (service null when the file does not say; see mounts.mjs). They are not graph mounts.
+      filters: r._gil?.filters ?? giaDefinitions[i]?.filters ?? [],
       name: r.internal_name ?? '', identity: loc(r.identity),
       guid: r.identity?.asset_guid ?? null,
       refs: (r.reference_list || []).map(loc),

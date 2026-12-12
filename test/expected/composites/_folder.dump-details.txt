@@ -48,7 +48,7 @@ GRAPH_VARIABLE 'All_Composite' 'Static_Graph' : L<Gid> = []
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH '<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1610612900' kind=21002 service=20000 nodes=4 role=dependency decl='1610613134'
 GRAPH '<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1610612901' kind=21002 service=20000 nodes=1 role=dependency decl='1610613135'
-RESOURCE "test_skill" SKILL class=8 guid='1098907649'
+RESOURCE "test_skill" SKILL class=8 guid='1098907649' parent=[normal]
 RESOURCE "prefab_test" OBJECT class=1 guid='1077936129' parent=(entities: 1)
 RESOURCE "entity_test" OBJECT_ENTITY class=3 guid='1077936131' parent=(1077936129:"prefab_test")
 RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825'
@@ -75,7 +75,7 @@ RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
 RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
-RESOURCE /(default)/"test_skill" SKILL class=8 guid='1098907649' section=root.15
+RESOURCE /(default)/"test_skill" SKILL class=8 guid='1098907649' parent=[normal] section=root.15
 RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
 RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825' section=root.18
 RESOURCE /(default)/"prefab_test" OBJECT class=1 guid='1077936129' parent=(entities: 1) section=root.4

@@ -32,18 +32,18 @@ RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
 RESOURCE "Custom Class" CLASS guid='1090519041'
-RESOURCE /char skill tab 1/"A in 1st - 01" SKILL guid='1098907651'
-RESOURCE /char skill tab 1/"B in 1st - 02" SKILL guid='1098907650'
-RESOURCE /char skill tab 2/"D in 2nd - 03" SKILL guid='1098907653'
-RESOURCE /char skill tab 2/"C in 2nd - 04" SKILL guid='1098907654'
-RESOURCE /(default)/"D in def - 05" SKILL guid='1098907649'
-RESOURCE /(default)/"C in def - 06" SKILL guid='1098907652'
-RESOURCE /Control skill tab 1/"Control Skill in 1" CONTROL_SKILL guid='1228931075'
-RESOURCE /Control skill tab 2/"Control Skill in 2" CONTROL_SKILL guid='1228931076'
-RESOURCE /(default)/"Control Skill" CONTROL_SKILL guid='1228931073'
-RESOURCE /Custom Creation Skill Tab 1/"Custom Creation Skill in 1" CUSTOM_CREATION_SKILL guid='1191182338'
-RESOURCE /Custom Creation Skill Tab 2/"Custom Creation Skill in 2" CUSTOM_CREATION_SKILL guid='1191182339'
-RESOURCE /(default)/"Custom Creation Skill" CUSTOM_CREATION_SKILL guid='1191182337'
+RESOURCE /char skill tab 1/"A in 1st - 01" SKILL guid='1098907651' parent=[normal]
+RESOURCE /char skill tab 1/"B in 1st - 02" SKILL guid='1098907650' parent=[normal]
+RESOURCE /char skill tab 2/"D in 2nd - 03" SKILL guid='1098907653' parent=[normal]
+RESOURCE /char skill tab 2/"C in 2nd - 04" SKILL guid='1098907654' parent=[normal]
+RESOURCE /(default)/"D in def - 05" SKILL guid='1098907649' parent=[normal]
+RESOURCE /(default)/"C in def - 06" SKILL guid='1098907652' parent=[normal]
+RESOURCE /Control skill tab 1/"Control Skill in 1" CONTROL_SKILL guid='1228931075' parent=[control_normal]
+RESOURCE /Control skill tab 2/"Control Skill in 2" CONTROL_SKILL guid='1228931076' parent=[control_normal]
+RESOURCE /(default)/"Control Skill" CONTROL_SKILL guid='1228931073' parent=[control_normal]
+RESOURCE /Custom Creation Skill Tab 1/"Custom Creation Skill in 1" CUSTOM_CREATION_SKILL guid='1191182338' parent=[creation_instant]
+RESOURCE /Custom Creation Skill Tab 2/"Custom Creation Skill in 2" CUSTOM_CREATION_SKILL guid='1191182339' parent=[creation_instant]
+RESOURCE /(default)/"Custom Creation Skill" CUSTOM_CREATION_SKILL guid='1191182337' parent=[creation_instant]
 RESOURCE /First status tab/"B in 1st - 01" UNIT_STATUS guid='1077936129'
 RESOURCE /First status tab/"A in 1st - 02" UNIT_STATUS guid='1077936132'
 RESOURCE /Second status tab/"B in 2nd - 03" UNIT_STATUS guid='1077936133'

@@ -96,10 +96,16 @@ VARIABLE Stage 1094713345:"Stage Entity" 'Dict' : Dict<Gid,Pfb> = {id:1094713345
 VARIABLE Stage 1094713345:"Stage Entity" 'Entity' : Ety = null
 
 # REFS
+literal_id       "Cfg:1090519041" (CLASS:"Custom Class") 1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "Config"
+literal_id       "Gid:1094713345" (GIL_LEVEL_ENTITY:"Stage Entity") 2 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "GUID"; GIL_LEVEL_ENTITY:"Stage Entity" "Dict"
+literal_id       "Pfb:1077936129" (OBJECT:"Empty Model") 2 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "Prefab"; GIL_LEVEL_ENTITY:"Stage Entity" "Dict"
 
 # WARNS
 # findings
 (no findings)
+
+# unused resources
+(no unused graphs or prefabs)
 
 # limits
 prefabs (OBJECT): 1/1000

@@ -6,6 +6,14 @@
 
 ---
 
+## unused resources
+
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*'<br>
+STATUS\_NODE\_GRAPH guid='`1073741826`' '<u>\<status\></u>*New Node Graph\_1*'<br>
+SKILL\_NODE\_GRAPH guid='`1082130433`' '<u>\<skill\></u>*New Character Skill Node Graph*'
+
+---
+
 ## limits
 
 PRESET\_POINT: 1/2000<br>

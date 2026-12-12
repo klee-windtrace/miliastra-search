@@ -1,0 +1,22 @@
+# findings
+(no findings)
+
+# unused resources
+(no unused graphs or prefabs)
+
+# limits
+SKILL: 7/100
+
+top graphs by node count:
+'<skill>1': 1/3000 nodes
+'<skill>2': 1/3000 nodes
+'<skill>3': 1/3000 nodes
+'<skill>4': 1/3000 nodes
+'<skill>5': 1/3000 nodes
+'<skill>6': 1/3000 nodes
+'<creation>Creation1': 1/3000 nodes
+'<creation>Creation2': 1/3000 nodes
+'<creation>Creation3': 1/3000 nodes
+'<skill>Control1': 1/3000 nodes
+'<skill>Control2': 1/3000 nodes
+'<skill>Control3': 1/3000 nodes

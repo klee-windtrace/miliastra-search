@@ -82,9 +82,9 @@
 **RESOURCE** "**Default Template\_1(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519042`'<br>
 **RESOURCE** "**Custom Class**" CLASS guid='`1090519041`'<br>
 **RESOURCE** "**Custom Class\_1**" CLASS guid='`1090519042`'<br>
-**RESOURCE** /Import Assets/"**Custom Skill**" SKILL guid='`1098907649`'<br>
-**RESOURCE** /Import Assets/"**Control Skill**" CONTROL\_SKILL guid='`1228931073`'<br>
-**RESOURCE** /Import Assets/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL guid='`1191182337`'<br>
+**RESOURCE** /Import Assets/"**Custom Skill**" SKILL guid='`1098907649`' parent=\[normal\]<br>
+**RESOURCE** /Import Assets/"**Control Skill**" CONTROL\_SKILL guid='`1228931073`' parent=\[control\_normal\]<br>
+**RESOURCE** /Import Assets/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL guid='`1191182337`' parent=\[creation\_instant\]<br>
 **RESOURCE** "**Skill Variable**" SKILL\_VARIABLE guid='`1207959553`'<br>
 **RESOURCE** "**New Skill Resource**" SKILL\_RESOURCE guid='`1103101953`'<br>
 **RESOURCE** /Import Assets/"**New Status**" UNIT\_STATUS guid='`1077936129`'<br>
@@ -424,9 +424,9 @@
 **RESOURCE** "**Default Template(Редактор персонажа)**" CHARACTER\_TEMPLATE guid='`1090519042`'<br>
 **RESOURCE** "**Настраиваемый класс**" CLASS guid='`1090519041`'<br>
 **RESOURCE** "**Custom Class**" CLASS guid='`1090519042`'<br>
-**RESOURCE** /(default)/"**Custom Skill**" SKILL guid='`1098907649`'<br>
-**RESOURCE** /(default)/"**Control Skill**" CONTROL\_SKILL guid='`1228931073`'<br>
-**RESOURCE** /(default)/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL guid='`1191182337`'<br>
+**RESOURCE** /(default)/"**Custom Skill**" SKILL guid='`1098907649`' parent=\[normal\]<br>
+**RESOURCE** /(default)/"**Control Skill**" CONTROL\_SKILL guid='`1228931073`' parent=\[control\_normal\]<br>
+**RESOURCE** /(default)/"**Custom Creation Skill**" CUSTOM\_CREATION\_SKILL guid='`1191182337`' parent=\[creation\_instant\]<br>
 **RESOURCE** "**Skill Variable**" SKILL\_VARIABLE guid='`1207959553`'<br>
 **RESOURCE** "**New Skill Resource**" SKILL\_RESOURCE guid='`1103101953`'<br>
 **RESOURCE** /(default)/"**New Status**" UNIT\_STATUS guid='`1077936129`'<br>

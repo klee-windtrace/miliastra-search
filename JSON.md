@@ -90,7 +90,7 @@ Roles in use: `key` (a variable, signal, timer, composite or struct name), `grap
 |---|---|
 | `graph` | `name` (graph reference, with the `<tag>` of its service domain), `folder`, `class_name`, `class_id`, `guid`, `kind`, `service`, `nodes` (count), `entry_slot`, `evaluation_interval`, `composite_body` (boolean), `decl_guid` (the GUID of a composite body's declaration, else null), `description` (a composite's), `dependency` (boolean: a dependency of a `.gia`). |
 | `declaration` | A signal or composite declaration: `name`, `class_name`, `class_id`, `guid`, `category`, `description`, `dependency`. A composite's declaration and the second half of a send-signal pair are left out (the composite is a `graph`). |
-| `resource` | Any other resource: `name`, `folder`, `class_name`, `class_id`, `guid`, `section`, `parent` (`{ id, name }` of the template an entity was made from, `name` null for a native object), `entities` (how many entities a template has), `mounts` (`[{ slot, graph, graph_guid, host: { class_name, name, slot } }]`: the graphs mounted on it; `graph` is null when the file has no such graph). |
+| `resource` | Any other resource: `name`, `folder`, `class_name`, `class_id`, `guid`, `section`, `parent` (`{ id, name }` of the template an entity was made from, `name` null for a native object), `entities` (how many entities a template has), `skill_type` (a skill's type: `normal`, `control_instant`, `creation_normal`, ...; null for any other resource), `mounts` (`[{ slot, graph, graph_guid, host: { class_name, name, slot } }]`: the graphs mounted on it, for a skill the graphs its timeline calls in timeline order, with the slot `skill`; then the local filter graphs it uses, with the slot `filter` (each once, whatever component chooses it); `graph` is null when the file has no such graph). |
 
 The numeric facts the editor does not show (`class_id`, `section`, `kind`, `service`, `entry_slot`, `evaluation_interval`, `decl_guid`, a signal's `category`) are always in the data; a renderer shows them with `--details`. Structs are not part of `dump`.
 
@@ -186,9 +186,10 @@ An `expr` is `{ kind, name, type, dict, value, node, pin, from }` with `kind` `v
 | `type` | Datatype of a variable, else null. |
 | `loop` | `"onetime"` or `"looped"` when every Start Timer of a timer agrees, else null. |
 | `resolved` | Rich text: what a `literal_id` points at (`CLASS:"name"`), else null. |
+| (`literal_id` parts) | A `literal_id` entry has the part roles `Ref` (a node pin) and, for an id held in a variable, `Variables`; its `items` list one holder variable each: `'graph' "variable"` (a graph's default), `CLASS:"host" "variable" {'graph'}` (a value a host sets for a published variable) or `CLASS:"host" "variable"` (a custom variable of a prefab, template or entity). The matching references have the role `graph_variable` or `custom_variable`, the holder as `host` (or `graph`) and `VAR <name>` as `pin`. |
 | `graph` | Graph reference: the graph owning a `graph_variable`, else null. |
 | `definition` | A `struct`: what its definition says, null when no definition is in the scanned files. |
-| `parts` | What happens to the key: `{ role, count, graphs, note }` – `count` references with this `role` (`get`, `set`, `trigger`, `listen`, `send`, `call`, `start`, ... – for a mount the slot: `entity`, `player`, ...); `graphs` = the graph references they are in (array, possibly empty) or null when the list is not about graphs; `note` = rich text instead of a graph list, else null. |
+| `parts` | What happens to the key: `{ role, count, graphs, items }` – `count` references with this `role` (`get`, `set`, `trigger`, `listen`, `send`, `call`, `start`, ... – for a mount the slot: `entity`, `player`, `character`, `status`, `skill`, `filter`); `graphs` = the graph references they are in (array, possibly empty) or null when the list is not about graphs; `items` = rich texts (one per host, holder or usage) instead of a graph list, else null. |
 
 A reference (`references[]`):
 
@@ -208,10 +209,13 @@ A reference (`references[]`):
 
 ## `warns`
 
-`{ "view": "report" | "findings", "findings": [...], "limits": {...} | null }`; `findings` view (a `--kind` / `--name` selection) has `limits: null`.
+`{ "view": "report" | "findings", "findings": [...], "unused": [...] | null, "limits": {...} | null }`; `findings` view (a `--kind` / `--name` selection) has `unused: null` and `limits: null`.
 
 * finding: `{ level ("info"/"warn"), type, kind, key, file, graph, message }`; `message` is a rich text, `graph` a graph reference or null. The types are
   listed in ADVANCED.md.
+* `unused`: the prefabs, graphs and composites nothing uses, in the order they are listed (prefabs, then graphs by type, then composites): `[{ file, resource, guid, graph, name }]`.
+  `resource` is the label of the first column: the class name of a graph, `OBJECT (prefab)` or `Composite node`; `graph` is the graph reference of a graph or
+  composite (then `name` is null), `name` the name of a prefab (then `graph` is null). What counts as unused is in ADVANCED.md.
 * `limits`: `composites` and `signals` as `{ used, max }`; `resources` = `[{ class_name, label, used, max }]` (every capped class, also those with `used` 0);
   `static_entities` (counted, no limit); `graph_node_max`; `graph_sizes` = `[{ file, graph, nodes }]`, the effective node counts, biggest first, cut to
   `options.top_graphs`.

@@ -82,7 +82,7 @@
 
 | Name | Class | Guid | Parent |
 | --- | --- | --- | --- |
-| "**test\_skill**" | SKILL | '`1098907649`' |   |
+| "**test\_skill**" | SKILL | '`1098907649`' | \[normal\] |
 | "**prefab\_test**" | OBJECT | '`1077936129`' | (entities: **1**) |
 | "**entity\_test**" | OBJECT\_ENTITY | '`1077936131`' | (1077936129:"**prefab\_test**") |
 | "**Default Layout**" | INTERFACE\_LAYOUT | '`1073741825`' |   |
@@ -125,7 +125,7 @@
 | "**Default Template**" | PLAYER\_TEMPLATE | '`1086324737`' |   |   |
 | "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | '`1090519041`' |   |   |
 | "**Custom Class**" | CLASS | '`1090519041`' |   |   |
-| "**test\_skill**" | SKILL | '`1098907649`' |   | /(default)/ |
+| "**test\_skill**" | SKILL | '`1098907649`' | \[normal\] | /(default)/ |
 | "**Inventory Template**" | GIL\_INVENTORY\_TEMPLATE | '`1119879169`' |   |   |
 | "**Custom Camera**" | CAMERA | '`1073741825`' |   |   |
 | "**prefab\_test**" | OBJECT | '`1077936129`' | (entities: **1**) | /(default)/ |

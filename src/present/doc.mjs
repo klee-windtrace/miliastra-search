@@ -28,9 +28,11 @@
 //   { t:'para', spans, text?, cls? }          paragraph
 //   { t:'facts', items:[[label, spans]], text? } key/value facts
 //   { t:'list', items:[spans], text? }        bullet list
-//   { t:'table', cols:[{title, align?}], rows:[[spans...]], text?, rowLines? }   cells may be spans or {lines:[spans]}; `rowLines` = the text
+//   { t:'table', cols:[{title, align?}], rows:[[spans...]], text?, rowLines?, split? }   cells may be spans or {lines:[spans]}; `rowLines` = the text
 //                                            lines of each row, when a row prints more than one (else `text` has one line per row); --search/--match
-//                                            in the document formats keep or drop whole rows by them (src/filter.mjs)
+//                                            in the document formats keep or drop whole rows by them (src/filter.mjs). `split` = { lead, groups: [[column index, ...], ...] }:
+//                                            the table formats (markdown, html) print one table per group instead, each with the first `lead` columns and the columns
+//                                            of the group, and only the rows that have something in one of them (tableParts); the line formats print `text` as ever
 //   { t:'lines', lines:[spans] }              plain lines, same in every format
 //   { t:'note', spans, level?, text? }        callout (warnings)
 //   { t:'pre', lines:[string], rich? }         verbatim preformatted text; `rich` (span lines) is what the html format shows instead, in colors, with anchors
@@ -51,6 +53,14 @@ export const frac = (used, max, text) => ({ s: 'frac', used, max, text: text ?? 
 /** A refs item key as printed in tables: JSON-escaped (so it stays on one line) inside "double quotes". */
 export const key = (raw) => S('key', JSON.stringify(String(raw)).slice(1, -1));
 export const level = (lvl, text) => S(lvl === 'warn' ? 'warn' : 'info', text ?? String(lvl).toUpperCase());
+
+/** The tables the table formats print for a table block: [{ cols, rows }], one unless the block has `split` (see the block list above); a group without rows is left out. */
+export function tableParts(b) {
+  if (!b.split) return [{ cols: b.cols, rows: b.rows }];
+  const empty = (c) => c == null || c === '' || (typeof c === 'object' && !Array.isArray(c) && Array.isArray(c.lines) && !c.lines.length);
+  const lead = Array.from({ length: b.split.lead }, (_, i) => i);
+  return b.split.groups.map((g) => ({ cols: [...lead, ...g].map((i) => b.cols[i]), rows: b.rows.filter((r) => g.some((i) => !empty(r[i]))).map((r) => [...lead, ...g].map((i) => r[i])) })).filter((t) => t.rows.length);
+}
 
 /** Flatten nested spans to a flat array of strings/span objects (null/undefined/'' dropped). */
 export function flat(spans, out = []) {

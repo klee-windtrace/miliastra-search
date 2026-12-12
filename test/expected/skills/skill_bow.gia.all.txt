@@ -1,0 +1,120 @@
+# INFO
+# FILE skill_bow.gia
+format                 gia
+detected_by            header
+file_size              17310
+container_file_type    gia
+engine_version         7.2.0
+mode                   beyond
+export_name            skill_bow.gia
+node_db_version        7.2.0
+resources              17
+primary                2
+dependencies           15
+graphs                 15
+nodes                  82
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 21
+unresolved_node_types  0
+CLASS SKILL class=8 count=2
+CLASS SKILL_NODE_GRAPH class=11 count=15
+
+# DUMP
+GRAPH '<skill>1' SKILL_NODE_GRAPH class=11 guid='1082130433' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
+GRAPH '<skill>2' SKILL_NODE_GRAPH class=11 guid='1082130437' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
+GRAPH '<skill>3' SKILL_NODE_GRAPH class=11 guid='1082130435' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
+GRAPH '<skill>4' SKILL_NODE_GRAPH class=11 guid='1082130434' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
+GRAPH '<skill>5' SKILL_NODE_GRAPH class=11 guid='1082130438' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
+GRAPH '<skill>6' SKILL_NODE_GRAPH class=11 guid='1082130436' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
+GRAPH '<skill>Bow Charged Rapid Shot 01' SKILL_NODE_GRAPH class=11 guid='1082130452' kind=21001 service=20002 nodes=6 role=dependency entry_slot=1 evaluation_interval=0.3
+GRAPH '<skill>Bow Charged Rapid Shot 02' SKILL_NODE_GRAPH class=11 guid='1082130453' kind=21001 service=20002 nodes=6 role=dependency entry_slot=1 evaluation_interval=0.3
+GRAPH '<skill>Bow Combo: Turn Towards Target' SKILL_NODE_GRAPH class=11 guid='1082130448' kind=21001 service=20002 nodes=16 role=dependency entry_slot=1 evaluation_interval=0.3
+GRAPH '<skill>Bow Rapid Shot 01' SKILL_NODE_GRAPH class=11 guid='1082130445' kind=21001 service=20002 nodes=12 role=dependency entry_slot=1 evaluation_interval=0.3
+GRAPH '<skill>Bow Rapid Shot 02' SKILL_NODE_GRAPH class=11 guid='1082130446' kind=21001 service=20002 nodes=12 role=dependency entry_slot=1 evaluation_interval=0.3
+GRAPH '<skill>Bow Rapid Shot 03' SKILL_NODE_GRAPH class=11 guid='1082130447' kind=21001 service=20002 nodes=12 role=dependency entry_slot=1 evaluation_interval=0.3
+GRAPH '<skill>Charge Effect_Pyro 01' SKILL_NODE_GRAPH class=11 guid='1082130449' kind=21001 service=20002 nodes=4 role=dependency entry_slot=1 evaluation_interval=0.3
+GRAPH '<skill>Charge Effect_Pyro 02' SKILL_NODE_GRAPH class=11 guid='1082130450' kind=21001 service=20002 nodes=4 role=dependency entry_slot=1 evaluation_interval=0.3
+GRAPH '<skill>Charge Effect_Pyro 03' SKILL_NODE_GRAPH class=11 guid='1082130451' kind=21001 service=20002 nodes=4 role=dependency entry_slot=1 evaluation_interval=0.3
+RESOURCE "Bow Combo" SKILL class=8 guid='1098907656' parent=[combo]
+MOUNT '<skill>1' -> SKILL "Bow Combo" skill
+MOUNT '<skill>2' -> SKILL "Bow Combo" skill
+MOUNT '<skill>3' -> SKILL "Bow Combo" skill
+MOUNT '<skill>Bow Combo: Turn Towards Target' -> SKILL "Bow Combo" skill
+MOUNT '<skill>Bow Rapid Shot 01' -> SKILL "Bow Combo" skill
+MOUNT '<skill>Bow Rapid Shot 02' -> SKILL "Bow Combo" skill
+MOUNT '<skill>4' -> SKILL "Bow Combo" skill
+MOUNT '<skill>5' -> SKILL "Bow Combo" skill
+MOUNT '<skill>6' -> SKILL "Bow Combo" skill
+MOUNT '<skill>Bow Rapid Shot 03' -> SKILL "Bow Combo" skill
+RESOURCE "Bow Aiming" SKILL class=8 guid='1098907657' parent=[aiming]
+MOUNT '<skill>Charge Effect_Pyro 01' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>1' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>2' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>3' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>Charge Effect_Pyro 02' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>4' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>5' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>6' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>Charge Effect_Pyro 03' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>Bow Charged Rapid Shot 01' -> SKILL "Bow Aiming" skill
+MOUNT '<skill>Bow Charged Rapid Shot 02' -> SKILL "Bow Aiming" skill
+
+# REFS
+literal_id       "Cfg:10002007"                     1 Ref: ['<skill>Charge Effect_Pyro 01']
+literal_id       "Cfg:10002008"                     1 Ref: ['<skill>Charge Effect_Pyro 02']
+literal_id       "Cfg:10002009"                     1 Ref: ['<skill>Charge Effect_Pyro 03']
+literal_id       "Pfb:1077936129"                   3 Ref: ['<skill>Bow Rapid Shot 01'; '<skill>Bow Rapid Shot 02'; '<skill>Bow Rapid Shot 03']
+literal_id       "Pfb:1077936130"                   3 Ref: ['<skill>Bow Rapid Shot 01'; '<skill>Bow Rapid Shot 02'; '<skill>Bow Rapid Shot 03']
+literal_id       "Pfb:1077936131"                   1 Ref: ['<skill>Bow Charged Rapid Shot 02']
+literal_id       "Pfb:1077936132"                   1 Ref: ['<skill>Bow Charged Rapid Shot 01']
+mount            '<skill>1'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>2'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>3'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>4'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>5'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>6'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
+mount            '<skill>Bow Charged Rapid Shot 01' 1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Bow Charged Rapid Shot 02' 1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Bow Combo: Turn Towards Target' 1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 01'         1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 02'         1 skill: SKILL:"Bow Combo"
+mount            '<skill>Bow Rapid Shot 03'         1 skill: SKILL:"Bow Combo"
+mount            '<skill>Charge Effect_Pyro 01'     1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Charge Effect_Pyro 02'     1 skill: SKILL:"Bow Aiming"
+mount            '<skill>Charge Effect_Pyro 03'     1 skill: SKILL:"Bow Aiming"
+
+# WARNS
+# findings
+WARN  missing-prefab-reference: [2] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Charged Rapid Shot 01' holds the prefab id 1077936132 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [2] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Charged Rapid Shot 02' holds the prefab id 1077936131 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [2] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 01' holds the prefab id 1077936130 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [10] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 01' holds the prefab id 1077936129 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [7] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 02' holds the prefab id 1077936130 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [10] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 02' holds the prefab id 1077936129 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [7] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 03' holds the prefab id 1077936130 (id type: Object (prefab)), which no resource of this file has
+WARN  missing-prefab-reference: [10] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 03' holds the prefab id 1077936129 (id type: Object (prefab)), which no resource of this file has
+
+# unused resources
+(no unused graphs or prefabs)
+
+# limits
+SKILL: 2/100
+
+top graphs by node count:
+'<skill>Bow Combo: Turn Towards Target': 16/3000 nodes
+'<skill>Bow Rapid Shot 01': 12/3000 nodes
+'<skill>Bow Rapid Shot 02': 12/3000 nodes
+'<skill>Bow Rapid Shot 03': 12/3000 nodes
+'<skill>Bow Charged Rapid Shot 01': 6/3000 nodes
+'<skill>Bow Charged Rapid Shot 02': 6/3000 nodes
+'<skill>Charge Effect_Pyro 01': 4/3000 nodes
+'<skill>Charge Effect_Pyro 02': 4/3000 nodes
+'<skill>Charge Effect_Pyro 03': 4/3000 nodes
+'<skill>1': 1/3000 nodes
+'<skill>2': 1/3000 nodes
+'<skill>3': 1/3000 nodes
+'<skill>4': 1/3000 nodes
+'<skill>5': 1/3000 nodes
+'<skill>6': 1/3000 nodes

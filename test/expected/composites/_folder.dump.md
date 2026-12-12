@@ -53,7 +53,7 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 **GRAPH** '*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=7<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node*' ENTITY\_NODE\_GRAPH guid='`1610612900`' nodes=4 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1610612901`' nodes=1 role=dependency<br>
-**RESOURCE** "**test\_skill**" SKILL guid='`1098907649`'<br>
+**RESOURCE** "**test\_skill**" SKILL guid='`1098907649`' parent=\[normal\]<br>
 **RESOURCE** "**prefab\_test**" OBJECT guid='`1077936129`' parent=(entities: **1**)<br>
 **RESOURCE** "**entity\_test**" OBJECT\_ENTITY guid='`1077936131`' parent=(1077936129:"**prefab\_test**")<br>
 **RESOURCE** "**Default Layout**" INTERFACE\_LAYOUT guid='`1073741825`'<br>
@@ -82,7 +82,7 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
 **RESOURCE** "**Custom Class**" CLASS guid='`1090519041`'<br>
-**RESOURCE** /(default)/"**test\_skill**" SKILL guid='`1098907649`'<br>
+**RESOURCE** /(default)/"**test\_skill**" SKILL guid='`1098907649`' parent=\[normal\]<br>
 **RESOURCE** "**Inventory Template**" GIL\_INVENTORY\_TEMPLATE guid='`1119879169`'<br>
 **RESOURCE** "**Custom Camera**" CAMERA guid='`1073741825`'<br>
 **RESOURCE** /(default)/"**prefab\_test**" OBJECT guid='`1077936129`' parent=(entities: **1**)<br>

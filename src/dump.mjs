@@ -13,7 +13,7 @@ const ENTITY_CLASSES = new Set([3, 4]), TEMPLATE_CLASSES = new Set([1, 2, 25]);
 const COMPOSITE_BODY_KIND = 21002;
 
 export function fileDump(bundle, db, { analysis = null } = {}) {
-  const { R, dup, mountsOfHost } = analysis ?? analyzeBundle(bundle, db);
+  const { R, dup, mountsOfHost, filtersOfHost } = analysis ?? analyzeBundle(bundle, db);
 
   const hiddenDecl = hiddenDeclarations(bundle);
 
@@ -58,8 +58,8 @@ export function fileDump(bundle, db, { analysis = null } = {}) {
     } else {
       items.push({
         type: 'resource', name: r.name, folder: folderLabel(r), class_name: r.className, class_id: r.classId, guid: r.guid, section: r.section ? String(r.section) : null,
-        parent: parentOf(r), entities: entitiesOf(r),
-        mounts: (mountsOfHost.get(r) || []).map((m) => ({
+        parent: parentOf(r), entities: entitiesOf(r), skill_type: r.skillType ?? null,
+        mounts: [...(mountsOfHost.get(r) || []), ...(filtersOfHost.get(r) || [])].map((m) => ({
           slot: m.slot, graph: m.graph ? graphRef(taggedGraphLabel(m.graph, dup, R)) : null, graph_guid: m.guid ?? null,
           host: { class_name: m.host.className, name: m.host.name, slot: m.slot },
         })),

@@ -1,7 +1,7 @@
 ﻿// Markdown inline rendering shared by the "markdown" (tables, rich) and "md" (line-by-line) formats, and the
 // rich "markdown" formatter itself. Styles come from src/theme.mjs (`md`): bold / italic / underline / code / none.
 // Everything user-controlled goes through mdEsc so names with * _ | < [ etc. cannot break the document.
-import { flat, splitGraphTag } from '../doc.mjs';
+import { flat, splitGraphTag, tableParts } from '../doc.mjs';
 import { STYLES, fractionStyle } from '../theme.mjs';
 
 const ESC_RE = /[\\`*_\[\]<>|~&$]/g;
@@ -71,12 +71,12 @@ export function makeMarkdownFormatter() {
         return `${fence}text\n${b.lines.join('\n')}\n${fence}`;
       }
       case 'hr': return '---';
-      case 'table': return withTable(() => {
-        const head = `| ${b.cols.map((c) => cell(c.title)).join(' | ')} |`;
-        const sep = `| ${b.cols.map((c) => (c.align === 'right' ? '---:' : c.align === 'center' ? ':---:' : '---')).join(' | ')} |`;
-        const rows = b.rows.map((r) => `| ${b.cols.map((_, i) => cell(r[i])).join(' | ')} |`);
+      case 'table': return tableParts(b).map((t) => withTable(() => {
+        const head = `| ${t.cols.map((c) => cell(c.title)).join(' | ')} |`;
+        const sep = `| ${t.cols.map((c) => (c.align === 'right' ? '---:' : c.align === 'center' ? ':---:' : '---')).join(' | ')} |`;
+        const rows = t.rows.map((r) => `| ${t.cols.map((_, i) => cell(r[i])).join(' | ')} |`);
         return [head, sep, ...rows].join('\n');
-      });
+      })).join('\n\n');
       default: return '';
     }
   };

@@ -10,6 +10,14 @@ Scanned 1 file:
 
 ---
 
+## Unused resources
+
+| Resource | Guid | Name |
+| --- | --- | --- |
+| SKILL\_NODE\_GRAPH | '`1082130433`' | '<u>\<skill\></u>*client\_var\_types*' |
+
+---
+
 ## Limits
 
 (nothing counted against a limit)

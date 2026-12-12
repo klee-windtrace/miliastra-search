@@ -227,12 +227,12 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["role", "count", "graphs", "note"],
+            "required": ["role", "count", "graphs", "items"],
             "properties": {
               "role": { "$ref": "#/$defs/str" },
               "count": { "$ref": "#/$defs/int" },
               "graphs": { "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/graphRef" } }, { "type": "null" }] },
-              "note": { "$ref": "#/$defs/richTextOrNull" }
+              "items": { "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/richText" } }, { "type": "null" }] }
             }
           }
         }
@@ -323,6 +323,19 @@
       }
     },
     "usage": { "type": "object", "additionalProperties": false, "required": ["used", "max"], "properties": { "used": { "$ref": "#/$defs/int" }, "max": { "$ref": "#/$defs/int" } } },
+    "unusedResource": {
+      "description": "A prefab, graph or composite nothing uses. `resource` = the label of the first column (a graph's class name, `OBJECT (prefab)`, `Composite node`); `graph` = the graph reference of a graph or composite (`name` null), `name` = the name of a prefab (`graph` null).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "resource", "guid", "graph", "name"],
+      "properties": {
+        "file": { "$ref": "#/$defs/str" },
+        "resource": { "$ref": "#/$defs/str" },
+        "guid": { "$ref": "#/$defs/idOrNull" },
+        "graph": { "$ref": "#/$defs/graphRefOrNull" },
+        "name": { "$ref": "#/$defs/strOrNull" }
+      }
+    },
     "limits": {
       "type": "object",
       "additionalProperties": false,
@@ -551,19 +564,19 @@
       ]
     },
     "warnsBody": {
-      "description": "`report` (no --kind / --name): findings and limits. `findings` (a selection): the findings only, `limits` is null.",
+      "description": "`report` (no --kind / --name): findings, unused resources and limits. `findings` (a selection): the findings only, `unused` and `limits` are null.",
       "oneOf": [
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["view", "findings", "limits"],
-          "properties": { "view": { "const": "report" }, "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }, "limits": { "$ref": "#/$defs/limits" } }
+          "required": ["view", "findings", "unused", "limits"],
+          "properties": { "view": { "const": "report" }, "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }, "unused": { "type": "array", "items": { "$ref": "#/$defs/unusedResource" } }, "limits": { "$ref": "#/$defs/limits" } }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["view", "findings", "limits"],
-          "properties": { "view": { "const": "findings" }, "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }, "limits": { "type": "null" } }
+          "required": ["view", "findings", "unused", "limits"],
+          "properties": { "view": { "const": "findings" }, "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }, "unused": { "type": "null" }, "limits": { "type": "null" } }
         }
       ]
     },
@@ -743,10 +756,10 @@
       }
     },
     "dumpResource": {
-      "description": "Any other resource. `parent` = the template an entity was created from (`name` null for a native object), `entities` = how many entities a template has (null for other resources); `mounts` = the graphs mounted on it (`graph` null when the file has no such graph).",
+      "description": "Any other resource. `parent` = the template an entity was created from (`name` null for a native object), `entities` = how many entities a template has (null for other resources), `skill_type` = the type of a skill (`normal`, `control_instant`, ...; null for other resources); `mounts` = the graphs mounted on it, for a skill the graphs its timeline calls (`graph` null when the file has no such graph).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "name", "folder", "class_name", "class_id", "guid", "section", "parent", "entities", "mounts"],
+      "required": ["type", "name", "folder", "class_name", "class_id", "guid", "section", "parent", "entities", "skill_type", "mounts"],
       "properties": {
         "type": { "const": "resource" },
         "name": { "$ref": "#/$defs/str" },
@@ -767,6 +780,7 @@
           ]
         },
         "entities": { "$ref": "#/$defs/intOrNull" },
+        "skill_type": { "$ref": "#/$defs/strOrNull" },
         "mounts": {
           "type": "array",
           "items": {
