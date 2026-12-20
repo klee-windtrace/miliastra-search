@@ -29,6 +29,8 @@
   .opts code { color: #8ab4f8; }
   textarea.llm { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; border: 1px solid #3a3f48; border-radius: 0; background: #0C0C0C; color: #CCCCCC; font: 13px/1.4 ui-monospace, Consolas, monospace; white-space: pre; tab-size: 4; resize: none; }
   iframe { flex: 1; min-height: 0; width: 100%; border: 1px solid #3a3f48; background: #0C0C0C; }
+  .filerow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  #version { color: #9aa0a6; text-decoration: underline; font: 12px ui-monospace, monospace; white-space: nowrap; }
   .status { color: #9aa0a6; white-space: pre-wrap; margin: 0; font: 12px ui-monospace, monospace; }
   .warn { color: #e0a050; }
   label { margin-right: 0px; padding-right: 10px; border-right: 1px solid #333; }
@@ -43,7 +45,7 @@
 
 <main id="stack">
 <section id="tab-input">
-  <div><input type="file" id="picker" multiple> <span class="status" id="loadmsg"></span></div>
+  <div class="filerow"><span><input type="file" id="picker" multiple> <span class="status" id="loadmsg"></span></span><a id="version" href="https://github.com/klee-windtrace/miliastra-search" target="_blank" rel="noopener"></a></div>
   <table id="files"><thead><tr><th>File</th><th>Size</th><th>Type</th><th></th></tr></thead><tbody></tbody></table>
   <div class="opts" id="globalopts"></div>
   <h4>Files stay in this page (nothing is uploaded). You can also drop files anywhere on the page: that replaces the list above. Then open a mode tab and press Process!</h4>
@@ -174,7 +176,7 @@ function renderFiles() {
   for (const [name, bytes] of files) {
     const id = MS.identifyFile(bytes);
     const type = id.format === 'report' ? `saved report (by ${id.how}): mode ${id.mode}, files: ${id.files.join(', ') || '-'}`
-      : id.format ? `${id.format} (by ${id.how})` : `not a GIA/GIL file or saved report: ${id.reason}`;
+      : id.format ? `${id.part ?? id.format} (by ${id.how})` : `not a GIA/GIL file or saved report: ${id.reason}`;
     const del = el('button', { textContent: 'Delete', onclick: () => { files.delete(name); renderFiles(); } });
     body.append(el('tr', {}, el('td', { textContent: name }), el('td', { textContent: bytes.length.toLocaleString() }),
       el('td', { textContent: type }), el('td', {}, del)));
@@ -277,6 +279,7 @@ for (const [mode, options] of Object.entries(TABS)) {
 }
 showTab('input');
 $('#helpmsg').textContent = MS.run(['--help'], []).out + '\n\n';
+$('#version').textContent = 'Version: ' + MS.run(['--version'], []).out.trim().replace(/^\S+\s+/, '');
 </script>
 </body>
 </html>
