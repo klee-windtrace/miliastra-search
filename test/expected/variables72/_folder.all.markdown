@@ -13,7 +13,10 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | level\_name | Uncategorized Tab\_Save\_4 |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741892 |
+| origin\_id | 1073741892 |
+| created | 2026-12-11T14:29:21Z |
 
 ## Contents
 
@@ -86,7 +89,7 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | export\_name | variables\_beyond.gia |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -130,7 +133,10 @@
 | engine\_version | 7.2.0 |
 | mode | classic |
 | level\_name | variables\_classic |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741894 |
+| origin\_id | 1073741875 |
+| created | 2026-11-10T14:16:49Z |
 
 ## Contents
 
@@ -195,7 +201,7 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | export\_name | variables\_graph.gia |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -238,7 +244,10 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | level\_name | variables\_ref |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741878 |
+| origin\_id | 1073741877 |
+| created | 2026-11-11T12:48:30Z |
 
 ## Contents
 
@@ -308,7 +317,10 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | level\_name | save\_variable |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741951 |
+| origin\_id | 1073741951 |
+| created | 2026-11-27T09:49:24Z |
 
 ## Contents
 
@@ -362,7 +374,7 @@
 | root.11.5 | **1** | preset points |
 | root.15 | **4** | configs: unit statuses, classes, skills, items and the like |
 | root.18 | **1** | cameras |
-| root.31 | **2** | save data |
+| root.31 | **2** | save data: in-game saves |
 
 ### Resource folders
 
@@ -870,17 +882,15 @@ Scanned 6 files:
 | '*Test5*' |   |   | **1**<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" |
 | '*Player*' |   | **1**<br>PLAYER\_TEMPLATE:"**Default Template**" |   |
 
-### `struct` (7)
+### `struct` (5)
 
-| struct | Definition | using-declaration | field-type | graph-affiliation | pin-value |
-| --- | --- | --- | --- | --- | --- |
-| "**Struct**" | guid=1077936129 fields=Add variable 1\|Add variable 2\|Add variable 3\|Add variable 4 |   |   |   |   |
-| "**\<struct#142\>**" | (no definition found in the scanned files) | **2**<br>'*Player*' |   |   |   |
-| "**\<struct#50\>**" | (no definition found in the scanned files) | **2**<br>'*Player*' |   |   |   |
-| "**Structure\_Normal\_1**" | guid=1077936129 fields=Add variable 1\|Add variable 2 |   |   |   |   |
-| "**Structure\_Normal\_2**" | guid=1077936132 fields=test |   | **2**<br>Structure\_Normal\_1.Add variable 1<br>Structure\_Normal\_1.Add variable 2 |   |   |
-| "**Structure\_Save\_1**" | guid=1077936130 fields=Add variable 1 |   |   | **2**<br>'*Player*' | **4**<br>'*Player*' |
-| "**Structure\_Save\_2**" | guid=1077936131 fields=Add variable 1\|Add variable 2 |   |   |   |   |
+| struct | Definition | field-type | save-slot | graph-affiliation | using-declaration | pin-value |
+| --- | --- | --- | --- | --- | --- | --- |
+| "**Struct**" | guid=1077936129 fields=Add variable 1\|Add variable 2\|Add variable 3\|Add variable 4 |   |   |   |   |   |
+| "**Structure\_Normal\_1**" | guid=1077936129 fields=Add variable 1\|Add variable 2 |   |   |   |   |   |
+| "**Structure\_Normal\_2**" | guid=1077936132 fields=test | **2**<br>Structure\_Normal\_1.Add variable 1<br>Structure\_Normal\_1.Add variable 2 |   |   |   |   |
+| "**Structure\_Save\_1**" | guid=1077936130 fields=Add variable 1 |   | **2**<br>In-game Save: 1\_chip\_1<br>In-game Save\_1: 1\_chip\_1 | **2**<br>'*Player*' | **4**<br>'*Player*' | **4**<br>'*Player*' |
+| "**Structure\_Save\_2**" | guid=1077936131 fields=Add variable 1\|Add variable 2 |   | **2**<br>In-game Save: 1\_chip\_2<br>In-game Save\_1: 1\_chip\_2 |   |   |   |
 
 ---
 

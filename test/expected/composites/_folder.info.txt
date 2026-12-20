@@ -6,7 +6,7 @@ container_file_type    gia
 engine_version         7.2.0
 mode                   beyond
 export_name            composite_order.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              18
 primary                4
 dependencies           14
@@ -29,7 +29,7 @@ container_file_type    gia
 engine_version         7.1.0
 mode                   beyond
 export_name            test_All_Composite.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              61
 primary                1
 dependencies           60
@@ -52,7 +52,7 @@ container_file_type    gia
 engine_version         7.1.0
 mode                   beyond
 export_name            test_composite.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              23
 primary                7
 dependencies           16
@@ -79,7 +79,10 @@ container_file_type    gil
 engine_version         7.1.0
 mode                   beyond
 level_name             New Stage_Save_3
-node_db_version        7.2.0
+node_db_version        7.3.0
+stage_id               1073741943
+origin_id              1073741943
+created                2026-09-24T07:34:36Z
 resources              49
 graphs                 3
 nodes                  12
@@ -129,7 +132,7 @@ container_file_type    gia
 engine_version         7.1.0
 mode                   beyond
 export_name            var_change.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              7
 primary                1
 dependencies           6

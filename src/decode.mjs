@@ -72,9 +72,13 @@ function previewRaw(wire, raw, v) {
     : `${raw.length} bytes 0x${toHex(raw.subarray(0, 24))}${raw.length > 24 ? '…' : ''}`;
 }
 
-/** Decode `buf` as message type `msg` (from parseProto). Returns a plain object; absent fields are absent. */
-export function decodeMessage(buf, msg, census, path = msg.full) {
-  const obj = {};
+/**
+ * Decode `buf` as message type `msg` (from parseProto). Returns a plain object; absent fields are absent.
+ * A singular message field that occurs more than once is merged (protobuf semantics), not replaced; `into` continues an
+ * existing object.
+ */
+export function decodeMessage(buf, msg, census, path = msg.full, into = null) {
+  const obj = into || {};
   let pos = 0;
   while (pos < buf.length) {
     let lo, hi;
@@ -104,7 +108,7 @@ export function decodeMessage(buf, msg, census, path = msg.full) {
     let value;
     if (f.msg) {
       if (wire !== 2) { census.add(`${path}.${f.name}`, field, wire, 'wire-type-mismatch(expected message)'); continue; }
-      value = decodeMessage(raw, f.msg, census, `${path}.${f.name}`);
+      value = decodeMessage(raw, f.msg, census, `${path}.${f.name}`, f.repeated ? null : obj[f.name] ?? null);
     } else {
       const want = SCALAR_WIRE[f.scalar];
       if (f.repeated && wire === 2 && want !== 2) { // packed repeated scalars

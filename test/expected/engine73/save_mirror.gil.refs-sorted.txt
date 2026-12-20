@@ -1,0 +1,25 @@
+custom_variable  "2_mirror_1" (Struct)              0 get: [], 1 set: ['New Node Graph']
+graph_variable   "PlayerCred" (Cred)                ['New Node Graph']: 1 get, 1 set
+graph_variable   "PlayerCredList" (L<Cred>)         ['New Node Graph']: 1 get, 1 set
+mount            'New Node Graph'                   1 player: PLAYER_TEMPLATE:"Default Template"
+struct           "Mirrored Save"                    defined guid=1077936130 fields=Primary Key|Data Content
+                                                    1 mirrored-save: Mirrored Save: 2_mirror_1
+                                                    4 graph-affiliation: ['New Node Graph']
+                                                    4 using-declaration: ['New Node Graph']
+                                                    4 pin-value: ['New Node Graph']
+                                                    1 split: ['New Node Graph']
+struct           "Structure"                        defined guid=1077936129 fields=Add variable 1|Add variable 2|Add variable 3|Add variable 4
+                                                    1 field-type: Mirrored Save.Data Content
+                                                    1 save-slot: In-game Save: 1_chip_1
+                                                    1 mirrored-save-content: Mirrored Save: Data Content
+                                                    1 graph-affiliation: ['New Node Graph']
+                                                    1 using-declaration: ['New Node Graph']
+                                                    2 pin-value: ['New Node Graph']
+                                                    1 split: ['New Node Graph']
+struct           "Structure_1"                      defined guid=1077936132 fields=Add variable 1
+                                                    1 field-type: Mirrored Save_1.Data Content
+                                                    1 save-slot: In-game Save_1: 1_chip_1
+                                                    1 mirrored-save-content: Mirrored Save_1: Data Content
+struct           "Mirrored Save_1"                  defined guid=1077936131 fields=Primary Key|Data Content
+                                                    1 mirrored-save: Mirrored Save_1: 2_mirror_1
+struct           "Structure_2"                      defined guid=1077936133 fields=Add variable 1

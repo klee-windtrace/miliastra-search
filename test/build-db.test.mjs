@@ -158,6 +158,17 @@ test('variants: list-of-T pins give the element type, dictionary pins give K and
   assert.equal(conv.variants[0].c, 'C<K:Int,V:Flt>');            // the hidden pin has no list and is ignored
 });
 
+test('player credential types (server 30 / 31, client 26 / 27) take part in list-of-T pins, constraints and dictionaries like any other type', () => {
+  const read = (spec) => readNode(parseStrict(new Uint8Array(nodeFile(spec))), maps);
+  assert.deepEqual([typeStr(1, 30), typeStr(1, 31), typeStr(2, 26), typeStr(2, 27)], ['Cred', 'L<Cred>', 'Cred', 'L<Cred>']);
+  const scalars = [{ conn: 3, cvt: 3 }, { conn: 30, cvt: 30 }], lists = [{ conn: 8, cvt: 8 }, { conn: 31, cvt: 31 }];
+  const listNode = read({ id: 3, pins: { 102: [pinMsg({ widget: 10000, list: scalars }), pinMsg({ widget: 10000, list: lists })] }, variants: [variant(30, binding(3, 0, 1), binding(3, 1, 1))] });
+  assert.deepEqual([listNode.pins['in_param:0'].type, listNode.pins['in_param:1'].type], ['R<T>', 'L<R<T>>']);
+  assert.equal(listNode.variants[0].c, 'C<T:Cred>');
+  const dictNode = read({ id: 6, pins: { 102: [pinMsg({ widget: 10000, roles: [10], list: [{ conn: 27, cvt: 27 }] })] }, variants: [variant(60, binding(3, 0, 0, [30, 8]))] });
+  assert.equal(dictNode.variants[0].c, 'C<K:Cred,V:L<Int>>');
+});
+
 test('conversion nodes: role 3 is K on inputs and V on outputs; hidden pins never contribute; one enum family makes the pin that enum', () => {
   const read = (spec) => readNode(parseStrict(new Uint8Array(nodeFile(spec))), maps);
   const op = pinMsg({ widget: 10000, roles: [2, 3], list: [{ conn: 10009, cvt: 14, enumId: 9 }, { conn: 10009, cvt: 14, enumId: 9 }] });
@@ -167,6 +178,9 @@ test('conversion nodes: role 3 is K on inputs and V on outputs; hidden pins neve
   }, variants: [variant(180, binding(3, 0, 0), binding(3, 1, 0), binding(4, 0, 0)), variant(181, binding(3, 0, 1), binding(3, 1, 1), binding(4, 0, 1))] });
   assert.deepEqual([conv.pins['in_param:0'].type, conv.pins['in_param:1'].type, conv.pins['out_param:0'].type], ['R<K>', 'E<9>', 'R<V>']);
   assert.deepEqual(conv.variants.map((v) => v.c), ['C<K:Int,V:Bol>', 'C<K:Ety,V:Str>']);   // the op pin (an enum) would otherwise clash with K
+  // a list where only some entries state `.8` (one added by a later game version): the others are selected by their position
+  const partial = read({ id: 19, pins: { 102: [pinMsg({ widget: 10000, list: [{ conn: 3, cvt: 3 }, { conn: 6, cvt: 6 }, { sel: 30, conn: 29, cvt: 30 }] })] }, variants: [variant(20, binding(3, 0, 1)), variant(21, binding(3, 0, 30))] });
+  assert.deepEqual(partial.variants.map((v) => v.c), ['C<T:Str>', 'C<T:Cred>']);
   const mixed = read({ id: 475, pins: { 102: [pinMsg({ widget: 10000, list: [{ sel: 1, conn: 10002, cvt: 14, enumId: 2 }, { sel: 2, conn: 10003, cvt: 14, enumId: 3 }] })] } });
   assert.equal(mixed.pins['in_param:0'].type, 'R<T>');
   assert.equal(typeStr(1, 18, 10000), 'L<Enum>'); assert.equal(typeStr(1, 14, undefined, 0), 'Enum');   // family 0 means "any"

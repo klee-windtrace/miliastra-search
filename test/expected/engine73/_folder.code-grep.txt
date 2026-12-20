@@ -1,0 +1,8 @@
+save_mirror.gil:'New Node Graph'/[9] Set Custom Variable (22) @(1574.9524,469)
+save_mirror.gil:'New Node Graph'/[9] Set Custom Variable (22) out.flow#0 -> [16] Print String (1) in.flow#0
+save_mirror.gil:'New Node Graph'/[9] Set Custom Variable (22) in#0 "Target Entity" <- [10] Get Self Entity (73) out#0 "Self Entity" : Ety
+--
+save_mirror.gil:'New Node Graph'/[15] Split Structure (1610612738) in#0 "Structure" <- [14] Get Corresponding Value From List (128) out#0 "Value" : Struct
+save_mirror.gil:'New Node Graph'/[16] Print String (1) @(2127.8096,474.7143)
+save_mirror.gil:'New Node Graph'/[16] Print String (1) in#0 "String" <- [15] Split Structure (1610612738) out#0 "Add variable 1" : Str
+save_mirror.gil:'New Node Graph'/[17] Set Node Graph Variable (323/3930) variant=C<T:Cred> @(196.15874,-359.46033)

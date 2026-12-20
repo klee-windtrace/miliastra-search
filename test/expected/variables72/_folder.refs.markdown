@@ -54,14 +54,12 @@ Scanned 6 files:
 | '*Test5*' |   |   | **1**<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" |
 | '*Player*' |   | **1**<br>PLAYER\_TEMPLATE:"**Default Template**" |   |
 
-### `struct` (7)
+### `struct` (5)
 
-| struct | Definition | using-declaration | field-type | graph-affiliation | pin-value |
-| --- | --- | --- | --- | --- | --- |
-| "**Struct**" | guid=1077936129 fields=Add variable 1\|Add variable 2\|Add variable 3\|Add variable 4 |   |   |   |   |
-| "**\<struct#142\>**" | (no definition found in the scanned files) | **2**<br>'*Player*' |   |   |   |
-| "**\<struct#50\>**" | (no definition found in the scanned files) | **2**<br>'*Player*' |   |   |   |
-| "**Structure\_Normal\_1**" | guid=1077936129 fields=Add variable 1\|Add variable 2 |   |   |   |   |
-| "**Structure\_Normal\_2**" | guid=1077936132 fields=test |   | **2**<br>Structure\_Normal\_1.Add variable 1<br>Structure\_Normal\_1.Add variable 2 |   |   |
-| "**Structure\_Save\_1**" | guid=1077936130 fields=Add variable 1 |   |   | **2**<br>'*Player*' | **4**<br>'*Player*' |
-| "**Structure\_Save\_2**" | guid=1077936131 fields=Add variable 1\|Add variable 2 |   |   |   |   |
+| struct | Definition | field-type | save-slot | graph-affiliation | using-declaration | pin-value |
+| --- | --- | --- | --- | --- | --- | --- |
+| "**Struct**" | guid=1077936129 fields=Add variable 1\|Add variable 2\|Add variable 3\|Add variable 4 |   |   |   |   |   |
+| "**Structure\_Normal\_1**" | guid=1077936129 fields=Add variable 1\|Add variable 2 |   |   |   |   |   |
+| "**Structure\_Normal\_2**" | guid=1077936132 fields=test | **2**<br>Structure\_Normal\_1.Add variable 1<br>Structure\_Normal\_1.Add variable 2 |   |   |   |   |
+| "**Structure\_Save\_1**" | guid=1077936130 fields=Add variable 1 |   | **2**<br>In-game Save: 1\_chip\_1<br>In-game Save\_1: 1\_chip\_1 | **2**<br>'*Player*' | **4**<br>'*Player*' | **4**<br>'*Player*' |
+| "**Structure\_Save\_2**" | guid=1077936131 fields=Add variable 1\|Add variable 2 |   | **2**<br>In-game Save: 1\_chip\_2<br>In-game Save\_1: 1\_chip\_2 |   |   |   |

@@ -1,0 +1,2 @@
+STRUCT "Structure" guid='1077936129' id=1077936129 version=2
+GRAPH 'Graph' ENTITY_NODE_GRAPH (guid 1073741825)

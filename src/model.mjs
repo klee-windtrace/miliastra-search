@@ -4,12 +4,13 @@
 //   Resource { role:'primary'|'dependency', idx, classId, className, section, folder, folderRank, folderPos, parentId, variables[]|null, skillType|null, mounts[], name, guid, identity, refs[],
 //              kind:'graph'|'interface'|'struct'|'opaque', graph?, iface?, struct?, gkey? }
 //   Graph    { name, guid, identity, kind, service, nodes[], edges[], anomalies[], variables[], comments[], portMappings[], affiliations[] }
-//   Node     { index, shell:Loc, kernel:Loc|null, x, y, pins[], comment, signalVersion, statusExt, ctxDecl, usingStructs[] }
+//   Node     { index, shell:Loc, kernel:Loc|null, x, y, pins[], comment, signalVersion, statusExt, ctxDecl, usingStructs[] ({ source, structId, keyType }) }
 //   Pin      { kind, index, kkind, kindex, typeId, value, conns[], bindingMeta, uid, hasValueMsg }
 //   Edge     { from:{node,kind,index}, to:{node,kind,index} }        (always source -> target)
 //   Value    { k, v, ty, ... }                                         (see normValue)
 
-import { unwrapContainer, detectFormat } from './container.mjs';
+import { unwrapContainer, detectFormat, FILE_TYPES } from './container.mjs';
+import { stagePayloadOf, sliceOf, mergeStage, decodeSettings, countResources } from './shared.mjs';
 import { decodeGil } from './gil.mjs';
 import { scanGiaDefinitions, DEFAULT_TAB_RANK } from './mounts.mjs';
 import { loadSchema } from './schema.mjs';
@@ -41,12 +42,12 @@ function loc(l) {
 export const SERVER_TYPES = {
   0: 'Unk', 1: 'Ety', 2: 'Gid', 3: 'Int', 4: 'Bol', 5: 'Flt', 6: 'Str', 7: 'L<Gid>', 8: 'L<Int>', 9: 'L<Bol>', 10: 'L<Flt>',
   11: 'L<Str>', 12: 'Vec', 13: 'L<Ety>', 14: 'Enum', 15: 'L<Vec>', 16: 'Loc', 17: 'Fct', 18: 'L<Enum>', 20: 'Cfg', 21: 'Pfb',
-  22: 'L<Cfg>', 23: 'L<Pfb>', 24: 'L<Fct>', 25: 'Struct', 26: 'L<Struct>', 27: 'Dict', 28: 'Snapshot',
+  22: 'L<Cfg>', 23: 'L<Pfb>', 24: 'L<Fct>', 25: 'Struct', 26: 'L<Struct>', 27: 'Dict', 28: 'Snapshot', 30: 'Cred', 31: 'L<Cred>',
 };
 export const CLIENT_TYPES = {
   0: 'Unk', 1: 'Ety', 2: 'L<Ety>', 3: 'Int', 4: 'L<Int>', 5: 'Bol', 6: 'L<Bol>', 7: 'Flt', 8: 'L<Flt>', 9: 'Str', 10: 'L<Str>',
   11: 'Vec', 12: 'L<Vec>', 13: 'Enum', 14: 'Gid', 15: 'L<Gid>', 16: 'Fct', 17: 'L<Enum>', 18: 'Cfg', 19: 'Pfb', 20: 'L<Cfg>',
-  21: 'L<Pfb>', 22: 'Struct', 23: 'L<Struct>', 24: 'Dict', 25: 'L<Fct>',
+  21: 'L<Pfb>', 22: 'Struct', 23: 'L<Struct>', 24: 'Dict', 25: 'L<Fct>', 26: 'Cred', 27: 'L<Cred>',
 };
 export const typeName = (backend, id) => (backend === 2 ? CLIENT_TYPES : SERVER_TYPES)[id] ?? `type#${id}`;
 
@@ -123,8 +124,13 @@ function buildNode(n) {
     signalVersion: n.signal_version ?? null,
     ctxDecl: n.context_declaration ? { kind: n.context_declaration.kind || 0, index: n.context_declaration.index || 0 } : null,
     statusExt: n.status_node_extension ? { type: n.status_node_extension.type ?? 0, inner: n.status_node_extension.inner?.value ?? null } : null,
-    usingStructs: (n.using_structs || []).map((u) => loc(u.identity)),
+    usingStructs: (n.using_structs || []).map(buildStructUse),
   };
+}
+
+/** A struct a node or a graph depends on: { source (the node kind, Loc), structId, keyType } (keyType only for a dictionary of structs, whose key is Cred in what was seen). */
+function buildStructUse(i) {
+  return { source: loc(i?.source), structId: i?.struct_id?.struct_id ?? i?.dict_struct?.struct_id ?? null, keyType: i?.dict_struct?.key_type ?? null };
 }
 
 function buildGraph(g, res) {
@@ -146,7 +152,7 @@ function buildGraph(g, res) {
       node: m.internal_target_node_handle ?? 0,
       int: { kind: m.internal_port_shell?.kind || 0, index: m.internal_port_shell?.index || 0 },
     })),
-    affiliations: (g.affiliations || []).map((a) => ({ source: loc(a.info?.source), structId: a.info?.struct_id?.struct_id ?? null, type: a.type?.type ?? null })),
+    affiliations: (g.affiliations || []).map((a) => ({ ...buildStructUse(a.info), type: a.type?.type ?? null })),
     entrySlotIndex: g.entry_slot_index ?? null,
     evaluationInterval: g.evaluation_interval ?? null,
   };
@@ -312,15 +318,53 @@ export function parseBundle(buf, { file = '<memory>', lenient = false, format = 
   const root = loadSchema();
   const { payload, header, problems } = unwrapContainer(buf, { lenient });
   const det = detectFormat(payload, header, format);
+  if (det.part === 'gils') return makeBundle({ root, file, fileSize: buf.length, header, problems, det, payload, shared: { role: 'settings', parts: [{ file, kind: 'gils', section: null, resources: 0 }], settings: decodeSettings(payload, root) } });
+  if (det.part) { // a .gilh or a single .gis: a stage with the sections that file holds
+    const stage = stagePayloadOf(det.part, payload);
+    const section = det.part === 'gis' ? sliceOf(payload).section + 1 : null;
+    return makeBundle({ root, file, fileSize: buf.length, header, problems, det, payload: stage, shared: { role: det.part === 'gis' ? 'section' : 'core', parts: [{ file, kind: det.part, section, resources: countResources(stage, root) }], settings: null } });
+  }
+  return makeBundle({ root, file, fileSize: buf.length, header, problems, det, payload });
+}
+
+/**
+ * The files of one shared stage as one bundle: `files` = [{ file (name), bytes }] holding a .gilh, any .gis and optionally the .gils.
+ * Their payloads are merged as the equivalent .gil would hold them. The bundle is named by `name`.
+ */
+export function parseSharedStage(files, { name, lenient = false } = {}) {
+  const root = loadSchema();
+  const problems = [], parts = [], payloads = [];
+  let settings = null, header = null;
+  const order = { gilh: 0, gis: 1, gils: 2 };
+  const read = files.map((f) => ({ ...f, c: unwrapContainer(f.bytes, { lenient }) })).map((f) => ({ ...f, kind: FILE_TYPES[f.c.header.fileType] }))
+    .sort((a, b) => order[a.kind] - order[b.kind] || (a.kind === 'gis' ? sliceOf(a.c.payload).section - sliceOf(b.c.payload).section : 0));
+  for (const f of read) {
+    problems.push(...f.c.problems.map((m) => `${f.file}: ${m}`));
+    if (f.kind === 'gils') { settings = decodeSettings(f.c.payload, root); parts.push({ file: f.file, kind: 'gils', section: null, resources: 0 }); continue; }
+    const stage = stagePayloadOf(f.kind, f.c.payload);
+    payloads.push(stage);
+    header ??= f.c.header;
+    parts.push({ file: f.file, kind: f.kind, section: f.kind === 'gis' ? sliceOf(f.c.payload).section + 1 : null, resources: countResources(stage, root) });
+  }
+  const payload = mergeStage(payloads);
+  const det = { format: 'gil', part: 'stage', how: 'header', warnings: [] };
+  return makeBundle({ root, file: name, fileSize: files.reduce((n, f) => n + f.bytes.length, 0), header, problems, det, payload, shared: { role: 'stage', parts, settings } });
+}
+
+/** True for the file kinds that are only a part of a shared stage and are merged with the others of their stage (.gilh, .gis). */
+export const isStagePart = (kind) => kind === 'gilh' || kind === 'gis';
+
+function makeBundle({ root, file, fileSize, header, problems, det, payload, shared = null }) {
   const census = new Census();
   let ab, level = null;
   if (det.format === 'gil') ({ ab, level } = decodeGil(payload, root, census));
+  else if (det.format === 'gils') { ab = { resources: [], dependencies: [] }; level = { name: '', stageId: shared.settings.stageId, originId: shared.settings.originId, created: shared.settings.created, sharedCreation: true }; }
   else ab = decodeMessage(payload, root.messages.get('AssetBundle'), census);
   const giaDefinitions = det.format === 'gia' ? scanGiaDefinitions(payload) : []; // per resource: { dynamic, parent, variables } for an entity or template, null otherwise
   const tag = level ? { name: level.name, uid: null, time: null, fileId: null } : maskTag(ab.export_tag);
   const bundle = {
-    file, header, fileSize: buf.length, warnings: [...problems, ...det.warnings], census,
-    format: det.format, formatDetectedBy: det.how, level,
+    file, header, fileSize, warnings: [...problems, ...det.warnings], census,
+    format: det.format, formatDetectedBy: det.how, level, shared,
     engineVersion: ab.engine_version ?? null,
     modeFlag: ab.mode_flag ?? null,
     exportTag: { name: tag.name, uidMasked: tag.uid ? '#'.repeat(String(tag.uid).length) : null, uid: tag.uid, time: tag.time, fileId: tag.fileId, raw: ab.export_tag ?? null },
@@ -341,6 +385,8 @@ export function parseBundle(buf, { file = '<memory>', lenient = false, format = 
       variables: (r._gil?.variables ?? giaDefinitions[i]?.variables)?.map(buildVariable) ?? null,
       // skills only: the type of the skill as shown, `normal`, `control_instant`, `creation_normal`, ... (see skills.mjs)
       skillType: r._gil?.skillType ?? giaDefinitions[i]?.skillType ?? null,
+      // saves and the like (.gil only): the structs the resource refers to, [{ structId, role, note }]
+      structRefs: r._gil?.structRefs ?? [],
       // graphs mounted on this resource: [{ slot, graph (guid), service, edits }]; `edits` = the published graph variables the host sets itself, as variables (see mounts.mjs)
       mounts: (r._gil?.mounts ?? giaDefinitions[i]?.graphs?.map((m) => ({ slot: GIA_TEMPLATE_SLOT[r.resource_class] ?? 'entity', graph: m.guid, service: m.service, edits: m.edits })) ?? [])
         .map((m) => ({ ...m, edits: (m.edits ?? []).map(buildVariable) })),

@@ -1,11 +1,11 @@
 ﻿
-# The Miliastra Wonderland file formats (`.gia`, `.gil`)
+# The Miliastra Wonderland file formats (`.gia`, `.gil`, and the shared-creation files `.gilh`, `.gis`, `.gils`)
 
 A guide for anyone who wants to parse these files. Everything here was observed by decoding real files (game versions 7.0.0 to 7.2.0); where something is a guess, it says so. Field numbers refer to
 [`schema/gia.merged.proto`](schema/gia.merged.proto), which is the machine-readable companion of this document. Conventions: "root N" = top-level
 protobuf field N of a payload; `a.b.c` = nested field numbers; all container integers are big-endian, protobuf is standard (little-endian fixed-width).
 
-Not decoded by this project's reader (listed at the end): the interior of most non-graph resources, struct default values, the animations, branches and status events of a skill timeline, factions.
+Not decoded by this project's reader (listed at the end): the interior of most non-graph resources, struct default values, the animations, branches and status events of a skill timeline, factions. Beyond mode has up to 16 players and 30 factions (8 and 15 in game versions before 7.3.0); classic mode has 4 players.
 
 ## 1. Two files, one container
 
@@ -22,7 +22,7 @@ offset  size
 0       u32   file size − 4
 4       u32   container schema version  = 1
 8       u32   head tag                  = 0x0326
-12      u32   file type                 1 GIP, 2 GIL, 3 GIA, 4 GIR
+12      u32   file type                 1 GIP, 2 GIL, 3 GIA, 4 GIR, 6 GIS, 7 GILH, 8 GILS
 16      u32   payload length            = file size − 24
 20      ...   protobuf payload
 −4      u32   tail tag                  = 0x0679
@@ -33,7 +33,7 @@ encryption: the payload is plain protobuf.
 
 **Telling `.gia` from `.gil` by content.** The file-type field is reliable in the files observed, and the payload can confirm it: an `AssetBundle`
 only has root fields 1–5, while a level has dozens (up to 49) and always root 10 (node graphs). A reader can trust the header and let a clearly
-contradicting payload win, with a warning. Do not use the file name: exports may be renamed.
+contradicting payload win, with a warning. Do not use the file name: exports may be renamed. The three shared-creation file types (6, 7, 8) are told by the header alone: a `.gilh` payload is a level with root fields 1–5 only in places, and a `.gis` payload is `{ 1, 2 }`, which the content check would take for a `.gia` (section 7, "Shared creation files").
 
 ## 2. `.gia`: the `AssetBundle`
 
@@ -204,10 +204,11 @@ type with its list (`Int 3`, `IntList 4`). A parser must pick the table from the
 | 1 Entity | 2 Guid | 3 Int | 4 Bool | 1 Entity | 3 Int | 5 Bool |
 | 5 Float | 6 String | 12 Vector | 14 Enum | 7 Float | 9 String | 11 Vector |
 | 17 Faction | 20 Config | 21 Prefab | 25 Struct | 13 Enum | 14 Guid | 16 Faction |
-| 27 Dict | 16 Local-var ref | 28 Snapshot ref | | 18 Config | 19 Prefab | |
+| 27 Dict | 16 Local-var ref | 28 Snapshot ref | 30 Cred | 18 Config | 19 Prefab | 26 Cred |
 
-Server list types: Guid 7, Int 8, Bool 9, Float 10, String 11, Entity 13, Vector 15, Enum 18, Config 22, Prefab 23, Faction 24, Struct 26.
-Client list types: Entity 2, Int 4, Bool 6, Float 8, String 10, Vector 12, Guid 15, Enum 17, Config 20, Prefab 21, Faction 25. The client ids 21–25 (and struct 22, struct list 23, dict 24) are named in `model.mjs` but the proto's `ClientTypeId` stops at 20.
+Server list types: Guid 7, Int 8, Bool 9, Float 10, String 11, Entity 13, Vector 15, Enum 18, Config 22, Prefab 23, Faction 24, Struct 26, Cred 31.
+Client list types: Entity 2, Int 4, Bool 6, Float 8, String 10, Vector 12, Guid 15, Enum 17, Config 20, Prefab 21, Faction 25, Cred 27.
+`Cred` is the player credential type (a reference to a player account; `Cred` in reports, `LCred` for the list in the pseudocode). A list default holds ten zero elements until it is filled in the editor. The client ids 21–25 (and struct 22, struct list 23, dict 24) are named in `model.mjs` but the proto's `ClientTypeId` stops at 20.
 
 ### `TypedValue`
 
@@ -291,6 +292,9 @@ are user/exporter data: in one observed file the modify-structure flag pins are 
 | 16 | skill timelines | same GUIDs as 15, one entry per skill; repeats the skill's timeline component of root 15 (see "Skills"); not read |
 | 18 / 30 / 32 / 33 | cameras / unit tags / paths / deployment groups | named entries |
 | 31 | `1 {1 guid, 2 {1: 1, 2 slot*, 501 name}}` (in-game saves), `3 {1 guid, 100 {1 {501 name}}}` (temporary in-game save data) | see "In-game saves" |
+| 54 / 55 | mirrored saves / player notifications | see "Mirrored saves" |
+| 1 / 52 / 53 | stage id (a shared stage gets a new one at each save) / id the stage was created with / creation time (unix seconds) | the stage id is also the number in the file names of an export |
+| 51 | 1 for a stage in shared creation mode | |
 | 44 | scene-generation templates `{13 name, 14 guid}`: field 1 = kind A, field 2 = kind B | |
 | 42 / 43 | classic-mode flag / engine version | same meaning as `AssetBundle` 4 / 5 |
 | 25, 29, 36, 40, … | peripheral systems, editor info, language texts, save time (40, unix seconds), … | present, not decoded |
@@ -324,6 +328,23 @@ A level has no `resource_class`, so a parser derives it:
 Differences between a stage and a `.gia` export of the same graphs: when a `.gia` is imported into a stage, the game renumbers its GUIDs (`1610612737…` →
 `1073741825…`); apart from that, the graph content is identical. The same stage in another locale
 differs in the stored names of default resources.
+
+### Shared creation files
+
+A stage in shared creation mode (root 51 = 1) is saved as several files. The game exports a folder with `<id>.gil` (the whole stage, as in standard mode), `beyond_level_slice/<id>.gilh` and `<id>_1.gis` to `<id>_64.gis`,
+`beyond_level_setting/local_setting.gils` and an empty `external_lua_file/`. `<id>` is the stage id (root 1).
+
+| file | container type | payload |
+|---|---|---|
+| `.gilh` | 7 | a `GilFile` with the core sections only: folder index (6), level settings (11, partly), global timers and other peripheral sections (12, 14, 21, 22, 23, 25, 29, 35, 36, 38), the composite palette (10.3) and signal table (10.7), and the scalars 1, 39–43, 51–53 |
+| `.gis` | 6 | `{ 1: section index (0-based; absent for 0), 2: GilFile slice }`; the slice holds the content of one of the 64 sections (roots 4, 5, 7, 8, 9, 10.1 / 2 / 4 / 6, 11, 15–18, 20, 27, 30–33, 44, 48–50, 54, 55, …). The file `<id>_N.gis` is section index N − 1, the editor's section N |
+| `.gils` | 8 | local settings of the editing session: `1` stage id, `2` `{ 1: 1 }`, `3.1` component names (as root 22), `5.1` one entry per section `{ 1: index (0 omitted), 2: name, 3, 4, 5, 6: used }`, `5.2` the index of the section being edited, `6` creation time, `7` = 909814789, `8` origin id |
+
+**Merging.** Concatenating the bytes of every root field of the `.gilh` and of the 64 slices, in that order, gives the root fields of the `.gil`. A reader must therefore treat a repeated singular message field as protobuf does (merge,
+not replace): every slice repeats a marker (`9.503 = 1` in the UI section, `11.5 = {}` in the level settings). A `.gilh` or a single `.gis` is a valid but incomplete level: references to things in other sections cannot be
+resolved. A resource lives in the section given by bits 16 to 21 of its GUID (`(guid >>> 16) & 63`, index 0 to 63).
+
+The values of the three flags of a section in `.gils` (3, 4, 5) are not understood; the section being edited has `3 = 1` in the files observed, and the first section's category is 10.
 
 ## 8. Components, mounts and static entities
 
@@ -364,6 +385,8 @@ scan tag, unit status or VFX tool config, uses to decide whether a feature appli
 absent. Next to the reference is the **type of filter** that was selected, `13` (Boolean) or `57` (integer): the folder family of the graph (section 9), so it tells the graph's
 service domain, which the reference itself does not carry. The GUID of the reference and that domain identify the graph, as for a mount. An integer filter's list of accepted
 integers is stored in the same item (packed varints) and is not read.
+
+The items of a **unit status** are its effects `{ 1: effect id, 2: parameter* }`; every parameter is `{ 1: type, 4: value, 12: { 1: 1, 2: guid } }` and a VFX, a VFX tool and a skill are referred to in the same way, so only the position tells a filter apart. The parameter that selects a filter is, per effect id: 380001 (create VFX) the 9th (index 8), 2110001 (cast skill) the 4th (index 3), 2160001 and 2170001 the 3rd (index 2). The parameters of any other effect that have type 10 are filters.
 
 Component kinds are numbered per list: in the lists of entities and templates (root 5 / 4) kind 6 is an effect player, in a config (root 15) kind 6 is a status. Observed in game 7.2.0:
 
@@ -429,7 +452,7 @@ entity's "single kind-1 component" (below) is this one. The stage entity (root 5
                   anything else: empty
 
 The type ids are the **server** ids of section 5 (1 Ety, 2 Gid, 3 Int, 4 Bol, 5 Flt, 6 Str, 7 L<Gid>, 8 L<Int>, 9 L<Bol>, 10 L<Flt>, 11 L<Str>, 12 Vec, 13 L<Ety>, 15 L<Vec>,
-17 Fct, 20 Cfg, 21 Pfb, 22 L<Cfg>, 23 L<Pfb>, 24 L<Fct>, 25 Struct, 26 L<Struct>, 27 Dict). A value of type T has its payload in field **10 + T** (Str 16, L<Str> 21, Struct 35, Dict 37).
+17 Fct, 20 Cfg, 21 Pfb, 22 L<Cfg>, 23 L<Pfb>, 24 L<Fct>, 25 Struct, 26 L<Struct>, 27 Dict, 30 Cred, 31 L<Cred>). A value of type T has its payload in field **10 + T** (Str 16, L<Str> 21, Struct 35, Dict 37, Cred 40, L<Cred> 41; a list of credentials is packed varints).
 Payloads:
 
 | Type | Payload |
@@ -460,6 +483,15 @@ entry `3 { 1: guid, 2: 1, 100: { 1: { 501: name } } }` ("Temporary In-game Save 
 
 A slot is a **save variable**: a list of the structs with the id in `2.2`, named by `4`, with no initial content. `1` counts the slots of a save from 1; `3` is 1 or 2 in the files observed (not decoded).
 Several saves may hold slots of the same name.
+
+### Mirrored saves
+
+Root 54 lists the level's mirrored saves (class 41, like in-game saves). Entry: `1 { 1: guid, 2: body }` with
+
+    body = { 1: kind, 2: { 1: 1, 2: generated struct id }, 3: variable name, 501: save name, 502: content slot, 503: "Primary Key" }
+    content slot = { 1: 2, 2: { 1: 1, 2: data struct id }, 3, 4: "Data Content" }
+
+The editor generates a structure for each mirrored save (fields Primary Key: Int and Data Content: list of the data struct) and a variable on the players named `2_mirror_1` (like `1_chip_1` for in-game saves). Unlike a save slot, the variable is of type Struct (struct id = the generated struct), not a list. Entry `2 { 1: guid, 2: { 501: name } }` is the temporary playtest data of the save. Root 55 lists player notifications: `1 { 1: guid, 2: { 2: 1, 3: { 1: 1, 2: struct id }, 4: 1, 5: 1, 501: name } }`.
 
 No template or entity refers to a save: a player template of a level with saves is stored exactly like one of a level without. The editor offers the save variables on the players, and a graph reads and writes one
 with the custom-variable nodes on a player entity, by the slot's name.
@@ -538,7 +570,7 @@ Families seen, with the type code of their items:
 * `val_struct` / `val_map` literal *pin values* are implemented from the schema but no observed file contains one, so that path is untested; so are
   struct-typed graph variables and client-side composite/struct usage.
 * The projectile-versus-object split rests on one observed base-config id. Class 41 (save data) has no name in the `.gia` enum.
-* `client_inline` (see section 5), a second layer inside signal declarations, and a few `.gil` root fields (1, 50, 52, 53) appear in 7.1.0 files
-  and are not decoded; nothing here depends on them. Files of 7.2.0 have field 103 inside a node's `context_declaration` (3 bytes, `12 01 01`), also not decoded.
+* `client_inline` (see section 5) and a second layer inside signal declarations appear in 7.1.0 files and are not decoded; `.gil` root 50 (`{2: 1}`) and root 41 (5 in standard stages, 4 in shared ones) are not understood. Files of 7.2.0 have field 103 inside a node's `context_declaration` (3 bytes, `12 01 01`), also not decoded.
 * The dynamic-list rule (section 8) is based on a few files.
-* All observations come from game versions 7.0.0 to 7.2.0 and files saved by them. The editor's UI language affects stored default names and the default-tab name.
+* Struct variable definitions of generated structures carry fields that are kept as raw bytes (`TypeDef3` 15, 17, 22 and field 4 of a variable, 1). Of the newly exportable systems (peripheral system with score groups, achievements and leaderboard; background music; stage settings; mirrored save playtest data; player notifications) a `.gia` holds resources in kinds 32, 33, 34, 37 and 38, not decoded. The three flag values of a section in `.gils` (`flag_3`, `category`, `flag_5`) are shown raw.
+* All observations come from game versions 7.0.0 to 7.3.0 and files saved by them. The editor's UI language affects stored default names and the default-tab name.

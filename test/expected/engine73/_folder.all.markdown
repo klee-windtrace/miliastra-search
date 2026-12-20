@@ -1,0 +1,1281 @@
+﻿# Info
+
+## File `classic_normal.gil`
+
+## File
+
+| Property | Value |
+| --- | --- |
+| format | gil |
+| detected\_by | header |
+| file\_size | 19113 |
+| container\_file\_type | gil |
+| engine\_version | 7.3.0 |
+| mode | classic |
+| level\_name | classic\_normal |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1074331649 |
+| origin\_id | 1074331649 |
+| created | 2026-12-19T12:14:32Z |
+
+## Contents
+
+| Property | Value |
+| --- | --- |
+| resources | 51 |
+| graphs | 0 |
+| nodes | 0 |
+| composite\_bodies | 0 |
+| declarations | 0 |
+| structs | 0 |
+| mounts | 0 |
+| unresolved\_node\_types | 0 |
+
+### Resources by class
+
+| Class | Class id | Count |
+| --- | ---: | ---: |
+| TERRAIN\_ENTITY | 5 | **1** |
+| PRESET\_POINT | 6 | **1** |
+| CAMERA | 13 | **1** |
+| UI\_CONTROL | 15 | **18** |
+| PLAYER\_TEMPLATE | 18 | **1** |
+| CHARACTER\_TEMPLATE | 19 | **1** |
+| INTERFACE\_LAYOUT | 20 | **6** |
+| ENVIRONMENT\_CONFIGURATION | 49 | **1** |
+| GIL\_CHARACTER\_ENTITY | - | **1** |
+| GIL\_INVENTORY\_TEMPLATE | - | **1** |
+| GIL\_LEVEL\_ENTITY | - | **1** |
+| GIL\_PLAYER\_ENTITY | - | **17** |
+| GIL\_RESPAWN\_POINT | - | **1** |
+
+### Level sections
+
+| Section | Resources | Description |
+| --- | ---: | --- |
+| root.4 | **2** | templates: prefabs, player and character templates, creation templates |
+| root.5 | **19** | entities placed in the level, plus the stage, player and character entities |
+| root.7 | **1** | terrains |
+| root.9 | **24** | UI: layouts and their controls |
+| root.11.3 | **1** | respawn points |
+| root.11.5 | **1** | preset points |
+| root.15 | **2** | configs: unit statuses, classes, skills, items and the like |
+| root.18 | **1** | cameras |
+
+---
+
+## File `save_mirror.gil`
+
+## File
+
+| Property | Value |
+| --- | --- |
+| format | gil |
+| detected\_by | header |
+| file\_size | 46479 |
+| container\_file\_type | gil |
+| engine\_version | 7.3.0 |
+| mode | beyond |
+| level\_name | save\_mirror |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741912 |
+| origin\_id | 1073741912 |
+| created | 2026-12-19T07:18:16Z |
+
+## Contents
+
+| Property | Value |
+| --- | --- |
+| resources | 105 |
+| graphs | 1 |
+| nodes | 20 |
+| composite\_bodies | 0 |
+| declarations | 45 |
+| structs | 5 |
+| mounts | 1 |
+| unresolved\_node\_types | 0 |
+
+### Resources by class
+
+| Class | Class id | Count |
+| --- | ---: | ---: |
+| TERRAIN\_ENTITY | 5 | **1** |
+| PRESET\_POINT | 6 | **1** |
+| ENTITY\_NODE\_GRAPH | 9 | **1** |
+| COMPOSITE\_NODE\_DECL | 12 | **45** |
+| CAMERA | 13 | **1** |
+| UI\_CONTROL | 15 | **15** |
+| CLASS | 17 | **1** |
+| PLAYER\_TEMPLATE | 18 | **1** |
+| CHARACTER\_TEMPLATE | 19 | **1** |
+| INTERFACE\_LAYOUT | 20 | **6** |
+| STRUCTURE | 29 | **5** |
+| class#41 | 41 | **4** |
+| ENVIRONMENT\_CONFIGURATION | 49 | **1** |
+| GIL\_CHARACTER\_ENTITY | - | **1** |
+| GIL\_GROWTH\_CURVE | - | **1** |
+| GIL\_INVENTORY\_TEMPLATE | - | **1** |
+| GIL\_LEVEL\_ENTITY | - | **1** |
+| GIL\_PLAYER\_ENTITY | - | **17** |
+| GIL\_RESPAWN\_POINT | - | **1** |
+
+### Level sections
+
+| Section | Resources | Description |
+| --- | ---: | --- |
+| root.4 | **2** | templates: prefabs, player and character templates, creation templates |
+| root.5 | **19** | entities placed in the level, plus the stage, player and character entities |
+| root.7 | **1** | terrains |
+| root.9 | **21** | UI: layouts and their controls |
+| root.10.1 | **1** | node graphs (entity, status, class, item, skill, filter, creation graphs) |
+| root.10.2 | **45** | node declarations: signals and composite declarations |
+| root.10.6 | **5** | struct definitions |
+| root.11.3 | **1** | respawn points |
+| root.11.5 | **1** | preset points |
+| root.15 | **4** | configs: unit statuses, classes, skills, items and the like |
+| root.18 | **1** | cameras |
+| root.31 | **2** | save data: in-game saves |
+| root.54 | **2** | mirrored saves |
+
+### Resource folders
+
+| Folder | Graphs | Resources |
+| --- | ---: | ---: |
+| /(default)/ | **1** |   |
+
+---
+
+## File `sharedmode_after.gil`
+
+## File
+
+| Property | Value |
+| --- | --- |
+| format | gil |
+| detected\_by | header |
+| file\_size | 76536 |
+| container\_file\_type | gil |
+| engine\_version | 7.3.0 |
+| mode | beyond |
+| level\_name | sharedmode\_after |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741918 |
+| origin\_id | 1073741917 |
+| created | 2026-12-19T11:59:44Z |
+| shared\_creation | gil |
+
+## Contents
+
+| Property | Value |
+| --- | --- |
+| resources | 169 |
+| graphs | 1 |
+| nodes | 0 |
+| composite\_bodies | 0 |
+| declarations | 18 |
+| structs | 2 |
+| mounts | 2 |
+| unresolved\_node\_types | 0 |
+
+### Resources by class
+
+| Class | Class id | Count |
+| --- | ---: | ---: |
+| OBJECT | 1 | **4** |
+| CREATION | 2 | **1** |
+| OBJECT\_ENTITY | 3 | **7** |
+| STATIC\_ENTITY | 3 | **3** |
+| CREATION\_ENTITY | 4 | **2** |
+| TERRAIN\_ENTITY | 5 | **3** |
+| PRESET\_POINT | 6 | **2** |
+| UNIT\_STATUS | 7 | **2** |
+| SKILL | 8 | **1** |
+| ENTITY\_NODE\_GRAPH | 9 | **1** |
+| COMPOSITE\_NODE\_DECL | 12 | **18** |
+| CAMERA | 13 | **2** |
+| UI\_CONTROL | 15 | **36** |
+| CLASS | 17 | **2** |
+| PLAYER\_TEMPLATE | 18 | **2** |
+| CHARACTER\_TEMPLATE | 19 | **2** |
+| INTERFACE\_LAYOUT | 20 | **10** |
+| GLOBAL\_TIMER | 24 | **2** |
+| PROJECTILE | 25 | **1** |
+| ITEM | 26 | **2** |
+| STRUCTURE | 29 | **2** |
+| SHOP\_TEMPLATE | 30 | **1** |
+| PATH | 38 | **2** |
+| SHIELD | 39 | **2** |
+| class#41 | 41 | **8** |
+| ENTITY\_DEPLOYMENT\_GROUP | 43 | **2** |
+| UNIT\_TAG | 44 | **1** |
+| SCAN\_TAG | 45 | **1** |
+| LIGHT\_SOURCE | 48 | **2** |
+| ENVIRONMENT\_CONFIGURATION | 49 | **2** |
+| SCENE\_GENERATION\_TEMPLATE\_A | 55 | **1** |
+| SCENE\_GENERATION\_TEMPLATE\_B | 56 | **2** |
+| VFX\_TOOL | 58 | **2** |
+| SKILL\_VARIABLE | 60 | **1** |
+| CONTROL\_SKILL | 65 | **1** |
+| GIL\_CHARACTER\_ENTITY | - | **2** |
+| GIL\_CONFIG\_11 | - | **1** |
+| GIL\_CONFIG\_13 | - | **1** |
+| GIL\_CONFIG\_14 | - | **1** |
+| GIL\_CONFIG\_15 | - | **1** |
+| GIL\_CONFIG\_16 | - | **1** |
+| GIL\_CONFIG\_24 | - | **1** |
+| GIL\_CONFIG\_33 | - | **1** |
+| GIL\_CONFIG\_34 | - | **2** |
+| GIL\_GROWTH\_CURVE | - | **2** |
+| GIL\_INVENTORY\_TEMPLATE | - | **1** |
+| GIL\_LEVEL\_ENTITY | - | **1** |
+| GIL\_PLAYER\_ENTITY | - | **18** |
+| GIL\_PLAYER\_NOTIFICATION | - | **1** |
+| GIL\_RESPAWN\_POINT | - | **2** |
+
+### Level sections
+
+| Section | Resources | Description |
+| --- | ---: | --- |
+| root.4 | **10** | templates: prefabs, player and character templates, creation templates |
+| root.5 | **33** | entities placed in the level, plus the stage, player and character entities |
+| root.7 | **3** | terrains |
+| root.9 | **46** | UI: layouts and their controls |
+| root.10.1 | **1** | node graphs (entity, status, class, item, skill, filter, creation graphs) |
+| root.10.2 | **18** | node declarations: signals and composite declarations |
+| root.10.6 | **2** | struct definitions |
+| root.11.3 | **2** | respawn points |
+| root.11.5 | **2** | preset points |
+| root.12 | **2** | global timers |
+| root.15 | **31** | configs: unit statuses, classes, skills, items and the like |
+| root.18 | **2** | cameras |
+| root.30 | **1** | unit tags |
+| root.31 | **7** | save data: in-game saves |
+| root.32 | **2** | paths |
+| root.33 | **2** | deployment groups |
+| root.44.1 | **1** | scene templates, first list |
+| root.44.2 | **2** | scene templates, second list |
+| root.54 | **1** | mirrored saves |
+| root.55 | **1** | player notifications |
+
+### Resource folders
+
+| Folder | Graphs | Resources |
+| --- | ---: | ---: |
+| /(default)/ | **1** | **6** |
+
+---
+
+## File `sharedmode_before.gia`
+
+## File
+
+| Property | Value |
+| --- | --- |
+| format | gia |
+| detected\_by | header |
+| file\_size | 50230 |
+| container\_file\_type | gia |
+| engine\_version | 7.3.0 |
+| mode | beyond |
+| export\_name | sharedmode\_before.gia |
+| node\_db\_version | 7.3.0 |
+
+## Contents
+
+| Property | Value |
+| --- | --- |
+| resources | 112 |
+| primary | 69 |
+| dependencies | 43 |
+| graphs | 1 |
+| nodes | 0 |
+| composite\_bodies | 0 |
+| declarations | 9 |
+| structs | 1 |
+| mounts | 1 |
+| unresolved\_node\_types | 0 |
+
+### Resources by class
+
+| Class | Class id | Count |
+| --- | ---: | ---: |
+| OBJECT | 1 | **4** |
+| CREATION | 2 | **1** |
+| OBJECT\_ENTITY | 3 | **7** |
+| STATIC\_ENTITY | 3 | **3** |
+| CREATION\_ENTITY | 4 | **2** |
+| TERRAIN\_ENTITY | 5 | **3** |
+| PRESET\_POINT | 6 | **2** |
+| UNIT\_STATUS | 7 | **2** |
+| SKILL | 8 | **1** |
+| ENTITY\_NODE\_GRAPH | 9 | **1** |
+| COMPOSITE\_NODE\_DECL | 12 | **9** |
+| CAMERA | 13 | **2** |
+| UI\_CONTROL | 15 | **32** |
+| CLASS | 17 | **2** |
+| PLAYER\_TEMPLATE | 18 | **2** |
+| CHARACTER\_TEMPLATE | 19 | **2** |
+| INTERFACE\_LAYOUT | 20 | **2** |
+| UI\_CONTROL\_GROUP | 21 | **1** |
+| PROJECTILE | 25 | **1** |
+| ITEM | 26 | **2** |
+| STRUCTURE | 29 | **1** |
+| SHOP\_TEMPLATE | 30 | **1** |
+| CURRENCY | 35 | **1** |
+| PATH | 38 | **2** |
+| SHIELD | 39 | **2** |
+| class#41 | 41 | **1** |
+| ENTITY\_DEPLOYMENT\_GROUP | 43 | **2** |
+| UNIT\_TAG | 44 | **1** |
+| SCAN\_TAG | 45 | **1** |
+| LIGHT\_SOURCE | 48 | **2** |
+| ENVIRONMENT\_CONFIGURATION | 49 | **2** |
+| class#50 | 50 | **1** |
+| SCENE\_GENERATION\_TEMPLATE\_A | 55 | **1** |
+| SCENE\_GENERATION\_TEMPLATE\_B | 56 | **2** |
+| VFX\_TOOL | 58 | **2** |
+| SKILL\_VARIABLE | 60 | **1** |
+| class#61 | 61 | **1** |
+| CONTROL\_SKILL | 65 | **1** |
+| class#66 | 66 | **1** |
+| class#67 | 67 | **1** |
+| class#68 | 68 | **1** |
+| class#70 | 70 | **1** |
+| class#72 | 72 | **1** |
+| class#73 | 73 | **1** |
+
+---
+
+## File `sharedmode_before.gil`
+
+## File
+
+| Property | Value |
+| --- | --- |
+| format | gil |
+| detected\_by | header |
+| file\_size | 76502 |
+| container\_file\_type | gil |
+| engine\_version | 7.3.0 |
+| mode | beyond |
+| level\_name | sharedmode |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741914 |
+| origin\_id | 1073741914 |
+| created | 2026-12-19T11:29:25Z |
+
+## Contents
+
+| Property | Value |
+| --- | --- |
+| resources | 169 |
+| graphs | 1 |
+| nodes | 0 |
+| composite\_bodies | 0 |
+| declarations | 18 |
+| structs | 2 |
+| mounts | 2 |
+| unresolved\_node\_types | 0 |
+
+### Resources by class
+
+| Class | Class id | Count |
+| --- | ---: | ---: |
+| OBJECT | 1 | **4** |
+| CREATION | 2 | **1** |
+| OBJECT\_ENTITY | 3 | **7** |
+| STATIC\_ENTITY | 3 | **3** |
+| CREATION\_ENTITY | 4 | **2** |
+| TERRAIN\_ENTITY | 5 | **3** |
+| PRESET\_POINT | 6 | **2** |
+| UNIT\_STATUS | 7 | **2** |
+| SKILL | 8 | **1** |
+| ENTITY\_NODE\_GRAPH | 9 | **1** |
+| COMPOSITE\_NODE\_DECL | 12 | **18** |
+| CAMERA | 13 | **2** |
+| UI\_CONTROL | 15 | **36** |
+| CLASS | 17 | **2** |
+| PLAYER\_TEMPLATE | 18 | **2** |
+| CHARACTER\_TEMPLATE | 19 | **2** |
+| INTERFACE\_LAYOUT | 20 | **10** |
+| GLOBAL\_TIMER | 24 | **2** |
+| PROJECTILE | 25 | **1** |
+| ITEM | 26 | **2** |
+| STRUCTURE | 29 | **2** |
+| SHOP\_TEMPLATE | 30 | **1** |
+| PATH | 38 | **2** |
+| SHIELD | 39 | **2** |
+| class#41 | 41 | **8** |
+| ENTITY\_DEPLOYMENT\_GROUP | 43 | **2** |
+| UNIT\_TAG | 44 | **1** |
+| SCAN\_TAG | 45 | **1** |
+| LIGHT\_SOURCE | 48 | **2** |
+| ENVIRONMENT\_CONFIGURATION | 49 | **2** |
+| SCENE\_GENERATION\_TEMPLATE\_A | 55 | **1** |
+| SCENE\_GENERATION\_TEMPLATE\_B | 56 | **2** |
+| VFX\_TOOL | 58 | **2** |
+| SKILL\_VARIABLE | 60 | **1** |
+| CONTROL\_SKILL | 65 | **1** |
+| GIL\_CHARACTER\_ENTITY | - | **2** |
+| GIL\_CONFIG\_11 | - | **1** |
+| GIL\_CONFIG\_13 | - | **1** |
+| GIL\_CONFIG\_14 | - | **1** |
+| GIL\_CONFIG\_15 | - | **1** |
+| GIL\_CONFIG\_16 | - | **1** |
+| GIL\_CONFIG\_24 | - | **1** |
+| GIL\_CONFIG\_33 | - | **1** |
+| GIL\_CONFIG\_34 | - | **2** |
+| GIL\_GROWTH\_CURVE | - | **2** |
+| GIL\_INVENTORY\_TEMPLATE | - | **1** |
+| GIL\_LEVEL\_ENTITY | - | **1** |
+| GIL\_PLAYER\_ENTITY | - | **18** |
+| GIL\_PLAYER\_NOTIFICATION | - | **1** |
+| GIL\_RESPAWN\_POINT | - | **2** |
+
+### Level sections
+
+| Section | Resources | Description |
+| --- | ---: | --- |
+| root.4 | **10** | templates: prefabs, player and character templates, creation templates |
+| root.5 | **33** | entities placed in the level, plus the stage, player and character entities |
+| root.7 | **3** | terrains |
+| root.9 | **46** | UI: layouts and their controls |
+| root.10.1 | **1** | node graphs (entity, status, class, item, skill, filter, creation graphs) |
+| root.10.2 | **18** | node declarations: signals and composite declarations |
+| root.10.6 | **2** | struct definitions |
+| root.11.3 | **2** | respawn points |
+| root.11.5 | **2** | preset points |
+| root.12 | **2** | global timers |
+| root.15 | **31** | configs: unit statuses, classes, skills, items and the like |
+| root.18 | **2** | cameras |
+| root.30 | **1** | unit tags |
+| root.31 | **7** | save data: in-game saves |
+| root.32 | **2** | paths |
+| root.33 | **2** | deployment groups |
+| root.44.1 | **1** | scene templates, first list |
+| root.44.2 | **2** | scene templates, second list |
+| root.54 | **1** | mirrored saves |
+| root.55 | **1** | player notifications |
+
+### Resource folders
+
+| Folder | Graphs | Resources |
+| --- | ---: | ---: |
+| /(default)/ | **1** | **6** |
+
+---
+
+## File `status_vfx.gia`
+
+## File
+
+| Property | Value |
+| --- | --- |
+| format | gia |
+| detected\_by | header |
+| file\_size | 2281 |
+| container\_file\_type | gia |
+| engine\_version | 7.3.0 |
+| mode | beyond |
+| export\_name | status\_vfx.gia |
+| node\_db\_version | 7.3.0 |
+
+## Contents
+
+| Property | Value |
+| --- | --- |
+| resources | 8 |
+| primary | 8 |
+| dependencies | 0 |
+| graphs | 4 |
+| nodes | 4 |
+| composite\_bodies | 0 |
+| declarations | 0 |
+| structs | 0 |
+| mounts | 0 |
+| unresolved\_node\_types | 0 |
+
+### Resources by class
+
+| Class | Class id | Count |
+| --- | ---: | ---: |
+| UNIT\_STATUS | 7 | **2** |
+| SKILL | 8 | **1** |
+| BOOLEAN\_FILTER\_GRAPH | 10 | **4** |
+| VFX\_TOOL | 58 | **1** |
+
+---
+
+# Dump
+
+## File `classic_normal.gil`
+
+## Resources (51)
+
+| Name | Class | Class id | Guid | Section |
+| --- | --- | ---: | --- | --- |
+| "**Stage Entity**" | GIL\_LEVEL\_ENTITY | - | '`1094713345`' | root.5 |
+| "**Default Template**" | PLAYER\_TEMPLATE | 18 | '`1086324737`' | root.4 |
+| "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519041`' | root.4 |
+| "**Inventory Template**" | GIL\_INVENTORY\_TEMPLATE | - | '`1119879169`' | root.15 |
+| "**Character Camera**" | CAMERA | 13 | '`1073741825`' | root.18 |
+| "**Terrain01**" | TERRAIN\_ENTITY | 5 | '`1073741825`' | root.7 |
+| "**Default Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741825`' | root.9 |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741844`' | root.9 |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741845`' | root.9 |
+| "**ExclusiveEleGroupHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741846`' | root.9 |
+| "**ClientUIRootHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741847`' | root.9 |
+| "**ClientUIPrototypeHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741848`' | root.9 |
+| "**Environment Configuration**" | ENVIRONMENT\_CONFIGURATION | 49 | '`1186988033`' | root.15 |
+| "**Create Preset Point**" | PRESET\_POINT | 6 | '`1073741825`' | root.11.5 |
+| "**Spawn Point1**" | GIL\_RESPAWN\_POINT | - | '`1073741825`' | root.11.3 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324737`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324738`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324739`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324740`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324741`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324742`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324743`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324744`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324745`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324746`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324747`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324748`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324749`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324750`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324751`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324752`' | root.5 |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324753`' | root.5 |
+| "**Default Template(Edit Character)**" | GIL\_CHARACTER\_ENTITY | - | '`1090519041`' | root.5 |
+| "**Mini-Map**" | UI\_CONTROL | 15 | '`1073741826`' | root.9 |
+| "**Custom Button 1**" | UI\_CONTROL | 15 | '`1073741827`' | root.9 |
+| "**Custom Button 2**" | UI\_CONTROL | 15 | '`1073741828`' | root.9 |
+| "**Skill Area**" | UI\_CONTROL | 15 | '`1073741829`' | root.9 |
+| "**Team Information**" | UI\_CONTROL | 15 | '`1073741830`' | root.9 |
+| "**Character HP Bar**" | UI\_CONTROL | 15 | '`1073741831`' | root.9 |
+| "**Joystick**" | UI\_CONTROL | 15 | '`1073741832`' | root.9 |
+| "**Creation HP Bar**" | UI\_CONTROL | 15 | '`1073741833`' | root.9 |
+| "**Exit Button**" | UI\_CONTROL | 15 | '`1073741834`' | root.9 |
+| "**Voice-Over**" | UI\_CONTROL | 15 | '`1073741835`' | root.9 |
+| "**Tab**" | UI\_CONTROL | 15 | '`1073741836`' | root.9 |
+| "**Chat Button**" | UI\_CONTROL | 15 | '`1073741837`' | root.9 |
+| "**Network Status**" | UI\_CONTROL | 15 | '`1073741838`' | root.9 |
+| "**Struggle Button**" | UI\_CONTROL | 15 | '`1073741839`' | root.9 |
+| "**Elemental Sight**" | UI\_CONTROL | 15 | '`1073741840`' | root.9 |
+| "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741841`' | root.9 |
+| "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741842`' | root.9 |
+| "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741843`' | root.9 |
+
+## Variables
+
+| Prefab | Variable | Type | Value |
+| --- | --- | --- | --- |
+| Player 1086324737:"**Default Template**" | '**Creds**' | *L\<Cred\>* | \[null\] |
+
+## File `save_mirror.gil`
+
+## Graphs (1)
+
+| Name | Class | Class id | Guid | Kind | Service | Nodes | Folder |
+| --- | --- | ---: | --- | ---: | ---: | ---: | --- |
+| '*New Node Graph*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **20** | /(default)/ |
+
+## Resources (54)
+
+| Name | Class | Class id | Guid | Section | Mounted graphs |
+| --- | --- | ---: | --- | --- | --- |
+| "**Stage Entity**" | GIL\_LEVEL\_ENTITY | - | '`1094713345`' | root.5 |   |
+| "**Default Template**" | PLAYER\_TEMPLATE | 18 | '`1086324737`' | root.4 | player: '*New Node Graph*' |
+| "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519041`' | root.4 |   |
+| "**Custom Class**" | CLASS | 17 | '`1090519041`' | root.15 |   |
+| "**Inventory Template**" | GIL\_INVENTORY\_TEMPLATE | - | '`1119879169`' | root.15 |   |
+| "**Custom Camera**" | CAMERA | 13 | '`1073741825`' | root.18 |   |
+| "**Terrain01**" | TERRAIN\_ENTITY | 5 | '`1073741825`' | root.7 |   |
+| "**Default Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741825`' | root.9 |   |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741841`' | root.9 |   |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741842`' | root.9 |   |
+| "**ExclusiveEleGroupHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741843`' | root.9 |   |
+| "**ClientUIRootHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741844`' | root.9 |   |
+| "**ClientUIPrototypeHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741845`' | root.9 |   |
+| "**Environment Configuration**" | ENVIRONMENT\_CONFIGURATION | 49 | '`1186988033`' | root.15 |   |
+| "**Create Preset Point**" | PRESET\_POINT | 6 | '`1073741825`' | root.11.5 |   |
+| "**Spawn Point1**" | GIL\_RESPAWN\_POINT | - | '`1073741825`' | root.11.3 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324737`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324738`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324739`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324740`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324741`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324742`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324743`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324744`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324745`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324746`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324747`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324748`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324749`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324750`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324751`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324752`' | root.5 |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324753`' | root.5 |   |
+| "**Default Template(Edit Character)**" | GIL\_CHARACTER\_ENTITY | - | '`1090519041`' | root.5 |   |
+| "**Custom Growth Curve**" | GIL\_GROWTH\_CURVE | - | '`1094713345`' | root.15 |   |
+| "**In-game Save**" | class#41 | 41 | '`1073741825`' | root.31 |   |
+| "**In-game Save\_1**" | class#41 | 41 | '`1073741826`' | root.31 |   |
+| "**Mirrored Save**" | class#41 | 41 | '`1073741825`' | root.54 |   |
+| "**Mirrored Save\_1**" | class#41 | 41 | '`1073741826`' | root.54 |   |
+| "**Mini-Map**" | UI\_CONTROL | 15 | '`1073741826`' | root.9 |   |
+| "**Skill Area**" | UI\_CONTROL | 15 | '`1073741827`' | root.9 |   |
+| "**Team Information**" | UI\_CONTROL | 15 | '`1073741828`' | root.9 |   |
+| "**Character HP Bar**" | UI\_CONTROL | 15 | '`1073741829`' | root.9 |   |
+| "**Joystick**" | UI\_CONTROL | 15 | '`1073741830`' | root.9 |   |
+| "**Creation HP Bar**" | UI\_CONTROL | 15 | '`1073741831`' | root.9 |   |
+| "**Exit Button**" | UI\_CONTROL | 15 | '`1073741832`' | root.9 |   |
+| "**Voice-Over**" | UI\_CONTROL | 15 | '`1073741833`' | root.9 |   |
+| "**Tab**" | UI\_CONTROL | 15 | '`1073741834`' | root.9 |   |
+| "**Chat Button**" | UI\_CONTROL | 15 | '`1073741835`' | root.9 |   |
+| "**Network Status**" | UI\_CONTROL | 15 | '`1073741836`' | root.9 |   |
+| "**Struggle Button**" | UI\_CONTROL | 15 | '`1073741837`' | root.9 |   |
+| "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741838`' | root.9 |   |
+| "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741839`' | root.9 |   |
+| "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741840`' | root.9 |   |
+
+## Variables
+
+| Graph | Variable | Type | Value |
+| --- | --- | --- | --- |
+| '*New Node Graph*' | '**PlayerCred**' | *Cred* | null |
+| '*New Node Graph*' | '**PlayerCredList**' | *L\<Cred\>* | \[\] |
+
+| Prefab | Variable | Type | Value |
+| --- | --- | --- | --- |
+| Player 1086324737:"**Default Template**" | '**cred\_list**' | *L\<Cred\>* | \[null, null, null, null, null, null, null, null, null, null\] |
+| Player 1086324737:"**Default Template**" | '**1\_chip\_1**' | *L\<Struct\>* struct=Structure | \[\] |
+| Player 1086324737:"**Default Template**" | '**1\_chip\_1**' | *L\<Struct\>* struct=Structure\_1 | \[\] |
+| Player 1086324737:"**Default Template**" | '**2\_mirror\_1**' | *Struct* struct=Mirrored Save | struct{} |
+| Player 1086324737:"**Default Template**" | '**2\_mirror\_1**' | *Struct* struct=Mirrored Save\_1 | struct{} |
+
+| Entity | Prefab | Variable | Change | Value |
+| --- | --- | --- | --- | --- |
+| 1086324737:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324737:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324738:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324738:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324739:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324739:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324740:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324740:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324741:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324741:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324742:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324742:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324743:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324743:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324744:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324744:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324745:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324745:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324746:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324746:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324747:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324747:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324748:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324748:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324749:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324749:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324750:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324750:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324751:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324751:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324752:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324752:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+| 1086324753:"**Default Template**" | (1086324737:"**Default Template**") | '**1\_chip\_1**' | newtype: *L\<Struct\>* struct=Structure\_1 | \[\] |
+| 1086324753:"**Default Template**" | (1086324737:"**Default Template**") | '**2\_mirror\_1**' | newtype: *Struct* struct=Mirrored Save\_1 | struct{} |
+
+## File `sharedmode_after.gil`
+
+## Graphs (1)
+
+| Name | Class | Class id | Guid | Kind | Service | Nodes | Folder |
+| --- | --- | ---: | --- | ---: | ---: | ---: | --- |
+| '*Graph*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **0** | /(default)/ |
+
+## Resources (148)
+
+| Name | Class | Class id | Guid | Section | Parent | Folder | Mounted graphs |
+| --- | --- | ---: | --- | --- | --- | --- | --- |
+| "**Stage Entity**" | GIL\_LEVEL\_ENTITY | - | '`1094713345`' | root.5 |   |   | entity: '*Graph*' |
+| "**Default Template**" | PLAYER\_TEMPLATE | 18 | '`1086324737`' | root.4 |   |   | player: '*Graph*' |
+| "**Custom Player Template**" | PLAYER\_TEMPLATE | 18 | '`1086324738`' | root.4 |   |   |   |
+| "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519041`' | root.4 |   |   |   |
+| "**Custom Player Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519042`' | root.4 |   |   |   |
+| "**Custom Class**" | CLASS | 17 | '`1090519041`' | root.15 |   |   |   |
+| "**Custom Class\_1**" | CLASS | 17 | '`1090519042`' | root.15 |   |   |   |
+| "**Custom Skill**" | SKILL | 8 | '`1098907649`' | root.15 | \[instant\] | /(default)/ |   |
+| "**Control Skill**" | CONTROL\_SKILL | 65 | '`1228931073`' | root.15 | \[control\_normal\] | /(default)/ |   |
+| "**Skill Variable**" | SKILL\_VARIABLE | 60 | '`1207959553`' | root.15 |   |   |   |
+| "**New Status**" | UNIT\_STATUS | 7 | '`1077936129`' | root.15 |   | /(default)/ |   |
+| "**New Status\_1**" | UNIT\_STATUS | 7 | '`1077936130`' | root.15 |   | /(default)/ |   |
+| "**Global Timer1**" | GLOBAL\_TIMER | 24 | '`null`' | root.12 |   |   |   |
+| "**Global Timer2**" | GLOBAL\_TIMER | 24 | '`null`' | root.12 |   |   |   |
+| "**New Projectile**" | PROJECTILE | 25 | '`1077936129`' | root.4 |   |   |   |
+| "**Inventory Template**" | GIL\_INVENTORY\_TEMPLATE | - | '`1119879169`' | root.15 |   |   |   |
+| "**Custom Template**" | SHOP\_TEMPLATE | 30 | '`1136656385`' | root.15 |   |   |   |
+| "**New Item**" | ITEM | 26 | '`1107296257`' | root.15 |   |   |   |
+| "**New Item\_1**" | ITEM | 26 | '`1107296258`' | root.15 |   |   |   |
+| "**Unit Tags**" | UNIT\_TAG | 44 | '`1073741825`' | root.30 |   |   |   |
+| "**Scan Tag Template**" | SCAN\_TAG | 45 | '`1161822209`' | root.15 |   |   |   |
+| "**Entity Deployment Group**" | ENTITY\_DEPLOYMENT\_GROUP | 43 | '`1073741825`' | root.33 |   |   |   |
+| "**Entity Deployment Group\_1**" | ENTITY\_DEPLOYMENT\_GROUP | 43 | '`1073741826`' | root.33 |   |   |   |
+| "**Light Source**" | LIGHT\_SOURCE | 48 | '`1182793729`' | root.15 |   |   |   |
+| "**Light Source\_1**" | LIGHT\_SOURCE | 48 | '`1182793730`' | root.15 |   |   |   |
+| "**VFX Tool**" | VFX\_TOOL | 58 | '`1199570945`' | root.15 |   |   |   |
+| "**VFX Tool\_1**" | VFX\_TOOL | 58 | '`1199570946`' | root.15 |   |   |   |
+| "**Custom Camera**" | CAMERA | 13 | '`1073741825`' | root.18 |   |   |   |
+| "**Custom Camera\_1**" | CAMERA | 13 | '`1073741826`' | root.18 |   |   |   |
+| "**Cuboid**" | OBJECT | 1 | '`1077936130`' | root.4 | (entities: **0**) | /(default)/ |   |
+| "**Teen Male**" | OBJECT | 1 | '`1077936131`' | root.4 | (entities: **0**) | /(default)/ |   |
+| "**Challenge Coin Loot**" | OBJECT | 1 | '`1077936132`' | root.4 | (entities: **0**) |   |   |
+| "**Prefab Group**" | OBJECT | 1 | '`1077936133`' | root.4 | (entities: **0**) |   |   |
+| "**Cryo Abyss Mage**" | CREATION | 2 | '`1082130433`' | root.4 |   |   |   |
+| "**Stone Functional Platform**" | OBJECT\_ENTITY | 3 | '`1077936129`' | root.5 | (20001221) |   |   |
+| "**Elemental Torch**" | OBJECT\_ENTITY | 3 | '`1077936130`' | root.5 | (20001219) |   |   |
+| "**Adult Female**" | OBJECT\_ENTITY | 3 | '`1077936131`' | root.5 | (10014021) |   |   |
+| "**Chubby Adult Male**" | OBJECT\_ENTITY | 3 | '`1077936132`' | root.5 | (10010010) |   |   |
+| "**Cylinder-Shaped Water Body**" | OBJECT\_ENTITY | 3 | '`1077936133`' | root.5 | (10005107) |   |   |
+| "**Cylinder**" | OBJECT\_ENTITY | 3 | '`1077936134`' | root.5 | (10009008) |   |   |
+| "**Challenge Coin Loot**" | OBJECT\_ENTITY | 3 | '`1077936138`' | root.5 | (10007002) |   |   |
+| "**Large Anemo Slime**" | CREATION\_ENTITY | 4 | '`1082130433`' | root.5 | (30001003) |   |   |
+| "**Treasure Hoarder Scout**" | CREATION\_ENTITY | 4 | '`1082130434`' | root.5 | (30006009) |   |   |
+| "**Stone Slope**" | STATIC\_ENTITY | 3 | '`1077936135`' | root.5 | (20001028) |   |   |
+| "**Polearm**" | STATIC\_ENTITY | 3 | '`1077936136`' | root.5 | (20002270) |   |   |
+| "**Hammer**" | STATIC\_ENTITY | 3 | '`1077936137`' | root.5 | (20001942) |   |   |
+| "**Terrain01**" | TERRAIN\_ENTITY | 5 | '`1073741825`' | root.7 |   |   |   |
+| "**Terrain02**" | TERRAIN\_ENTITY | 5 | '`1073741826`' | root.7 |   |   |   |
+| "**Terrain03**" | TERRAIN\_ENTITY | 5 | '`1073741827`' | root.7 |   |   |   |
+| "**Special Number**" | INTERFACE\_LAYOUT | 20 | '`1073741863`' | root.9 |   |   |   |
+| "**PresetButton**" | INTERFACE\_LAYOUT | 20 | '`1073741865`' | root.9 |   |   |   |
+| "**Asset Group**" | INTERFACE\_LAYOUT | 20 | '`1073741868`' | root.9 |   |   |   |
+| "**Default Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741825`' | root.9 |   |   |   |
+| "**Custom Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741846`' | root.9 |   |   |   |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741841`' | root.9 |   |   |   |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741842`' | root.9 |   |   |   |
+| "**ExclusiveEleGroupHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741843`' | root.9 |   |   |   |
+| "**ClientUIRootHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741844`' | root.9 |   |   |   |
+| "**ClientUIPrototypeHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741845`' | root.9 |   |   |   |
+| "**Environment Configuration**" | ENVIRONMENT\_CONFIGURATION | 49 | '`1186988033`' | root.15 |   |   |   |
+| "**Environment Configuration\_1**" | ENVIRONMENT\_CONFIGURATION | 49 | '`1186988034`' | root.15 |   |   |   |
+| "**Path**" | PATH | 38 | '`1073741825`' | root.32 |   |   |   |
+| "**Path\_1**" | PATH | 38 | '`1073741826`' | root.32 |   |   |   |
+| "**Shield**" | SHIELD | 39 | '`1157627905`' | root.15 |   |   |   |
+| "**Shield\_1**" | SHIELD | 39 | '`1157627906`' | root.15 |   |   |   |
+| "**Create Preset Point**" | PRESET\_POINT | 6 | '`1073741825`' | root.11.5 |   |   |   |
+| "**Create Preset Point1**" | PRESET\_POINT | 6 | '`1073741826`' | root.11.5 |   |   |   |
+| "**Spawn Point1**" | GIL\_RESPAWN\_POINT | - | '`1073741825`' | root.11.3 |   |   |   |
+| "**Spawn Point2**" | GIL\_RESPAWN\_POINT | - | '`1073741825`' | root.11.3 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324737`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324738`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324739`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324740`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324741`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324742`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324743`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324744`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324745`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324746`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324747`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324748`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324749`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324750`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324751`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324752`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324753`' | root.5 |   |   |   |
+| "**Custom Player Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324754`' | root.5 |   |   |   |
+| "**Default Template(Edit Character)**" | GIL\_CHARACTER\_ENTITY | - | '`1090519041`' | root.5 |   |   |   |
+| "**Custom Player Template(Edit Character)**" | GIL\_CHARACTER\_ENTITY | - | '`1090519042`' | root.5 |   |   |   |
+| "**Custom Growth Curve**" | GIL\_GROWTH\_CURVE | - | '`1094713345`' | root.15 |   |   |   |
+| "**Custom Growth Curve\_1**" | GIL\_GROWTH\_CURVE | - | '`1094713346`' | root.15 |   |   |   |
+| "**Temporary In-game Save Data**" | class#41 | 41 | '`1073741825`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741825`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741826`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741825`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741826`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741825`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741826`' | root.31 |   |   |   |
+| "**Mirrored Save Playtest Data**" | class#41 | 41 | '`1073741825`' | root.54 |   |   |   |
+| "**Create Currency**" | GIL\_CONFIG\_11 | - | '`1115684865`' | root.15 |   |   |   |
+| "**Equipment Slot Template**" | GIL\_CONFIG\_13 | - | '`1153433601`' | root.15 |   |   |   |
+| "**Type Name**" | GIL\_CONFIG\_14 | - | '`1124073473`' | root.15 |   |   |   |
+| "**Tag Name**" | GIL\_CONFIG\_15 | - | '`1128267777`' | root.15 |   |   |   |
+| "**Affix Name**" | GIL\_CONFIG\_16 | - | '`1132462081`' | root.15 |   |   |   |
+| "**Gorgeous Performance Box**" | GIL\_CONFIG\_24 | - | '`1178599425`' | root.15 |   |   |   |
+| "**Wonderland Commendation**" | GIL\_CONFIG\_33 | - | '`1212153857`' | root.15 |   |   |   |
+| "**Wonderland Task**" | GIL\_CONFIG\_34 | - | '`1216348161`' | root.15 |   |   |   |
+| "**Wonderland Task\_1**" | GIL\_CONFIG\_34 | - | '`1216348162`' | root.15 |   |   |   |
+| "**Player Notification**" | GIL\_PLAYER\_NOTIFICATION | - | '`1073741825`' | root.55 |   |   |   |
+| "**New Scene Generation Template**" | SCENE\_GENERATION\_TEMPLATE\_A | 55 | '`1073741825`' | root.44.1 |   |   |   |
+| "**New Scene Generation Template\_1**" | SCENE\_GENERATION\_TEMPLATE\_B | 56 | '`1073741826`' | root.44.2 |   |   |   |
+| "**New Scene Generation Template\_2**" | SCENE\_GENERATION\_TEMPLATE\_B | 56 | '`1073741827`' | root.44.2 |   |   |   |
+| "**Image**" | UI\_CONTROL | 15 | '`1073741869`' | root.9 |   |   |   |
+| "**Mini-Map**" | UI\_CONTROL | 15 | '`1073741826`' | root.9 |   |   |   |
+| "**Skill Area**" | UI\_CONTROL | 15 | '`1073741827`' | root.9 |   |   |   |
+| "**Team Information**" | UI\_CONTROL | 15 | '`1073741828`' | root.9 |   |   |   |
+| "**Character HP Bar**" | UI\_CONTROL | 15 | '`1073741829`' | root.9 |   |   |   |
+| "**Joystick**" | UI\_CONTROL | 15 | '`1073741830`' | root.9 |   |   |   |
+| "**Creation HP Bar**" | UI\_CONTROL | 15 | '`1073741831`' | root.9 |   |   |   |
+| "**Exit Button**" | UI\_CONTROL | 15 | '`1073741832`' | root.9 |   |   |   |
+| "**Voice-Over**" | UI\_CONTROL | 15 | '`1073741833`' | root.9 |   |   |   |
+| "**Tab**" | UI\_CONTROL | 15 | '`1073741834`' | root.9 |   |   |   |
+| "**Chat Button**" | UI\_CONTROL | 15 | '`1073741835`' | root.9 |   |   |   |
+| "**Network Status**" | UI\_CONTROL | 15 | '`1073741836`' | root.9 |   |   |   |
+| "**Struggle Button**" | UI\_CONTROL | 15 | '`1073741837`' | root.9 |   |   |   |
+| "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741838`' | root.9 |   |   |   |
+| "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741839`' | root.9 |   |   |   |
+| "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741840`' | root.9 |   |   |   |
+| "**Mini-Map**" | UI\_CONTROL | 15 | '`1073741847`' | root.9 |   |   |   |
+| "**Skill Area**" | UI\_CONTROL | 15 | '`1073741848`' | root.9 |   |   |   |
+| "**Team Information**" | UI\_CONTROL | 15 | '`1073741849`' | root.9 |   |   |   |
+| "**Character HP Bar**" | UI\_CONTROL | 15 | '`1073741850`' | root.9 |   |   |   |
+| "**Joystick**" | UI\_CONTROL | 15 | '`1073741851`' | root.9 |   |   |   |
+| "**Creation HP Bar**" | UI\_CONTROL | 15 | '`1073741852`' | root.9 |   |   |   |
+| "**Exit Button**" | UI\_CONTROL | 15 | '`1073741853`' | root.9 |   |   |   |
+| "**Voice-Over**" | UI\_CONTROL | 15 | '`1073741854`' | root.9 |   |   |   |
+| "**Tab**" | UI\_CONTROL | 15 | '`1073741855`' | root.9 |   |   |   |
+| "**Chat Button**" | UI\_CONTROL | 15 | '`1073741856`' | root.9 |   |   |   |
+| "**Network Status**" | UI\_CONTROL | 15 | '`1073741857`' | root.9 |   |   |   |
+| "**Struggle Button**" | UI\_CONTROL | 15 | '`1073741858`' | root.9 |   |   |   |
+| "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741859`' | root.9 |   |   |   |
+| "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741860`' | root.9 |   |   |   |
+| "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741861`' | root.9 |   |   |   |
+| "**Interactive Button**" | UI\_CONTROL | 15 | '`1073741870`' | root.9 |   |   |   |
+| "**Special Number**" | UI\_CONTROL | 15 | '`1073741862`' | root.9 |   |   |   |
+| "**Asset Group**" | UI\_CONTROL | 15 | '`1073741867`' | root.9 |   |   |   |
+| "**Image**" | UI\_CONTROL | 15 | '`1073741866`' | root.9 |   |   |   |
+| "**PresetButton**" | UI\_CONTROL | 15 | '`1073741864`' | root.9 |   |   |   |
+
+## File `sharedmode_before.gia`
+
+## Graphs (1)
+
+| Name | Class | Class id | Guid | Kind | Service | Nodes |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| '*Graph*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **0** |
+
+## Resources (101)
+
+| Name | Class | Class id | Guid | Section | Parent | Mounted graphs |
+| --- | --- | ---: | --- | --- | --- | --- |
+| "**Default Template**" | PLAYER\_TEMPLATE | 18 | '`1086324737`' |   |   | player: '*Graph*' |
+| "**Custom Player Template**" | PLAYER\_TEMPLATE | 18 | '`1086324738`' |   |   |   |
+| "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519041`' |   |   |   |
+| "**Custom Player Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519042`' |   |   |   |
+| "**Custom Class**" | CLASS | 17 | '`1090519041`' |   |   |   |
+| "**Custom Class\_1**" | CLASS | 17 | '`1090519042`' |   |   |   |
+| "**Custom Skill**" | SKILL | 8 | '`1098907649`' |   | \[instant\] |   |
+| "**Control Skill**" | CONTROL\_SKILL | 65 | '`1228931073`' |   | \[control\_normal\] |   |
+| "**Skill Variable**" | SKILL\_VARIABLE | 60 | '`1207959553`' |   |   |   |
+| "**New Status**" | UNIT\_STATUS | 7 | '`1077936129`' |   |   |   |
+| "**New Status\_1**" | UNIT\_STATUS | 7 | '`1077936130`' |   |   |   |
+| "**New Projectile**" | PROJECTILE | 25 | '`1077936129`' |   |   |   |
+| "**Custom Template**" | SHOP\_TEMPLATE | 30 | '`1136656385`' |   |   |   |
+| "**New Item**" | ITEM | 26 | '`1107296257`' |   |   |   |
+| "**New Item\_1**" | ITEM | 26 | '`1107296258`' |   |   |   |
+| "**Unit Tags**" | UNIT\_TAG | 44 | '`1073741825`' |   |   |   |
+| "**Scan Tag Template**" | SCAN\_TAG | 45 | '`1161822209`' |   |   |   |
+| "**Entity Deployment Group**" | ENTITY\_DEPLOYMENT\_GROUP | 43 | '`1073741825`' |   |   |   |
+| "**Entity Deployment Group\_1**" | ENTITY\_DEPLOYMENT\_GROUP | 43 | '`1073741826`' |   |   |   |
+| "**Light Source**" | LIGHT\_SOURCE | 48 | '`1182793729`' |   |   |   |
+| "**Light Source\_1**" | LIGHT\_SOURCE | 48 | '`1182793730`' |   |   |   |
+| "**VFX Tool**" | VFX\_TOOL | 58 | '`1199570945`' |   |   |   |
+| "**VFX Tool\_1**" | VFX\_TOOL | 58 | '`1199570946`' |   |   |   |
+| "**Custom Camera**" | CAMERA | 13 | '`1073741825`' |   |   |   |
+| "**Custom Camera\_1**" | CAMERA | 13 | '`1073741826`' |   |   |   |
+| "**Cuboid**" | OBJECT | 1 | '`1077936130`' |   | (entities: **0**) |   |
+| "**Teen Male**" | OBJECT | 1 | '`1077936131`' |   | (entities: **0**) |   |
+| "**Challenge Coin Loot**" | OBJECT | 1 | '`1077936132`' |   | (entities: **0**) |   |
+| "**Prefab Group**" | OBJECT | 1 | '`1077936133`' |   | (entities: **0**) |   |
+| "**Cryo Abyss Mage**" | CREATION | 2 | '`1082130433`' |   |   |   |
+| "**Stone Functional Platform**" | OBJECT\_ENTITY | 3 | '`1077936129`' |   | (20001221) |   |
+| "**Elemental Torch**" | OBJECT\_ENTITY | 3 | '`1077936130`' |   | (20001219) |   |
+| "**Adult Female**" | OBJECT\_ENTITY | 3 | '`1077936131`' |   | (10014021) |   |
+| "**Chubby Adult Male**" | OBJECT\_ENTITY | 3 | '`1077936132`' |   | (10010010) |   |
+| "**Cylinder-Shaped Water Body**" | OBJECT\_ENTITY | 3 | '`1077936133`' |   | (10005107) |   |
+| "**Cylinder**" | OBJECT\_ENTITY | 3 | '`1077936134`' |   | (10009008) |   |
+| "**Challenge Coin Loot**" | OBJECT\_ENTITY | 3 | '`1077936138`' |   | (10007002) |   |
+| "**Large Anemo Slime**" | CREATION\_ENTITY | 4 | '`1082130433`' |   | (30001003) |   |
+| "**Treasure Hoarder Scout**" | CREATION\_ENTITY | 4 | '`1082130434`' |   | (30006009) |   |
+| "**Stone Slope**" | STATIC\_ENTITY | 3 | '`1077936135`' |   | (20001028) |   |
+| "**Polearm**" | STATIC\_ENTITY | 3 | '`1077936136`' |   | (20002270) |   |
+| "**Hammer**" | STATIC\_ENTITY | 3 | '`1077936137`' |   | (20001942) |   |
+| "**Terrain01**" | TERRAIN\_ENTITY | 5 | '`1073741825`' |   |   |   |
+| "**Terrain02**" | TERRAIN\_ENTITY | 5 | '`1073741826`' |   |   |   |
+| "**Terrain03**" | TERRAIN\_ENTITY | 5 | '`1073741827`' |   |   |   |
+| "**Default Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741825`' |   |   |   |
+| "**Custom Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741846`' |   |   |   |
+| "**Special Number**" | UI\_CONTROL\_GROUP | 21 | '`1073741863`' |   |   |   |
+| "**Environment Configuration**" | ENVIRONMENT\_CONFIGURATION | 49 | '`1186988033`' |   |   |   |
+| "**Environment Configuration\_1**" | ENVIRONMENT\_CONFIGURATION | 49 | '`1186988034`' |   |   |   |
+| "**Path**" | PATH | 38 | '`1073741825`' |   |   |   |
+| "**Path\_1**" | PATH | 38 | '`1073741826`' |   |   |   |
+| "**Shield**" | SHIELD | 39 | '`1157627905`' |   |   |   |
+| "**Shield\_1**" | SHIELD | 39 | '`1157627906`' |   |   |   |
+| "**Create Preset Point**" | PRESET\_POINT | 6 | '`1073741825`' |   |   |   |
+| "**Create Preset Point1**" | PRESET\_POINT | 6 | '`1073741826`' |   |   |   |
+| "" | class#41 | 41 | '`1073741825`' |   |   |   |
+| "**Gorgeous Performance Box**" | class#50 | 50 | '`1178599425`' |   |   |   |
+| "**Asset Group**" | class#61 | 61 | '`1073741868`' |   |   |   |
+| "**Manage Peripheral System**" | class#66 | 66 | '`1073741825`' |   |   |   |
+| "**Manage Background Music**" | class#67 | 67 | '`1073741825`' |   |   |   |
+| "**Stage Settings**" | class#68 | 68 | '`1073741825`' |   |   |   |
+| "**PresetButton**" | class#70 | 70 | '`1073741865`' |   |   |   |
+| "" | class#72 | 72 | '`1073741825`' |   |   |   |
+| "" | class#73 | 73 | '`1073741825`' |   |   |   |
+| "**Create Currency**" | CURRENCY | 35 | '`1115684865`' |   |   |   |
+| "**New Scene Generation Template**" | SCENE\_GENERATION\_TEMPLATE\_A | 55 | '`1073741825`' |   |   |   |
+| "**New Scene Generation Template\_1**" | SCENE\_GENERATION\_TEMPLATE\_B | 56 | '`1073741826`' |   |   |   |
+| "**New Scene Generation Template\_2**" | SCENE\_GENERATION\_TEMPLATE\_B | 56 | '`1073741827`' |   |   |   |
+| "**Mini-Map**" | UI\_CONTROL | 15 | '`1073741826`' |   |   |   |
+| "**Skill Area**" | UI\_CONTROL | 15 | '`1073741827`' |   |   |   |
+| "**Team Information**" | UI\_CONTROL | 15 | '`1073741828`' |   |   |   |
+| "**Character HP Bar**" | UI\_CONTROL | 15 | '`1073741829`' |   |   |   |
+| "**Joystick**" | UI\_CONTROL | 15 | '`1073741830`' |   |   |   |
+| "**Creation HP Bar**" | UI\_CONTROL | 15 | '`1073741831`' |   |   |   |
+| "**Exit Button**" | UI\_CONTROL | 15 | '`1073741832`' |   |   |   |
+| "**Voice-Over**" | UI\_CONTROL | 15 | '`1073741833`' |   |   |   |
+| "**Tab**" | UI\_CONTROL | 15 | '`1073741834`' |   |   |   |
+| "**Chat Button**" | UI\_CONTROL | 15 | '`1073741835`' |   |   |   |
+| "**Network Status**" | UI\_CONTROL | 15 | '`1073741836`' |   |   |   |
+| "**Struggle Button**" | UI\_CONTROL | 15 | '`1073741837`' |   |   |   |
+| "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741838`' |   |   |   |
+| "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741839`' |   |   |   |
+| "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741840`' |   |   |   |
+| "**Mini-Map**" | UI\_CONTROL | 15 | '`1073741847`' |   |   |   |
+| "**Skill Area**" | UI\_CONTROL | 15 | '`1073741848`' |   |   |   |
+| "**Team Information**" | UI\_CONTROL | 15 | '`1073741849`' |   |   |   |
+| "**Character HP Bar**" | UI\_CONTROL | 15 | '`1073741850`' |   |   |   |
+| "**Joystick**" | UI\_CONTROL | 15 | '`1073741851`' |   |   |   |
+| "**Creation HP Bar**" | UI\_CONTROL | 15 | '`1073741852`' |   |   |   |
+| "**Exit Button**" | UI\_CONTROL | 15 | '`1073741853`' |   |   |   |
+| "**Voice-Over**" | UI\_CONTROL | 15 | '`1073741854`' |   |   |   |
+| "**Tab**" | UI\_CONTROL | 15 | '`1073741855`' |   |   |   |
+| "**Chat Button**" | UI\_CONTROL | 15 | '`1073741856`' |   |   |   |
+| "**Network Status**" | UI\_CONTROL | 15 | '`1073741857`' |   |   |   |
+| "**Struggle Button**" | UI\_CONTROL | 15 | '`1073741858`' |   |   |   |
+| "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741859`' |   |   |   |
+| "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741860`' |   |   |   |
+| "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741861`' |   |   |   |
+| "**Interactive Button**" | UI\_CONTROL | 15 | '`1073741870`' |   |   |   |
+| "**Image**" | UI\_CONTROL | 15 | '`1073741869`' |   |   |   |
+
+## File `sharedmode_before.gil`
+
+## Graphs (1)
+
+| Name | Class | Class id | Guid | Kind | Service | Nodes | Folder |
+| --- | --- | ---: | --- | ---: | ---: | ---: | --- |
+| '*Graph*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **0** | /(default)/ |
+
+## Resources (148)
+
+| Name | Class | Class id | Guid | Section | Parent | Folder | Mounted graphs |
+| --- | --- | ---: | --- | --- | --- | --- | --- |
+| "**Stage Entity**" | GIL\_LEVEL\_ENTITY | - | '`1094713345`' | root.5 |   |   | entity: '*Graph*' |
+| "**Default Template**" | PLAYER\_TEMPLATE | 18 | '`1086324737`' | root.4 |   |   | player: '*Graph*' |
+| "**Custom Player Template**" | PLAYER\_TEMPLATE | 18 | '`1086324738`' | root.4 |   |   |   |
+| "**Default Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519041`' | root.4 |   |   |   |
+| "**Custom Player Template(Edit Character)**" | CHARACTER\_TEMPLATE | 19 | '`1090519042`' | root.4 |   |   |   |
+| "**Custom Class**" | CLASS | 17 | '`1090519041`' | root.15 |   |   |   |
+| "**Custom Class\_1**" | CLASS | 17 | '`1090519042`' | root.15 |   |   |   |
+| "**Custom Skill**" | SKILL | 8 | '`1098907649`' | root.15 | \[instant\] | /(default)/ |   |
+| "**Control Skill**" | CONTROL\_SKILL | 65 | '`1228931073`' | root.15 | \[control\_normal\] | /(default)/ |   |
+| "**Skill Variable**" | SKILL\_VARIABLE | 60 | '`1207959553`' | root.15 |   |   |   |
+| "**New Status**" | UNIT\_STATUS | 7 | '`1077936129`' | root.15 |   | /(default)/ |   |
+| "**New Status\_1**" | UNIT\_STATUS | 7 | '`1077936130`' | root.15 |   | /(default)/ |   |
+| "**Global Timer1**" | GLOBAL\_TIMER | 24 | '`null`' | root.12 |   |   |   |
+| "**Global Timer2**" | GLOBAL\_TIMER | 24 | '`null`' | root.12 |   |   |   |
+| "**New Projectile**" | PROJECTILE | 25 | '`1077936129`' | root.4 |   |   |   |
+| "**Inventory Template**" | GIL\_INVENTORY\_TEMPLATE | - | '`1119879169`' | root.15 |   |   |   |
+| "**Custom Template**" | SHOP\_TEMPLATE | 30 | '`1136656385`' | root.15 |   |   |   |
+| "**New Item**" | ITEM | 26 | '`1107296257`' | root.15 |   |   |   |
+| "**New Item\_1**" | ITEM | 26 | '`1107296258`' | root.15 |   |   |   |
+| "**Unit Tags**" | UNIT\_TAG | 44 | '`1073741825`' | root.30 |   |   |   |
+| "**Scan Tag Template**" | SCAN\_TAG | 45 | '`1161822209`' | root.15 |   |   |   |
+| "**Entity Deployment Group**" | ENTITY\_DEPLOYMENT\_GROUP | 43 | '`1073741825`' | root.33 |   |   |   |
+| "**Entity Deployment Group\_1**" | ENTITY\_DEPLOYMENT\_GROUP | 43 | '`1073741826`' | root.33 |   |   |   |
+| "**Light Source**" | LIGHT\_SOURCE | 48 | '`1182793729`' | root.15 |   |   |   |
+| "**Light Source\_1**" | LIGHT\_SOURCE | 48 | '`1182793730`' | root.15 |   |   |   |
+| "**VFX Tool**" | VFX\_TOOL | 58 | '`1199570945`' | root.15 |   |   |   |
+| "**VFX Tool\_1**" | VFX\_TOOL | 58 | '`1199570946`' | root.15 |   |   |   |
+| "**Custom Camera**" | CAMERA | 13 | '`1073741825`' | root.18 |   |   |   |
+| "**Custom Camera\_1**" | CAMERA | 13 | '`1073741826`' | root.18 |   |   |   |
+| "**Cuboid**" | OBJECT | 1 | '`1077936130`' | root.4 | (entities: **0**) | /(default)/ |   |
+| "**Teen Male**" | OBJECT | 1 | '`1077936131`' | root.4 | (entities: **0**) | /(default)/ |   |
+| "**Challenge Coin Loot**" | OBJECT | 1 | '`1077936132`' | root.4 | (entities: **0**) |   |   |
+| "**Prefab Group**" | OBJECT | 1 | '`1077936133`' | root.4 | (entities: **0**) |   |   |
+| "**Cryo Abyss Mage**" | CREATION | 2 | '`1082130433`' | root.4 |   |   |   |
+| "**Stone Functional Platform**" | OBJECT\_ENTITY | 3 | '`1077936129`' | root.5 | (20001221) |   |   |
+| "**Elemental Torch**" | OBJECT\_ENTITY | 3 | '`1077936130`' | root.5 | (20001219) |   |   |
+| "**Adult Female**" | OBJECT\_ENTITY | 3 | '`1077936131`' | root.5 | (10014021) |   |   |
+| "**Chubby Adult Male**" | OBJECT\_ENTITY | 3 | '`1077936132`' | root.5 | (10010010) |   |   |
+| "**Cylinder-Shaped Water Body**" | OBJECT\_ENTITY | 3 | '`1077936133`' | root.5 | (10005107) |   |   |
+| "**Cylinder**" | OBJECT\_ENTITY | 3 | '`1077936134`' | root.5 | (10009008) |   |   |
+| "**Challenge Coin Loot**" | OBJECT\_ENTITY | 3 | '`1077936138`' | root.5 | (10007002) |   |   |
+| "**Large Anemo Slime**" | CREATION\_ENTITY | 4 | '`1082130433`' | root.5 | (30001003) |   |   |
+| "**Treasure Hoarder Scout**" | CREATION\_ENTITY | 4 | '`1082130434`' | root.5 | (30006009) |   |   |
+| "**Stone Slope**" | STATIC\_ENTITY | 3 | '`1077936135`' | root.5 | (20001028) |   |   |
+| "**Polearm**" | STATIC\_ENTITY | 3 | '`1077936136`' | root.5 | (20002270) |   |   |
+| "**Hammer**" | STATIC\_ENTITY | 3 | '`1077936137`' | root.5 | (20001942) |   |   |
+| "**Terrain01**" | TERRAIN\_ENTITY | 5 | '`1073741825`' | root.7 |   |   |   |
+| "**Terrain02**" | TERRAIN\_ENTITY | 5 | '`1073741826`' | root.7 |   |   |   |
+| "**Terrain03**" | TERRAIN\_ENTITY | 5 | '`1073741827`' | root.7 |   |   |   |
+| "**Special Number**" | INTERFACE\_LAYOUT | 20 | '`1073741863`' | root.9 |   |   |   |
+| "**PresetButton**" | INTERFACE\_LAYOUT | 20 | '`1073741865`' | root.9 |   |   |   |
+| "**Asset Group**" | INTERFACE\_LAYOUT | 20 | '`1073741868`' | root.9 |   |   |   |
+| "**Default Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741825`' | root.9 |   |   |   |
+| "**Custom Layout**" | INTERFACE\_LAYOUT | 20 | '`1073741846`' | root.9 |   |   |   |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741841`' | root.9 |   |   |   |
+| "**HierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741842`' | root.9 |   |   |   |
+| "**ExclusiveEleGroupHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741843`' | root.9 |   |   |   |
+| "**ClientUIRootHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741844`' | root.9 |   |   |   |
+| "**ClientUIPrototypeHierarchyRoot**" | INTERFACE\_LAYOUT | 20 | '`1073741845`' | root.9 |   |   |   |
+| "**Environment Configuration**" | ENVIRONMENT\_CONFIGURATION | 49 | '`1186988033`' | root.15 |   |   |   |
+| "**Environment Configuration\_1**" | ENVIRONMENT\_CONFIGURATION | 49 | '`1186988034`' | root.15 |   |   |   |
+| "**Path**" | PATH | 38 | '`1073741825`' | root.32 |   |   |   |
+| "**Path\_1**" | PATH | 38 | '`1073741826`' | root.32 |   |   |   |
+| "**Shield**" | SHIELD | 39 | '`1157627905`' | root.15 |   |   |   |
+| "**Shield\_1**" | SHIELD | 39 | '`1157627906`' | root.15 |   |   |   |
+| "**Create Preset Point**" | PRESET\_POINT | 6 | '`1073741825`' | root.11.5 |   |   |   |
+| "**Create Preset Point1**" | PRESET\_POINT | 6 | '`1073741826`' | root.11.5 |   |   |   |
+| "**Spawn Point1**" | GIL\_RESPAWN\_POINT | - | '`1073741825`' | root.11.3 |   |   |   |
+| "**Spawn Point2**" | GIL\_RESPAWN\_POINT | - | '`1073741825`' | root.11.3 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324737`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324738`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324739`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324740`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324741`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324742`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324743`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324744`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324745`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324746`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324747`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324748`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324749`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324750`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324751`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324752`' | root.5 |   |   |   |
+| "**Default Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324753`' | root.5 |   |   |   |
+| "**Custom Player Template**" | GIL\_PLAYER\_ENTITY | - | '`1086324754`' | root.5 |   |   |   |
+| "**Default Template(Edit Character)**" | GIL\_CHARACTER\_ENTITY | - | '`1090519041`' | root.5 |   |   |   |
+| "**Custom Player Template(Edit Character)**" | GIL\_CHARACTER\_ENTITY | - | '`1090519042`' | root.5 |   |   |   |
+| "**Custom Growth Curve**" | GIL\_GROWTH\_CURVE | - | '`1094713345`' | root.15 |   |   |   |
+| "**Custom Growth Curve\_1**" | GIL\_GROWTH\_CURVE | - | '`1094713346`' | root.15 |   |   |   |
+| "**Temporary In-game Save Data**" | class#41 | 41 | '`1073741825`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741825`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741826`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741825`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741826`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741825`' | root.31 |   |   |   |
+| "" | class#41 | 41 | '`1073741826`' | root.31 |   |   |   |
+| "**Mirrored Save Playtest Data**" | class#41 | 41 | '`1073741825`' | root.54 |   |   |   |
+| "**Create Currency**" | GIL\_CONFIG\_11 | - | '`1115684865`' | root.15 |   |   |   |
+| "**Equipment Slot Template**" | GIL\_CONFIG\_13 | - | '`1153433601`' | root.15 |   |   |   |
+| "**Type Name**" | GIL\_CONFIG\_14 | - | '`1124073473`' | root.15 |   |   |   |
+| "**Tag Name**" | GIL\_CONFIG\_15 | - | '`1128267777`' | root.15 |   |   |   |
+| "**Affix Name**" | GIL\_CONFIG\_16 | - | '`1132462081`' | root.15 |   |   |   |
+| "**Gorgeous Performance Box**" | GIL\_CONFIG\_24 | - | '`1178599425`' | root.15 |   |   |   |
+| "**Wonderland Commendation**" | GIL\_CONFIG\_33 | - | '`1212153857`' | root.15 |   |   |   |
+| "**Wonderland Task**" | GIL\_CONFIG\_34 | - | '`1216348161`' | root.15 |   |   |   |
+| "**Wonderland Task\_1**" | GIL\_CONFIG\_34 | - | '`1216348162`' | root.15 |   |   |   |
+| "**Player Notification**" | GIL\_PLAYER\_NOTIFICATION | - | '`1073741825`' | root.55 |   |   |   |
+| "**New Scene Generation Template**" | SCENE\_GENERATION\_TEMPLATE\_A | 55 | '`1073741825`' | root.44.1 |   |   |   |
+| "**New Scene Generation Template\_1**" | SCENE\_GENERATION\_TEMPLATE\_B | 56 | '`1073741826`' | root.44.2 |   |   |   |
+| "**New Scene Generation Template\_2**" | SCENE\_GENERATION\_TEMPLATE\_B | 56 | '`1073741827`' | root.44.2 |   |   |   |
+| "**Image**" | UI\_CONTROL | 15 | '`1073741869`' | root.9 |   |   |   |
+| "**Mini-Map**" | UI\_CONTROL | 15 | '`1073741826`' | root.9 |   |   |   |
+| "**Skill Area**" | UI\_CONTROL | 15 | '`1073741827`' | root.9 |   |   |   |
+| "**Team Information**" | UI\_CONTROL | 15 | '`1073741828`' | root.9 |   |   |   |
+| "**Character HP Bar**" | UI\_CONTROL | 15 | '`1073741829`' | root.9 |   |   |   |
+| "**Joystick**" | UI\_CONTROL | 15 | '`1073741830`' | root.9 |   |   |   |
+| "**Creation HP Bar**" | UI\_CONTROL | 15 | '`1073741831`' | root.9 |   |   |   |
+| "**Exit Button**" | UI\_CONTROL | 15 | '`1073741832`' | root.9 |   |   |   |
+| "**Voice-Over**" | UI\_CONTROL | 15 | '`1073741833`' | root.9 |   |   |   |
+| "**Tab**" | UI\_CONTROL | 15 | '`1073741834`' | root.9 |   |   |   |
+| "**Chat Button**" | UI\_CONTROL | 15 | '`1073741835`' | root.9 |   |   |   |
+| "**Network Status**" | UI\_CONTROL | 15 | '`1073741836`' | root.9 |   |   |   |
+| "**Struggle Button**" | UI\_CONTROL | 15 | '`1073741837`' | root.9 |   |   |   |
+| "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741838`' | root.9 |   |   |   |
+| "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741839`' | root.9 |   |   |   |
+| "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741840`' | root.9 |   |   |   |
+| "**Mini-Map**" | UI\_CONTROL | 15 | '`1073741847`' | root.9 |   |   |   |
+| "**Skill Area**" | UI\_CONTROL | 15 | '`1073741848`' | root.9 |   |   |   |
+| "**Team Information**" | UI\_CONTROL | 15 | '`1073741849`' | root.9 |   |   |   |
+| "**Character HP Bar**" | UI\_CONTROL | 15 | '`1073741850`' | root.9 |   |   |   |
+| "**Joystick**" | UI\_CONTROL | 15 | '`1073741851`' | root.9 |   |   |   |
+| "**Creation HP Bar**" | UI\_CONTROL | 15 | '`1073741852`' | root.9 |   |   |   |
+| "**Exit Button**" | UI\_CONTROL | 15 | '`1073741853`' | root.9 |   |   |   |
+| "**Voice-Over**" | UI\_CONTROL | 15 | '`1073741854`' | root.9 |   |   |   |
+| "**Tab**" | UI\_CONTROL | 15 | '`1073741855`' | root.9 |   |   |   |
+| "**Chat Button**" | UI\_CONTROL | 15 | '`1073741856`' | root.9 |   |   |   |
+| "**Network Status**" | UI\_CONTROL | 15 | '`1073741857`' | root.9 |   |   |   |
+| "**Struggle Button**" | UI\_CONTROL | 15 | '`1073741858`' | root.9 |   |   |   |
+| "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741859`' | root.9 |   |   |   |
+| "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741860`' | root.9 |   |   |   |
+| "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741861`' | root.9 |   |   |   |
+| "**Interactive Button**" | UI\_CONTROL | 15 | '`1073741870`' | root.9 |   |   |   |
+| "**Special Number**" | UI\_CONTROL | 15 | '`1073741862`' | root.9 |   |   |   |
+| "**Asset Group**" | UI\_CONTROL | 15 | '`1073741867`' | root.9 |   |   |   |
+| "**Image**" | UI\_CONTROL | 15 | '`1073741866`' | root.9 |   |   |   |
+| "**PresetButton**" | UI\_CONTROL | 15 | '`1073741864`' | root.9 |   |   |   |
+
+## File `status_vfx.gia`
+
+## Graphs (4)
+
+| Name | Class | Class id | Guid | Kind | Service | Nodes | Entry slot | Evaluation interval |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| '<u>\<filter\></u>*0*' | BOOLEAN\_FILTER\_GRAPH | 10 | '`1082130437`' | 21001 | 20001 | **1** | 1 | 0.3 |
+| '<u>\<filter\></u>*1*' | BOOLEAN\_FILTER\_GRAPH | 10 | '`1082130434`' | 21001 | 20001 | **1** | 1 | 0.3 |
+| '<u>\<filter\></u>*2*' | BOOLEAN\_FILTER\_GRAPH | 10 | '`1082130435`' | 21001 | 20001 | **1** | 1 | 0.3 |
+| '<u>\<filter\></u>*3*' | BOOLEAN\_FILTER\_GRAPH | 10 | '`1082130436`' | 21001 | 20001 | **1** | 1 | 0.3 |
+
+## Resources (4)
+
+| Name | Class | Class id | Guid | Section | Parent | Mounted graphs |
+| --- | --- | ---: | --- | --- | --- | --- |
+| "**Custom Skill**" | SKILL | 8 | '`1098907649`' |   | \[instant\] |   |
+| "**Ref\_bare**" | UNIT\_STATUS | 7 | '`1077936129`' |   |   |   |
+| "**Ref\_filtered**" | UNIT\_STATUS | 7 | '`1077936130`' |   |   | filter: '<u>\<filter\></u>*1*'<br>filter: '<u>\<filter\></u>*2*'<br>filter: '<u>\<filter\></u>*3*' |
+| "**VFX Tool**" | VFX\_TOOL | 58 | '`1199570946`' |   |   | filter: '<u>\<filter\></u>*0*' |
+
+---
+
+# Refs
+
+## Reference index
+
+Scanned 6 files:
+
+- `classic_normal.gil`
+- `save_mirror.gil`
+- `sharedmode_after.gil`
+- `sharedmode_before.gia`
+- `sharedmode_before.gil`
+- `status_vfx.gia`
+
+## References
+
+### `custom_variable` (1)
+
+| custom\_variable | Type | get | set |
+| --- | --- | --- | --- |
+| "**2\_mirror\_1**" | *Struct* | **0** | **1**<br>'*New Node Graph*' |
+
+### `graph_variable` (2)
+
+| graph\_variable | Type | Graph | get | set |
+| --- | --- | --- | --- | --- |
+| "**PlayerCred**" | *Cred* | '*New Node Graph*' | **1** | **1** |
+| "**PlayerCredList**" | *L\<Cred\>* | '*New Node Graph*' | **1** | **1** |
+
+### `mount` (6)
+
+| mount | entity | player |
+| --- | --- | --- |
+| '*New Node Graph*' |   | **1**<br>PLAYER\_TEMPLATE:"**Default Template**" |
+| '*Graph*' | **2**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" (x2) | **3**<br>PLAYER\_TEMPLATE:"**Default Template**" (x3) |
+
+| mount | filter |
+| --- | --- |
+| '<u>\<filter\></u>*0*' | **1**<br>VFX\_TOOL:"**VFX Tool**" |
+| '<u>\<filter\></u>*1*' | **1**<br>UNIT\_STATUS:"**Ref\_filtered**" |
+| '<u>\<filter\></u>*2*' | **1**<br>UNIT\_STATUS:"**Ref\_filtered**" |
+| '<u>\<filter\></u>*3*' | **1**<br>UNIT\_STATUS:"**Ref\_filtered**" |
+
+### `struct` (10)
+
+| struct | Definition | mirrored-save | graph-affiliation | using-declaration | pin-value | split | field-type | save-slot | mirrored-save-content | player-notification |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| "**Mirrored Save**" | guid=1077936130 fields=Primary Key\|Data Content | **1**<br>Mirrored Save: 2\_mirror\_1 | **4**<br>'*New Node Graph*' | **4**<br>'*New Node Graph*' | **4**<br>'*New Node Graph*' | **1**<br>'*New Node Graph*' |   |   |   |   |
+| "**Mirrored Save\_1**" | guid=1077936131 fields=Primary Key\|Data Content | **1**<br>Mirrored Save\_1: 2\_mirror\_1 |   |   |   |   |   |   |   |   |
+| "**Structure**" | guid=1077936129 fields=Add variable 1\|Add variable 2\|Add variable 3\|Add variable 4 |   | **1**<br>'*New Node Graph*' | **1**<br>'*New Node Graph*' | **2**<br>'*New Node Graph*' | **1**<br>'*New Node Graph*' | **1**<br>Mirrored Save.Data Content | **1**<br>In-game Save: 1\_chip\_1 | **1**<br>Mirrored Save: Data Content |   |
+| "**Structure\_1**" | guid=1077936132 fields=Add variable 1 |   |   |   |   |   | **1**<br>Mirrored Save\_1.Data Content | **1**<br>In-game Save\_1: 1\_chip\_1 | **1**<br>Mirrored Save\_1: Data Content |   |
+| "**Structure\_2**" | guid=1077936133 fields=Add variable 1 |   |   |   |   |   |   |   |   |   |
+| "**Structure**" | guid=1077936129 fields= |   |   |   |   |   |   |   |   | **1**<br>Player Notification |
+| "**Structure\_1**" | guid=1077936130 fields= |   |   |   |   |   |   |   |   |   |
+| "**Structure**" | guid=1077936129 fields= |   |   |   |   |   |   |   |   |   |
+| "**Structure**" | guid=1077936129 fields= |   |   |   |   |   |   |   |   | **1**<br>Player Notification |
+| "**Structure\_1**" | guid=1077936130 fields= |   |   |   |   |   |   |   |   |   |
+
+---
+
+# Warns
+
+## Warnings and limits
+
+Scanned 6 files:
+
+- `classic_normal.gil`
+- `save_mirror.gil`
+- `sharedmode_after.gil`
+- `sharedmode_before.gia`
+- `sharedmode_before.gil`
+- `status_vfx.gia`
+
+## Findings
+
+| Level | Type | Message | File |
+| --- | --- | --- | --- |
+| *INFO* | custom-variable-type-conflict | custom variable "**1\_chip\_1**" is declared with **2** different types: *L\<Struct\>* struct=Structure on "**Default Template**"; *L\<Struct\>* struct=Structure\_1 on "**Default Template**" | `save_mirror.gil` |
+| *INFO* | custom-variable-type-conflict | custom variable "**2\_mirror\_1**" is declared with **2** different types: *Struct* struct=Mirrored Save on "**Default Template**"; *Struct* struct=Mirrored Save\_1 on "**Default Template**" | `save_mirror.gil` |
+
+---
+
+## Unused resources
+
+| Resource | Guid | Name | File |
+| --- | --- | --- | --- |
+| OBJECT (prefab) | '`1077936130`' | "**Cuboid**" | `sharedmode_after.gil` |
+| OBJECT (prefab) | '`1077936131`' | "**Teen Male**" | `sharedmode_after.gil` |
+| OBJECT (prefab) | '`1077936132`' | "**Challenge Coin Loot**" | `sharedmode_after.gil` |
+| OBJECT (prefab) | '`1077936133`' | "**Prefab Group**" | `sharedmode_after.gil` |
+| OBJECT (prefab) | '`1077936130`' | "**Cuboid**" | `sharedmode_before.gia` |
+| OBJECT (prefab) | '`1077936131`' | "**Teen Male**" | `sharedmode_before.gia` |
+| OBJECT (prefab) | '`1077936132`' | "**Challenge Coin Loot**" | `sharedmode_before.gia` |
+| OBJECT (prefab) | '`1077936133`' | "**Prefab Group**" | `sharedmode_before.gia` |
+| OBJECT (prefab) | '`1077936130`' | "**Cuboid**" | `sharedmode_before.gil` |
+| OBJECT (prefab) | '`1077936131`' | "**Teen Male**" | `sharedmode_before.gil` |
+| OBJECT (prefab) | '`1077936132`' | "**Challenge Coin Loot**" | `sharedmode_before.gil` |
+| OBJECT (prefab) | '`1077936133`' | "**Prefab Group**" | `sharedmode_before.gil` |
+
+---
+
+## Limits
+
+| Resource | Used / max |
+| --- | ---: |
+| prefabs (OBJECT) | 12/1000 |
+| dynamic entities (OBJECT\_ENTITY) | 21/3000 |
+| ENTITY\_DEPLOYMENT\_GROUP | 6/500 |
+| PRESET\_POINT | 8/2000 |
+| ENVIRONMENT\_CONFIGURATION | 8/50 |
+| CLASS | 7/100 |
+| UNIT\_STATUS | 8/1000 |
+| SKILL | 4/100 |
+| TERRAIN\_ENTITY | 11/1200 |
+| GLOBAL\_TIMER | 4/50 |
+| static entities (unlimited) | **9** |
+
+---
+
+## Top graphs by node count
+
+| Graph | Effective nodes | File |
+| --- | ---: | --- |
+| '*New Node Graph*' | 20/3000 | `save_mirror.gil` |
+| '<u>\<filter\></u>*0*' | 1/3000 | `status_vfx.gia` |
+| '<u>\<filter\></u>*1*' | 1/3000 | `status_vfx.gia` |
+| '<u>\<filter\></u>*2*' | 1/3000 | `status_vfx.gia` |
+| '<u>\<filter\></u>*3*' | 1/3000 | `status_vfx.gia` |
+| '*Graph*' | 0/3000 | `sharedmode_after.gil` |
+| '*Graph*' | 0/3000 | `sharedmode_before.gia` |
+| '*Graph*' | 0/3000 | `sharedmode_before.gil` |

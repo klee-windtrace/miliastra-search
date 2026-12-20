@@ -17,6 +17,13 @@ Fields and messages that need explaining beyond the comments in the file. Wire n
 | `TypeDef3.opaque_21/35/36` | Default values of struct variables (int/list/dict…). Raw bytes, **not interpreted**. |
 | `ResourceEntry.opaque_11…29` | Payloads of non-node-graph resources (prefabs, terrain, skills, UI…). Raw bytes, **not interpreted**. |
 
+| `GilFile.stage_id = 1`, `origin_id = 52`, `created = 53`, `shared_creation = 51` | Stage id (new at each save of a shared stage), id the stage was created with, creation time (unix seconds), 1 in shared creation mode. |
+| `GilFile.mirror_saves = 54`, `player_notifications = 55` | Mirrored saves and player notifications (FORMAT.md, "Mirrored saves"). |
+| `GilSliceFile`, `GilLocalSetting` | Payloads of `.gis` and `.gils` files; a `.gilh` payload is a `GilFile`. |
+| `NodeInstance.using_structs` (`GraphAffiliation.Info`) | The structs a node uses: `100 { struct id }`, or `101 { key type, value type, struct id }` for a dictionary. `GraphAffiliation.layout = 3` is a pin layout. |
+| `S_CRED` 30, `S_CRED_LIST` 31, `C_CRED` 26, `C_CRED_LIST` 27; `GilVarEty.cred = 40`, `GilVarIdList.list_cred = 41` | Player credential type and its list. |
+| `ResourceEntry.opaque_32/33/34/37/38` | Resources of the systems that shared creation can export; not interpreted. |
+
 `opaque_*` fields are declared so they stay out of the unknown-field census; `miliastra-search check` lists them separately.
 
 ## Custom variables (7.2.0)

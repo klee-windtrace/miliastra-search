@@ -7,7 +7,7 @@ container_file_type    gia
 engine_version         7.2.0
 mode                   beyond
 export_name            variables_graph.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              13
 primary                12
 dependencies           1

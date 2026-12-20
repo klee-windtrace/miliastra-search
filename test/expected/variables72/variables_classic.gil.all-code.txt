@@ -7,7 +7,10 @@ container_file_type    gil
 engine_version         7.2.0
 mode                   classic
 level_name             variables_classic
-node_db_version        7.2.0
+node_db_version        7.3.0
+stage_id               1073741894
+origin_id              1073741875
+created                2026-11-10T14:16:49Z
 export_tag             null
 resources              52
 graphs                 0

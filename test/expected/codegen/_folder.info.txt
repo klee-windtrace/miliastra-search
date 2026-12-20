@@ -6,7 +6,7 @@ container_file_type    gia
 engine_version         7.1.0
 mode                   beyond
 export_name            codetest_1.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              4
 primary                4
 dependencies           0
@@ -30,7 +30,7 @@ container_file_type    gia
 engine_version         7.1.0
 mode                   beyond
 export_name            codetest_2.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              21
 primary                1
 dependencies           20
@@ -53,7 +53,7 @@ container_file_type    gia
 engine_version         7.2.0
 mode                   beyond
 export_name            data_order.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              5
 primary                1
 dependencies           4

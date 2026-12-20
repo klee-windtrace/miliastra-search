@@ -8,7 +8,9 @@ import { S, marker, sep, gap } from './doc.mjs';
 export function infoRows(info, { showTag = false } = {}) {
   const nameKey = info.format === 'gil' ? 'level_name' : 'export_name';
   const file = [['format', info.format], ['detected_by', info.detected_by], ['file_size', info.file_size], ['container_file_type', info.container_file_type ?? '-'],
-    ['engine_version', info.engine_version], ['mode', info.mode], [nameKey, info[nameKey]], ['node_db_version', info.node_db_version ?? '-']];
+    ['engine_version', info.engine_version], ['mode', info.mode], [nameKey, info[nameKey]], ['node_db_version', info.node_db_version ?? '-'],
+    ...(info.stage_id != null ? [['stage_id', info.stage_id]] : []), ...(info.origin_id != null ? [['origin_id', info.origin_id]] : []), ...(info.created != null ? [['created', info.created]] : []),
+    ...(info.shared_creation ? [['shared_creation', info.shared_creation.role]] : [])];
   if (showTag) {
     const t = info.export_tag;
     file.push(...(t ? [['export_tag', t.raw ?? 'null'], ['uid', t.uid ?? '-'], ['time', t.time ?? '-'], ['file_id', t.file_id ?? '-']] : [['export_tag', 'null']]));
@@ -55,6 +57,26 @@ export function infoBlocks(info, { showTag = false, short = false } = {}) {
     blocks.push({ t: 'heading', level: 3, spans: 'Level sections', text: null });
     blocks.push({ t: 'table', cols: [{ title: 'Section' }, { title: 'Resources', align: 'right' }, { title: 'Description' }], rows: info.sections.map((s) => [S('metaValue', s.section), S('count', s.count), s.description ?? '']),
       text: info.sections.map((s) => [kw('SECTION'), sep(), S('metaValue', s.section), sep(), ...kv('resources', s.count), s.description ? [sep(), S('metaKey', 'description'), '=', S('string', s.description)] : '']) });
+  }
+  const sc = info.shared_creation;
+  // section files without a resource are left out of the listing (the JSON report has them all)
+  const parts = sc?.parts.filter((p) => p.kind !== 'gis' || p.resources !== 0) ?? [];
+  if (parts.length) {    blocks.push({ t: 'heading', level: 3, spans: 'Shared creation files', text: null });
+    blocks.push({ t: 'table', cols: [{ title: 'File' }, { title: 'Kind' }, { title: 'Section', align: 'right' }, { title: 'Resources', align: 'right' }],
+      rows: parts.map((p) => [S('fileName', p.file), p.kind, p.section != null ? S('count', p.section) : '', p.resources != null ? S('count', p.resources) : '']),
+      text: parts.map((p) => [kw('PART'), sep(), S('fileName', p.file), sep(), ...kv('kind', p.kind), p.section != null ? [sep(), ...kv('section', p.section)] : '', p.resources != null ? [sep(), ...kv('resources', p.resources)] : '']) });
+  }
+  if (sc?.sections.length) {
+    // the sections that hold something (resources, used, flags set or being edited); the settings name all 64
+    const shown = sc.sections.filter((x) => x.resources || x.used || x.ownership || x.category || x.section === sc.editing_section);
+    if (shown.length) {
+      blocks.push({ t: 'heading', level: 3, spans: 'Shared creation sections', text: null });
+      const cell = (v) => (v == null ? '-' : String(v));
+      blocks.push({ t: 'table', cols: [{ title: 'Section', align: 'right' }, { title: 'Name' }, { title: 'Used' }, { title: 'Ownership', align: 'right' }, { title: 'Category', align: 'right' }, { title: 'Resources', align: 'right' }, { title: 'Editing' }],
+        rows: shown.map((x) => [S('metaValue', x.section), x.name ?? '', cell(x.used), cell(x.ownership), cell(x.category), cell(x.resources), x.section === sc.editing_section ? 'yes' : '']),
+        text: shown.map((x) => [kw('SHARED_SECTION'), sep(), S('metaValue', x.section), x.name != null ? [sep(), S('metaKey', 'name'), '=', S('string', x.name)] : '', x.used != null ? [sep(), ...kv('used', x.used ? 'yes' : 'no')] : '',
+          x.ownership != null ? [sep(), ...kv('ownership', x.ownership), sep(), ...kv('category', x.category)] : '', x.resources != null ? [sep(), ...kv('resources', x.resources)] : '', x.section === sc.editing_section ? [sep(), ...kv('editing', 'yes')] : '']) });
+    }
   }
   if (info.folders?.length) {
     // graphs first, then the other resources; a zero is left out

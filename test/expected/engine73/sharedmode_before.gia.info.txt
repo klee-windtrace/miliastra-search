@@ -1,0 +1,63 @@
+# FILE sharedmode_before.gia
+format                 gia
+detected_by            header
+file_size              50230
+container_file_type    gia
+engine_version         7.3.0
+mode                   beyond
+export_name            sharedmode_before.gia
+node_db_version        7.3.0
+resources              112
+primary                69
+dependencies           43
+graphs                 1
+nodes                  0
+composite_bodies       0
+declarations           9
+structs                1
+mounts                 1
+unresolved_node_types  0
+CLASS OBJECT class=1 count=4
+CLASS CREATION class=2 count=1
+CLASS OBJECT_ENTITY class=3 count=7
+CLASS STATIC_ENTITY class=3 count=3
+CLASS CREATION_ENTITY class=4 count=2
+CLASS TERRAIN_ENTITY class=5 count=3
+CLASS PRESET_POINT class=6 count=2
+CLASS UNIT_STATUS class=7 count=2
+CLASS SKILL class=8 count=1
+CLASS ENTITY_NODE_GRAPH class=9 count=1
+CLASS COMPOSITE_NODE_DECL class=12 count=9
+CLASS CAMERA class=13 count=2
+CLASS UI_CONTROL class=15 count=32
+CLASS CLASS class=17 count=2
+CLASS PLAYER_TEMPLATE class=18 count=2
+CLASS CHARACTER_TEMPLATE class=19 count=2
+CLASS INTERFACE_LAYOUT class=20 count=2
+CLASS UI_CONTROL_GROUP class=21 count=1
+CLASS PROJECTILE class=25 count=1
+CLASS ITEM class=26 count=2
+CLASS STRUCTURE class=29 count=1
+CLASS SHOP_TEMPLATE class=30 count=1
+CLASS CURRENCY class=35 count=1
+CLASS PATH class=38 count=2
+CLASS SHIELD class=39 count=2
+CLASS class#41 class=41 count=1
+CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
+CLASS UNIT_TAG class=44 count=1
+CLASS SCAN_TAG class=45 count=1
+CLASS LIGHT_SOURCE class=48 count=2
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
+CLASS class#50 class=50 count=1
+CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
+CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
+CLASS VFX_TOOL class=58 count=2
+CLASS SKILL_VARIABLE class=60 count=1
+CLASS class#61 class=61 count=1
+CLASS CONTROL_SKILL class=65 count=1
+CLASS class#66 class=66 count=1
+CLASS class#67 class=67 count=1
+CLASS class#68 class=68 count=1
+CLASS class#70 class=70 count=1
+CLASS class#72 class=72 count=1
+CLASS class#73 class=73 count=1

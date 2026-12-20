@@ -11,7 +11,10 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | level\_name | Uncategorized Tab\_Save\_4 |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741892 |
+| origin\_id | 1073741892 |
+| created | 2026-12-11T14:29:21Z |
 
 ## Contents
 
@@ -84,7 +87,7 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | export\_name | variables\_beyond.gia |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -128,7 +131,10 @@
 | engine\_version | 7.2.0 |
 | mode | classic |
 | level\_name | variables\_classic |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741894 |
+| origin\_id | 1073741875 |
+| created | 2026-11-10T14:16:49Z |
 
 ## Contents
 
@@ -193,7 +199,7 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | export\_name | variables\_graph.gia |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -236,7 +242,10 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | level\_name | variables\_ref |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741878 |
+| origin\_id | 1073741877 |
+| created | 2026-11-11T12:48:30Z |
 
 ## Contents
 
@@ -306,7 +315,10 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | level\_name | save\_variable |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
+| stage\_id | 1073741951 |
+| origin\_id | 1073741951 |
+| created | 2026-11-27T09:49:24Z |
 
 ## Contents
 
@@ -360,7 +372,7 @@
 | root.11.5 | **1** | preset points |
 | root.15 | **4** | configs: unit statuses, classes, skills, items and the like |
 | root.18 | **1** | cameras |
-| root.31 | **2** | save data |
+| root.31 | **2** | save data: in-game saves |
 
 ### Resource folders
 

@@ -6,7 +6,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   beyond
 export_name            node_graphs.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              2
 primary                2
 dependencies           0
@@ -28,7 +28,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   beyond
 export_name            sample_1.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              5
 primary                3
 dependencies           2
@@ -50,7 +50,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   beyond
 export_name            sample_2.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              9
 primary                5
 dependencies           4
@@ -73,7 +73,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   beyond
 export_name            sample_3.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              21
 primary                3
 dependencies           18
@@ -96,7 +96,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   beyond
 export_name            sample_4.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              1
 primary                1
 dependencies           0
@@ -117,7 +117,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   beyond
 export_name            sample_5.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              1
 primary                1
 dependencies           0
@@ -138,7 +138,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   classic
 export_name            sample_6.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              2
 primary                2
 dependencies           0
@@ -160,7 +160,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   beyond
 export_name            sample_7.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              7
 primary                7
 dependencies           0
@@ -187,7 +187,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   beyond
 export_name            sample_8.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              1
 primary                1
 dependencies           0
@@ -208,7 +208,7 @@ container_file_type    gia
 engine_version         7.0.0
 mode                   beyond
 export_name            sample_0.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              80
 primary                54
 dependencies           26

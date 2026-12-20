@@ -90,6 +90,9 @@ message ResourceEntry {
     bytes opaque_17 = 17; bytes opaque_18 = 18; bytes opaque_19 = 19; bytes opaque_20 = 20;
     bytes opaque_23 = 23; bytes opaque_25 = 25; bytes opaque_26 = 26; bytes opaque_27 = 27;
     bytes opaque_28 = 28; bytes opaque_29 = 29;
+    // Shared-creation systems, exportable since 7.3: 32 peripheral system (score groups, achievements, leaderboard), 33 background music,
+    // 34 stage settings, 37 mirrored save, 38 (player notification, unnamed).
+    bytes opaque_32 = 32; bytes opaque_33 = 33; bytes opaque_34 = 34; bytes opaque_37 = 37; bytes opaque_38 = 38;
   }
 }
 
@@ -237,6 +240,8 @@ enum ServerTypeId {
   S_CONFIG_LIST  = 22;
   S_PREFAB_LIST  = 23;
   S_FACTION_LIST = 24;
+  S_CRED        = 30; // Player credential
+  S_CRED_LIST   = 31;
 
   // --- Complex structures and advanced features ---
   S_STRUCT      = 25; // User-defined struct
@@ -292,6 +297,9 @@ enum ClientTypeId {
   C_CONFIG      = 18;
   C_PREFAB      = 19;
   C_CONFIG_LIST = 20;
+
+  C_CRED      = 26; // Player credential; the ids 21-25 are named in model.mjs only
+  C_CRED_LIST = 27;
 
   // Reserved range: used for matching when connecting enums in the UI
   // Starting From: 10001
@@ -704,11 +712,12 @@ message StructureDefinition {
         Enum   boolVal = 14;
         String strVal  = 16;
         // TODO: default values of map / struct typed variables are not understood
-        bytes opaque_21 = 21; bytes opaque_35 = 35; bytes opaque_36 = 36; // Default values of struct variables (int/list/dict...); not interpreted
+        bytes opaque_21 = 21; bytes opaque_35 = 35; bytes opaque_36 = 36; bytes opaque_15 = 15; bytes opaque_17 = 17; bytes opaque_22 = 22; // Default values of struct variables (int/list/dict...); not interpreted
       }
     }
     TypeDef  typedef1 = 1;
     TypeDef3 typedef3 = 3;
+    int32    flag_4   = 4; // 1 on variables of generated structures (e.g. mirrored saves); meaning unknown
     string   name     = 5;
 
     string       varName  = 501;
@@ -759,11 +768,8 @@ message NodeInstance {
   // Only for Signal-related nodes, used to detect definition version conflicts
   optional int32 signal_version = 9;
 
-  message DependencyDeclaration {
-    ResourceLocator identity = 1;
-  }
-  // Struct dependency declarations
-  repeated DependencyDeclaration using_structs = 10;
+  // Struct dependencies of the node: the same message as the `info` of a graph affiliation (`source` = the node's own kind, the struct in `struct_id` / `dict_struct`)
+  repeated GraphAffiliation.Info using_structs = 10;
 
   // Used by creation_status / creation_status_decision graphs
   optional StatusNodeExtension status_node_extension = 11;
@@ -893,12 +899,15 @@ message GraphAffiliation {
     ResourceLocator source = 1;
     int32 type_xxx = 2;
     int32 always_one_xxxx = 3;
-    oneof extend { StructItem struct_id = 100; }
+    oneof extend { StructItem struct_id = 100; DictItem dict_struct = 101; }
   }
   message StructItem { int64 struct_id = 1; }
+  // a dictionary whose values are structs: key type (30 = Cred), value type (25 = Struct) and the struct
+  message DictItem { int32 key_type = 1; int32 value_type = 2; int64 struct_id = 3; }
   message Type { int32 type = 1; }
   Info info = 1;
   Type type = 2;
+  NodeInterface layout = 3; // the pin layout of the node (7.3 and later); not interpreted
 }
 
 
@@ -913,6 +922,7 @@ message GraphAffiliation {
 // listed by `check`). `option opaque_rest = true;` = only the declared fields of that message are interpreted.
 // Any root field that is neither declared nor opaque_N is a census entry, so a new section added by a game update is visible.
 message GilFile {
+  uint32 stage_id         = 1;  // id of this save (the file names of a shared-creation stage are made of it); a new id at every save of a shared-creation stage
   string level_name       = 2;  // stage name, e.g. "Custom Tab_1_Save"
   bytes  opaque_3         = 3;
   GilTemplates templates  = 4;  // player / character / object / creation templates
@@ -955,7 +965,39 @@ message GilFile {
   bytes  opaque_46        = 46;
   bytes  opaque_48        = 48;
   bytes  opaque_49        = 49;
+  bytes  opaque_50        = 50; // `{2: 1}` in every stage of 7.3
+  uint32 shared_creation  = 51; // 1 = shared-creation stage (see GilSliceFile); absent in a standard stage
+  uint32 origin_id        = 52; // the id the stage had when it was created: equal to `stage_id` until a shared-creation stage is saved again
+  uint64 created          = 53; // creation time (unix seconds)
+  GilMirrorSaves mirror_saves = 54; // mirrored saves (resource class 41, like the in-game saves of 31)
+  GilPlayerNotifications player_notifications = 55; // player notifications (a struct and a name)
 }
+
+// Shared-creation parts (`.gilh` is a GilFile that has only the core sections; see FORMAT.md, "Shared creation").
+// A `.gis` file is one of the 64 sections of the stage: `section` is its 0-based index (absent for 0), `slice` holds the content of the section in the
+// same fields a GilFile uses. The stage is the merge of the `.gilh` and its slices (the `.gil` the game saves with it).
+message GilSliceFile {
+  uint32  section = 1;
+  GilFile slice   = 2;
+}
+// `.gils`: settings of this computer's editing session, not shared with the others
+message GilLocalSetting {
+  uint32 stage_id          = 1;
+  bytes  opaque_2          = 2; // `{1: 17}`
+  GilComponentNames component_names = 3; // the same list as GilFile.opaque_22
+  bytes  opaque_4          = 4;
+  GilSharedSections sections = 5;
+  uint64 created           = 6; // = GilFile.created
+  uint64 opaque_7          = 7; // = GilFile.opaque_39 (909814789 in every file)
+  uint32 origin_id         = 8; // = GilFile.origin_id
+}
+message GilComponentNames { repeated string names = 1; }
+message GilSharedSections {
+  repeated GilSharedSection entries = 1; // always 64, in section order
+  optional uint32 editing = 2;           // 0-based index of the current editing section (absent: 0)
+}
+// Only the sections a user has changed carry the flags: `used` 1 = holds content; `ownership` and `category` are set by the user (their values are not yet mapped).
+message GilSharedSection { optional uint32 index = 1; string name = 2; uint32 flag_3 = 3; uint32 category = 4; uint32 flag_5 = 5; uint32 used = 6; }
 
 // "component" list item shared by templates / entities / configs / paths: the item with kind == 1 carries the name.
 message GilComponent {
@@ -1019,6 +1061,8 @@ message GilVariableValue {
   GilVarStructList list_struct = 36; // L<Struct>
   GilVarDict dict = 37;              // Dict
   GilVarEty fct = 27;                // Fct  { 1: varint }
+  GilVarEty cred = 40;               // Cred { 1: varint }; not seen in a file
+  GilVarIdList list_cred = 41;       // L<Cred>: packed varints (ten zeros in a list variable that holds no credential)
   string field_name = 501;           // only on a field of a struct: its name
 }
 message GilVarEty { uint64 id = 1; }
@@ -1106,6 +1150,26 @@ message GilSaveBody { option opaque_rest = true; uint32 kind = 1; repeated GilSa
 // A save variable: always a list of structs; its number is `index`, the struct is `type.struct_id`. Field 3 (1 or 2 observed) is not interpreted.
 message GilSaveSlot { option opaque_rest = true; uint32 index = 1; GilSaveSlotType type = 2; string name = 4; }
 message GilSaveSlotType { option opaque_rest = true; uint32 kind = 1; uint32 struct_id = 2; }
+// Mirrored saves (54): a player variable that holds a struct (the generated one, `type`) which has a primary key and a list of the data struct (`content`).
+message GilMirrorSaves {
+  repeated GilMirrorSave sets = 1;     // the saves
+  repeated GilMirrorTemp temp = 2;     // temporary playtest data: `{1 guid, 2 {501 name}}`
+}
+message GilMirrorSave { option opaque_rest = true; uint32 guid = 1; GilMirrorBody body = 2; }
+message GilMirrorBody {
+  option opaque_rest = true;
+  uint32 kind = 1;                // 1 (absent in a save that was not edited)
+  GilSaveSlotType type = 2;       // the generated struct "Mirrored Save": `{1: 1, 2: struct id}`; its fields are the primary key and the data content
+  string variable = 3;            // the name of the player variable the save declares: `2_mirror_<n>`
+  string name = 501;              // the save's own name
+  GilSaveSlot content = 502;      // the data content: field `index` of the generated struct, its type the data struct, `name` the field name
+  string key_name = 503;          // name of the primary key field of the generated struct
+}
+message GilMirrorTemp { option opaque_rest = true; uint32 guid = 1; GilNameBody body = 2; }
+message GilNameBody { option opaque_rest = true; string name = 501; }
+message GilPlayerNotifications { repeated GilPlayerNotification entries = 1; }
+message GilPlayerNotification { option opaque_rest = true; uint32 guid = 1; GilPlayerNotificationBody body = 2; }
+message GilPlayerNotificationBody { option opaque_rest = true; GilSaveSlotType type = 3; string name = 501; }
 message GilSceneTemplates {
   repeated GilSceneTemplate kind_a = 1;   // -> ResourceClass 55
   repeated GilSceneTemplate kind_b = 2;   // -> ResourceClass 56

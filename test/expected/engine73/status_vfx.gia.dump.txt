@@ -1,0 +1,12 @@
+GRAPH '<filter>0' BOOLEAN_FILTER_GRAPH guid='1082130437' nodes=1
+GRAPH '<filter>1' BOOLEAN_FILTER_GRAPH guid='1082130434' nodes=1
+GRAPH '<filter>2' BOOLEAN_FILTER_GRAPH guid='1082130435' nodes=1
+GRAPH '<filter>3' BOOLEAN_FILTER_GRAPH guid='1082130436' nodes=1
+RESOURCE "Custom Skill" SKILL guid='1098907649' parent=[instant]
+RESOURCE "Ref_bare" UNIT_STATUS guid='1077936129'
+RESOURCE "Ref_filtered" UNIT_STATUS guid='1077936130'
+MOUNT '<filter>1' -> UNIT_STATUS "Ref_filtered" filter
+MOUNT '<filter>2' -> UNIT_STATUS "Ref_filtered" filter
+MOUNT '<filter>3' -> UNIT_STATUS "Ref_filtered" filter
+RESOURCE "VFX Tool" VFX_TOOL guid='1199570946'
+MOUNT '<filter>0' -> VFX_TOOL "VFX Tool" filter

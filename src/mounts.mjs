@@ -117,8 +117,15 @@ function mountsIn(f, compFields) {
 // `items` is the path (repeated fields) from the component payload to the message that holds the reference (empty: the payload itself),
 // `ref` the path from there to the reference, `type` the field next to it with the type of filter that was selected, which is the folder family of
 // the graph (13 Boolean filters, 57 integer filters; FOLDER_BY_SERVICE) and so tells the graph's service domain. A site without `type` accepts one kind of
-// filter only, the domain of which is `service`.
+// filter only, the domain of which is `service`. A site with `slots` has items that are effects `{ 1: effect id, 2: parameter* }`: only the parameter
+// at index `slots[effect id]` holds a filter, the other parameters of an effect refer to other things (a VFX, a VFX tool, a skill) in the same
+// message layout. Of an effect that `slots` does not list, the parameters of the filter parameter type (FILTER_PARAM_TYPE) are the filters.
 // `space`: the component kinds of entities, prefabs and projectiles (`entity`) and of root-15 configs (`config`) are numbered apart.
+// The parameter of each unit status effect that selects a Boolean filter: 380001 create VFX, 2110001 cast skill, 2160001 and 2170001 (the two effects that
+// have no other reference).
+// Parameter type (field 1 of a parameter) of a filter selection.
+const FILTER_PARAM_TYPE = 10;
+const UNIT_STATUS_FILTER_SLOTS = { 380001: 8, 2110001: 3, 2160001: 2, 2170001: 2 };
 const FILTER_SITES = [
   { what: 'tab',                 space: 'entity', kind: 17, payload: 27, items: [2],        ref: [6],   type: 504 },
   { what: 'text bubble',         space: 'entity', kind: 28, payload: 39, items: [501],      ref: [504], type: 605 },
@@ -129,7 +136,7 @@ const FILTER_SITES = [
   { what: 'character disruptor', space: 'entity', kind: 15, payload: 25, items: [1],        ref: [5],   type: 505 },
   { what: 'creation disruptor',  space: 'entity', kind: 48, payload: 58, items: [1],        ref: [3],   type: 505 },
   { what: 'scan tag',            space: 'config', kind: 55, payload: 67, items: [1, 501],   ref: [501], type: 512 },
-  { what: 'unit status effect',  space: 'config', kind: 6,  payload: 21, items: [1, 3, 1, 2], ref: [12], service: 20001 },
+  { what: 'unit status effect',  space: 'config', kind: 6,  payload: 21, items: [1, 3, 1],    ref: [12],  service: 20001, slots: UNIT_STATUS_FILTER_SLOTS },
   { what: 'effect tool track',   space: 'config', kind: 90, payload: 82, items: [1, 1, 11, 3, 12], ref: [3], type: 2 },
 ];
 const FILTER_SERVICE_BY_TYPE = { 13: 20001, 57: 20006 };
@@ -150,6 +157,14 @@ export function filtersIn(f, compFields, space) {
     if (payload?.wire !== 2) continue;
     let items = [payload.value];
     for (const field of site.items) items = children(items, field);
+    if (site.slots) {
+      items = items.flatMap((effect) => {
+        const slot = site.slots[first(safe(effect), 1)?.value];
+        const params = children([effect], 2);
+        if (slot != null) return params[slot] ? [params[slot]] : [];
+        return params.filter((p) => first(safe(p), 1)?.value === FILTER_PARAM_TYPE);
+      });
+    }
     for (const item of items) {
       let refs = [item];
       for (const field of site.ref) refs = children(refs, field);

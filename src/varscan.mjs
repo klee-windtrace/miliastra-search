@@ -6,9 +6,9 @@
 // where `type id` is a server type id (SERVER_TYPES in model.mjs) and `value` ("typed value") is
 //   { 1: type id, 2: type info, <10 + type id>: payload }
 // The payload sits in the field numbered 10 + the type id, so a reader does not need the type id to find it, only to know what the payload means:
-//   scalar   { 1: element }                      Str string, Int / Bol / Ety / Gid / Fct varint, Flt fixed32, Vec { 1: x, 2: y, 3: z } (fixed32),
+//   scalar   { 1: element }                      Str string, Int / Bol / Ety / Gid / Fct / Cred varint, Flt fixed32, Vec { 1: x, 2: y, 3: z } (fixed32),
 //                                                Cfg / Pfb { 2: id }; an absent element is the zero value
-//   list     { 1: element }*                     the same elements; Int / Bol / Ety / Gid / Fct / Flt lists are packed (one length-delimited field)
+//   list     { 1: element }*                     the same elements; Int / Bol / Ety / Gid / Fct / Cred / Flt lists are packed (one length-delimited field)
 //   struct   { 1: typed value }*, 501: struct id  a field is a typed value of its own, named by its 501
 //   list of structs { 1: typed value (a struct) }*, 501: struct id
 //   dict     { 501: key, 502: value, 503: key type id, 504: value type id }   key and value are typed values
@@ -21,10 +21,10 @@ const first = (items, f) => items.find((x) => x.field === f);
 const all = (items, f) => items.filter((x) => x.field === f);
 const utf8 = new TextDecoder();
 
-/** The kind of a scalar by type id (server ids: 1 Ety, 2 Gid, 3 Int, 4 Bol, 5 Flt, 6 Str, 12 Vec, 17 Fct, 20 Cfg, 21 Pfb, 25 Struct). */
-const SCALAR_KIND = { 1: 'ety', 2: 'gid', 3: 'int', 4: 'bool', 5: 'float', 6: 'str', 12: 'vec', 17: 'fct', 20: 'cfg', 21: 'pfb', 25: 'struct' };
-/** The element type of a list type id (7 L<Gid>, 8 L<Int>, 9 L<Bol>, 10 L<Flt>, 11 L<Str>, 13 L<Ety>, 15 L<Vec>, 22 L<Cfg>, 23 L<Pfb>, 24 L<Fct>, 26 L<Struct>). */
-const LIST_ELEMENT = { 7: 2, 8: 3, 9: 4, 10: 5, 11: 6, 13: 1, 15: 12, 22: 20, 23: 21, 24: 17, 26: 25 };
+/** The kind of a scalar by type id (server ids: 1 Ety, 2 Gid, 3 Int, 4 Bol, 5 Flt, 6 Str, 12 Vec, 17 Fct, 20 Cfg, 21 Pfb, 25 Struct, 30 Cred). */
+const SCALAR_KIND = { 1: 'ety', 2: 'gid', 3: 'int', 4: 'bool', 5: 'float', 6: 'str', 12: 'vec', 17: 'fct', 20: 'cfg', 21: 'pfb', 25: 'struct', 30: 'cred' };
+/** The element type of a list type id (7 L<Gid>, 8 L<Int>, 9 L<Bol>, 10 L<Flt>, 11 L<Str>, 13 L<Ety>, 15 L<Vec>, 22 L<Cfg>, 23 L<Pfb>, 24 L<Fct>, 26 L<Struct>, 31 L<Cred>). */
+const LIST_ELEMENT = { 7: 2, 8: 3, 9: 4, 10: 5, 11: 6, 13: 1, 15: 12, 22: 20, 23: 21, 24: 17, 26: 25, 31: 30 };
 const DICT_TYPE = 27;
 /** The payload of a value of type `t` is in this field. */
 const payloadField = (t) => 10 + t;
@@ -59,6 +59,7 @@ function element(kind, item) {
     case 'ety': return { k: 'id', ty: 'Ety', v: num };
     case 'gid': return { k: 'id', ty: 'Gid', v: num };
     case 'fct': return { k: 'id', ty: 'Fct', v: num };
+    case 'cred': return { k: 'id', ty: 'Cred', v: num };
     case 'vec': {
       const v = item?.wire === 2 ? safe(item.value) : [];
       const c = (f) => { const x = first(v, f); return x?.wire === 5 ? f32At(x.value) : 0; };
@@ -68,7 +69,7 @@ function element(kind, item) {
     default: return null;
   }
 }
-const PACKED = new Set(['int', 'bool', 'float', 'ety', 'gid', 'fct']);
+const PACKED = new Set(['int', 'bool', 'float', 'ety', 'gid', 'fct', 'cred']);
 
 /** The typed value in `bytes` (`{ 1: type, 2: info, <10 + type>: payload }`), `typeId` being the type the context says it has. Null for a type this reader does not know. */
 function typed(bytes, typeId = null) {

@@ -817,3 +817,20 @@ test('a dictionary learns what it maps from the pins it is wired to; a pin the d
   // Add Unit Status's parameter dictionary: the database names what it maps (string to float)
   assert.match(pseudo('test/cases/codegen/codetest_2.gia'), /Dict\(Str,Flt,\[\]\), \/\/ \(default\)/);
 });
+
+test('flowLabel keeps the underscores of a name and drops only the characters it cannot hold', async () => {
+  const { flowLabel } = await import('../src/pseudocode.mjs');
+  assert.equal(flowLabel('_text'), '_text');
+  assert.equal(flowLabel('__a__'), '__a__');
+  assert.equal(flowLabel(' (a b) '), 'a_b');
+  assert.equal(flowLabel('1.5'), '1.5');
+  assert.equal(flowLabel('???'), '');
+});
+
+test('a comment the author wrote on a node is a `///` line in its own style; generated notes stay `//`', () => {
+  const file = 'test/cases/gil/stage_012379.gil';
+  const text = run(['code', file, '--pseudocode']);
+  assert.match(text, /^\s*\/\/\/ Comment$/m);
+  assert.doesNotMatch(text, /^\s*\/\/\/ (in composite|called from)/m);
+  assert.match(run(['code', file, '--pseudocode', '--format', 'html']), /<span class="jsUserComment">\/\/\/ Comment<\/span>/);
+});

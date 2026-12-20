@@ -64,7 +64,8 @@ export const STYLES = {
   jsVar:      { ansi: ['brightRed'],              md: 'none' },      // an intermediate of a case: Ety_01
   jsOut:      { ansi: ['cyan'],         md: 'none' },      // the output of an execution node, after "$.": Ety_001
   jsString:   { ansi: ['yellow'],              md: 'code',   quote: '"' },  // "MyVar", "Loop_Body", "node_0002"
-  jsComment:  { ansi: ['gray'],                md: 'italic' },    // // a node's comment, // (default), enum names
+  jsComment:  { ansi: ['gray'],                md: 'italic' },    // // generated notes: (default), enum names, callers
+  jsUserComment: { ansi: ['blue'],             md: 'italic' },    // /// the comment the author wrote on a node
   // ---- references (refs) ----
   kind:       { ansi: ['magenta'],                md: 'code' },      // graph_variable, custom_variable, signal, ...
   role:       { ansi: ['brightBlue'],          md: 'none' },      // get, set, listen, send, call, ...

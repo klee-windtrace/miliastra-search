@@ -46,24 +46,31 @@ function folderOf(raw, key) {
   return place ? { folder: raw.folders.byKey.get(key), folderRank: place.rank, folderPos: place.pos } : {};
 }
 
-const LIST_OF_STRUCT = 26; // server type id of L<Struct>
+const LIST_OF_STRUCT = 26, STRUCT = 25; // server type ids of L<Struct> and Struct
 
 /**
- * The variables the level's in-game saves declare (root 31), as custom variables in the shape of varscan.mjs: each save variable is a list of structs with no
- * initial content. A save is not tied to a template in the file, so every player template and player entity has all of them. A variable that several saves
- * declare alike is listed once.
+ * The variables the level's saves declare, as custom variables in the shape of varscan.mjs. Each slot of an in-game save (root 31) is a list of structs with no
+ * initial content; a mirrored save (root 54) is one struct, the generated "Mirrored Save" struct (its primary key and its data content). A save is not tied to a
+ * template in the file, so every player template and player entity has all of them. A variable that several saves declare alike is listed once.
  */
 function saveVariables(g) {
   const out = [];
+  const add = (name, typeId, structId, value) => { if (!out.some((v) => v.name === name && v.typeId === typeId && v.structId === structId)) out.push({ name, typeId, structId, keyType: null, valueType: null, value }); };
   for (const save of g.save_data?.sets || []) {
-    for (const slot of save.body?.slots || []) {
-      const structId = slot.type?.struct_id ?? null, name = slot.name ?? '';
-      if (out.some((v) => v.name === name && v.structId === structId)) continue;
-      out.push({ name, typeId: LIST_OF_STRUCT, structId, keyType: null, valueType: null, value: { k: 'list', items: [] } });
-    }
+    for (const slot of save.body?.slots || []) add(slot.name ?? '', LIST_OF_STRUCT, slot.type?.struct_id ?? null, { k: 'list', items: [] });
+  }
+  for (const save of g.mirror_saves?.sets || []) {
+    if (save.body?.variable != null) add(save.body.variable, STRUCT, save.body.type?.struct_id ?? null, { k: 'struct', items: [] });
   }
   return out;
 }
+
+/** The structs a save refers to, as { structId, role, note }: its slots (in-game save), or the generated struct and the data struct (mirrored save). */
+const slotRefs = (save) => (save.body?.slots || []).filter((s) => s.type?.struct_id != null).map((s) => ({ structId: s.type.struct_id, role: 'save-slot', note: `${save.body.name ?? ''}: ${s.name ?? ''}` }));
+const mirrorRefs = (save) => [
+  ...(save.body?.type?.struct_id != null ? [{ structId: save.body.type.struct_id, role: 'mirrored-save', note: `${save.body.name ?? ''}: ${save.body.variable ?? ''}` }] : []),
+  ...(save.body?.content?.type?.struct_id != null ? [{ structId: save.body.content.type.struct_id, role: 'mirrored-save-content', note: `${save.body.name ?? ''}: ${save.body.content.name ?? ''}` }] : []),
+];
 
 /** Every non-graph resource in root order. Each: { section, classId|null, className|null, guid, name, mounts?, filters?, dynamic? }. */
 function listOpaque(g, raw) {
@@ -113,7 +120,10 @@ function listOpaque(g, raw) {
   for (const c of g.cameras?.entries || []) add('root.18', 13, null, c.guid, c.info?.name);
   for (const u of g.unit_tags?.entries || []) add('root.30', 44, null, u.guid, u.name);
   for (const s of g.save_data?.entries || []) add('root.31', 41, null, s.guid, s.info?.name?.text);
-  for (const s of g.save_data?.sets || []) add('root.31', 41, null, s.guid, s.body?.name);
+  for (const s of g.save_data?.sets || []) add('root.31', 41, null, s.guid, s.body?.name, { structRefs: slotRefs(s) });
+  for (const s of g.mirror_saves?.sets || []) add('root.54', 41, null, s.guid, s.body?.name, { structRefs: mirrorRefs(s) });
+  for (const s of g.mirror_saves?.temp || []) add('root.54', 41, null, s.guid, s.body?.name);
+  for (const n of g.player_notifications?.entries || []) add('root.55', null, 'GIL_PLAYER_NOTIFICATION', n.guid, n.body?.name, { structRefs: n.body?.type?.struct_id != null ? [{ structId: n.body.type.struct_id, role: 'player-notification', note: n.body.name ?? '' }] : [] });
   for (const p of g.paths?.entries || []) add('root.32', 38, null, p.guid, componentName(p.components));
   for (const d of g.deployment_groups?.entries || []) add('root.33', 43, null, d.guid, d.name);
   for (const s of g.scene_templates?.kind_a || []) add('root.44.1', 55, null, s.guid, s.name);
@@ -168,11 +178,11 @@ export function decodeGil(payload, root, census) {
   for (const o of listOpaque(g, raw)) {
     const where = FOLDER_BY_CLASS[o.classId];
     resources.push({ identity: { asset_guid: o.guid ?? undefined }, internal_name: o.name, resource_class: o.classId ?? 0,
-      _gil: { section: o.section, className: o.className, classId: o.classId, mounts: o.mounts || [], filters: o.filters || [], dynamic: o.dynamic, parent: o.parent ?? null, variables: o.variables ?? null, skillType: o.skillType ?? null,
+      _gil: { section: o.section, className: o.className, classId: o.classId, mounts: o.mounts || [], filters: o.filters || [], dynamic: o.dynamic, parent: o.parent ?? null, variables: o.variables ?? null, skillType: o.skillType ?? null, structRefs: o.structRefs ?? [],
         ...(where && o.guid != null ? folderOf(raw, folderKey(where, o.guid)) : {}) } });
   }
   return {
     ab: { resources, dependencies: [], mode_flag: g.mode_flag, engine_version: g.engine_version },
-    level: { name: g.level_name ?? '' },
+    level: { name: g.level_name ?? '', stageId: g.stage_id ?? null, originId: g.origin_id ?? null, created: g.created != null ? Number(g.created) : null, sharedCreation: g.shared_creation === 1 },
   };
 }

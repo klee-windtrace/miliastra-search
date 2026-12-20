@@ -13,7 +13,7 @@
 | engine\_version | 7.0.0 |
 | mode | beyond |
 | level\_name | Настраиваемая вкладка\_1\_Сохранение\_8 |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -86,7 +86,7 @@
 | engine\_version | 7.0.0 |
 | mode | beyond |
 | level\_name | Custom Tab\_1\_Save\_2 |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -179,7 +179,7 @@
 | root.15 | **18** | configs: unit statuses, classes, skills, items and the like |
 | root.18 | **2** | cameras |
 | root.30 | **1** | unit tags |
-| root.31 | **1** | save data |
+| root.31 | **1** | save data: in-game saves |
 | root.32 | **1** | paths |
 | root.33 | **1** | deployment groups |
 | root.44.1 | **1** | scene templates, first list |
@@ -207,7 +207,7 @@
 | engine\_version | 7.0.0 |
 | mode | beyond |
 | level\_name | Custom Tab\_1\_Save |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -282,7 +282,7 @@
 | engine\_version | 7.0.0 |
 | mode | beyond |
 | level\_name | Настраиваемая вкладка\_1\_Сохранение\_3 |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -357,7 +357,7 @@
 | engine\_version | 7.0.0 |
 | mode | beyond |
 | level\_name | Настраиваемая вкладка\_1\_Сохранение\_4 |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -433,7 +433,7 @@
 | engine\_version | 7.0.0 |
 | mode | classic |
 | level\_name | Настраиваемая вкладка\_1\_Сохранение\_5 |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -504,7 +504,7 @@
 | engine\_version | 7.0.0 |
 | mode | beyond |
 | level\_name | Настраиваемая вкладка\_1\_Сохранение\_6 |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -582,7 +582,7 @@
 | engine\_version | 7.0.0 |
 | mode | beyond |
 | level\_name | Настраиваемая вкладка\_1\_Сохранение\_7 |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -674,7 +674,7 @@
 | root.15 | **18** | configs: unit statuses, classes, skills, items and the like |
 | root.18 | **2** | cameras |
 | root.30 | **1** | unit tags |
-| root.31 | **1** | save data |
+| root.31 | **1** | save data: in-game saves |
 | root.32 | **1** | paths |
 | root.33 | **1** | deployment groups |
 | root.44.1 | **1** | scene templates, first list |

@@ -1,0 +1,23 @@
+# findings
+(no findings)
+
+# unused resources
+OBJECT (prefab) guid='1077936130' "Cuboid"
+OBJECT (prefab) guid='1077936131' "Teen Male"
+OBJECT (prefab) guid='1077936132' "Challenge Coin Loot"
+OBJECT (prefab) guid='1077936133' "Prefab Group"
+
+# limits
+prefabs (OBJECT): 4/1000
+dynamic entities (OBJECT_ENTITY): 7/3000
+ENTITY_DEPLOYMENT_GROUP: 2/500
+PRESET_POINT: 2/2000
+ENVIRONMENT_CONFIGURATION: 2/50
+CLASS: 2/100
+UNIT_STATUS: 2/1000
+SKILL: 1/100
+TERRAIN_ENTITY: 3/1200
+static entities: 3
+
+top graphs by node count:
+'Graph': 0/3000 nodes

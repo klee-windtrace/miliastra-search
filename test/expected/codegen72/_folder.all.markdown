@@ -13,7 +13,7 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | export\_name | codetest\_3.gia |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 

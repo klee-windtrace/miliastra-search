@@ -31,13 +31,15 @@ const kw = (t) => S('jsKeyword', t);
 const sw = (t) => S('jsSwitch', t);
 const err = (t) => S('jsError', t);
 const comment = (t) => S('jsComment', `// ${t}`);
+/** A comment the author wrote on a node: `///`, in its own style (the other comments are generated). */
+const userComment = (t) => S('jsUserComment', `/// ${t}`);
 const str = (t) => S('jsString', qd(t));
 const num = (x) => S('number', x);
 const cast = (type) => S('typeName', type);
 const ind = (level) => gap(2 * level, level); // two spaces per level, one tab per level with the option `tab`
 /** The id a case has for the node of that index (`node_0012`). */
 const nodeIdOf = (index) => `node_${String(index).padStart(4, '0')}`;
-/** A node's comment as the rest of a `//` line. */
+/** A node's comment as the rest of a comment line. */
 const oneLine = (t) => String(t).replace(/\r?\n/g, '\\n');
 
 // ---- values ---------------------------------------------------------------------------------------------------------------------------------------
@@ -157,7 +159,7 @@ function exprParts(e, level, opts, { ctx = 'native' } = {}) {
       const lazyValue = opts.lazy && def != null && (def.call.composite != null || opts.lazyCalls.has(def.call));
       if (inlinable(def, opts)) {
         const lines = callBody(def.call, level, opts, { select: shownOutputs(def.call, opts)[0].key });
-        const before = def.call.comment != null ? [comment(oneLine(def.call.comment))] : [];
+        const before = def.call.comment != null ? [userComment(oneLine(def.call.comment))] : [];
         // a composite's output is lazy already; a native node is called where the value is wanted, or inside the lazy value that is handed on
         if (def.call.composite) return { lines: real(lines), notes: [], before };
         const typed = wrap(lines, castOpen(def.out.type, def.out.dict), ')');
@@ -229,13 +231,13 @@ function callLines(call, level, opts, { form, event = false, next = false, after
   const lines = [];
   // `bare`: a data node nothing reads, written as a statement that assigns nothing
   if (form === 'bare') {
-    if (call.comment != null) lines.push([ind(level), comment(oneLine(call.comment))]);
+    if (call.comment != null) lines.push([ind(level), userComment(oneLine(call.comment))]);
     lines.push(...place(level, '', callBody(call, level, opts), ';'));
     return lines;
   }
   const outs = shownOutputs(call, opts);
   const target = (o) => (o.global ? store(opts, anchor('jsOut', o.name, { id: a.globalId(o.name) })) : anchor('jsVar', o.name, { id: a.localId(caseId, o.name) }));
-  const note = call.comment != null ? comment(oneLine(call.comment)) : null;
+  const note = call.comment != null ? userComment(oneLine(call.comment)) : null;
   const direct = opts.optimize && !next && outs.length === 1;
   // with --lazy a data node whose value goes into a composite is computed when somebody reads it
   const lazily = form === 'const' && opts.lazy && opts.lazyCalls.has(call);
@@ -353,7 +355,7 @@ function caseLines(c, o, nextId, flat = false) {
   if (flow.form === 'if' || flow.form === 'switch') {
     // a node that has no output but `Next` is read where it is tested
     const bare = opts.optimize && shownOutputs(c.call, opts).length === 0;
-    if (bare) { if (c.call.comment != null) lines.push([ind(L), comment(oneLine(c.call.comment))]); }
+    if (bare) { if (c.call.comment != null) lines.push([ind(L), userComment(oneLine(c.call.comment))]); }
     else lines.push(...callLines(c.call, L, opts, { form: 'assign', next: true, event: composite }));
     const test = (pre, post) => (bare ? place(L, pre, callBody(c.call, L, opts, { select: 'Next', event: composite }), post) : [[ind(L), pre, nextVar(opts), post]]);
     if (flow.form === 'if') {
@@ -376,7 +378,7 @@ function caseLines(c, o, nextId, flat = false) {
     // an event inside the composite enters through the id of the call followed by the event's own id, which is what the composite's cases are named by
     let entry = null;
     if (composite) {
-      if (c.call.comment != null) lines.push([ind(L), comment(oneLine(c.call.comment))]);
+      if (c.call.comment != null) lines.push([ind(L), userComment(oneLine(c.call.comment))]);
       opts.used.next = true;
       if (c.events.length) {
         const own = c.id.includes('.') ? `node.slice(${c.id.length + 1})` : "node.slice(node.indexOf('.')+1)";
@@ -493,7 +495,7 @@ function functionLines(x, file, multi, opts, found) {
   const o = { ...opts, def, file, multi, plain: def && ps.flow.type !== 'generic' };
   const target = [multi ? ['File[', S('string', qi(file)), '].'] : '', ps.namespace, '[', label, ']'];
   const lines = [];
-  const comments = x.comments.filter((c) => c.text !== '').map((c) => [ind(1), comment(oneLine(c.text))]); // the comments on the canvas, in the order of the report
+  const comments = x.comments.filter((c) => c.text !== '').map((c) => [ind(1), userComment(oneLine(c.text))]); // the comments on the canvas, in the order of the report
   if (!def) {
     lines.push([target, ' = ', kw('async'), ' ', kw('function'), ' ', S('jsCall', ps.function), '($,node){']);
     if (!flat) lines.push([ind(1), kw('const'), ' GoTo = this.bind(this,$);']);

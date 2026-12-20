@@ -4,7 +4,7 @@
 //
 // This is a deliberately tiny bundler that understands only the import/export forms the engine uses (named imports,
 // `export function|const|class|let`); anything else makes it fail loudly rather than produce a broken bundle.
-// No npm dependencies, same as the rest of the project. `npm run build-web` rewrites the bundle;
+// No npm dependencies, same as the rest of the project. `npm run build-web` raises the patch version in package.json (the bundle carries it) and rewrites the bundle;
 // test/web.test.mjs fails when the committed bundle is stale.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +18,14 @@ const GLOBAL = 'MiliastraSearch';
 const VIRTUAL = 'miliastra:resources';
 const DATA_DIRS = [['data', /\.json$/], ['schema', /\.(proto|json)$/]];
 const SINGLE_FILES = ['package.json']; // the version in every report header
+
+/** The version after a bump: `patch` 0.8.5 -> 0.8.6, `minor` 0.8.5 -> 0.9.0, `major` 0.8.5 -> 1.0.0. */
+export function bumpVersion(version, level = 'patch') {
+  const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  if (!m) throw new Error(`cannot bump version "${version}" (expected MAJOR.MINOR.PATCH)`);
+  const [major, minor, patch] = m.slice(1).map(Number);
+  return level === 'major' ? `${major + 1}.0.0` : level === 'minor' ? `${major}.${minor + 1}.0` : `${major}.${minor}.${patch + 1}`;
+}
 
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8').replace(/^\uFEFF/, '');
 
@@ -88,15 +96,32 @@ globalThis.${GLOBAL} = __req(${JSON.stringify(ENTRY)});
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const USAGE = 'usage: npm run build-web   (node scripts/build-web.mjs)\nRewrites web/miliastra-search.bundle.js from src/, data/ and schema/. Takes no arguments.\n';
+  const USAGE = `usage: npm run build-web [-- options]   (node scripts/build-web.mjs [options])
+Rewrites web/miliastra-search.bundle.js from src/, data/ and schema/, after raising the version in package.json (the bundle and every report carry it).
+  --bump-minor   raise the minor version instead of the patch version (0.8.5 -> 0.9.0)
+  --bump-major   raise the major version (0.8.5 -> 1.0.0)
+  --no-bump      leave the version as it is
+  --help         this text
+`;
   let parsed;
-  try { parsed = parseArgs(process.argv.slice(2)); } catch (e) {
+  try {
+    parsed = parseArgs(process.argv.slice(2), { flags: ['no-bump', 'bump-minor', 'bump-major'] });
+    if (Object.keys(parsed.opts).length > 1) throw new UsageError('use only one of --no-bump, --bump-minor, --bump-major');
+  } catch (e) {
     if (!(e instanceof UsageError)) throw e;
     console.error(`error: ${e.message}\n\n${USAGE}`);
     process.exit(2);
   }
   if (parsed.help) process.stdout.write(USAGE);
   else {
+    if (!parsed.opts['no-bump']) { // before the bundle is built: it embeds package.json
+      const file = path.join(root, 'package.json');
+      const pkg = fs.readFileSync(file, 'utf8');
+      const old = /"version":\s*"([^"]+)"/.exec(pkg)[1];
+      const next = bumpVersion(old, parsed.opts['bump-major'] ? 'major' : parsed.opts['bump-minor'] ? 'minor' : 'patch');
+      fs.writeFileSync(file, pkg.replace(/("version":\s*")[^"]+"/, `$1${next}"`));
+      console.log(`version: ${old} -> ${next}`);
+    }
     const text = buildBundle();
     fs.mkdirSync(path.join(root, path.dirname(OUT)), { recursive: true });
     fs.writeFileSync(path.join(root, OUT), text);

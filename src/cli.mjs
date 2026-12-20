@@ -1,12 +1,15 @@
 ﻿import { host } from './host.mjs';
 import { basename, join as joinPath, toPosix } from './paths.mjs';
-import { parseBundle } from './model.mjs';
+import { parseBundle, parseSharedStage, isStagePart } from './model.mjs';
+import { stageStem } from './shared.mjs';
+import { decodeSettings } from './shared.mjs';
+import { loadSchema } from './schema.mjs';
 import { NodeDb, normLang } from './nodedb.mjs';
 import { KINDS } from './refs.mjs';
 import { buildReport, buildRawReport, reportOptions } from './report.mjs';
 import { renderReport, makeGrep, GrepError, resolveFormat, checkFailed } from './present/index.mjs';
 import { loadReport, selectPart, optionDifferences, SavedError } from './present/saved.mjs';
-import { unwrapContainer, ContainerError, looksLikeContainer } from './container.mjs';
+import { unwrapContainer, ContainerError, looksLikeContainer, FILE_TYPES } from './container.mjs';
 
 const HELP = `miliastra-search - read Miliastra Wonderland .gil/.gia node graphs as searchable text
 
@@ -121,6 +124,7 @@ all modes:
                        json      the parsed result itself, for other programs (the format is described in JSON.md)
   --output, -o FILE  write the report to FILE instead of stdout; FILE is only written when the run succeeded (exit code 0)
   --help             this page (forced)
+  --version          the version of the program
 `;
 
 class UsageError extends Error {}
@@ -131,7 +135,7 @@ const COMMANDS = [...MODES, 'all', 'llm'];
 // `llm` is `all` with these options and without the warns part; the language and the output file are its only options of its own
 const LLM_OPTIONS = { lenient: true, format: 'text', short: true, dedup: true, tab: true, pseudocode: true, optimize: true, lazy: true, 'with-code': true };
 
-const FLAG_OPTIONS = new Set(['strict', 'all-pins', 'show-tag', 'lenient', 'help', 'no-file-prefix', 'sort-desc', 'details', 'with-code', 'pseudocode', 'optimize', 'lazy', 'expand', 'dedup', 'short', 'tab']);
+const FLAG_OPTIONS = new Set(['strict', 'all-pins', 'show-tag', 'lenient', 'help', 'version', 'no-file-prefix', 'sort-desc', 'details', 'with-code', 'pseudocode', 'optimize', 'lazy', 'expand', 'dedup', 'short', 'tab']);
 const VALUE_OPTIONS = new Set(['name', 'key', 'kind', 'search', 'match', 'input', 'output', 'format', 'db', 'lang', 'context', 'top-graphs']);
 
 function parseArgs(argv) {
@@ -170,7 +174,7 @@ function collect(paths) {
   const files = [], reports = [];
   const walk = (p) => {
     if (host.fs.stat(p).dir) for (const n of host.fs.list(p).sort()) walk(joinPath(p, n));
-    else if (/\.(gia|gil)$/i.test(p) || sniffsAsContainer(p)) files.push(p); // by name, or by content (extension-independent)
+    else if (/\.(gia|gil|gilh|gis|gils)$/i.test(p) || sniffsAsContainer(p)) files.push(p); // by name, or by content (extension-independent)
   };
   for (const p of paths) {
     const st = host.fs.stat(p);
@@ -183,22 +187,56 @@ function collect(paths) {
 /** The names of the files that occur more than once: [[name, [path, ...]]]. Reports show files by name only, so a name has to say which file it is. */
 function sameNames(files) {
   const byName = new Map();
-  for (const f of files) { const n = basename(f); byName.set(n, [...(byName.get(n) ?? []), f]); }
+  for (const f of files) {
+    if (/\.(gilh|gis|gils)$/i.test(f)) continue; // shared-creation files are merged by stage; the names of the resulting reports are checked after loading
+    const n = basename(f);
+    byName.set(n, [...(byName.get(n) ?? []), f]);
+  }
   return [...byName].filter(([, paths]) => paths.length > 1);
 }
 
 /** What a file that could not be read or decoded is reported as on stderr (after "error: "). */
 const errorMessage = (e) => `${e.file}: ${e.message}${e.kind === 'container' ? '\n       (try --lenient for best-effort decoding, or "raw" for a schema-less dump)' : ''}`;
 
-/** Decode every file; the files are known by their name only from here on. Returns { bundles, errors: [{ file (the path), kind, message }] }. */
+/**
+ * Decode every file; the files are known by their name only from here on. Returns { bundles, errors: [{ file (the path), kind, message }] }.
+ * The .gilh and .gis files of one stage (the same name before the `_<section>` number) are decoded together as one stage, named `<stage>.gilh+gis`,
+ * and a .gils whose stage id is the stage's joins it; any other file is decoded on its own.
+ */
 function load(files, o) {
   const bundles = [], errors = [];
+  const slots = []; // in the order of the files: a bundle, or a group that becomes one at the position of its first file
+  const groups = new Map(), settings = [];
   for (const f of files) {
     let bytes;
     try { bytes = host.fs.readFile(f); } catch (e) { errors.push({ file: f, kind: 'read', message: `cannot read the file: ${e.message}` }); continue; }
-    try { bundles.push(parseBundle(bytes, { file: basename(f), lenient: !!o.lenient, format: o.input || null })); }
-    catch (e) {
-      if (e instanceof ContainerError || e instanceof RangeError) errors.push({ file: f, kind: e instanceof ContainerError ? 'container' : 'decode', message: e.message });
+    let kind = null;
+    if (!o.input) { try { kind = FILE_TYPES[unwrapContainer(bytes, { lenient: true }).header.fileType]; } catch { kind = null; } }
+    if (isStagePart(kind)) {
+      const stem = stageStem(basename(f));
+      if (!groups.has(stem)) { const g = { stem, files: [] }; groups.set(stem, g); slots.push(g); }
+      groups.get(stem).files.push({ path: f, file: basename(f), bytes, kind });
+      continue;
+    }
+    const slot = { path: f, bytes };
+    if (kind === 'gils') settings.push(slot);
+    slots.push(slot);
+  }
+  for (const s of settings) { // a .gils joins the stage with its id
+    let id = null;
+    try { id = decodeSettings(unwrapContainer(s.bytes, { lenient: true }).payload, loadSchema()).stageId; } catch { /* decoded (and reported) on its own */ }
+    const g = id != null && [...groups.values()].find((x) => x.stem === String(id));
+    if (g) { g.files.push({ path: s.path, file: basename(s.path), bytes: s.bytes, kind: 'gils' }); s.joined = true; }
+  }
+  for (const s of slots) {
+    if (s.joined) continue;
+    try {
+      if (s.files && (s.files.length > 1)) bundles.push(parseSharedStage(s.files, { name: `${s.stem}.gilh+gis`, lenient: !!o.lenient }));
+      else if (s.files) bundles.push(parseBundle(s.files[0].bytes, { file: s.files[0].file, lenient: !!o.lenient, format: o.input || null }));
+      else bundles.push(parseBundle(s.bytes, { file: basename(s.path), lenient: !!o.lenient, format: o.input || null }));
+    } catch (e) {
+      const path = s.files ? s.files[0].path : s.path;
+      if (e instanceof ContainerError || e instanceof RangeError) errors.push({ file: path, kind: e instanceof ContainerError ? 'container' : 'decode', message: e.message });
       else throw e;
     }
   }
@@ -219,6 +257,7 @@ export function main(argv, io) {
   try { o = parseArgs(argv); } catch (e) { if (e instanceof UsageError) { err(`error: ${e.message}`); return 2; } throw e; }
   let cmd = o._.shift();
   if (cmd == 'warn') cmd = 'warns'; else if (cmd == 'ref') cmd = 'refs';
+  if (o.version) { io.out(`miliastra-search ${JSON.parse(host.data('package.json')).version}\n`); return 0; }
   if (!cmd || o.help || cmd === 'help') { io.out(HELP); return 0; }
   if (!COMMANDS.includes(cmd)) { err(`unknown command "${cmd}"\n`); io.err(HELP); return 2; }
   const llm = cmd === 'llm';
@@ -288,6 +327,8 @@ export function main(argv, io) {
   if (db.languages.length && !db.languages.includes(db.lang)) { err(`error: unknown language "${o.lang}" (the database has: ${db.languages.join(', ')})`); return 2; }
   const { bundles, errors } = load(collected, o);
   if (errors.length) { for (const e of errors) err(`error: ${errorMessage(e)}`); return 1; } // one bad file and nothing is reported
+  const staged = sameNames(bundles.map((b) => b.file));
+  if (staged.length) { err(`error: files are shown by their name, so the names have to differ (case-sensitive), also across directories:\n${staged.map(([n]) => `  ${n}`).join('\n')}`); return 2; }
 
   const report = buildReport(cmd, { bundles, db, options: reportOptions(cmd, o, db.lang) });
   if (llm) Object.assign(report, { all: report.all.filter((p) => p !== 'warns'), warns: null }); // the language model gets no lint

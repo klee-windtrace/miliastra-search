@@ -6,7 +6,8 @@ container_file_type    gil
 engine_version         7.1.0
 mode                   beyond
 level_name             composite_folders
-node_db_version        7.2.0
+node_db_version        7.3.0
+stage_id               1073741852
 resources              126
 graphs                 30
 nodes                  0
@@ -61,7 +62,10 @@ container_file_type    gil
 engine_version         7.1.0
 mode                   beyond
 level_name             graph_folders
-node_db_version        7.2.0
+node_db_version        7.3.0
+stage_id               1073741848
+origin_id              1073741847
+created                2026-10-03T13:15:29Z
 resources              101
 graphs                 30
 nodes                  11
@@ -146,7 +150,7 @@ container_file_type    gia
 engine_version         7.1.0
 mode                   beyond
 export_name            test_folders.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              61
 primary                41
 dependencies           20
@@ -193,7 +197,10 @@ container_file_type    gil
 engine_version         7.1.0
 mode                   beyond
 level_name             test_folders
-node_db_version        7.2.0
+node_db_version        7.3.0
+stage_id               1073741846
+origin_id              1073741845
+created                2026-10-01T13:49:48Z
 resources              77
 graphs                 25
 nodes                  14
@@ -255,7 +262,10 @@ container_file_type    gil
 engine_version         7.1.0
 mode                   beyond
 level_name             test_mount
-node_db_version        7.2.0
+node_db_version        7.3.0
+stage_id               1073741844
+origin_id              1073741841
+created                2026-09-29T21:31:25Z
 resources              84
 graphs                 9
 nodes                  0

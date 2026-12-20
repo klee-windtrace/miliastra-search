@@ -1,0 +1,206 @@
+# INFO
+# FILE sharedmode_before.gia
+format                 gia
+detected_by            header
+file_size              50230
+container_file_type    gia
+engine_version         7.3.0
+mode                   beyond
+export_name            sharedmode_before.gia
+node_db_version        7.3.0
+export_tag             909814789-1797681550-1073741915-\sharedmode_before.gia
+uid                    909814789
+time                   1797681550
+file_id                1073741915
+resources              112
+primary                69
+dependencies           43
+graphs                 1
+nodes                  0
+composite_bodies       0
+declarations           9
+structs                1
+mounts                 1
+unresolved_node_types  0
+CLASS OBJECT class=1 count=4
+CLASS CREATION class=2 count=1
+CLASS OBJECT_ENTITY class=3 count=7
+CLASS STATIC_ENTITY class=3 count=3
+CLASS CREATION_ENTITY class=4 count=2
+CLASS TERRAIN_ENTITY class=5 count=3
+CLASS PRESET_POINT class=6 count=2
+CLASS UNIT_STATUS class=7 count=2
+CLASS SKILL class=8 count=1
+CLASS ENTITY_NODE_GRAPH class=9 count=1
+CLASS COMPOSITE_NODE_DECL class=12 count=9
+CLASS CAMERA class=13 count=2
+CLASS UI_CONTROL class=15 count=32
+CLASS CLASS class=17 count=2
+CLASS PLAYER_TEMPLATE class=18 count=2
+CLASS CHARACTER_TEMPLATE class=19 count=2
+CLASS INTERFACE_LAYOUT class=20 count=2
+CLASS UI_CONTROL_GROUP class=21 count=1
+CLASS PROJECTILE class=25 count=1
+CLASS ITEM class=26 count=2
+CLASS STRUCTURE class=29 count=1
+CLASS SHOP_TEMPLATE class=30 count=1
+CLASS CURRENCY class=35 count=1
+CLASS PATH class=38 count=2
+CLASS SHIELD class=39 count=2
+CLASS class#41 class=41 count=1
+CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
+CLASS UNIT_TAG class=44 count=1
+CLASS SCAN_TAG class=45 count=1
+CLASS LIGHT_SOURCE class=48 count=2
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
+CLASS class#50 class=50 count=1
+CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
+CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
+CLASS VFX_TOOL class=58 count=2
+CLASS SKILL_VARIABLE class=60 count=1
+CLASS class#61 class=61 count=1
+CLASS CONTROL_SKILL class=65 count=1
+CLASS class#66 class=66 count=1
+CLASS class#67 class=67 count=1
+CLASS class#68 class=68 count=1
+CLASS class#70 class=70 count=1
+CLASS class#72 class=72 count=1
+CLASS class#73 class=73 count=1
+
+# DUMP
+GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
+MOUNT 'Graph' -> PLAYER_TEMPLATE "Default Template" player
+RESOURCE "Custom Player Template" PLAYER_TEMPLATE class=18 guid='1086324738'
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
+RESOURCE "Custom Player Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519042'
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041'
+RESOURCE "Custom Class_1" CLASS class=17 guid='1090519042'
+RESOURCE "Custom Skill" SKILL class=8 guid='1098907649' parent=[instant]
+RESOURCE "Control Skill" CONTROL_SKILL class=65 guid='1228931073' parent=[control_normal]
+RESOURCE "Skill Variable" SKILL_VARIABLE class=60 guid='1207959553'
+RESOURCE "New Status" UNIT_STATUS class=7 guid='1077936129'
+RESOURCE "New Status_1" UNIT_STATUS class=7 guid='1077936130'
+RESOURCE "New Projectile" PROJECTILE class=25 guid='1077936129'
+RESOURCE "Custom Template" SHOP_TEMPLATE class=30 guid='1136656385'
+RESOURCE "New Item" ITEM class=26 guid='1107296257'
+RESOURCE "New Item_1" ITEM class=26 guid='1107296258'
+RESOURCE "Unit Tags" UNIT_TAG class=44 guid='1073741825'
+RESOURCE "Scan Tag Template" SCAN_TAG class=45 guid='1161822209'
+RESOURCE "Entity Deployment Group" ENTITY_DEPLOYMENT_GROUP class=43 guid='1073741825'
+RESOURCE "Entity Deployment Group_1" ENTITY_DEPLOYMENT_GROUP class=43 guid='1073741826'
+RESOURCE "Light Source" LIGHT_SOURCE class=48 guid='1182793729'
+RESOURCE "Light Source_1" LIGHT_SOURCE class=48 guid='1182793730'
+RESOURCE "VFX Tool" VFX_TOOL class=58 guid='1199570945'
+RESOURCE "VFX Tool_1" VFX_TOOL class=58 guid='1199570946'
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825'
+RESOURCE "Custom Camera_1" CAMERA class=13 guid='1073741826'
+RESOURCE "Cuboid" OBJECT class=1 guid='1077936130' parent=(entities: 0)
+RESOURCE "Teen Male" OBJECT class=1 guid='1077936131' parent=(entities: 0)
+RESOURCE "Challenge Coin Loot" OBJECT class=1 guid='1077936132' parent=(entities: 0)
+RESOURCE "Prefab Group" OBJECT class=1 guid='1077936133' parent=(entities: 0)
+RESOURCE "Cryo Abyss Mage" CREATION class=2 guid='1082130433'
+RESOURCE "Stone Functional Platform" OBJECT_ENTITY class=3 guid='1077936129' parent=(20001221)
+RESOURCE "Elemental Torch" OBJECT_ENTITY class=3 guid='1077936130' parent=(20001219)
+RESOURCE "Adult Female" OBJECT_ENTITY class=3 guid='1077936131' parent=(10014021)
+RESOURCE "Chubby Adult Male" OBJECT_ENTITY class=3 guid='1077936132' parent=(10010010)
+RESOURCE "Cylinder-Shaped Water Body" OBJECT_ENTITY class=3 guid='1077936133' parent=(10005107)
+RESOURCE "Cylinder" OBJECT_ENTITY class=3 guid='1077936134' parent=(10009008)
+RESOURCE "Challenge Coin Loot" OBJECT_ENTITY class=3 guid='1077936138' parent=(10007002)
+RESOURCE "Large Anemo Slime" CREATION_ENTITY class=4 guid='1082130433' parent=(30001003)
+RESOURCE "Treasure Hoarder Scout" CREATION_ENTITY class=4 guid='1082130434' parent=(30006009)
+RESOURCE "Stone Slope" STATIC_ENTITY class=3 guid='1077936135' parent=(20001028)
+RESOURCE "Polearm" STATIC_ENTITY class=3 guid='1077936136' parent=(20002270)
+RESOURCE "Hammer" STATIC_ENTITY class=3 guid='1077936137' parent=(20001942)
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825'
+RESOURCE "Terrain02" TERRAIN_ENTITY class=5 guid='1073741826'
+RESOURCE "Terrain03" TERRAIN_ENTITY class=5 guid='1073741827'
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825'
+RESOURCE "Custom Layout" INTERFACE_LAYOUT class=20 guid='1073741846'
+RESOURCE "Special Number" UI_CONTROL_GROUP class=21 guid='1073741863'
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033'
+RESOURCE "Environment Configuration_1" ENVIRONMENT_CONFIGURATION class=49 guid='1186988034'
+RESOURCE "Path" PATH class=38 guid='1073741825'
+RESOURCE "Path_1" PATH class=38 guid='1073741826'
+RESOURCE "Shield" SHIELD class=39 guid='1157627905'
+RESOURCE "Shield_1" SHIELD class=39 guid='1157627906'
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825'
+RESOURCE "Create Preset Point1" PRESET_POINT class=6 guid='1073741826'
+RESOURCE "" class#41 class=41 guid='1073741825'
+RESOURCE "Gorgeous Performance Box" class#50 class=50 guid='1178599425'
+RESOURCE "Asset Group" class#61 class=61 guid='1073741868'
+RESOURCE "Manage Peripheral System" class#66 class=66 guid='1073741825'
+RESOURCE "Manage Background Music" class#67 class=67 guid='1073741825'
+RESOURCE "Stage Settings" class#68 class=68 guid='1073741825'
+RESOURCE "PresetButton" class#70 class=70 guid='1073741865'
+RESOURCE "" class#72 class=72 guid='1073741825'
+RESOURCE "" class#73 class=73 guid='1073741825'
+RESOURCE "Create Currency" CURRENCY class=35 guid='1115684865'
+RESOURCE "New Scene Generation Template" SCENE_GENERATION_TEMPLATE_A class=55 guid='1073741825'
+RESOURCE "New Scene Generation Template_1" SCENE_GENERATION_TEMPLATE_B class=56 guid='1073741826'
+RESOURCE "New Scene Generation Template_2" SCENE_GENERATION_TEMPLATE_B class=56 guid='1073741827'
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826'
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827'
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828'
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829'
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830'
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831'
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832'
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833'
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834'
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835'
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836'
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837'
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838'
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839'
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840'
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741847'
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741848'
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741849'
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741850'
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741851'
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741852'
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741853'
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741854'
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741855'
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741856'
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741857'
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741858'
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741859'
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741860'
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741861'
+RESOURCE "Interactive Button" UI_CONTROL class=15 guid='1073741870'
+RESOURCE "Image" UI_CONTROL class=15 guid='1073741869'
+
+# REFS
+mount            'Graph'                            1 player: PLAYER_TEMPLATE:"Default Template"
+struct           "Structure"                        defined guid=1077936129 fields=
+
+# WARNS
+# findings
+(no findings)
+
+# unused resources
+OBJECT (prefab) guid='1077936130' "Cuboid"
+OBJECT (prefab) guid='1077936131' "Teen Male"
+OBJECT (prefab) guid='1077936132' "Challenge Coin Loot"
+OBJECT (prefab) guid='1077936133' "Prefab Group"
+
+# limits
+prefabs (OBJECT): 4/1000
+dynamic entities (OBJECT_ENTITY): 7/3000
+ENTITY_DEPLOYMENT_GROUP: 2/500
+PRESET_POINT: 2/2000
+ENVIRONMENT_CONFIGURATION: 2/50
+CLASS: 2/100
+UNIT_STATUS: 2/1000
+SKILL: 1/100
+TERRAIN_ENTITY: 3/1200
+static entities: 3
+
+top graphs by node count:
+'Graph': 0/3000 nodes
+
+# CODE
+STRUCT "Structure" guid='1077936129' id=1077936129 version=2
+GRAPH 'Graph' ENTITY_NODE_GRAPH (guid 1073741825)

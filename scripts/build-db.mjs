@@ -36,12 +36,12 @@ const DEFAULT_DB = path.join(here, '..', 'data', 'nodes.json');
 export const SERVER_TYPES = {
   0: 'Unk', 1: 'Ety', 2: 'Gid', 3: 'Int', 4: 'Bol', 5: 'Flt', 6: 'Str', 7: 'L<Gid>', 8: 'L<Int>', 9: 'L<Bol>', 10: 'L<Flt>',
   11: 'L<Str>', 12: 'Vec', 13: 'L<Ety>', 14: 'Enum', 15: 'L<Vec>', 16: 'Loc', 17: 'Fct', 18: 'L<Enum>', 20: 'Cfg', 21: 'Pfb',
-  22: 'L<Cfg>', 23: 'L<Pfb>', 24: 'L<Fct>', 25: 'Struct', 26: 'L<Struct>', 27: 'Dict', 28: 'Snapshot',
+  22: 'L<Cfg>', 23: 'L<Pfb>', 24: 'L<Fct>', 25: 'Struct', 26: 'L<Struct>', 27: 'Dict', 28: 'Snapshot', 30: 'Cred', 31: 'L<Cred>',
 };
 export const CLIENT_TYPES = {
   0: 'Unk', 1: 'Ety', 2: 'L<Ety>', 3: 'Int', 4: 'L<Int>', 5: 'Bol', 6: 'L<Bol>', 7: 'Flt', 8: 'L<Flt>', 9: 'Str', 10: 'L<Str>',
   11: 'Vec', 12: 'L<Vec>', 13: 'Enum', 14: 'Gid', 15: 'L<Gid>', 16: 'Fct', 17: 'L<Enum>', 18: 'Cfg', 19: 'Pfb', 20: 'L<Cfg>',
-  21: 'L<Pfb>', 22: 'Struct', 23: 'L<Struct>', 24: 'Dict', 25: 'L<Fct>',
+  21: 'L<Pfb>', 22: 'Struct', 23: 'L<Struct>', 24: 'Dict', 25: 'L<Fct>', 26: 'Cred', 27: 'L<Cred>',
 };
 // Service (graph type) of a node's id block that makes it a server node: the set src/resolve.mjs uses; every other service is client.
 export const SERVER_SERVICES = [20000, 20003, 20004, 20005];
@@ -165,7 +165,7 @@ function readPin(d, kind, index, backend, maps) {
 // -------------------------------------------------------------------------------------------------------------------------- variants
 /**
  * `C<T:Int>` / `C<K:Int,V:Str>` for one concrete variant, or null when the files do not say. A binding ties a generic pin (kind and index) to a
- * type-selector index: the entry of that pin's variant list with that `.8` (or, when the list has no `.8`, at that position). Special cases:
+ * type-selector index: the entry of that pin's variant list with that `.8` (an entry without one is at its position). Special cases:
  * a dictionary entry carries no types, its binding has the key and value codes (`100`); a dictionary pin yields both K and V from them; pins that
  * are lists of the parameter (key/value lists, list-of-T) give the element type. Bindings on hidden pins are ignored.
  */
@@ -193,8 +193,7 @@ export function constraintOf(bindings, pins, backend, why = []) {
     let t;
     if (pair) t = `D<${pair[0]},${pair[1]}>`;
     else {
-      const withSel = pin.variantTypes.some((e) => e.sel !== undefined);
-      const e = withSel ? pin.variantTypes.find((x) => (x.sel ?? 0) === (num(b, 2) ?? 0)) : pin.variantTypes[num(b, 2) ?? 0];
+      const e = pin.variantTypes.find((x, i) => (x.sel ?? i) === (num(b, 2) ?? 0)); // an entry without `.8` is selected by its position
       if (!e) {
         return fail(`no variant entry ${num(b, 2) ?? 0} on ${BINDING_KIND[num(loc, 1)]}:${num(loc, 2) ?? 0} (its list has ${pin.variantTypes.length})`);
       }

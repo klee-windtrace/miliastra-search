@@ -1,0 +1,97 @@
+GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=20
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
+RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
+MOUNT 'New Node Graph' -> PLAYER_TEMPLATE "Default Template" player
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
+RESOURCE "Custom Class" CLASS guid='1090519041'
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE guid='1119879169'
+RESOURCE "Custom Camera" CAMERA guid='1073741825'
+RESOURCE "Terrain01" TERRAIN_ENTITY guid='1073741825'
+RESOURCE "Default Layout" INTERFACE_LAYOUT guid='1073741825'
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT guid='1073741841'
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT guid='1073741842'
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT guid='1073741843'
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT guid='1073741844'
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT guid='1073741845'
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION guid='1186988033'
+RESOURCE "Create Preset Point" PRESET_POINT guid='1073741825'
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT guid='1073741825'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324737'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324738'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324739'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324740'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324741'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324742'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324743'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324744'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324745'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324746'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324747'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324748'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324749'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324750'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324751'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324752'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324753'
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY guid='1090519041'
+RESOURCE "Custom Growth Curve" GIL_GROWTH_CURVE guid='1094713345'
+RESOURCE "In-game Save" class#41 guid='1073741825'
+RESOURCE "In-game Save_1" class#41 guid='1073741826'
+RESOURCE "Mirrored Save" class#41 guid='1073741825'
+RESOURCE "Mirrored Save_1" class#41 guid='1073741826'
+RESOURCE "Mini-Map" UI_CONTROL guid='1073741826'
+RESOURCE "Skill Area" UI_CONTROL guid='1073741827'
+RESOURCE "Team Information" UI_CONTROL guid='1073741828'
+RESOURCE "Character HP Bar" UI_CONTROL guid='1073741829'
+RESOURCE "Joystick" UI_CONTROL guid='1073741830'
+RESOURCE "Creation HP Bar" UI_CONTROL guid='1073741831'
+RESOURCE "Exit Button" UI_CONTROL guid='1073741832'
+RESOURCE "Voice-Over" UI_CONTROL guid='1073741833'
+RESOURCE "Tab" UI_CONTROL guid='1073741834'
+RESOURCE "Chat Button" UI_CONTROL guid='1073741835'
+RESOURCE "Network Status" UI_CONTROL guid='1073741836'
+RESOURCE "Struggle Button" UI_CONTROL guid='1073741837'
+RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741838'
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741839'
+RESOURCE "Function Button Area" UI_CONTROL guid='1073741840'
+GRAPH_VARIABLE 'New Node Graph' 'PlayerCred' : Cred = null
+GRAPH_VARIABLE 'New Node Graph' 'PlayerCredList' : L<Cred> = []
+VARIABLE Player 1086324737:"Default Template" 'cred_list' : L<Cred> = [null, null, null, null, null, null, null, null, null, null]
+VARIABLE Player 1086324737:"Default Template" '1_chip_1' : L<Struct> struct=Structure = []
+VARIABLE Player 1086324737:"Default Template" '1_chip_1' : L<Struct> struct=Structure_1 = []
+VARIABLE Player 1086324737:"Default Template" '2_mirror_1' : Struct struct=Mirrored Save = struct{}
+VARIABLE Player 1086324737:"Default Template" '2_mirror_1' : Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324737:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324737:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324738:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324738:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324739:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324739:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324740:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324740:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324741:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324741:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324742:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324742:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324743:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324743:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324744:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324744:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324745:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324745:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324746:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324746:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324747:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324747:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324748:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324748:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324749:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324749:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324750:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324750:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324751:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324751:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324752:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324752:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324753:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324753:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}

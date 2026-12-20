@@ -1,0 +1,40 @@
+# findings
+INFO  custom-variable-type-conflict: custom variable "1_chip_1" is declared with 2 different types: L<Struct> struct=Structure on "Default Template"; L<Struct> struct=Structure_1 on "Default Template" [save_mirror.gil]
+INFO  custom-variable-type-conflict: custom variable "2_mirror_1" is declared with 2 different types: Struct struct=Mirrored Save on "Default Template"; Struct struct=Mirrored Save_1 on "Default Template" [save_mirror.gil]
+
+# unused resources
+OBJECT (prefab) guid='1077936130' "Cuboid" [sharedmode_after.gil]
+OBJECT (prefab) guid='1077936131' "Teen Male" [sharedmode_after.gil]
+OBJECT (prefab) guid='1077936132' "Challenge Coin Loot" [sharedmode_after.gil]
+OBJECT (prefab) guid='1077936133' "Prefab Group" [sharedmode_after.gil]
+OBJECT (prefab) guid='1077936130' "Cuboid" [sharedmode_before.gia]
+OBJECT (prefab) guid='1077936131' "Teen Male" [sharedmode_before.gia]
+OBJECT (prefab) guid='1077936132' "Challenge Coin Loot" [sharedmode_before.gia]
+OBJECT (prefab) guid='1077936133' "Prefab Group" [sharedmode_before.gia]
+OBJECT (prefab) guid='1077936130' "Cuboid" [sharedmode_before.gil]
+OBJECT (prefab) guid='1077936131' "Teen Male" [sharedmode_before.gil]
+OBJECT (prefab) guid='1077936132' "Challenge Coin Loot" [sharedmode_before.gil]
+OBJECT (prefab) guid='1077936133' "Prefab Group" [sharedmode_before.gil]
+
+# limits
+prefabs (OBJECT): 12/1000
+dynamic entities (OBJECT_ENTITY): 21/3000
+ENTITY_DEPLOYMENT_GROUP: 6/500
+PRESET_POINT: 8/2000
+ENVIRONMENT_CONFIGURATION: 8/50
+CLASS: 7/100
+UNIT_STATUS: 8/1000
+SKILL: 4/100
+TERRAIN_ENTITY: 11/1200
+GLOBAL_TIMER: 4/50
+static entities: 9
+
+top graphs by node count:
+'New Node Graph': 20/3000 nodes [save_mirror.gil]
+'<filter>0': 1/3000 nodes [status_vfx.gia]
+'<filter>1': 1/3000 nodes [status_vfx.gia]
+'<filter>2': 1/3000 nodes [status_vfx.gia]
+'<filter>3': 1/3000 nodes [status_vfx.gia]
+'Graph': 0/3000 nodes [sharedmode_after.gil]
+'Graph': 0/3000 nodes [sharedmode_before.gia]
+'Graph': 0/3000 nodes [sharedmode_before.gil]

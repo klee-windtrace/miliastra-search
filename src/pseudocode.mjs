@@ -63,7 +63,8 @@ export function ident(text) {
  * and nothing is put in front of it. '' when nothing is left.
  */
 export function flowLabel(text) {
-  return String(text ?? '').replace(/[^\p{ID_Continue}$.\-]+/gu, '_').replace(/^_+|_+$/g, '');
+  // characters the label cannot hold are dropped at its ends and become one underscore inside; an underscore of the name itself stays
+  return String(text ?? '').replace(/^[^\p{ID_Continue}$.\-]+|[^\p{ID_Continue}$.\-]+$/gu, '').replace(/[^\p{ID_Continue}$.\-]+/gu, '_');
 }
 /** A datatype label as the word that names a value in the code: `L<Vec>` is `LVec`. */
 export const typeWord = (label) => (label == null ? null : String(label).replace(/[<>:,\s]/g, ''));

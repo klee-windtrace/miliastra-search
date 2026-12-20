@@ -7,7 +7,7 @@ container_file_type    gia
 engine_version         7.2.0
 mode                   beyond
 export_name            composite_order.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 export_tag             909814789-1795557534-1073741897-\composite_order.gia
 uid                    909814789
 time                   1795557534

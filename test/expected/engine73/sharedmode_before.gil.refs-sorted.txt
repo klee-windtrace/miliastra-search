@@ -1,0 +1,4 @@
+mount            'Graph'                            1 entity: GIL_LEVEL_ENTITY:"Stage Entity", 1 player: PLAYER_TEMPLATE:"Default Template"
+struct           "Structure"                        defined guid=1077936129 fields=
+                                                    1 player-notification: Player Notification
+struct           "Structure_1"                      defined guid=1077936130 fields=

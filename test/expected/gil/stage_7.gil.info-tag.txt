@@ -6,7 +6,7 @@ container_file_type    gil
 engine_version         7.0.0
 mode                   beyond
 level_name             Настраиваемая вкладка_1_Сохранение_6
-node_db_version        7.2.0
+node_db_version        7.3.0
 export_tag             null
 resources              46
 graphs                 7

@@ -6,7 +6,7 @@ container_file_type    gil
 engine_version         7.0.0
 mode                   beyond
 level_name             Настраиваемая вкладка_1_Сохранение_8
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              41
 graphs                 2
 nodes                  7
@@ -52,7 +52,7 @@ container_file_type    gil
 engine_version         7.0.0
 mode                   beyond
 level_name             Custom Tab_1_Save_2
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              165
 graphs                 27
 nodes                  67
@@ -130,7 +130,7 @@ SECTION root.12 resources=1 description='global timers'
 SECTION root.15 resources=18 description='configs: unit statuses, classes, skills, items and the like'
 SECTION root.18 resources=2 description='cameras'
 SECTION root.30 resources=1 description='unit tags'
-SECTION root.31 resources=1 description='save data'
+SECTION root.31 resources=1 description='save data: in-game saves'
 SECTION root.32 resources=1 description='paths'
 SECTION root.33 resources=1 description='deployment groups'
 SECTION root.44.1 resources=1 description='scene templates, first list'
@@ -146,7 +146,7 @@ container_file_type    gil
 engine_version         7.0.0
 mode                   beyond
 level_name             Custom Tab_1_Save
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              44
 graphs                 3
 nodes                  15
@@ -194,7 +194,7 @@ container_file_type    gil
 engine_version         7.0.0
 mode                   beyond
 level_name             Настраиваемая вкладка_1_Сохранение_3
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              48
 graphs                 3
 nodes                  10
@@ -242,7 +242,7 @@ container_file_type    gil
 engine_version         7.0.0
 mode                   beyond
 level_name             Настраиваемая вкладка_1_Сохранение_4
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              60
 graphs                 1
 nodes                  7
@@ -291,7 +291,7 @@ container_file_type    gil
 engine_version         7.0.0
 mode                   classic
 level_name             Настраиваемая вкладка_1_Сохранение_5
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              42
 graphs                 2
 nodes                  4
@@ -335,7 +335,7 @@ container_file_type    gil
 engine_version         7.0.0
 mode                   beyond
 level_name             Настраиваемая вкладка_1_Сохранение_6
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              46
 graphs                 7
 nodes                  21
@@ -386,7 +386,7 @@ container_file_type    gil
 engine_version         7.0.0
 mode                   beyond
 level_name             Настраиваемая вкладка_1_Сохранение_7
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              121
 graphs                 11
 nodes                  7
@@ -463,7 +463,7 @@ SECTION root.12 resources=1 description='global timers'
 SECTION root.15 resources=18 description='configs: unit statuses, classes, skills, items and the like'
 SECTION root.18 resources=2 description='cameras'
 SECTION root.30 resources=1 description='unit tags'
-SECTION root.31 resources=1 description='save data'
+SECTION root.31 resources=1 description='save data: in-game saves'
 SECTION root.32 resources=1 description='paths'
 SECTION root.33 resources=1 description='deployment groups'
 SECTION root.44.1 resources=1 description='scene templates, first list'

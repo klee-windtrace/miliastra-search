@@ -6,7 +6,7 @@ container_file_type    gia
 engine_version         7.2.0
 mode                   beyond
 export_name            codetest_3.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              10
 primary                7
 dependencies           3

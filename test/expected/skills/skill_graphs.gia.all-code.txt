@@ -7,7 +7,7 @@ container_file_type    gia
 engine_version         7.2.0
 mode                   beyond
 export_name            skill_graphs.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 export_tag             658181221-1796750874-1073742501-\skill_graphs.gia
 uid                    658181221
 time                   1796750874

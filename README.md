@@ -2,7 +2,7 @@
 
 Turns your **Miliastra Wonderland** node graphs into text you can search, and tells you where every variable, signal, timer and composite is used.
 
-Give it the files the editor produces – a `.gia` export or a whole-stage `.gil` save – and it prints what is in them:
+Give it the files the editor produces – a `.gia` export, a whole-stage `.gil` save, or the files of a stage in shared creation mode (`.gilh`, `.gis`, `.gils`) – and it prints what is in them:
 
 * **The code of every node graph**, as plain text (every node, wire and value, one fact per line to search as text), or it can also be written as JS-alike pseudocode to show your favorite LLM and ask it questions.
 * **A cross-reference** of everything that is named: where a graph variable, custom variable, timer, signal, composite or struct is read, written, started, sent or listened to, and which graphs are attached to which entities, prefabs, templates, statuses and classes.
@@ -33,7 +33,7 @@ You need [Node.js](https://nodejs.org) 20 or newer. There is nothing to install:
 node miliastra-search.mjs refs my_export.gia
 ```
 
-On Windows you can also use `miliastra-search.bat` in a console. Instead of a file you can give a folder: every `.gia` and `.gil` inside it is read.
+On Windows you can also use `miliastra-search.bat` in a console. Instead of a file you can give a folder: every `.gia`, `.gil`, `.gilh`, `.gis` and `.gils` inside it is read; the files of one shared stage are read together as one stage.
 
 The first word says what to print:
 

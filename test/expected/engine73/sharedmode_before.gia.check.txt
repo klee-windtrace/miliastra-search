@@ -1,0 +1,3 @@
+== sharedmode_before.gia  gia  engine 7.3.0  mode beyond  resources 112 (101 not interpreted)
+   schema census: OK (every field in the file is known to the schema)
+   opaque (known but uninterpreted) fields: resources.opaque_11×8, resources.opaque_12×12, resources.opaque_26×1, resources.opaque_15×21, resources.opaque_16×3, resources.opaque_17×2, resources.opaque_19×5, resources.opaque_18×2, resources.opaque_23×2, resources.opaque_27×2, resources.opaque_28×1, resources.opaque_29×2, resources.opaque_32×1, resources.opaque_33×1, resources.opaque_34×1, resources.opaque_25×1, resources.opaque_37×1, resources.opaque_38×1, dependencies.opaque_11×2, dependencies.opaque_19×32

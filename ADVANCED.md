@@ -96,7 +96,7 @@ ServerGraphs['Both'] = async function Entity_1073741828($,node){
   case it passes the flow to (`void "node_0005";`). A comment after each `case` lists the cases that send the flow to it, and every jump says which node it goes to. A flow that runs into an output nothing is wired to
   ends the case with `return Exit();`. What no event reaches starts with `throw 'unreachable';` and comes last.
 * **Data nodes** are written out in full before each node that needs them (`const { Out: Ety_02 } = Division("data_0007", { ... })`), so a node whose output is read twice appears twice; the id in `data_0007` is the
-  node id in the editor. A node's outputs that nothing reads are left out; every use of an intermediate (`Flt_01`, `$.Bol_005`) carries a comment with the node and pin it comes from (`// Division.Result`).
+  node id in the editor. A node's outputs that nothing reads are left out; every use of an intermediate (`Flt_01`, `$.Bol_005`) carries a comment with the node and pin it comes from (`// Division.Result`). The comment you wrote on a node in the editor is printed in front of the node's statement as `/// your text` (dark blue in color output); the `//` comments are the tool's own notes.
   Data nodes that no node reads are written last, in a `case 'orphaned':`.
 * **Every input is given**, also the ones the file does not store: a value nobody edited is the game's default and is marked `// (default)`. Pins that say nothing the node does not (the operator of a math,
   comparison, logic or type conversion node, the `Count` of a list or dictionary assembly, a timer's `context_GUID`) are left out until `--all-pins`.
@@ -155,7 +155,7 @@ The **Variables** section at the end lists the variables in three tables under o
 
 **Save variables.** The in-game saves of a stage (a `.gil` section) declare *save variables*, always lists of structures. The file does not say which template uses a save, so every player template lists the save
 variables as custom variables of its own, after its regular ones (`VARIABLE Player 1086324737:"Default Template" '1_chip_1' : L<Struct> struct=Structure_Save_1 = []`), and the player entities have them too. A graph
-that reads a save variable by name is therefore not reported as using an undeclared variable.
+that reads a save variable by name is therefore not reported as using an undeclared variable. A **mirrored save** adds the variable `2_mirror_1` the same way, but of type `Struct` (the structure the editor generates for the save, with the fields Primary Key and Data Content), and refers to the structures it uses.
 
 ## Searching: `--search`, `--match`
 
@@ -301,6 +301,8 @@ $ node miliastra-search.mjs info stage.gil --key ENTITY_NODE_GRAPH
 
 The exit code is 1 when the file has no such key (a `.gia` has an `export_name`, not a `level_name`). With several files each value gets a `file:` prefix (`--no-file-prefix` removes it); `--key` cannot be
 combined with `--format json` or `--search` / `--match`. `--short` leaves out the level sections and the `class=` numbers.
+
+**Shared creation mode.** A stage saved in shared creation mode is split into a core file (`.gilh`), up to 64 section files (`.gis`, one per section; the one named `<id>_N.gis` is section N) and a local settings file (`.gils`). Give them all (or the folder that holds them): the files of one stage are read together as a single stage named `<id>.gilh+gis`, with the same resources the stage's `.gil` has, and `info` adds the stage id, the id it was created with, the creation time, the files and, per section, its name, whether it is used, and how many resources it holds. A single `.gilh` or `.gis` is read as a stage with the sections that file holds, so references to other sections show up as missing. A `.gils` alone gives the section names and flags (no resources). `ownership` and `category` of a section are raw numbers from the settings.
 
 `check` reports anything it did not fully understand: fields the tool has no definition for, node types it has no name for; add `--strict` for exit code 1 when anything is reported, handy in scripts. `raw` dumps
 the protobuf structure of one file without any schema.

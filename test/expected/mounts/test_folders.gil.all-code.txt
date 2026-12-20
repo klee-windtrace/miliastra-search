@@ -7,7 +7,10 @@ container_file_type    gil
 engine_version         7.1.0
 mode                   beyond
 level_name             test_folders
-node_db_version        7.2.0
+node_db_version        7.3.0
+stage_id               1073741846
+origin_id              1073741845
+created                2026-10-01T13:49:48Z
 export_tag             null
 resources              77
 graphs                 25

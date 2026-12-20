@@ -110,16 +110,34 @@
       "description": "What `info` says about one file. Facts that do not apply to the kind of file are null (level_name, sections and folders belong to a .gil; export_name, primary, dependencies and export_tag to a .gia; the tag is null unless the `show_tag` option was given).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["file", "format", "detected_by", "file_size", "container_file_type", "engine_version", "mode", "level_name", "export_name", "node_db_version", "resources", "primary", "dependencies", "graphs", "nodes", "composite_bodies", "declarations", "structs", "mounts", "unresolved_node_types", "container_warnings", "export_tag", "classes", "sections", "folders"],
+      "required": ["file", "format", "detected_by", "file_size", "container_file_type", "engine_version", "mode", "level_name", "stage_id", "origin_id", "created", "shared_creation", "export_name", "node_db_version", "resources", "primary", "dependencies", "graphs", "nodes", "composite_bodies", "declarations", "structs", "mounts", "unresolved_node_types", "container_warnings", "export_tag", "classes", "sections", "folders"],
       "properties": {
         "file": { "$ref": "#/$defs/str" },
-        "format": { "enum": ["gia", "gil"] },
+        "format": { "enum": ["gia", "gil", "gils"] },
         "detected_by": { "$ref": "#/$defs/str" },
         "file_size": { "$ref": "#/$defs/int" },
         "container_file_type": { "$ref": "#/$defs/strOrNull" },
         "engine_version": { "$ref": "#/$defs/strOrNull" },
         "mode": { "$ref": "#/$defs/str" },
         "level_name": { "$ref": "#/$defs/strOrNull" },
+        "stage_id": { "$ref": "#/$defs/intOrNull" },
+        "origin_id": { "$ref": "#/$defs/intOrNull" },
+        "created": { "$ref": "#/$defs/strOrNull" },
+        "shared_creation": {
+          "description": "Null for a file that is not part of a shared stage. `role`: stage (the merged .gilh, .gis and .gils files of one stage), gil (a .gil of a shared stage), core (a .gilh), section (one .gis), settings (a .gils). `sections` are numbered 1 to 64 as in the file names; `ownership` and `category` are raw flag values of the settings.",
+          "oneOf": [{ "type": "null" }, {
+            "type": "object", "additionalProperties": false, "required": ["role", "parts", "editing_section", "sections"],
+            "properties": {
+              "role": { "enum": ["stage", "gil", "core", "section", "settings"] },
+              "parts": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["file", "kind", "section", "resources"],
+                "properties": { "file": { "$ref": "#/$defs/str" }, "kind": { "enum": ["gilh", "gis", "gils"] }, "section": { "$ref": "#/$defs/intOrNull" }, "resources": { "$ref": "#/$defs/intOrNull" } } } },
+              "editing_section": { "$ref": "#/$defs/intOrNull" },
+              "sections": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["section", "name", "used", "ownership", "category", "resources"],
+                "properties": { "section": { "$ref": "#/$defs/int" }, "name": { "$ref": "#/$defs/strOrNull" }, "used": { "oneOf": [{ "type": "boolean" }, { "type": "null" }] },
+                  "ownership": { "$ref": "#/$defs/intOrNull" }, "category": { "$ref": "#/$defs/intOrNull" }, "resources": { "$ref": "#/$defs/intOrNull" } } } }
+            }
+          }]
+        },
         "export_name": { "$ref": "#/$defs/strOrNull" },
         "node_db_version": { "$ref": "#/$defs/strOrNull" },
         "resources": { "$ref": "#/$defs/int" },

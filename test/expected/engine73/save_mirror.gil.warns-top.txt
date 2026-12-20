@@ -1,0 +1,15 @@
+# findings
+INFO  custom-variable-type-conflict: custom variable "1_chip_1" is declared with 2 different types: L<Struct> struct=Structure on "Default Template"; L<Struct> struct=Structure_1 on "Default Template"
+INFO  custom-variable-type-conflict: custom variable "2_mirror_1" is declared with 2 different types: Struct struct=Mirrored Save on "Default Template"; Struct struct=Mirrored Save_1 on "Default Template"
+
+# unused resources
+(no unused graphs or prefabs)
+
+# limits
+PRESET_POINT: 1/2000
+ENVIRONMENT_CONFIGURATION: 1/50
+CLASS: 1/100
+TERRAIN_ENTITY: 1/1200
+
+top graphs by node count:
+'New Node Graph': 20/3000 nodes

@@ -2,7 +2,7 @@
 //   0  u32 file size - 4
 //   4  u32 schema version          (1)
 //   8  u32 head tag                (0x0326)
-//   12 u32 file type               (1 GIP, 2 GIL, 3 GIA, 4 GIR)
+//   12 u32 file type               (1 GIP, 2 GIL, 3 GIA, 4 GIR, 6 GIS, 7 GILH, 8 GILS)
 //   16 u32 protobuf payload length (file size - 24)
 //   20 ...payload...
 //   -4 u32 tail tag                (0x0679)
@@ -10,7 +10,9 @@
 // The format (GIA vs GIL) is decided from the *content*, not from the file name:
 //   1. the file-type field of the header, cross-checked against
 //   2. a shallow scan of the payload's top-level protobuf fields (GIA uses fields 1..5 only; a GIL level file
-//      uses fields up to 49). When the two disagree clearly, the payload wins and a warning is recorded.
+//      uses fields up to 55). When the two disagree clearly, the payload wins and a warning is recorded.
+// The three shared-creation files (GIS section slice, GILH core, GILS local settings) are told by the header alone: a GILH
+// is a GIL file with the core sections only, a GIS wraps such a file in { 1: section, 2: slice }, a GILS holds local settings.
 
 import { walkRaw } from './decode.mjs';
 
@@ -18,8 +20,8 @@ export class ContainerError extends Error {
   constructor(msg) { super(msg); this.name = 'ContainerError'; }
 }
 
-export const FILE_TYPES = { 1: 'gip', 2: 'gil', 3: 'gia', 4: 'gir' };
-export const SUPPORTED_FORMATS = ['gia', 'gil'];
+export const FILE_TYPES = { 1: 'gip', 2: 'gil', 3: 'gia', 4: 'gir', 6: 'gis', 7: 'gilh', 8: 'gils' };
+export const SUPPORTED_FORMATS = ['gia', 'gil', 'gis', 'gilh', 'gils'];
 export const EXPECTED = { schemaVersion: 1, headTag: 0x0326, tailTag: 0x0679 };
 
 /** Returns { payload, header, problems }. With {lenient:true} problems are returned instead of thrown. */
@@ -39,8 +41,8 @@ export function unwrapContainer(buf, { lenient = false } = {}) {
   if (!SUPPORTED_FORMATS.includes(FILE_TYPES[hdr.fileType])) {
     const known = FILE_TYPES[hdr.fileType];
     fail(known
-      ? `file type ${hdr.fileType} is a .${known} file; only .gia (3) and .gil (2) are supported`
-      : `unexpected file type ${hdr.fileType} (expected 2 = GIL or 3 = GIA)`);
+      ? `file type ${hdr.fileType} is a .${known} file; only .gia (3), .gil (2), .gilh (7), .gis (6) and .gils (8) are supported`
+      : `unexpected file type ${hdr.fileType} (expected 2 = GIL, 3 = GIA, 6 = GIS, 7 = GILH or 8 = GILS)`);
   }
   if (hdr.payloadLen !== buf.length - 24) fail(`payload length field says ${hdr.payloadLen}, but ${buf.length - 24} bytes are present`);
   if (hdr.tailTag !== EXPECTED.tailTag) fail(`unexpected tail tag ${hex(hdr.tailTag)} (expected ${hex(EXPECTED.tailTag)})`);
@@ -63,11 +65,14 @@ function topLevelFields(payload) {
 
 /**
  * Decide GIA vs GIL. `header.fileType` is authoritative unless the payload clearly says otherwise.
- * Returns { format: 'gia'|'gil', how: 'header'|'payload', warnings: [] }.
+ * Returns { format: 'gia'|'gil'|'gils', part: 'gis'|'gilh'|'gils'|undefined, how: 'header'|'payload', warnings: [] }; `part` is the
+ * shared-creation file kind (a gis / gilh decodes as a gil, a gils as settings).
  * `forced` ('gia'|'gil') overrides everything (CLI --format).
  */
 export function detectFormat(payload, header, forced = null) {
   const warnings = [];
+  const kind = FILE_TYPES[header?.fileType];
+  if (!forced && (kind === 'gis' || kind === 'gilh' || kind === 'gils')) return { format: kind === 'gils' ? 'gils' : 'gil', part: kind, how: 'header', warnings };
   if (forced === 'gia' || forced === 'gil') return { format: forced, how: 'forced', warnings };
   const fromHeader = FILE_TYPES[header?.fileType];
   const fields = topLevelFields(payload);
@@ -93,7 +98,7 @@ export function detectFormat(payload, header, forced = null) {
 
 /**
  * What kind of file is this? The one question a front-end asks about raw bytes, answered from the content alone
- * (not the name): { format: 'gia'|'gil', how: 'header'|'payload'|'default', warnings: string[] }, or
+ * (not the name): { format: 'gia'|'gil'|'gils', part: 'gis'|'gilh'|'gils'|null, how: 'header'|'payload'|'default', warnings: string[] }, or
  * { format: null, reason } when it is not a GIA/GIL container. Never throws.
  */
 export function identifyFile(buf) {
@@ -101,5 +106,5 @@ export function identifyFile(buf) {
   try { u = unwrapContainer(buf, { lenient: true }); } catch (e) { return { format: null, reason: e.message }; }
   if (!looksLikeContainer(buf)) return { format: null, reason: 'the header is not that of a .gia/.gil container' };
   const det = detectFormat(u.payload, u.header);
-  return { format: det.format, how: det.how, warnings: [...u.problems, ...det.warnings] };
+  return { format: det.format, part: det.part ?? null, how: det.how, warnings: [...u.problems, ...det.warnings] };
 }

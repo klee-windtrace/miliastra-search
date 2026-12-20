@@ -55,7 +55,7 @@ A behaviour change to `refs`, `dump`, `code` or `check` comes with a test and a 
 | Command | When |
 |---|---|
 | `npm test` | Always before finishing. |
-| `npm run build-web` | After changing `src/`, `data/` or `schema/`. |
+| `npm run build-web` | After changing `src/`, `data/` or `schema/`. Raises the patch version; use `-- --no-bump` while iterating and bump once at the end. |
 | `npm run update-expected` | After an intended output change; review the diff first. |
 | `npm run add-bom` | Before finishing: `.md` and `.mjs` files carry a UTF-8 BOM. |
 

@@ -6,7 +6,7 @@ container_file_type    gia
 engine_version         7.2.0
 mode                   beyond
 export_name            codetest_3.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 export_tag             909814789-1793958638-1073741872-\codetest_3.gia
 uid                    909814789
 time                   1793958638

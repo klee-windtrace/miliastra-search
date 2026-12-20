@@ -7,7 +7,10 @@ container_file_type    gil
 engine_version         7.2.0
 mode                   beyond
 level_name             save_variable
-node_db_version        7.2.0
+node_db_version        7.3.0
+stage_id               1073741951
+origin_id              1073741951
+created                2026-11-27T09:49:24Z
 export_tag             null
 resources              84
 graphs                 1
@@ -47,7 +50,7 @@ SECTION root.11.3 resources=1 description='respawn points'
 SECTION root.11.5 resources=1 description='preset points'
 SECTION root.15 resources=4 description='configs: unit statuses, classes, skills, items and the like'
 SECTION root.18 resources=1 description='cameras'
-SECTION root.31 resources=2 description='save data'
+SECTION root.31 resources=2 description='save data: in-game saves'
 FOLDER /(default)/ graphs=1
 
 # DUMP
@@ -105,17 +108,16 @@ VARIABLE Player 1086324737:"Default Template" '1_chip_2' : L<Struct> struct=Stru
 custom_variable  "1_chip_1" (L<Struct>)             1 get: ['Player'], 0 set: []
 custom_variable  "Norm1" (L<Struct>)                1 get: ['Player'], 0 set: []
 mount            'Player'                           1 player: PLAYER_TEMPLATE:"Default Template"
-struct           "<struct#142>"                     (no definition found in the scanned files)
-                                                    2 using-declaration: ['Player']
-struct           "<struct#50>"                      (no definition found in the scanned files)
-                                                    2 using-declaration: ['Player']
 struct           "Structure_Normal_1"               defined guid=1077936129 fields=Add variable 1|Add variable 2
 struct           "Structure_Normal_2"               defined guid=1077936132 fields=test
                                                     2 field-type: Structure_Normal_1.Add variable 1; Structure_Normal_1.Add variable 2
 struct           "Structure_Save_1"                 defined guid=1077936130 fields=Add variable 1
+                                                    2 save-slot: In-game Save: 1_chip_1; In-game Save_1: 1_chip_1
                                                     2 graph-affiliation: ['Player']
+                                                    4 using-declaration: ['Player']
                                                     4 pin-value: ['Player']
 struct           "Structure_Save_2"                 defined guid=1077936131 fields=Add variable 1|Add variable 2
+                                                    2 save-slot: In-game Save: 1_chip_2; In-game Save_1: 1_chip_2
 
 # WARNS
 # findings

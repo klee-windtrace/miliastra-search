@@ -229,6 +229,7 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
         if (f.category === 1000) for (const p of [...f.inputs, ...f.outputs]) if (p.type?.structId) add({ kind: 'struct', key: R.structName(p.type.structId) ?? `<struct#${p.type.structId}>`, scope: b.file, graph: null, mode: 'usage', role: 'declared-pin-type', note: `${f.name || r.name} pin "${p.name}"` });
       }
       if (r.kind === 'struct' && r.struct) for (const v of r.struct.vars) if (v.refStructId) add({ kind: 'struct', key: R.structName(v.refStructId) ?? `<struct#${v.refStructId}>`, scope: b.file, graph: null, mode: 'usage', role: 'field-type', note: `${r.struct.name}.${v.name}` });
+      for (const sr of r.structRefs ?? []) add({ kind: 'struct', key: R.structName(sr.structId) ?? `<struct#${sr.structId}>`, scope: b.file, graph: null, mode: 'usage', role: sr.role, note: sr.note });
     }
 
     // --- graph mounts: which graph is attached to which prefab / entity / template / class / status, and which filter graph a host chooses (slot `filter`) ---
@@ -334,7 +335,7 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
           const sid = f.assembleStruct ?? f.splitStruct ?? f.modifyStruct;
           if (sid != null) add({ ...nctx, kind: 'struct', key: R.structName(sid) ?? `<struct#${sid}>`, scope: b.file, mode: 'usage', role: f.assembleStruct != null ? 'assemble' : f.splitStruct != null ? 'split' : 'modify' });
         }
-        for (const u of n.usingStructs) if (u) add({ ...nctx, kind: 'struct', key: R.structName(u.guid ?? u.id) ?? `<struct#${u.guid ?? u.id}>`, scope: b.file, mode: 'usage', role: 'using-declaration' });
+        for (const u of n.usingStructs) if (u.structId != null) add({ ...nctx, kind: 'struct', key: R.structName(u.structId) ?? `<struct#${u.structId}>`, scope: b.file, mode: 'usage', role: 'using-declaration' });
         // event nodes ("When … Changes/Triggered"): the name only exists as an output pin, so follow the execution
         // chain to see whether the listener is a pure name switch (strict) or also has a catch-all path. When the
         // node sits inside a composite body, this is evaluated once per real caller (see attributionsFor above),

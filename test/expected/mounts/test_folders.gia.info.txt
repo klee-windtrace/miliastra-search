@@ -6,7 +6,7 @@ container_file_type    gia
 engine_version         7.1.0
 mode                   beyond
 export_name            test_folders.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 resources              61
 primary                41
 dependencies           20

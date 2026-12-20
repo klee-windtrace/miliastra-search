@@ -13,7 +13,7 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | export\_name | skill\_bow.gia |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 
@@ -52,7 +52,7 @@
 | engine\_version | 7.2.0 |
 | mode | beyond |
 | export\_name | skill\_graphs.gia |
-| node\_db\_version | 7.2.0 |
+| node\_db\_version | 7.3.0 |
 
 ## Contents
 

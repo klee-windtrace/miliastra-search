@@ -72,8 +72,10 @@ Roles in use: `key` (a variable, signal, timer, composite or struct name), `grap
 
 | Key | Meaning |
 |---|---|
-| `file`, `format` (`gia`/`gil`), `detected_by`, `file_size`, `container_file_type`, `engine_version`, `mode` (`beyond`, `classic`, `mode#N`), `node_db_version` | The file itself. |
+| `file`, `format` (`gia`/`gil`/`gils`; a `.gilh` and a `.gis` are `gil`), `detected_by`, `file_size`, `container_file_type`, `engine_version`, `mode` (`beyond`, `classic`, `mode#N`), `node_db_version` | The file itself. |
 | `level_name` | `.gil` only, else null. |
+| `stage_id`, `origin_id`, `created` | `.gil` and shared-creation files: the stage's id, the id it was created with, and the creation time (ISO 8601 UTC); else null. |
+| `shared_creation` | Null unless the file belongs to a shared stage: `{ role, parts, editing_section, sections }`. `role` is `stage` (the `.gilh`, `.gis` and `.gils` files of one stage, decoded together and named `<stage>.gilh+gis`), `gil`, `core` (`.gilh`), `section` (`.gis`) or `settings` (`.gils`). `parts` = `[{ file, kind, section, resources }]` (resources each file holds on its own). `sections` = `[{ section (1 to 64), name, used, ownership, category, resources }]` from the settings, else one row per section file; `ownership` and `category` are raw flag values. `editing_section` is the section being edited, null without settings. |
 | `export_name`, `primary`, `dependencies`, `export_tag` | `.gia` only, else null. `export_tag` = `{ raw, uid, time, file_id }`, and only with the option `show_tag` (null otherwise). |
 | `resources`, `graphs`, `nodes`, `composite_bodies`, `declarations`, `structs`, `mounts`, `unresolved_node_types` | Counts. |
 | `container_warnings` | Problems of a `--lenient` decode. |

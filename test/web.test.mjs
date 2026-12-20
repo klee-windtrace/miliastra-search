@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { buildBundle } from '../scripts/build-web.mjs';
+import { buildBundle, bumpVersion } from '../scripts/build-web.mjs';
 import { main } from '../src/cli.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -97,4 +97,20 @@ test('web run == cli: llm, and the page has an LLM tab (last) with a text area, 
   assert.equal(page.match(/opt: 'dedup'/g).length, 2);
   assert.match(page, /createElement|el\('textarea'/);
   assert.match(page, /reportFileName\(mode, 'txt'\)/);
+});
+
+test('bumpVersion raises the patch, minor or major number', () => {
+  assert.equal(bumpVersion('0.8.5'), '0.8.6');
+  assert.equal(bumpVersion('0.8.5', 'minor'), '0.9.0');
+  assert.equal(bumpVersion('0.8.5', 'major'), '1.0.0');
+  assert.equal(bumpVersion('1.9.12', 'patch'), '1.9.13');
+  assert.throws(() => bumpVersion('1.2'), /cannot bump/);
+});
+
+test('--version prints the version of package.json', () => {
+  const version = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+  let out = '';
+  const code = main(['--version'], { out: (t) => { out += t; }, err: () => {}, isTTY: false, env: {} });
+  assert.equal(code, 0);
+  assert.equal(out, `miliastra-search ${version}\n`);
 });

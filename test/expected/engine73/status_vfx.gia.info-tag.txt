@@ -1,0 +1,27 @@
+# FILE status_vfx.gia
+format                 gia
+detected_by            header
+file_size              2281
+container_file_type    gia
+engine_version         7.3.0
+mode                   beyond
+export_name            status_vfx.gia
+node_db_version        7.3.0
+export_tag             909814789-1797666529-1073741913-\status_vfx.gia
+uid                    909814789
+time                   1797666529
+file_id                1073741913
+resources              8
+primary                8
+dependencies           0
+graphs                 4
+nodes                  4
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 0
+unresolved_node_types  0
+CLASS UNIT_STATUS class=7 count=2
+CLASS SKILL class=8 count=1
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=4
+CLASS VFX_TOOL class=58 count=1

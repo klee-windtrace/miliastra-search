@@ -1,0 +1,83 @@
+# INFO
+# FILE status_vfx.gia
+format                 gia
+detected_by            header
+file_size              2281
+container_file_type    gia
+engine_version         7.3.0
+mode                   beyond
+export_name            status_vfx.gia
+node_db_version        7.3.0
+export_tag             909814789-1797666529-1073741913-\status_vfx.gia
+uid                    909814789
+time                   1797666529
+file_id                1073741913
+resources              8
+primary                8
+dependencies           0
+graphs                 4
+nodes                  4
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 0
+unresolved_node_types  0
+CLASS UNIT_STATUS class=7 count=2
+CLASS SKILL class=8 count=1
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=4
+CLASS VFX_TOOL class=58 count=1
+
+# DUMP
+GRAPH '<filter>0' BOOLEAN_FILTER_GRAPH class=10 guid='1082130437' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>1' BOOLEAN_FILTER_GRAPH class=10 guid='1082130434' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>2' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>3' BOOLEAN_FILTER_GRAPH class=10 guid='1082130436' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+RESOURCE "Custom Skill" SKILL class=8 guid='1098907649' parent=[instant]
+RESOURCE "Ref_bare" UNIT_STATUS class=7 guid='1077936129'
+RESOURCE "Ref_filtered" UNIT_STATUS class=7 guid='1077936130'
+MOUNT '<filter>1' -> UNIT_STATUS "Ref_filtered" filter
+MOUNT '<filter>2' -> UNIT_STATUS "Ref_filtered" filter
+MOUNT '<filter>3' -> UNIT_STATUS "Ref_filtered" filter
+RESOURCE "VFX Tool" VFX_TOOL class=58 guid='1199570946'
+MOUNT '<filter>0' -> VFX_TOOL "VFX Tool" filter
+
+# REFS
+mount            '<filter>0'                        1 filter: VFX_TOOL:"VFX Tool"
+mount            '<filter>1'                        1 filter: UNIT_STATUS:"Ref_filtered"
+mount            '<filter>2'                        1 filter: UNIT_STATUS:"Ref_filtered"
+mount            '<filter>3'                        1 filter: UNIT_STATUS:"Ref_filtered"
+
+# WARNS
+# findings
+(no findings)
+
+# unused resources
+(no unused graphs or prefabs)
+
+# limits
+UNIT_STATUS: 2/1000
+SKILL: 1/100
+
+top graphs by node count:
+'<filter>0': 1/3000 nodes
+'<filter>1': 1/3000 nodes
+'<filter>2': 1/3000 nodes
+'<filter>3': 1/3000 nodes
+
+# CODE
+GRAPH '<filter>0' BOOLEAN_FILTER_GRAPH (guid 1082130437)
+'<filter>0'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>0'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>0'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>1' BOOLEAN_FILTER_GRAPH (guid 1082130434)
+'<filter>1'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>1'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>1'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>2' BOOLEAN_FILTER_GRAPH (guid 1082130435)
+'<filter>2'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>2'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>2'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)
+GRAPH '<filter>3' BOOLEAN_FILTER_GRAPH (guid 1082130436)
+'<filter>3'/[1] Node Graph End (Boolean) (200000) @(0,0)
+'<filter>3'/[1] Node Graph End (Boolean) (200000) in#0 "Output Result (Boolean)" = false : Bol (default)
+'<filter>3'/[1] Node Graph End (Boolean) (200000) in#1 "Filter Return Type" = enum:1000010«Return Boolean» : Enum (default)

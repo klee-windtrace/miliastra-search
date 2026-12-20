@@ -7,7 +7,7 @@ container_file_type    gia
 engine_version         7.2.0
 mode                   beyond
 export_name            variables_beyond.gia
-node_db_version        7.2.0
+node_db_version        7.3.0
 export_tag             909814789-1794320179-1073741873-\variables_beyond.gia
 uid                    909814789
 time                   1794320179

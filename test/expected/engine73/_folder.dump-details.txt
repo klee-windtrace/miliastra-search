@@ -1,0 +1,572 @@
+# FILE classic_normal.gil
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
+RESOURCE "Character Camera" CAMERA class=13 guid='1073741825' section=root.18
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825' section=root.7
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741844' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741845' section=root.9
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741846' section=root.9
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741847' section=root.9
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741848' section=root.9
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033' section=root.15
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825' section=root.11.5
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324737' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324738' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324739' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324740' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324741' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324742' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324743' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324744' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324745' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324746' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324747' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324748' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324749' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324750' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324751' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324752' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324753' section=root.5
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519041' section=root.5
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826' section=root.9
+RESOURCE "Custom Button 1" UI_CONTROL class=15 guid='1073741827' section=root.9
+RESOURCE "Custom Button 2" UI_CONTROL class=15 guid='1073741828' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741829' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741830' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741831' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741832' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741833' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741834' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741835' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741836' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741837' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741838' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741839' section=root.9
+RESOURCE "Elemental Sight" UI_CONTROL class=15 guid='1073741840' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741841' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741842' section=root.9
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741843' section=root.9
+VARIABLE Player 1086324737:"Default Template" 'Creds' : L<Cred> = [null]
+# FILE save_mirror.gil
+GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=20
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
+MOUNT 'New Node Graph' -> PLAYER_TEMPLATE "Default Template" player
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825' section=root.18
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825' section=root.7
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741841' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741842' section=root.9
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741843' section=root.9
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741844' section=root.9
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741845' section=root.9
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033' section=root.15
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825' section=root.11.5
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324737' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324738' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324739' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324740' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324741' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324742' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324743' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324744' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324745' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324746' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324747' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324748' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324749' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324750' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324751' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324752' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324753' section=root.5
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519041' section=root.5
+RESOURCE "Custom Growth Curve" GIL_GROWTH_CURVE class=- guid='1094713345' section=root.15
+RESOURCE "In-game Save" class#41 class=41 guid='1073741825' section=root.31
+RESOURCE "In-game Save_1" class#41 class=41 guid='1073741826' section=root.31
+RESOURCE "Mirrored Save" class#41 class=41 guid='1073741825' section=root.54
+RESOURCE "Mirrored Save_1" class#41 class=41 guid='1073741826' section=root.54
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840' section=root.9
+GRAPH_VARIABLE 'New Node Graph' 'PlayerCred' : Cred = null
+GRAPH_VARIABLE 'New Node Graph' 'PlayerCredList' : L<Cred> = []
+VARIABLE Player 1086324737:"Default Template" 'cred_list' : L<Cred> = [null, null, null, null, null, null, null, null, null, null]
+VARIABLE Player 1086324737:"Default Template" '1_chip_1' : L<Struct> struct=Structure = []
+VARIABLE Player 1086324737:"Default Template" '1_chip_1' : L<Struct> struct=Structure_1 = []
+VARIABLE Player 1086324737:"Default Template" '2_mirror_1' : Struct struct=Mirrored Save = struct{}
+VARIABLE Player 1086324737:"Default Template" '2_mirror_1' : Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324737:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324737:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324738:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324738:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324739:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324739:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324740:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324740:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324741:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324741:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324742:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324742:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324743:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324743:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324744:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324744:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324745:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324745:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324746:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324746:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324747:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324747:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324748:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324748:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324749:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324749:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324750:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324750:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324751:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324751:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324752:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324752:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+VARIABLE_CHANGE 1086324753:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
+VARIABLE_CHANGE 1086324753:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
+# FILE sharedmode_after.gil
+GRAPH /(default)/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
+MOUNT 'Graph' -> GIL_LEVEL_ENTITY "Stage Entity" entity
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
+MOUNT 'Graph' -> PLAYER_TEMPLATE "Default Template" player
+RESOURCE "Custom Player Template" PLAYER_TEMPLATE class=18 guid='1086324738' section=root.4
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
+RESOURCE "Custom Player Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519042' section=root.4
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
+RESOURCE "Custom Class_1" CLASS class=17 guid='1090519042' section=root.15
+RESOURCE /(default)/"Custom Skill" SKILL class=8 guid='1098907649' parent=[instant] section=root.15
+RESOURCE /(default)/"Control Skill" CONTROL_SKILL class=65 guid='1228931073' parent=[control_normal] section=root.15
+RESOURCE "Skill Variable" SKILL_VARIABLE class=60 guid='1207959553' section=root.15
+RESOURCE /(default)/"New Status" UNIT_STATUS class=7 guid='1077936129' section=root.15
+RESOURCE /(default)/"New Status_1" UNIT_STATUS class=7 guid='1077936130' section=root.15
+RESOURCE "Global Timer1" GLOBAL_TIMER class=24 guid='null' section=root.12
+RESOURCE "Global Timer2" GLOBAL_TIMER class=24 guid='null' section=root.12
+RESOURCE "New Projectile" PROJECTILE class=25 guid='1077936129' section=root.4
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
+RESOURCE "Custom Template" SHOP_TEMPLATE class=30 guid='1136656385' section=root.15
+RESOURCE "New Item" ITEM class=26 guid='1107296257' section=root.15
+RESOURCE "New Item_1" ITEM class=26 guid='1107296258' section=root.15
+RESOURCE "Unit Tags" UNIT_TAG class=44 guid='1073741825' section=root.30
+RESOURCE "Scan Tag Template" SCAN_TAG class=45 guid='1161822209' section=root.15
+RESOURCE "Entity Deployment Group" ENTITY_DEPLOYMENT_GROUP class=43 guid='1073741825' section=root.33
+RESOURCE "Entity Deployment Group_1" ENTITY_DEPLOYMENT_GROUP class=43 guid='1073741826' section=root.33
+RESOURCE "Light Source" LIGHT_SOURCE class=48 guid='1182793729' section=root.15
+RESOURCE "Light Source_1" LIGHT_SOURCE class=48 guid='1182793730' section=root.15
+RESOURCE "VFX Tool" VFX_TOOL class=58 guid='1199570945' section=root.15
+RESOURCE "VFX Tool_1" VFX_TOOL class=58 guid='1199570946' section=root.15
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825' section=root.18
+RESOURCE "Custom Camera_1" CAMERA class=13 guid='1073741826' section=root.18
+RESOURCE /(default)/"Cuboid" OBJECT class=1 guid='1077936130' parent=(entities: 0) section=root.4
+RESOURCE /(default)/"Teen Male" OBJECT class=1 guid='1077936131' parent=(entities: 0) section=root.4
+RESOURCE "Challenge Coin Loot" OBJECT class=1 guid='1077936132' parent=(entities: 0) section=root.4
+RESOURCE "Prefab Group" OBJECT class=1 guid='1077936133' parent=(entities: 0) section=root.4
+RESOURCE "Cryo Abyss Mage" CREATION class=2 guid='1082130433' section=root.4
+RESOURCE "Stone Functional Platform" OBJECT_ENTITY class=3 guid='1077936129' parent=(20001221) section=root.5
+RESOURCE "Elemental Torch" OBJECT_ENTITY class=3 guid='1077936130' parent=(20001219) section=root.5
+RESOURCE "Adult Female" OBJECT_ENTITY class=3 guid='1077936131' parent=(10014021) section=root.5
+RESOURCE "Chubby Adult Male" OBJECT_ENTITY class=3 guid='1077936132' parent=(10010010) section=root.5
+RESOURCE "Cylinder-Shaped Water Body" OBJECT_ENTITY class=3 guid='1077936133' parent=(10005107) section=root.5
+RESOURCE "Cylinder" OBJECT_ENTITY class=3 guid='1077936134' parent=(10009008) section=root.5
+RESOURCE "Challenge Coin Loot" OBJECT_ENTITY class=3 guid='1077936138' parent=(10007002) section=root.5
+RESOURCE "Large Anemo Slime" CREATION_ENTITY class=4 guid='1082130433' parent=(30001003) section=root.5
+RESOURCE "Treasure Hoarder Scout" CREATION_ENTITY class=4 guid='1082130434' parent=(30006009) section=root.5
+RESOURCE "Stone Slope" STATIC_ENTITY class=3 guid='1077936135' parent=(20001028) section=root.5
+RESOURCE "Polearm" STATIC_ENTITY class=3 guid='1077936136' parent=(20002270) section=root.5
+RESOURCE "Hammer" STATIC_ENTITY class=3 guid='1077936137' parent=(20001942) section=root.5
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825' section=root.7
+RESOURCE "Terrain02" TERRAIN_ENTITY class=5 guid='1073741826' section=root.7
+RESOURCE "Terrain03" TERRAIN_ENTITY class=5 guid='1073741827' section=root.7
+RESOURCE "Special Number" INTERFACE_LAYOUT class=20 guid='1073741863' section=root.9
+RESOURCE "PresetButton" INTERFACE_LAYOUT class=20 guid='1073741865' section=root.9
+RESOURCE "Asset Group" INTERFACE_LAYOUT class=20 guid='1073741868' section=root.9
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825' section=root.9
+RESOURCE "Custom Layout" INTERFACE_LAYOUT class=20 guid='1073741846' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741841' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741842' section=root.9
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741843' section=root.9
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741844' section=root.9
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741845' section=root.9
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033' section=root.15
+RESOURCE "Environment Configuration_1" ENVIRONMENT_CONFIGURATION class=49 guid='1186988034' section=root.15
+RESOURCE "Path" PATH class=38 guid='1073741825' section=root.32
+RESOURCE "Path_1" PATH class=38 guid='1073741826' section=root.32
+RESOURCE "Shield" SHIELD class=39 guid='1157627905' section=root.15
+RESOURCE "Shield_1" SHIELD class=39 guid='1157627906' section=root.15
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825' section=root.11.5
+RESOURCE "Create Preset Point1" PRESET_POINT class=6 guid='1073741826' section=root.11.5
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Spawn Point2" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324737' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324738' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324739' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324740' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324741' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324742' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324743' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324744' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324745' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324746' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324747' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324748' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324749' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324750' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324751' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324752' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324753' section=root.5
+RESOURCE "Custom Player Template" GIL_PLAYER_ENTITY class=- guid='1086324754' section=root.5
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519041' section=root.5
+RESOURCE "Custom Player Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519042' section=root.5
+RESOURCE "Custom Growth Curve" GIL_GROWTH_CURVE class=- guid='1094713345' section=root.15
+RESOURCE "Custom Growth Curve_1" GIL_GROWTH_CURVE class=- guid='1094713346' section=root.15
+RESOURCE "Temporary In-game Save Data" class#41 class=41 guid='1073741825' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741825' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741826' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741825' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741826' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741825' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741826' section=root.31
+RESOURCE "Mirrored Save Playtest Data" class#41 class=41 guid='1073741825' section=root.54
+RESOURCE "Create Currency" GIL_CONFIG_11 class=- guid='1115684865' section=root.15
+RESOURCE "Equipment Slot Template" GIL_CONFIG_13 class=- guid='1153433601' section=root.15
+RESOURCE "Type Name" GIL_CONFIG_14 class=- guid='1124073473' section=root.15
+RESOURCE "Tag Name" GIL_CONFIG_15 class=- guid='1128267777' section=root.15
+RESOURCE "Affix Name" GIL_CONFIG_16 class=- guid='1132462081' section=root.15
+RESOURCE "Gorgeous Performance Box" GIL_CONFIG_24 class=- guid='1178599425' section=root.15
+RESOURCE "Wonderland Commendation" GIL_CONFIG_33 class=- guid='1212153857' section=root.15
+RESOURCE "Wonderland Task" GIL_CONFIG_34 class=- guid='1216348161' section=root.15
+RESOURCE "Wonderland Task_1" GIL_CONFIG_34 class=- guid='1216348162' section=root.15
+RESOURCE "Player Notification" GIL_PLAYER_NOTIFICATION class=- guid='1073741825' section=root.55
+RESOURCE "New Scene Generation Template" SCENE_GENERATION_TEMPLATE_A class=55 guid='1073741825' section=root.44.1
+RESOURCE "New Scene Generation Template_1" SCENE_GENERATION_TEMPLATE_B class=56 guid='1073741826' section=root.44.2
+RESOURCE "New Scene Generation Template_2" SCENE_GENERATION_TEMPLATE_B class=56 guid='1073741827' section=root.44.2
+RESOURCE "Image" UI_CONTROL class=15 guid='1073741869' section=root.9
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840' section=root.9
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741847' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741848' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741849' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741850' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741851' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741852' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741853' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741854' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741855' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741856' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741857' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741858' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741859' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741860' section=root.9
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741861' section=root.9
+RESOURCE "Interactive Button" UI_CONTROL class=15 guid='1073741870' section=root.9
+RESOURCE "Special Number" UI_CONTROL class=15 guid='1073741862' section=root.9
+RESOURCE "Asset Group" UI_CONTROL class=15 guid='1073741867' section=root.9
+RESOURCE "Image" UI_CONTROL class=15 guid='1073741866' section=root.9
+RESOURCE "PresetButton" UI_CONTROL class=15 guid='1073741864' section=root.9
+# FILE sharedmode_before.gia
+GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
+MOUNT 'Graph' -> PLAYER_TEMPLATE "Default Template" player
+RESOURCE "Custom Player Template" PLAYER_TEMPLATE class=18 guid='1086324738'
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
+RESOURCE "Custom Player Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519042'
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041'
+RESOURCE "Custom Class_1" CLASS class=17 guid='1090519042'
+RESOURCE "Custom Skill" SKILL class=8 guid='1098907649' parent=[instant]
+RESOURCE "Control Skill" CONTROL_SKILL class=65 guid='1228931073' parent=[control_normal]
+RESOURCE "Skill Variable" SKILL_VARIABLE class=60 guid='1207959553'
+RESOURCE "New Status" UNIT_STATUS class=7 guid='1077936129'
+RESOURCE "New Status_1" UNIT_STATUS class=7 guid='1077936130'
+RESOURCE "New Projectile" PROJECTILE class=25 guid='1077936129'
+RESOURCE "Custom Template" SHOP_TEMPLATE class=30 guid='1136656385'
+RESOURCE "New Item" ITEM class=26 guid='1107296257'
+RESOURCE "New Item_1" ITEM class=26 guid='1107296258'
+RESOURCE "Unit Tags" UNIT_TAG class=44 guid='1073741825'
+RESOURCE "Scan Tag Template" SCAN_TAG class=45 guid='1161822209'
+RESOURCE "Entity Deployment Group" ENTITY_DEPLOYMENT_GROUP class=43 guid='1073741825'
+RESOURCE "Entity Deployment Group_1" ENTITY_DEPLOYMENT_GROUP class=43 guid='1073741826'
+RESOURCE "Light Source" LIGHT_SOURCE class=48 guid='1182793729'
+RESOURCE "Light Source_1" LIGHT_SOURCE class=48 guid='1182793730'
+RESOURCE "VFX Tool" VFX_TOOL class=58 guid='1199570945'
+RESOURCE "VFX Tool_1" VFX_TOOL class=58 guid='1199570946'
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825'
+RESOURCE "Custom Camera_1" CAMERA class=13 guid='1073741826'
+RESOURCE "Cuboid" OBJECT class=1 guid='1077936130' parent=(entities: 0)
+RESOURCE "Teen Male" OBJECT class=1 guid='1077936131' parent=(entities: 0)
+RESOURCE "Challenge Coin Loot" OBJECT class=1 guid='1077936132' parent=(entities: 0)
+RESOURCE "Prefab Group" OBJECT class=1 guid='1077936133' parent=(entities: 0)
+RESOURCE "Cryo Abyss Mage" CREATION class=2 guid='1082130433'
+RESOURCE "Stone Functional Platform" OBJECT_ENTITY class=3 guid='1077936129' parent=(20001221)
+RESOURCE "Elemental Torch" OBJECT_ENTITY class=3 guid='1077936130' parent=(20001219)
+RESOURCE "Adult Female" OBJECT_ENTITY class=3 guid='1077936131' parent=(10014021)
+RESOURCE "Chubby Adult Male" OBJECT_ENTITY class=3 guid='1077936132' parent=(10010010)
+RESOURCE "Cylinder-Shaped Water Body" OBJECT_ENTITY class=3 guid='1077936133' parent=(10005107)
+RESOURCE "Cylinder" OBJECT_ENTITY class=3 guid='1077936134' parent=(10009008)
+RESOURCE "Challenge Coin Loot" OBJECT_ENTITY class=3 guid='1077936138' parent=(10007002)
+RESOURCE "Large Anemo Slime" CREATION_ENTITY class=4 guid='1082130433' parent=(30001003)
+RESOURCE "Treasure Hoarder Scout" CREATION_ENTITY class=4 guid='1082130434' parent=(30006009)
+RESOURCE "Stone Slope" STATIC_ENTITY class=3 guid='1077936135' parent=(20001028)
+RESOURCE "Polearm" STATIC_ENTITY class=3 guid='1077936136' parent=(20002270)
+RESOURCE "Hammer" STATIC_ENTITY class=3 guid='1077936137' parent=(20001942)
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825'
+RESOURCE "Terrain02" TERRAIN_ENTITY class=5 guid='1073741826'
+RESOURCE "Terrain03" TERRAIN_ENTITY class=5 guid='1073741827'
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825'
+RESOURCE "Custom Layout" INTERFACE_LAYOUT class=20 guid='1073741846'
+RESOURCE "Special Number" UI_CONTROL_GROUP class=21 guid='1073741863'
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033'
+RESOURCE "Environment Configuration_1" ENVIRONMENT_CONFIGURATION class=49 guid='1186988034'
+RESOURCE "Path" PATH class=38 guid='1073741825'
+RESOURCE "Path_1" PATH class=38 guid='1073741826'
+RESOURCE "Shield" SHIELD class=39 guid='1157627905'
+RESOURCE "Shield_1" SHIELD class=39 guid='1157627906'
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825'
+RESOURCE "Create Preset Point1" PRESET_POINT class=6 guid='1073741826'
+RESOURCE "" class#41 class=41 guid='1073741825'
+RESOURCE "Gorgeous Performance Box" class#50 class=50 guid='1178599425'
+RESOURCE "Asset Group" class#61 class=61 guid='1073741868'
+RESOURCE "Manage Peripheral System" class#66 class=66 guid='1073741825'
+RESOURCE "Manage Background Music" class#67 class=67 guid='1073741825'
+RESOURCE "Stage Settings" class#68 class=68 guid='1073741825'
+RESOURCE "PresetButton" class#70 class=70 guid='1073741865'
+RESOURCE "" class#72 class=72 guid='1073741825'
+RESOURCE "" class#73 class=73 guid='1073741825'
+RESOURCE "Create Currency" CURRENCY class=35 guid='1115684865'
+RESOURCE "New Scene Generation Template" SCENE_GENERATION_TEMPLATE_A class=55 guid='1073741825'
+RESOURCE "New Scene Generation Template_1" SCENE_GENERATION_TEMPLATE_B class=56 guid='1073741826'
+RESOURCE "New Scene Generation Template_2" SCENE_GENERATION_TEMPLATE_B class=56 guid='1073741827'
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826'
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827'
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828'
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829'
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830'
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831'
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832'
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833'
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834'
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835'
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836'
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837'
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838'
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839'
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840'
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741847'
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741848'
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741849'
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741850'
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741851'
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741852'
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741853'
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741854'
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741855'
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741856'
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741857'
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741858'
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741859'
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741860'
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741861'
+RESOURCE "Interactive Button" UI_CONTROL class=15 guid='1073741870'
+RESOURCE "Image" UI_CONTROL class=15 guid='1073741869'
+# FILE sharedmode_before.gil
+GRAPH /(default)/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
+MOUNT 'Graph' -> GIL_LEVEL_ENTITY "Stage Entity" entity
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
+MOUNT 'Graph' -> PLAYER_TEMPLATE "Default Template" player
+RESOURCE "Custom Player Template" PLAYER_TEMPLATE class=18 guid='1086324738' section=root.4
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
+RESOURCE "Custom Player Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519042' section=root.4
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
+RESOURCE "Custom Class_1" CLASS class=17 guid='1090519042' section=root.15
+RESOURCE /(default)/"Custom Skill" SKILL class=8 guid='1098907649' parent=[instant] section=root.15
+RESOURCE /(default)/"Control Skill" CONTROL_SKILL class=65 guid='1228931073' parent=[control_normal] section=root.15
+RESOURCE "Skill Variable" SKILL_VARIABLE class=60 guid='1207959553' section=root.15
+RESOURCE /(default)/"New Status" UNIT_STATUS class=7 guid='1077936129' section=root.15
+RESOURCE /(default)/"New Status_1" UNIT_STATUS class=7 guid='1077936130' section=root.15
+RESOURCE "Global Timer1" GLOBAL_TIMER class=24 guid='null' section=root.12
+RESOURCE "Global Timer2" GLOBAL_TIMER class=24 guid='null' section=root.12
+RESOURCE "New Projectile" PROJECTILE class=25 guid='1077936129' section=root.4
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
+RESOURCE "Custom Template" SHOP_TEMPLATE class=30 guid='1136656385' section=root.15
+RESOURCE "New Item" ITEM class=26 guid='1107296257' section=root.15
+RESOURCE "New Item_1" ITEM class=26 guid='1107296258' section=root.15
+RESOURCE "Unit Tags" UNIT_TAG class=44 guid='1073741825' section=root.30
+RESOURCE "Scan Tag Template" SCAN_TAG class=45 guid='1161822209' section=root.15
+RESOURCE "Entity Deployment Group" ENTITY_DEPLOYMENT_GROUP class=43 guid='1073741825' section=root.33
+RESOURCE "Entity Deployment Group_1" ENTITY_DEPLOYMENT_GROUP class=43 guid='1073741826' section=root.33
+RESOURCE "Light Source" LIGHT_SOURCE class=48 guid='1182793729' section=root.15
+RESOURCE "Light Source_1" LIGHT_SOURCE class=48 guid='1182793730' section=root.15
+RESOURCE "VFX Tool" VFX_TOOL class=58 guid='1199570945' section=root.15
+RESOURCE "VFX Tool_1" VFX_TOOL class=58 guid='1199570946' section=root.15
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825' section=root.18
+RESOURCE "Custom Camera_1" CAMERA class=13 guid='1073741826' section=root.18
+RESOURCE /(default)/"Cuboid" OBJECT class=1 guid='1077936130' parent=(entities: 0) section=root.4
+RESOURCE /(default)/"Teen Male" OBJECT class=1 guid='1077936131' parent=(entities: 0) section=root.4
+RESOURCE "Challenge Coin Loot" OBJECT class=1 guid='1077936132' parent=(entities: 0) section=root.4
+RESOURCE "Prefab Group" OBJECT class=1 guid='1077936133' parent=(entities: 0) section=root.4
+RESOURCE "Cryo Abyss Mage" CREATION class=2 guid='1082130433' section=root.4
+RESOURCE "Stone Functional Platform" OBJECT_ENTITY class=3 guid='1077936129' parent=(20001221) section=root.5
+RESOURCE "Elemental Torch" OBJECT_ENTITY class=3 guid='1077936130' parent=(20001219) section=root.5
+RESOURCE "Adult Female" OBJECT_ENTITY class=3 guid='1077936131' parent=(10014021) section=root.5
+RESOURCE "Chubby Adult Male" OBJECT_ENTITY class=3 guid='1077936132' parent=(10010010) section=root.5
+RESOURCE "Cylinder-Shaped Water Body" OBJECT_ENTITY class=3 guid='1077936133' parent=(10005107) section=root.5
+RESOURCE "Cylinder" OBJECT_ENTITY class=3 guid='1077936134' parent=(10009008) section=root.5
+RESOURCE "Challenge Coin Loot" OBJECT_ENTITY class=3 guid='1077936138' parent=(10007002) section=root.5
+RESOURCE "Large Anemo Slime" CREATION_ENTITY class=4 guid='1082130433' parent=(30001003) section=root.5
+RESOURCE "Treasure Hoarder Scout" CREATION_ENTITY class=4 guid='1082130434' parent=(30006009) section=root.5
+RESOURCE "Stone Slope" STATIC_ENTITY class=3 guid='1077936135' parent=(20001028) section=root.5
+RESOURCE "Polearm" STATIC_ENTITY class=3 guid='1077936136' parent=(20002270) section=root.5
+RESOURCE "Hammer" STATIC_ENTITY class=3 guid='1077936137' parent=(20001942) section=root.5
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825' section=root.7
+RESOURCE "Terrain02" TERRAIN_ENTITY class=5 guid='1073741826' section=root.7
+RESOURCE "Terrain03" TERRAIN_ENTITY class=5 guid='1073741827' section=root.7
+RESOURCE "Special Number" INTERFACE_LAYOUT class=20 guid='1073741863' section=root.9
+RESOURCE "PresetButton" INTERFACE_LAYOUT class=20 guid='1073741865' section=root.9
+RESOURCE "Asset Group" INTERFACE_LAYOUT class=20 guid='1073741868' section=root.9
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825' section=root.9
+RESOURCE "Custom Layout" INTERFACE_LAYOUT class=20 guid='1073741846' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741841' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741842' section=root.9
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741843' section=root.9
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741844' section=root.9
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741845' section=root.9
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033' section=root.15
+RESOURCE "Environment Configuration_1" ENVIRONMENT_CONFIGURATION class=49 guid='1186988034' section=root.15
+RESOURCE "Path" PATH class=38 guid='1073741825' section=root.32
+RESOURCE "Path_1" PATH class=38 guid='1073741826' section=root.32
+RESOURCE "Shield" SHIELD class=39 guid='1157627905' section=root.15
+RESOURCE "Shield_1" SHIELD class=39 guid='1157627906' section=root.15
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825' section=root.11.5
+RESOURCE "Create Preset Point1" PRESET_POINT class=6 guid='1073741826' section=root.11.5
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Spawn Point2" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324737' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324738' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324739' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324740' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324741' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324742' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324743' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324744' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324745' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324746' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324747' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324748' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324749' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324750' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324751' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324752' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324753' section=root.5
+RESOURCE "Custom Player Template" GIL_PLAYER_ENTITY class=- guid='1086324754' section=root.5
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519041' section=root.5
+RESOURCE "Custom Player Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519042' section=root.5
+RESOURCE "Custom Growth Curve" GIL_GROWTH_CURVE class=- guid='1094713345' section=root.15
+RESOURCE "Custom Growth Curve_1" GIL_GROWTH_CURVE class=- guid='1094713346' section=root.15
+RESOURCE "Temporary In-game Save Data" class#41 class=41 guid='1073741825' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741825' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741826' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741825' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741826' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741825' section=root.31
+RESOURCE "" class#41 class=41 guid='1073741826' section=root.31
+RESOURCE "Mirrored Save Playtest Data" class#41 class=41 guid='1073741825' section=root.54
+RESOURCE "Create Currency" GIL_CONFIG_11 class=- guid='1115684865' section=root.15
+RESOURCE "Equipment Slot Template" GIL_CONFIG_13 class=- guid='1153433601' section=root.15
+RESOURCE "Type Name" GIL_CONFIG_14 class=- guid='1124073473' section=root.15
+RESOURCE "Tag Name" GIL_CONFIG_15 class=- guid='1128267777' section=root.15
+RESOURCE "Affix Name" GIL_CONFIG_16 class=- guid='1132462081' section=root.15
+RESOURCE "Gorgeous Performance Box" GIL_CONFIG_24 class=- guid='1178599425' section=root.15
+RESOURCE "Wonderland Commendation" GIL_CONFIG_33 class=- guid='1212153857' section=root.15
+RESOURCE "Wonderland Task" GIL_CONFIG_34 class=- guid='1216348161' section=root.15
+RESOURCE "Wonderland Task_1" GIL_CONFIG_34 class=- guid='1216348162' section=root.15
+RESOURCE "Player Notification" GIL_PLAYER_NOTIFICATION class=- guid='1073741825' section=root.55
+RESOURCE "New Scene Generation Template" SCENE_GENERATION_TEMPLATE_A class=55 guid='1073741825' section=root.44.1
+RESOURCE "New Scene Generation Template_1" SCENE_GENERATION_TEMPLATE_B class=56 guid='1073741826' section=root.44.2
+RESOURCE "New Scene Generation Template_2" SCENE_GENERATION_TEMPLATE_B class=56 guid='1073741827' section=root.44.2
+RESOURCE "Image" UI_CONTROL class=15 guid='1073741869' section=root.9
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840' section=root.9
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741847' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741848' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741849' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741850' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741851' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741852' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741853' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741854' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741855' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741856' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741857' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741858' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741859' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741860' section=root.9
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741861' section=root.9
+RESOURCE "Interactive Button" UI_CONTROL class=15 guid='1073741870' section=root.9
+RESOURCE "Special Number" UI_CONTROL class=15 guid='1073741862' section=root.9
+RESOURCE "Asset Group" UI_CONTROL class=15 guid='1073741867' section=root.9
+RESOURCE "Image" UI_CONTROL class=15 guid='1073741866' section=root.9
+RESOURCE "PresetButton" UI_CONTROL class=15 guid='1073741864' section=root.9
+# FILE status_vfx.gia
+GRAPH '<filter>0' BOOLEAN_FILTER_GRAPH class=10 guid='1082130437' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>1' BOOLEAN_FILTER_GRAPH class=10 guid='1082130434' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>2' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>3' BOOLEAN_FILTER_GRAPH class=10 guid='1082130436' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+RESOURCE "Custom Skill" SKILL class=8 guid='1098907649' parent=[instant]
+RESOURCE "Ref_bare" UNIT_STATUS class=7 guid='1077936129'
+RESOURCE "Ref_filtered" UNIT_STATUS class=7 guid='1077936130'
+MOUNT '<filter>1' -> UNIT_STATUS "Ref_filtered" filter
+MOUNT '<filter>2' -> UNIT_STATUS "Ref_filtered" filter
+MOUNT '<filter>3' -> UNIT_STATUS "Ref_filtered" filter
+RESOURCE "VFX Tool" VFX_TOOL class=58 guid='1199570946'
+MOUNT '<filter>0' -> VFX_TOOL "VFX Tool" filter
