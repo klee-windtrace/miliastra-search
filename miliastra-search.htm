@@ -192,21 +192,38 @@ function showTab(name) {
 for (const t of tabNames) $('#tabs').append(el('button', { textContent: t === 'llm' ? 'LLM' : t[0].toUpperCase() + t.slice(1), onclick: () => showTab(t) }));
 for (const [mode, options] of Object.entries(TABS)) {
   const section = el('section', { id: `tab-${mode}` });
-  if (mode === 'llm') { // no options of its own and no format: the text of the `llm` mode in a text area, to copy or to download as a .txt file
+  if (mode === 'llm') { // no options of its own and no format: the `llm` mode in a text area, to copy, or to download as a .txt file or a .tar archive
     const status = el('pre', { className: 'status' });
     const area = el('textarea', { className: 'llm', readOnly: true, spellcheck: false, wrap: 'off' });
     const go = el('button', { textContent: 'Process!' });
-    const save = el('button', { textContent: 'download' });
-    const door = el('table', { className: 'door' }, el('tr', {}, el('td', { width: 1 }, go), el('td', {}, status), el('td', { width: 1 }, save)));
-    const runLlm = () => {
-      const argv = [mode, ...files.keys(), ...globalArgs(['lang'])]; // the other global options are set by the mode itself
+    const saveTxt = el('button', { textContent: 'Download TXT' });
+    const saveTar = el('button', { textContent: 'Download TAR' });
+    const door = el('table', { className: 'door' }, el('tr', {}, el('td', { width: 1 }, go), el('td', {}, status), el('td', { width: 1, style: 'white-space: nowrap' }, saveTxt, ' ', saveTar)));
+    const llmArgs = () => [mode, ...files.keys(), ...globalArgs(['lang'])]; // the other global options are set by the mode itself
+    let shown = ''; // the command line whose complete output is in the area ('' = none)
+    const runLlm = (argv) => {
       const r = MS.run(argv, files);
       area.value = r.out ?? '';
+      shown = r.code === 0 ? JSON.stringify(argv) : '';
       status.textContent = `$ miliastra-search ${argv.map((a) => (/[\s'"|*?]/.test(a) ? JSON.stringify(a) : a)).join(' ')}\nexit code ${r.code}${r.err ? '\n' + r.err.trimEnd() : ''}`;
+      return r;
     };
-    frameResets.push(() => { area.value = ''; status.textContent = ''; });
-    go.onclick = () => { status.textContent = 'Processing…'; setTimeout(runLlm, 20); };
-    save.onclick = () => { if (area.value) download(reportFileName(mode, 'txt'), area.value, 'text/plain;charset=utf-8'); };
+    const later = (work) => { status.textContent = 'Processing…'; setTimeout(work, 20); };
+    frameResets.push(() => { area.value = ''; status.textContent = ''; shown = ''; });
+    go.onclick = () => later(() => runLlm(llmArgs()));
+    // the text in the area is downloaded as it is when it is the one the files and the language give, else it is made first
+    saveTxt.onclick = () => {
+      const save = () => { if (area.value) download(reportFileName(mode, 'txt'), area.value, 'text/plain;charset=utf-8'); };
+      const argv = llmArgs();
+      if (shown === JSON.stringify(argv)) save();
+      else later(() => { if (runLlm(argv).code === 0) save(); });
+    };
+    // the archive is made every time; the area shows the list of its files
+    saveTar.onclick = () => later(() => {
+      const name = reportFileName(mode, 'tar');
+      const r = runLlm([...llmArgs(), '--tar', name]);
+      if (r.code === 0) download(name, r.written.get(name), 'application/x-tar');
+    });
     section.append(door, area);
     $('#stack').append(section);
     continue;
