@@ -9,6 +9,8 @@ import { KINDS } from './refs.mjs';
 import { buildReport, buildRawReport, reportOptions } from './report.mjs';
 import { renderReport, makeGrep, GrepError, resolveFormat, checkFailed } from './present/index.mjs';
 import { loadReport, selectPart, optionDifferences, SavedError } from './present/saved.mjs';
+import { archiveFiles } from './present/archive.mjs';
+import { makeTar } from './tar.mjs';
 import { unwrapContainer, ContainerError, looksLikeContainer, FILE_TYPES } from './container.mjs';
 
 const HELP = `miliastra-search - read Miliastra Wonderland .gil/.gia node graphs as searchable text
@@ -23,7 +25,7 @@ modes:
   miliastra-search raw   <file>          [options]   schema-less protobuf dump (works even if the schema is outdated)
   miliastra-search all   <files|dirs...> [options]   info, dump (always with --details), refs and warns one after the other (code too with --with-code)
   miliastra-search llm   <files|dirs...>             everything for a language model to read: the all report without warns, in plain text, as short
-                       pseudocode. It takes only --lang and --output (it sets --lenient --format text --short --dedup --tab --pseudocode
+                       pseudocode. It takes only --lang, --output and --tar (it sets --lenient --format text --short --dedup --tab --pseudocode
                        --optimize --lazy --with-code itself) and no saved report
 
 Files are shown by their name only (no directory). A file that cannot be read or decoded stops the run: nothing is printed or written, and
@@ -95,6 +97,10 @@ code:
                        composite, unlz(value) where a native node reads a lazy value, and the helpers written once as a comment. Native code is not touched
                        (a comment block that explains the conventions of the code opens the document)
 
+llm only:
+  --tar FILE         write FILE, a TAR archive of small text files, instead of the one text: llm.md (what is where), files.log, info/, dump/, refs/, warns/
+                     (which the one text leaves out) and code/ with one file per graph. stdout lists the files with their lines and sizes. Not with --output
+
 all only:
   --with-code        also the code view (heavy, rarely needed): after the other parts. --pseudocode, --expand, --optimize and --lazy apply to it as in code
 
@@ -136,7 +142,7 @@ const COMMANDS = [...MODES, 'all', 'llm'];
 const LLM_OPTIONS = { lenient: true, format: 'text', short: true, dedup: true, tab: true, pseudocode: true, optimize: true, lazy: true, 'with-code': true };
 
 const FLAG_OPTIONS = new Set(['strict', 'all-pins', 'show-tag', 'lenient', 'help', 'version', 'no-file-prefix', 'sort-desc', 'details', 'with-code', 'pseudocode', 'optimize', 'lazy', 'expand', 'dedup', 'short', 'tab']);
-const VALUE_OPTIONS = new Set(['name', 'key', 'kind', 'search', 'match', 'input', 'output', 'format', 'db', 'lang', 'context', 'top-graphs']);
+const VALUE_OPTIONS = new Set(['name', 'key', 'kind', 'search', 'match', 'input', 'output', 'format', 'db', 'lang', 'context', 'top-graphs', 'tar']);
 
 function parseArgs(argv) {
   const o = { _: [] };
@@ -262,11 +268,13 @@ export function main(argv, io) {
   if (!COMMANDS.includes(cmd)) { err(`unknown command "${cmd}"\n`); io.err(HELP); return 2; }
   const llm = cmd === 'llm';
   if (llm) {
-    const other = Object.keys(o).filter((k) => k !== '_' && k !== 'lang' && k !== 'output');
-    if (other.length) { err(`error: llm takes no options but --lang and --output, got ${other.map((k) => '--' + k).join(', ')}`); return 2; }
-    o = { _: o._, ...(o.lang != null ? { lang: o.lang } : {}), ...(o.output != null ? { output: o.output } : {}), ...LLM_OPTIONS };
+    const own = ['lang', 'output', 'tar'];
+    const other = Object.keys(o).filter((k) => k !== '_' && !own.includes(k));
+    if (other.length) { err(`error: llm takes no options but --lang, --output and --tar, got ${other.map((k) => '--' + k).join(', ')}`); return 2; }
+    if (o.tar != null && o.output != null) { err('error: --tar and --output cannot be combined'); return 2; }
+    o = { _: o._, ...Object.fromEntries(own.filter((k) => o[k] != null).map((k) => [k, o[k]])), ...LLM_OPTIONS };
     cmd = 'all';
-  }
+  } else if (o.tar != null) { err('error: --tar is an option of llm'); return 2; }
   if (o.input != null && !/^(gia|gil)$/.test(o.input)) { err(`error: --input must be gia or gil, got "${o.input}"`); return 2; }
   let fmt;
   try { fmt = resolveFormat({ format: o.format, output: o.output, toTerminal: io.isTTY, env: io.env }); }
@@ -292,8 +300,9 @@ export function main(argv, io) {
     for (const m of messages) err(m);
     return code;
   };
+  const renderOptions = () => ({ noFilePrefix: !!o['no-file-prefix'], key: o.key ?? null, details: !!o.details, allPins: !!o['all-pins'], pseudocode: !!o.pseudocode, optimize: !!o.optimize, lazy: !!o.lazy, dedup: !!o.dedup, short: !!o.short, tab: !!o.tab, noDetails: llm });
   const render = (report) => {
-    const r = renderReport(report, { format: fmt, ...grepOpts, noFilePrefix: !!o['no-file-prefix'], key: o.key ?? null, details: !!o.details, allPins: !!o['all-pins'], pseudocode: !!o.pseudocode, optimize: !!o.optimize, lazy: !!o.lazy, dedup: !!o.dedup, short: !!o.short, tab: !!o.tab, noDetails: llm });
+    const r = renderReport(report, { format: fmt, ...grepOpts, ...renderOptions() });
     if (llm) r.text += '\n# END\n';
     return finish(r);
   };
@@ -331,9 +340,19 @@ export function main(argv, io) {
   if (staged.length) { err(`error: files are shown by their name, so the names have to differ (case-sensitive), also across directories:\n${staged.map(([n]) => `  ${n}`).join('\n')}`); return 2; }
 
   const report = buildReport(cmd, { bundles, db, options: reportOptions(cmd, o, db.lang) });
-  if (llm) Object.assign(report, { all: report.all.filter((p) => p !== 'warns'), warns: null }); // the language model gets no lint
+  if (o.tar != null) return writeArchive(report);
+  if (llm) Object.assign(report, { all: report.all.filter((p) => p !== 'warns'), warns: null }); // the one text for a language model has no lint
   const code = render(report);
   return o.strict && cmd === 'check' && checkFailed(report.check) ? 1 : code;
+
+  // `llm --tar`: the report as an archive of files; stdout gets their list.
+  function writeArchive(report) {
+    const files = archiveFiles(report, renderOptions());
+    const enc = new TextEncoder();
+    host.fs.writeFile(o.tar, makeTar(files.map((f) => ({ path: f.path, data: enc.encode(f.text) })), { mtime: Math.floor(Date.now() / 1000) }));
+    io.out(files.find((f) => f.path === 'files.log').text);
+    return 0;
+  }
 
   // A saved report instead of game files: read, check that it can answer `cmd`, warn about options that differ, render without the decoder.
   function runSaved(path) {

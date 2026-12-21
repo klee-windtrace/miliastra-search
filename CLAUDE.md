@@ -44,7 +44,7 @@ A behaviour change to `refs`, `dump`, `code` or `check` comes with a test and a 
 * **Resources are listed in the editor's order** (`orderResources` in `model.mjs`, applied once in `parseBundle`); do not sort again in a printer.
 * **Which node pins carry names is data** (`data/ref-rules.json`), not code. Adding a named-pin node is usually one entry.
 * Adding a CLI option: update `HELP` in `cli.mjs` (grouped by the modes it affects), the web page's `TABS` if the page should expose it, and README.
-* Modes are always listed in the order `info, dump, code, refs, warns, check, raw`, then `all` (the mode made of the others), then `llm` (`all` without warns and with fixed options; web tab last). The parts of an `all` report are `info, dump, refs, warns`, then `code` (`ALL_PARTS`, the order of the web tabs).
+* Modes are always listed in the order `info, dump, code, refs, warns, check, raw`, then `all` (the mode made of the others), then `llm` (`all` with fixed options, and without warns unless it writes an archive with `--tar`; web tab last). The parts of an `all` report are `info, dump, refs, warns`, then `code` (`ALL_PARTS`, the order of the web tabs).
 * **Options that decide what a report holds** (`--show-tag`, `--kind`, ... : `present/options.mjs`) belong to the report builder and are recorded in `header.options`; a renderer reads them from the header. A new one goes into `options.mjs`, `reportOptions`, the schema and `JSON.md`. **Options that only choose what is shown** (`--details`, `--all-pins`, `--pseudocode`, `--optimize`, `--lazy`, `--dedup`, `--short`, `--tab`) are not recorded: the report always holds that data and `renderReport` takes them as render options (`all` always shows the details).
 * **A report is complete or there is none**: a file error or two files with the same name end the run before any output; an `--output` file is written only for exit code 0. Reports show file *names* only (`parseBundle` gets `basename`).
 * Pseudocode (`src/pseudocode.mjs`, `src/flow.mjs` for the execution type of every node and composite, `present/pseudocode.mjs`): all flow / data analysis in the engine, the renderer only prints (a search is the one exception: `searchedNodes` in `present/code.mjs` greps the plain listing, then the renderer keeps the found cases) (`--all-pins`, `--optimize`, `--lazy` are render options); suite tests on the `codegen` / `codegen72` fixtures (`test/codegen.test.mjs`, engine 7.1.0 / 7.2.0 files, hence their own categories).
@@ -55,6 +55,7 @@ A behaviour change to `refs`, `dump`, `code` or `check` comes with a test and a 
 | Command | When |
 |---|---|
 | `npm test` | Always before finishing. |
+| `npm run test:tar` | After changing `src/tar.mjs` (needs a system `tar`). |
 | `npm run build-web` | After changing `src/`, `data/` or `schema/`. Raises the patch version; use `-- --no-bump` while iterating and bump once at the end. |
 | `npm run update-expected` | After an intended output change; review the diff first. |
 | `npm run add-bom` | Before finishing: `.md` and `.mjs` files carry a UTF-8 BOM. |

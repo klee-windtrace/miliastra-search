@@ -7,7 +7,7 @@
 //
 // A host is { fs, data }:
 //   fs.readFile(path) -> Uint8Array        fs.head(path, n) -> Uint8Array (first n bytes)
-//   fs.stat(path) -> null | { dir: boolean }   fs.list(dir) -> string[] (names, any order)   fs.writeFile(path, text)
+//   fs.stat(path) -> null | { dir: boolean }   fs.list(dir) -> string[] (names, any order)   fs.writeFile(path, text | Uint8Array)
 //   data(relPath) -> string | null          a file shipped with the tool, relative to the project root ('data/nodes.json')
 
 let current = null;
@@ -25,7 +25,7 @@ export const host = {
     head: (p, n) => need().fs.head(p, n),
     stat: (p) => need().fs.stat(p),
     list: (p) => need().fs.list(p),
-    writeFile: (p, text) => need().fs.writeFile(p, text),
+    writeFile: (p, content) => need().fs.writeFile(p, content),
   },
   data: (rel) => need().data(rel),
   /** Text of a file: bytes decoded as UTF-8 (a leading BOM is dropped). */

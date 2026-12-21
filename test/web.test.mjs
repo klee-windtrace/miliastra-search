@@ -6,10 +6,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { buildBundle, bumpVersion } from '../scripts/build-web.mjs';
 import { main } from '../src/cli.mjs';
+import { readTar } from './tar-reader.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const bundlePath = path.join(root, 'web', 'miliastra-search.bundle.js');
@@ -79,7 +81,7 @@ test('web run reports errors like the CLI does', () => {
   assert.equal(web.run(['dump', 'missing.gia'], vfs).code, 2);
 });
 
-test('web run == cli: llm, and the page has an LLM tab (last) with a text area, a .txt download and --dedup on dump and all', () => {
+test('web run == cli: llm, and the page has an LLM tab (last) with a text area, .txt and .tar downloads and --dedup on dump and all', () => {
   {
     const w = web.run(['llm', 'sample_1.gia', 'stage_1.gil'], vfs);
     const c = cli(['llm', 'gia/sample_1.gia', 'gil/stage_1.gil']);
@@ -97,6 +99,25 @@ test('web run == cli: llm, and the page has an LLM tab (last) with a text area, 
   assert.equal(page.match(/opt: 'dedup'/g).length, 2);
   assert.match(page, /createElement|el\('textarea'/);
   assert.match(page, /reportFileName\(mode, 'txt'\)/);
+  assert.match(page, /reportFileName\(mode, 'tar'\)/);
+  assert.match(page, /'Download TXT'[\s\S]*'Download TAR'/);
+  assert.doesNotMatch(page, /opt: 'tar'/);
+});
+
+test('web run of llm --tar: the archive comes back in `written`, with the stdout of the CLI, and the files given stay as they are', () => {
+  const before = [...vfs.keys()];
+  const w = web.run(['llm', 'sample_1.gia', 'stage_1.gil', '--tar', 'out.tar'], vfs);
+  assert.equal(w.code, 0, w.err);
+  assert.deepEqual([...w.written.keys()], ['out.tar']);
+  assert.deepEqual([...vfs.keys()], before);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'web-tar-'));
+  try {
+    const file = path.join(dir, 'out.tar');
+    const c = cli(['llm', 'gia/sample_1.gia', 'gil/stage_1.gil', '--tar', file]);
+    assert.equal(w.out, c.out);
+    const contents = (bytes) => [...readTar(bytes)].map(([name, data]) => [name, data.toString('utf8')]);
+    assert.deepEqual(contents(w.written.get('out.tar')), contents(fs.readFileSync(file)));
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('bumpVersion raises the patch, minor or major number', () => {

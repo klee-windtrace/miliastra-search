@@ -30,7 +30,7 @@ setHost({
       for (const k of files.keys()) if (k.startsWith(d)) names.add(k.slice(d.length).split('/')[0]);
       return [...names];
     },
-    writeFile(p, text) { files.set(p, enc.encode(text)); },
+    writeFile(p, content) { files.set(p, typeof content === 'string' ? enc.encode(content) : content); },
   },
   data: (rel) => RESOURCES[rel] ?? null,
 });

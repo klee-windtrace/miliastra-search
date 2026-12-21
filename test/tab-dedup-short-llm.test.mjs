@@ -123,7 +123,7 @@ test('llm: the all report without warns, as short deduplicated tab-separated pse
   assert.equal(r.out, manual.slice(0, manual.indexOf('# REFS')).replace(/(\tclass=(\d+|-))|(\tcategory=\w+)|(\tkind=\d+\tservice=\d+)|(\tentry_slot=\d+)|(\tevaluation_interval=[0-9.]+)|(\tsection=\w+(\.\d+)+)|(\tdecl='\d+')/g,'') + manual.slice(manual.indexOf('# REFS'), manual.indexOf('# WARNS')) + manual.slice(manual.indexOf('# CODE')) + '\n# END\n', 'the all output minus the warns, stripped details');
   for (const bad of [['--tab'], ['--dedup'], ['--format', 'json'], ['--short'], ['--search', 'x']]) {
     const e = cli(['llm', stage, ...bad]);
-    assert.equal(e.code, 2, bad.join(' ')); assert.match(e.err, /llm takes no options but --lang and --output/);
+    assert.equal(e.code, 2, bad.join(' ')); assert.match(e.err, /llm takes no options but --lang, --output and --tar/);
   }
   // the language of the names is the one option, like in `all`
   const de = cli(['llm', stage, '--lang', 'DE']);

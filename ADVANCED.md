@@ -48,7 +48,7 @@ applies to; an option that does not apply to a mode is ignored.
 | `check` | Whether the tool understood the whole file: unknown fields and node types it has no name for. |
 | `raw` | A schema-less dump of one file, for when the game has changed and nothing else works. |
 | `all` | `info`, `dump`, `refs` and `warns` one after the other, each under its own heading (`# INFO`, ...). Add `--with-code` for `code` too (a lot of text, so it is off by default). It takes the options of every mode. |
-| `llm` | Everything a language model needs to read your stage, as one plain text. See [below](#for-a-language-model-llm). |
+| `llm` | Everything a language model needs to read your stage, as one plain text or an archive of small files. See [below](#for-a-language-model-llm). |
 
 ## Reading graphs: `code` and `dump`
 
@@ -317,12 +317,44 @@ node miliastra-search.mjs llm my_stage.gil -o stage.txt
 ```
 
 Everything a language model needs to read your stage, as one plain text: the `all` report without `warns` (and without `--details`), with the code as short pseudocode, resources deduplicated and columns separated by
-tabs. The mode sets its options itself (`--lenient --format text --short --dedup --tab --pseudocode --optimize --lazy --with-code`) and accepts only two of its own:
+tabs. The mode sets its options itself (`--lenient --format text --short --dedup --tab --pseudocode --optimize --lazy --with-code`) and accepts only three of its own:
 
 * `--lang CODE` for the language of the names (English unless given),
 * `--output FILE` / `-o FILE` to write the text to a file instead of printing it (the file is only written when the run succeeded; its extension does not change the format).
 
+* `--tar FILE` to write a TAR archive of small files instead (see below). It cannot be combined with `--output`.
+
 It needs game files, not a saved report. The text ends with a `# END` line.
+
+### As an archive: `--tar`
+
+```
+node miliastra-search.mjs llm my_stage.gil --tar stage.tar
+```
+
+For a model that can unpack an archive and search files, so that it reads only what a question needs. The files hold the lines of the one text, split up, and the `warns` report on top:
+
+| File | Holds |
+|---|---|
+| `llm.md` | What is where: the list of the files with one line about each kind. |
+| `files.log` | Every file with its number of lines and its size. |
+| `info/<stage>.txt` | The `info` part, per input file. |
+| `dump/graphs.<stage>.txt`, `dump/resources.<stage>.txt`, `dump/variables.<stage>.txt` | The `dump` part, per input file: graphs and declarations; resources; variables. |
+| `refs/<kind>.txt` | The `refs` overview, one file per kind that has references. |
+| `warns/findings.txt`, `warns/unused.txt`, `warns/limits.txt` | The sections of `warns`; `limits.txt` ends with the biggest graphs. |
+| `code/readme.txt` | The conventions of the pseudocode, and the warnings about the input files. |
+| `code/contents.txt` | Which file holds which graph: `"tag/file.js": /folder/'<tag>graph name'`, sorted by tag, folder and name; with several input files the line ends with `[file]`. |
+| `code/<tag>/<graph>.js` | One graph each. A graph without a tag is in `entity/`. |
+
+`<stage>` is the input file's name without its extension. `<stage>` and `<graph>` are made safe as file names on Windows: characters such as `* ? : /` become `_`, outer spaces and trailing dots are dropped, long names are cut,
+and names that differ only in case (or collide after all this) get ` (2)`, ` (3)`, ... The command prints the content of `files.log`:
+
+```
+"/llm.md" (25 lines) 1.84 kb
+"/files.log" (21 lines) 0.84 kb
+"/info/my_stage.txt" (35 lines) 0.71 kb
+...
+```
 
 ## Output formats and files
 
@@ -373,8 +405,9 @@ lists its options).
 ## The web page
 
 `miliastra-search.htm` offers the same modes in tabs. Files are added with the picker or dropped anywhere on the page, and **Process!** (or Enter in an option field) runs the tab. **Plain** shows the report as
-lines, **Rich** as tables, **Json** downloads the report as `<input files> - <mode>.json`. The **LLM** tab has no options of its own (it uses the language chosen on the Input tab): the text goes into a text area, and
-**download** saves it as `<input files> - llm.txt`. **fullscreen** opens the result in a new browser tab. Files stay local to the page.
+lines, **Rich** as tables, **Json** downloads the report as `<input files> - <mode>.json`. The **LLM** tab has no options of its own (it uses the language chosen on the Input tab): the text goes into a text area.
+**Download TXT** saves it as `<input files> - llm.txt`, processing first when the area does not hold the text of the current files and language. **Download TAR** saves the archive of `--tar` as
+`<input files> - llm.tar` and shows its list of files in the area. **fullscreen** opens the result in a new browser tab. Files stay local to the page.
 
 ## Newer game versions
 

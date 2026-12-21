@@ -1,6 +1,6 @@
 {
   "name": "miliastra-search",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "Text dump, search and reference index for Miliastra Wonderland node graphs",
   "type": "module",
   "bin": {
@@ -11,6 +11,7 @@
   },
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
+    "test:tar": "node --test \"test/system/*.test.mjs\"",
     "update-expected": "node test/update-expected.mjs",
     "build-db": "node scripts/build-db.mjs",
     "build-web": "node scripts/build-web.mjs",

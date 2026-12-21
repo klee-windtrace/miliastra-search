@@ -217,6 +217,8 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
       atts.push({ frames: [], owner: r, raw: true });
       return atts;
     }
+    // `viaComposite` of a reference: the composite body the node is physically in, but only when it was inlined into another graph (a real graph holds its own nodes)
+    const viaOf = (att, r, gl) => (att.owner === r ? {} : { viaComposite: [gl] });
     // Where a node of graph `r` runs, seen from the perspective `att` (attributionsFor): the alternatives { res, path } a real graph and a path of call nodes
     // (pseudocode.mjs, `usedNodes`) at which the node counts as used. The raw and the own copy of a composite body's node stand for every caller: the node is used
     // when any caller runs it, and a body nobody calls runs nowhere. Only variable references carry it (the `--name` view marks the unused ones).
@@ -342,7 +344,7 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
             // composite does not make it look like it belongs to the composite instead of the real graph.
             for (const att of attributionsFor(r)) {
               const aGl = att.raw ? gl : taggedGraphLabel(att.owner, dup, R);
-              add({ ...nctx, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : { viaComposite: [gl] }), kind: 'signal', key, scope: b.file, mode: 'literal', role });
+              add({ ...nctx, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : viaOf(att, r, gl)), kind: 'signal', key, scope: b.file, mode: 'literal', role });
             }
           }
           else if (f.category === 1000) add({ ...nctx, kind: 'composite', key: f.name || info.user.res.name, scope: `${b.file}#${info.user.res.guid}`, mode: 'usage', role: 'call', declGuid: info.user.res.guid, note: `guid=${info.user.res.guid}` });
@@ -367,7 +369,7 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
             const own = ownKinds ? new Set(SR.analyzeListener(r, n.index, namePin, []).handlers.filter((h) => h.name != null).map(ownKey)) : new Set();
             const aGl = att.raw ? gl : taggedGraphLabel(att.owner, dup, R);
             const lscope = ev === 'graph_variable' ? `${b.file}#${att.owner.gkey}` : 'global';
-            const actx = { ...nctx, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : { viaComposite: [gl] }), ...usageOf(ev, att, r, n.index) };
+            const actx = { ...nctx, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : viaOf(att, r, gl)), ...usageOf(ev, att, r, n.index) };
             const an = SR.analyzeListener(r, n.index, namePin, att.frames);
             for (const h of an.handlers) {
               if (!att.raw && own.has(ownKey(h))) continue; // listed under the composite itself
@@ -428,7 +430,7 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
               ? boolAcross(att, boolPinIdx(rule.triggerPin)) ?? (rule.triggerDefault != null ? String(rule.triggerDefault) : null)
               : null;
             const loop = rule.loopPin ? boolAcross(att, boolPinIdx(rule.loopPin)) : null;
-            const actx = { ...nctx, ...extra, trigger, loop, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : att.own ? {} : { viaComposite: [gl] }), ...usageOf(rule.kind, att, r, n.index) };
+            const actx = { ...nctx, ...extra, trigger, loop, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : att.own ? {} : viaOf(att, r, gl)), ...usageOf(rule.kind, att, r, n.index) };
             // Statically follow wires through proxy nodes (local vars, graph vars, composites) – see staticres.mjs.
             const res = SR.resolvePin(r, n.index, pinIdx, { frames: att.frames });
             if (res && res.kind === 'value') {

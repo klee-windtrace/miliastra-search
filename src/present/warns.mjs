@@ -34,17 +34,19 @@ function unusedBlocks(unused, multi) {
   return blocks;
 }
 
+/** The sections of the full report: { findings, unused, limits } as blocks; `limits` ends with the top graphs by effective node count. */
+export function warnsSections({ findings, unused, limits, multi }) {
+  return { findings: findingsBlocks(findings, multi), unused: unusedBlocks(unused, multi), limits: limitsBlocks(limits, multi) };
+}
+
 /** The default `warns` report: findings, unused resources, limits, top graphs by effective node count. */
 export function warnsReport({ findings, unused, limits, files, multi }) {
+  const sections = warnsSections({ findings, unused, limits, multi });
+  return [{ t: 'title', spans: 'Warnings and limits', text: null }, ...scannedBlocks(files), ...sections.findings, { t: 'hr' }, ...sections.unused, { t: 'hr' }, ...sections.limits];
+}
+
+function limitsBlocks(limits, multi) {
   const blocks = [];
-  blocks.push({ t: 'title', spans: 'Warnings and limits', text: null });
-  blocks.push(...scannedBlocks(files));
-  blocks.push(...findingsBlocks(findings, multi));
-
-  blocks.push({ t: 'hr' });
-  blocks.push(...unusedBlocks(unused, multi));
-
-  blocks.push({ t: 'hr' });
   blocks.push({ t: 'heading', level: 2, spans: 'Limits', text: [[marker('# '), S('section', 'limits')]] });
   const limitRows = []; // [label spans, fraction span, text-mode line]
   if (limits.composites.used) limitRows.push(['composites (declared)', frac(limits.composites.used, limits.composites.max), (f) => ['composites:', sep(), f, ' declared']]);

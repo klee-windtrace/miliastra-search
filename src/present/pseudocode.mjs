@@ -457,7 +457,10 @@ const HELPERS = `function lazy(x) {
 function unlz(x) {
   return x?.[lazy.EVAL] ? x[lazy.EVAL]() : x;
 }`.split('\n');
-const helperLines = () => ['/*', 'A composite looks at its inputs (In) only when one of its executed nodes needs a value, and its callers calculate its outputs only when they read them;', 'a data node is calculated once per turn of an execution node and forgotten after it.', 'lazy(() => value) postpones the evaluation of a data node until a value is read; unlz(value) forces it', ...HELPERS, '*/'].map((l) => S('jsComment', l));
+export const helperLines = () => ['/*', 'A composite looks at its inputs (In) only when one of its executed nodes needs a value, and its callers calculate its outputs only when they read them;', 'a data node is calculated once per turn of an execution node and forgotten after it.', 'lazy(() => value) postpones the evaluation of a data node until a value is read; unlz(value) forces it', ...HELPERS, '*/'].map((l) => S('jsComment', l));
+
+/** The comment block that explains the conventions of the code, as lines of spans. */
+export const introLines = () => ['/*', ...PSEUDOCODE_INTRO, '*/'].map((l) => S('jsComment', l));
 
 /** The key a graph is known by in a search (`graph` of a call, `searchedNodes` of code.mjs): its GUID and service domain. */
 export const graphKeyOf = (g) => `${g.guid}|${g.service}`;
@@ -535,6 +538,26 @@ function functionLines(x, file, multi, opts, found) {
 }
 
 /**
+ * What the pseudocode of a run is made of, in order: per file that has a graph to show, its opening ({ file, blocks }) and then one part per graph
+ * ({ x (the graph item), file, fileIndex, lines (of spans), used (which helpers the lines need) }). Options as for pseudocodeDocument.
+ */
+export function pseudocodeParts(report, { allPins = false, optimize = false, lazy = false, found = null } = {}) {
+  const multi = report.header.files.length > 1;
+  const parts = [];
+  report.code.forEach((code, fi) => {
+    const hits = found?.[fi] ?? null;
+    const shown = code.items.map((x, gi) => [x, gi]).filter(([x]) => x.type === 'graph' && (!hits || hits.get(graphKeyOf(x))?.size));
+    if (!shown.length) return;
+    parts.push({ file: code.file, blocks: openingBlocks(code, { asComment: true }) });
+    for (const [x, gi] of shown) {
+      const used = { lazy: false, unlz: false, next: false };
+      parts.push({ x, file: code.file, fileIndex: fi, used, lines: functionLines(x, code.file, multi, { allPins, optimize, lazy, used, a: anchors(`p${fi}_${gi}`) }, hits) });
+    }
+  });
+  return parts;
+}
+
+/**
  * The pseudocode document of the whole run (one function per graph, the graphs of every file one after the other) and how many graphs it holds.
  * `found` = what --search / --match found, one map per file ({ graph key -> the indexes of the nodes found }, see `searchedNodes` of code.mjs), or null:
  * then only the graphs that have a found node are written, each with the cases of its found nodes. The search is made on the lines of the `code` listing,
@@ -542,18 +565,7 @@ function functionLines(x, file, multi, opts, found) {
  * The html formats show the code in colors, with the use of a variable and every jump linked to where it is declared.
  */
 export function pseudocodeDocument(report, { allPins = false, optimize = false, lazy = false, found = null } = {}) {
-  const multi = report.header.files.length > 1;
-  const parts = []; // what the document is made of, in order: the openings of a file, and the graphs
-  report.code.forEach((code, fi) => {
-    const hits = found?.[fi] ?? null;
-    const shown = code.items.map((x, gi) => [x, gi]).filter(([x]) => x.type === 'graph' && (!hits || hits.get(graphKeyOf(x))?.size));
-    if (!shown.length) return;
-    parts.push({ blocks: openingBlocks(code, { asComment: true }) });
-    for (const [x, gi] of shown) {
-      const used = { lazy: false, unlz: false, next: false };
-      parts.push({ x, used, lines: functionLines(x, code.file, multi, { allPins, optimize, lazy, used, a: anchors(`p${fi}_${gi}`) }, hits) });
-    }
-  });
+  const parts = pseudocodeParts(report, { allPins, optimize, lazy, found });
   // the helpers of the lazy values stand between the graphs and the composites; with no composite, after the last graph (they are available in the whole file)
   const needed = parts.some((p) => p.used && (p.used.lazy || p.used.unlz));
   const at = parts.findIndex((p) => p.x?.composite_body);
@@ -565,7 +577,7 @@ export function pseudocodeDocument(report, { allPins = false, optimize = false, 
   const pre = (lines) => blocks.push({ t: 'pre', lines: lines.map(plain), rich: lines, text: blocks.some((b) => b.t === 'pre') ? ['', ...lines] : lines });
   for (const p of parts) {
     if (p.blocks) blocks.push(...p.blocks);
-    else if (p.intro) pre(['/*', ...PSEUDOCODE_INTRO, '*/'].map((l) => S('jsComment', l)));
+    else if (p.intro) pre(introLines());
     else if (p.helpers) { blocks.push({ t: 'heading', level: 2, spans: ['Lazy values'], text: null }); pre(helperLines()); }
     else { blocks.push({ t: 'heading', level: 2, spans: ['Graph ', graph(graphLabelOf(p.x.name))], text: null }); pre(p.lines); count++; }
   }

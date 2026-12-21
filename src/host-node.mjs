@@ -15,7 +15,7 @@ setHost({
     },
     stat(p) { try { return { dir: nodeFs.statSync(p).isDirectory() }; } catch (e) { if (e.code === 'ENOENT') return null; throw e; } },
     list: (p) => nodeFs.readdirSync(p),
-    writeFile: (p, text) => nodeFs.writeFileSync(p, text),
+    writeFile: (p, content) => nodeFs.writeFileSync(p, content),
   },
   data(rel) {
     try { return nodeFs.readFileSync(nodePath.join(root, rel), 'utf8'); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }

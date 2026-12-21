@@ -25,7 +25,7 @@ saved report (.json) ───────────────────�
 | L3 names | `nodedb.mjs`, `resolve.mjs`, `data/nodes.json`, `data/overlay.json` | Node/pin/enum names; binding a node instance to its definition (built-in, composite, signal, struct). |
 | L4 analysis | `staticres.mjs`, `refs.mjs`, `ids.mjs`, `analyze.mjs` | Static name resolution, the reference index and findings, and the analysis of a file that the reports share (`analyzeBundle`: resolved node names, graph labels, mounts). |
 | L5 report | `report.mjs`, `info.mjs`, `dump.mjs`, `variables.mjs`, `code.mjs`, `check.mjs`, `raw.mjs`, `refs.mjs` | The report of a mode: a plain JSON object, everything resolved, no styling (see "Reports"). |
-| L6 present | `present/` (`doc.mjs`, `theme.mjs`, `output/`, `filter.mjs`, `emit.mjs`, one printer per mode), `cli.mjs` | Renders a report as text / Markdown / HTML; document model, styling, search filter. A table block may carry `split` (`{ lead, groups }`), which the Markdown and HTML renderers print as one table per group of columns (`tableParts` in `doc.mjs`), the lead columns in each; the text lines are unchanged. Never reads a game file. |
+| L6 present | `present/` (`doc.mjs`, `theme.mjs`, `output/`, `filter.mjs`, `emit.mjs`, one printer per mode, `archive.mjs`), `tar.mjs`, `cli.mjs` | Renders a report as text / Markdown / HTML; document model, styling, search filter. A table block may carry `split` (`{ lead, groups }`), which the Markdown and HTML renderers print as one table per group of columns (`tableParts` in `doc.mjs`), the lead columns in each; the text lines are unchanged. Never reads a game file. |
 
 Read in that order when you need to change something. `schema/gia.merged.proto` is the reference for what a numeric class, service
 domain or field means; check it before guessing.
@@ -349,7 +349,8 @@ stack trace). Modes: `info`, `dump`, `code`, `refs`, `warns`, `check`, `raw`, in
   title (`recount`); the paragraphs and facts under a heading follow it; a node's head line stays with its pin table. The title of each file is kept when the file has a hit.
 * `info --key KEY` prints one value (`infoValue`: a row of the File / Contents tables, else the count of a resource class by name) as plain lines through `emitLines`; it is the
   only place an `info` option replaces the report. The tag parts need `--show-tag` (without it they are not in the data).
-* `llm` is not a report mode: `main` turns it into `all` with the options of `LLM_OPTIONS` (its only options are `--lang` and `--output`, which `LLM_OPTIONS` leaves to the caller; any other option, and a saved report, is a usage error; the format stays `text` whatever the extension of `--output` says), takes `warns` out of the report (`all` and `warns` of the object, but without details for `dump`) and prints it with `--short --dedup --tab --pseudocode --optimize --lazy` plus `# END` line. The web page has an `LLM` tab for it, after `All` (no options of its own, a text area, a `<input files> - llm.txt` download); it passes `llm`, the files and the language chosen on the Input tab (`globalArgs(['lang'])`), not the other global options.
+* `llm` is not a report mode: `main` turns it into `all` with the options of `LLM_OPTIONS` (its only options are `--lang`, `--output` and `--tar`, which `LLM_OPTIONS` leaves to the caller; any other option, and a saved report, is a usage error; the format stays `text` whatever the extension of `--output` says), takes `warns` out of the report (`all` and `warns` of the object, but without details for `dump`) and prints it with `--short --dedup --tab --pseudocode --optimize --lazy` plus `# END` line. The web page has an `LLM` tab for it, after `All` (no options of its own, a text area, `.txt` and `.tar` downloads named `<input files> - llm`); it passes `llm`, the files and the language chosen on the Input tab (`globalArgs(['lang'])`), not the other global options, and `--tar <name>` for the archive.
+* `llm --tar FILE` keeps the `warns` part and hands the report to `archiveFiles` (`present/archive.mjs`), which returns `{ path, text }` per file of the archive; `cli.mjs` packs them with `makeTar` (`tar.mjs`), writes `FILE` through the host and prints `files.log`. The texts are the `text` format of the same blocks the printers make (`infoBlocks`, `dumpBlocks` over a part of the items, `entryLines`, `warnsSections`, `pseudocodeParts`), so a change to a line shows in both. The folder of a graph in `code/contents.txt` comes from the `dump` part, matched by GUID and service. `files.log` states its own size, which is found by iteration. `tar.mjs` writes ustar entries, with a PAX `path` record for a name that is not ASCII or longer than 100 bytes.
 * Option scope: `--tab` every mode (rendering, text and color only); `--short` info and the info part of `all` (rendering); `--dedup` dump and the dump part of `all` (rendering: `dedupResources` in `present/dump.mjs`); `--show-tag` info; `--details` dump (rendering; `all` always shows the details); `--sort-desc` refs; `--top-graphs` warns; `--kind` / `--name` refs and warns; `--expand` code (a data option: it decides what the pseudocode in the report holds); `--all-pins` code (rendering; also applied to the code part of `all`); `--pseudocode` / `--optimize` code (rendering; `--optimize` only with `--pseudocode`); `--with-code` all (which takes every other data option too). The data options (see "Reports") are recorded in `header.options` of the report; the rest (`--details`, `--all-pins`, `--pseudocode`, `--optimize`, `--key`, `--search`, `--match`, `--context`, `--no-file-prefix`, `--strict`) only change how a report is shown. A mode ignores options of other modes.
   The `HELP` text groups options by mode: keep it in sync when adding an option (`test/search.test.mjs` and `test/warns.test.mjs` check parts of it).
 * Directories are searched recursively for `.gia` / `.gil` / `.gilh` / `.gis` / `.gils` files **and** for any file whose header is a GIA/GIL container.
@@ -363,7 +364,7 @@ stack trace). Modes: `info`, `dump`, `code`, `refs`, `warns`, `check`, `raw`, in
   `miliastra-search.mjs`, the tests via `test/helpers.mjs`, and the scripts) or `host-web.mjs` (a Map of name → bytes, with data files embedded).
   There are no "am I in a browser" checks. A new capability = a function in `host.mjs` and in both hosts. Pure path helpers are in `paths.mjs`;
   use `toHex` (decode.mjs) instead of `Buffer`.
-* `src/web.mjs` is the web entry: `run(argv, files)` = `safeMain` with in-memory io, returning `{ code, out, err }`; `identifyFile(bytes)` says
+* `src/web.mjs` is the web entry: `run(argv, files)` = `safeMain` with in-memory io, returning `{ code, out, err, written }` (`written`: the files the run wrote, such as the archive of `--tar`; the given `files` stay as they are); `identifyFile(bytes)` says
   gia / gil / neither by content.
 * `web/miliastra-search.bundle.js` is **generated** (`npm run build-web`, `scripts/build-web.mjs`): a small bundler folds `src/web.mjs`, its imports,
   `data/*.json` and `schema/*.proto` into one *classic* script, because browsers block ES modules and `fetch` on `file://`. It understands only the
@@ -513,6 +514,7 @@ Type code 14 is an enum; its family comes from `4.101.1` or, failing that, from 
 ## Tests
 
 `npm test` (Node's built-in runner, no dependencies). Test files should work on Windows and Linux alike: normalise paths to `/`.
+`npm run test:tar` (`test/system/`) extracts archives with the system's `tar` and is apart from `npm test`, which does not depend on one; `test/tar-reader.mjs` is the reader the main suite uses.
 
 **Fixtures**, `test/cases/<category>/`, one folder per category so the CLI can process a whole category at once:
 
@@ -542,5 +544,5 @@ removes stale ones). To add a fixture: drop it in a category folder, run `npm ru
 
 Other suites are organised by topic: `core` (ground truth of the main sample, container failures, census injection, degradation), `gil`, `info`, `warns`,
 `search`, `refs`, `resolution`, `trigger`, `lint-suppression`, `missing-refs`, `composite-*`, `multi-branch`, `mounts`, `folders`, `ordering`, `output` (formats, escaping, theme, BOM), `render-json` (report == direct output in every format, schema validation, the script), `web`,
-`lang`, `mihoyobin`, `build-db`. `test/helpers.mjs` holds the shared loaders and the plain-text views (`renderText`, `overviewLines`).
+`archive` (`llm --tar`), `lang`, `mihoyobin`, `build-db`. `test/helpers.mjs` holds the shared loaders and the plain-text views (`renderText`, `overviewLines`).
 

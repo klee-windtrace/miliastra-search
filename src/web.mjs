@@ -19,11 +19,13 @@ export function identifyFile(bytes) {
 
 /**
  * Run the CLI in memory. `files` is Map<path, Uint8Array> (the paths are what `argv` refers to).
- * Returns { code, out, err } = exit code, everything printed to stdout, everything printed to stderr.
+ * Returns { code, out, err, written } = exit code, everything printed to stdout, everything printed to stderr, and Map<path, Uint8Array> of the files the
+ * run wrote (--output, --tar); `files` itself is left as it is.
  */
 export function run(argv, files) {
-  setFiles(files);
+  const fs = new Map(files);
+  setFiles(fs);
   let out = '', err = '';
   const code = safeMain(argv, { out: (t) => { out += t; }, err: (t) => { err += t; }, isTTY: false, env: {} });
-  return { code, out, err };
+  return { code, out, err, written: new Map([...fs].filter(([path, bytes]) => files.get?.(path) !== bytes)) };
 }

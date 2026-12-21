@@ -45,7 +45,7 @@ The first word says what to print:
 | `dump` | An overview of everything in the stage. |
 | `info` | The file itself: format, game version, name, counts. |
 | `all` | `info`, `dump`, `refs` and `warns` in one report. |
-| `llm` | One plain text with everything a language model needs to read your stage. |
+| `llm` | Everything a language model needs to read your stage, as one plain text or as a TAR archive of small files. |
 | `check`, `raw` | Diagnostics, for when the game has changed and something is not understood. |
 
 Add `--search TEXT` to keep only the lines that contain the text, `--output report.html` to write a file instead of printing, and `--help` for every option.
