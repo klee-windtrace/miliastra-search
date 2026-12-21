@@ -57,9 +57,22 @@ test('a variable holding a config id or an entity id that nothing has is a warni
   const { findings } = buildRefs([b], db);
   const cfg = findings.find((x) => x.type === 'missing-config-reference');
   assert.ok(cfg && cfg.level === 'warn');
-  assert.match(text(cfg), /^graph variable "V0" of graph .* holds the config id 1077936129 \(id type: Unit Status\), which no resource of this file has$/);
+  assert.match(text(cfg), /^graph variable "V0" \(\S+\) of graph .* holds the config id 1077936129 \(id type: Unit Status\), which no resource of this file has$/);
   assert.match(text(findings.find((x) => x.type === 'missing-entity-reference')), /holds the entity id 1077936130 \(id type: Object \(prefab\)\)/);
   assert.ok(!findings.some((x) => /1077936131/.test(x.key)));
+});
+
+test('a config id of a custom mini-map or its image resource is not judged (mini-maps are not read yet)', () => { // TEMPORARY, with MINIMAP_CONFIG_TYPES
+  const b = load('gia', 'sample_8.gia');
+  const gr = b.resources.find((r) => r.graph?.variables?.length);
+  const idOf = (type) => (0x40000000 | (type << 22)) + 1;
+  gr.graph.variables[0].value = { k: 'id', ty: 'Cfg', v: idOf(35), set: true };
+  assert.equal(idTypeName('config', idOf(35)), 'Custom Mini-Map');
+  assert.equal(findingsOf(b, 'missing-config-reference').length, 0);
+  gr.graph.variables[0].value = { k: 'id', ty: 'Cfg', v: idOf(36), set: true };
+  assert.equal(findingsOf(b, 'missing-config-reference').length, 0);
+  gr.graph.variables[0].value = { k: 'id', ty: 'Cfg', v: idOf(1), set: true }; // another config type is still judged
+  assert.equal(findingsOf(b, 'missing-config-reference').length, 1);
 });
 
 test('a small number or a number outside the editable range is no id to look for', () => {

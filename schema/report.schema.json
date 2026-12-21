@@ -259,7 +259,7 @@
     "reference": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["file", "kind", "key", "key_graph", "scope", "mode", "role", "display_role", "var_type", "trigger", "loop", "graph", "graph_guid", "graph_class", "composite_body", "node", "host", "pin", "resolved", "resolved_via", "via_composite", "raw_copy", "note"],
+      "required": ["file", "kind", "key", "key_graph", "scope", "mode", "role", "display_role", "var_type", "trigger", "loop", "graph", "graph_guid", "graph_class", "composite_body", "node", "host", "pin", "resolved", "resolved_via", "via_composite", "raw_copy", "unused", "note"],
       "properties": {
         "file": { "$ref": "#/$defs/str" },
         "kind": { "$ref": "#/$defs/kind" },
@@ -303,6 +303,7 @@
         "resolved_via": { "type": "array", "items": { "$ref": "#/$defs/richText" } },
         "via_composite": { "type": "array", "items": { "$ref": "#/$defs/graphRef" } },
         "raw_copy": { "type": "boolean" },
+        "unused": { "description": "A `custom_variable` / `graph_variable` reference in the `detail` view: true when nothing runs its node (an execution node no event reaches, a data node no reachable execution node reads, anything in a composite body no caller runs or reads); false when something does. null for every other reference and in the `overview` view.", "type": ["boolean", "null"] },
         "note": { "$ref": "#/$defs/richTextOrNull" }
       }
     },

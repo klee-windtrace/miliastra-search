@@ -59,7 +59,7 @@ test('theme: every style used anywhere in dump/refs output is defined in theme.m
     walk(codeBlocks(fileCode(bundle, db), { allPins: true }));
     const { refs, findings, limits, unused } = buildRefs([bundle], db);
     walk(refsReport(buildOverviewRows(refs), { files: [f] }));
-    walk(refsDetailReport(refs.map(referenceJson), { multi: false, files: [f], what: 'x' }));
+    walk(refsDetailReport(refs.map((r) => referenceJson(r)), { multi: false, files: [f], what: 'x' }));
     walk(warnsReport({ findings: findings.map(findingJson), unused: unused.map(unusedJson), limits: limitsJson(limits, 3), files: [f], multi: false }));
     walk(warnsDetailReport(findings.map(findingJson), { multi: false, files: [f], what: 'x' }));
     walk(infoBlocks(fileInfo(bundle, db), { showTag: true }));

@@ -3,10 +3,10 @@ import { Resolver } from './resolve.mjs';
 import { StaticResolver } from './staticres.mjs';
 import { baseGraphName, graphLabel, taggedGraphLabel, pinTypeLabel } from './analyze.mjs';
 import { S, graph, key as keySpan, T, Tjoin, toRich, graphRef, countEqual } from './present/doc.mjs';
-import { typeName, pinKindName, variableTypeKey, GRAPH_ORDER } from './model.mjs';
+import { typeName, pinKindName, variableTypeKey, buildVariable, GRAPH_ORDER } from './model.mjs';
 import { mountsOf, filtersOf } from './mounts.mjs';
 import { host } from './host.mjs';
-import { isEditorId, idTypeName } from './ids.mjs';
+import { isEditorId, idTypeName, idTypeNumber } from './ids.mjs';
 
 /** The bundled data/ref-rules.json; `extra` (the parsed data/overlay.json) may add `refRules.namedPins`. */
 export function loadRules(extra) {
@@ -44,6 +44,8 @@ export const ID_SPACES = {
 const ID_SPACE_BY_PIN_TYPE = new Map(Object.values(ID_SPACES).map((sp) => [sp.pinType, new Set(sp.classes)]));
 // The id types that must lead to a resource of the file when the number has the shape of an editable id (ids.mjs): a Cfg may be any resource that is not an entity.
 const CHECKED_ID_TYPES = { Pfb: 'missing-prefab-reference', Gid: 'missing-entity-reference', Cfg: 'missing-config-reference' };
+// config type numbers (ids.mjs) of the custom mini-map and of its image resource
+const MINIMAP_CONFIG_TYPES = new Set([35, 36]); // TEMPORARY, see missingIdFinding
 const ENTITY_SPACE_CLASSES = new Set([...ID_SPACES.GUID.classes, ...ID_SPACES.PrefabID.classes]);
 const COMPOSITE_BODY_KIND = 21002;
 const ENTITY_CLASS_IDS = new Set([3, 4]); // object entity, creation entity
@@ -155,6 +157,9 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
     const missingIdFinding = (ty, v, where) => {
       const space = ty === 'Cfg' ? 'config' : 'entity', tn = idTypeName(space, v);
       const what = { Pfb: 'prefab id', Gid: 'entity id', Cfg: 'config id' }[ty];
+      // TEMPORARY (remove once mini-map resources are read): the mini-maps of a file are not resources of the model yet, so every id of a mini-map or of its
+      // image resource would be reported as missing. The finding below is left in place and is skipped for those two config types only.
+      if (ty === 'Cfg' && MINIMAP_CONFIG_TYPES.has(idTypeNumber(v))) return;
       findings.push({ level: 'warn', type: CHECKED_ID_TYPES[ty], kind: 'literal_id', key: `${ty}:${v}`, file: b.file, ...(where.graph ? { graph: where.graph } : {}),
         message: T`${where.text} holds the ${what} ${S('number', String(v))}${tn ? ` (id type: ${tn})` : ''}, which no resource of this file has` });
     };
@@ -205,12 +210,20 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
     // that caller would see them) plus a `raw` entry (frames: [], owner: the body itself) kept only so the
     // physical node still has a ref for --name and JSON introspection; it is not used for findings or the overview (see
     // the graphKindNum === COMPOSITE_BODY_KIND checks below and in buildOverviewRows).
+    const usageOf = (kind, att, r, node) => (kind === 'custom_variable' || kind === 'graph_variable' ? { usage: usageFor(att, r, node) } : {});
     function attributionsFor(r) {
       if (r.graph.kind !== COMPOSITE_BODY_KIND) return [{ frames: [], owner: r, raw: false }];
       const atts = callFrames(r.guid, new Set()).map((frames) => ({ frames, owner: frames[0].gr, raw: false }));
       atts.push({ frames: [], owner: r, raw: true });
       return atts;
     }
+    // Where a node of graph `r` runs, seen from the perspective `att` (attributionsFor): the alternatives { res, path } a real graph and a path of call nodes
+    // (pseudocode.mjs, `usedNodes`) at which the node counts as used. The raw and the own copy of a composite body's node stand for every caller: the node is used
+    // when any caller runs it, and a body nobody calls runs nowhere. Only variable references carry it (the `--name` view marks the unused ones).
+    const usageFor = (att, r, node) => {
+      const stacks = r.graph.kind !== COMPOSITE_BODY_KIND ? [[]] : att.raw || att.own ? callFrames(r.guid, new Set()) : [att.frames];
+      return { node, alts: stacks.map((frames) => ({ res: frames.length ? frames[0].gr : r, path: frames.map((f) => `${f.nodeIdx}.`).join('') })) };
+    };
     // Raises stale-suppression-comment when `comment` mentions `type` but the finding's condition does not hold
     // (isViolation false): the annotation is stale. Callers skip the `raw` composite-body perspective.
     const staleSuppression = (comment, type, isViolation, node, nodeName, graphLabel, kind, key, messageWhenNot) => {
@@ -256,7 +269,8 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
         const resolvedName = resolveResourceName(resourceGuidIndex, leaf.ty, leaf.v);
         if (!leaf.isId && !resolvedName) continue;
         if (leaf.isId && !tgt && idLeadsNowhere(leaf.ty, leaf.v)) {
-          const owner = loc.graph ? T`graph variable ${S('key', v.name)} of graph ${G(loc.graph)}` : T`${S('className', loc.hostClass)} ${S('key', loc.hostName ?? '')} variable ${S('key', v.name)}`;
+          const vt = tyOf([varLabel(v)]);
+          const owner = loc.graph ? T`graph variable ${S('key', v.name)}${vt} of graph ${G(loc.graph)}` : T`${S('className', loc.hostClass)} ${S('key', loc.hostName ?? '')} variable ${S('key', v.name)}${vt}`;
           missingIdFinding(leaf.ty, leaf.v, { text: owner, graph: loc.graph });
         }
         add({ kind: 'literal_id', key: leaf.key, scope: 'global', pin: T`${S('keyword', 'VAR')} ${S('key', v.name)}`, mode: 'literal', role, resolvedName, varName: v.name, ...loc,
@@ -343,7 +357,7 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
         const ev = rules.eventNodesWithNameOutput?.[String(info.shellId)];
         if (ev) {
           const namePin = rules.eventNamePins?.[String(info.shellId)];
-          if (namePin == null) add({ ...nctx, kind: ev, key: ANY_NAME_KEY, scope: ev === 'graph_variable' ? `${b.file}#${r.gkey}` : 'global', mode: 'dynamic', role: 'listen' });
+          if (namePin == null) add({ ...nctx, kind: ev, key: ANY_NAME_KEY, scope: ev === 'graph_variable' ? `${b.file}#${r.gkey}` : 'global', mode: 'dynamic', role: 'listen', ...usageOf(ev, { raw: true }, r, n.index) });
           else for (const att of attributionsFor(r)) {
             // A handler whose name is fixed inside the composite body (not the caller's choice) is the composite's own, like a variable or
             // timer name there: it is listed once, under the body, and left out of the per-caller copies. Catch-alls and names that come
@@ -353,7 +367,7 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
             const own = ownKinds ? new Set(SR.analyzeListener(r, n.index, namePin, []).handlers.filter((h) => h.name != null).map(ownKey)) : new Set();
             const aGl = att.raw ? gl : taggedGraphLabel(att.owner, dup, R);
             const lscope = ev === 'graph_variable' ? `${b.file}#${att.owner.gkey}` : 'global';
-            const actx = { ...nctx, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : { viaComposite: [gl] }) };
+            const actx = { ...nctx, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : { viaComposite: [gl] }), ...usageOf(ev, att, r, n.index) };
             const an = SR.analyzeListener(r, n.index, namePin, att.frames);
             for (const h of an.handlers) {
               if (!att.raw && own.has(ownKey(h))) continue; // listed under the composite itself
@@ -414,7 +428,7 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
               ? boolAcross(att, boolPinIdx(rule.triggerPin)) ?? (rule.triggerDefault != null ? String(rule.triggerDefault) : null)
               : null;
             const loop = rule.loopPin ? boolAcross(att, boolPinIdx(rule.loopPin)) : null;
-            const actx = { ...nctx, ...extra, trigger, loop, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : att.own ? {} : { viaComposite: [gl] }) };
+            const actx = { ...nctx, ...extra, trigger, loop, graph: aGl, graphGuid: att.owner.guid, graphKindNum: att.owner.graph.kind, graphClass: att.owner.className, ...(att.raw ? { rawCopy: true } : att.own ? {} : { viaComposite: [gl] }), ...usageOf(rule.kind, att, r, n.index) };
             // Statically follow wires through proxy nodes (local vars, graph vars, composites) – see staticres.mjs.
             const res = SR.resolvePin(r, n.index, pinIdx, { frames: att.frames });
             if (res && res.kind === 'value') {
@@ -479,13 +493,15 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
     const hasDyn = rs.some((r) => r.mode === 'dynamic' && r.key === '<dynamic>');
     const hasListener = rs.some((r) => r.key === ANY_NAME_KEY);
     const g = rs.find((r) => r.mode === 'declaration') || rs[0];
-    for (const d of declared) if (!used.has(d)) findings.push({ level: 'info', type: 'declared-but-unused', kind: 'graph_variable', key: d, file: g.file, graph: g.graph, message: T`graph variable ${S('key', d)} in graph ${G(g.graph)} is declared but no node references it by literal name${hasDyn ? ' (graph also has dynamic-name accesses, so it may still be used)' : ''}${hasListener && !hasDyn ? T` (a ${S('nodeName', 'When Node Graph Variable Changes')} listener exists)` : ''}` });
+    const declType = (name) => rs.find((r) => r.mode === 'declaration' && r.key === name)?.varType ?? null;
+    const usedTypes = (name) => rs.filter((r) => r.mode === 'literal' && r.key === name).map((r) => r.varType);
+    for (const d of declared) if (!used.has(d)) findings.push({ level: 'info', type: 'declared-but-unused', kind: 'graph_variable', key: d, file: g.file, graph: g.graph, message: T`graph variable ${S('key', d)}${tyOf([declType(d)])} in graph ${G(g.graph)} is declared but no node references it by literal name${hasDyn ? ' (graph also has dynamic-name accesses, so it may still be used)' : ''}${hasListener && !hasDyn ? T` (a ${S('nodeName', 'When Node Graph Variable Changes')} listener exists)` : ''}` });
     // used-but-undeclared: comment-suppressible on whichever node(s) referenced the undeclared name.
     for (const u of used) {
       const litRefs = rs.filter((r) => r.mode === 'literal' && r.key === u);
       const anySuppressed = litRefs.some((r) => suppressed(r.nodeComment, 'used-but-undeclared'));
-      if (!declared.has(u)) { if (!anySuppressed) findings.push({ level: 'warn', type: 'used-but-undeclared', kind: 'graph_variable', key: u, file: g.file, graph: g.graph, message: T`graph variable ${S('key', u)} is referenced in graph ${G(g.graph)} but not declared there` }); }
-      else if (anySuppressed) findings.push({ level: 'warn', type: 'stale-suppression-comment', kind: 'graph_variable', key: u, file: g.file, graph: g.graph, message: T`graph variable ${S('key', u)} in graph ${G(g.graph)} has a comment mentioning ${S('findingType', 'used-but-undeclared')}, but it is declared there – the comment may be stale` });
+      if (!declared.has(u)) { if (!anySuppressed) findings.push({ level: 'warn', type: 'used-but-undeclared', kind: 'graph_variable', key: u, file: g.file, graph: g.graph, message: T`graph variable ${S('key', u)}${tyOf(usedTypes(u))} is referenced in graph ${G(g.graph)} but not declared there` }); }
+      else if (anySuppressed) findings.push({ level: 'warn', type: 'stale-suppression-comment', kind: 'graph_variable', key: u, file: g.file, graph: g.graph, message: T`graph variable ${S('key', u)}${tyOf([declType(u)])} in graph ${G(g.graph)} has a comment mentioning ${S('findingType', 'used-but-undeclared')}, but it is declared there – the comment may be stale` });
     }
   }
   // signals: cross-graph within scanned set, per file. Comment-suppressible on the sending node(s) (for
@@ -559,8 +575,8 @@ export function buildRefs(bundles, db, { rules = loadRules() } = {}) {
         else if (!bad && suppressedHere) findings.push({ level: 'warn', type: 'stale-suppression-comment', kind: 'custom_variable', key: name, file: b.file, graph: first.graph, message: stale });
       };
       flag('custom-variable-undeclared', rs, !decls.length,
-        T`custom variable ${keySpan(name)} is used in ${fmtGraphList(rs)} but no entity, prefab or template declares it`,
-        T`custom variable ${keySpan(name)} has a comment mentioning ${S('findingType', 'custom-variable-undeclared')}, but it is declared – the comment may be stale`);
+        T`custom variable ${keySpan(name)}${tyOf(rs.map((r) => r.varType))} is used in ${fmtGraphList(rs)} but no entity, prefab or template declares it`,
+        T`custom variable ${keySpan(name)}${tyOf(rs.map((r) => r.varType))} has a comment mentioning ${S('findingType', 'custom-variable-undeclared')}, but it is declared – the comment may be stale`);
       const declTypes = new Set(decls.map((d) => d.v.type));
       for (const t of new Set(rs.map((r) => r.varType).filter(Boolean))) {
         const group = rs.filter((r) => r.varType === t);
@@ -608,6 +624,9 @@ export const isTriggerRef = (r) => r.role === 'set' && r.trigger != null && r.tr
 export const displayRole = (r) => (isTriggerRef(r) ? 'trigger' : r.role);
 
 const G = (label) => graph(label); // a graph name inside a message
+/** The datatypes of a variable as ` (Ety)` behind its name in a message (several, comma-separated, when the references disagree); nothing when none is known. */
+const tyOf = (types) => { const t = [...new Set(types.filter(Boolean))]; return t.length ? T` (${Tjoin(t.map((x) => T`${S('typeName', x)}`), ', ')})` : ''; };
+const varLabel = (v) => buildVariable(v).label; // the datatype of a declared variable as the dump shows it, `Dict<Str,Int>` for a dictionary
 const GLOBAL_TIMER_ROLES = ['start', 'stop', 'pause', 'resume', 'modify', 'get-time', 'listen'];
 
 // Kinds whose name can also be fixed inside a composite body itself (then the composite owns the reference; see buildRefs).
@@ -618,8 +637,9 @@ const OWN_NAME_KINDS = new Set(['custom_variable', 'timer', 'global_timer']);
 /**
  * One reference of the index as a report item. Graph names are { tag, name } (see graphRef), texts that carry structure are rich texts
  * (see toRich), and every optional piece is present with null, so a reader never has to test for a missing key.
+ * `unused`: whether nothing runs the node of a variable reference (see `refUnused`), null when that was not judged.
  */
-export function referenceJson(r) {
+export function referenceJson(r, unused = null) {
   return {
     file: r.file,
     kind: r.kind,
@@ -643,9 +663,18 @@ export function referenceJson(r) {
     resolved_via: (r.resolvedVia ?? []).map(toRich),
     via_composite: (r.viaComposite ?? []).map(graphRef),
     raw_copy: !!r.rawCopy,
+    unused,
     note: r.note ? toRich(r.note) : null,
   };
 }
+
+/**
+ * Whether a variable reference (custom or graph variable, `r.usage`) is unused: its node does not run. A Set / Get / listener node is judged on the graphs
+ * with their composite calls expanded (`usedOf(file, graph resource)` = the used nodes, see nodeUsage in code.mjs): an execution node is used when an event
+ * reaches it, a data node when a reachable execution node reads it. A composite's node is used when some caller's expansion runs it, so a value a composite
+ * exposes that no caller reads is unused. null for a reference that is not judged (no node, or another kind).
+ */
+export const refUnused = (r, usedOf) => (r.usage ? !r.usage.alts.some((a) => usedOf(r.file, a.res).has(`${a.path}/${r.usage.node}`)) : null);
 
 /** One finding as a report item. */
 export const findingJson = (f) => ({ level: f.level, type: f.type, kind: f.kind, key: String(f.key), file: f.file, graph: f.graph ? graphRef(f.graph) : null, message: toRich(f.message) });

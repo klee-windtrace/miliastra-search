@@ -413,6 +413,7 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
   function build(res) {
     const g = res.graph;
     const caseBodies = new Map(); // execution node -> the bodies its case makes use of
+    const caseNodes = new Map();  // execution node -> the nodes its case runs or reads, as `usedNodes` names them
     let faceBodies = new Set(); // the bodies the outputs of a composite make use of
     const canExpand = (inst, d) => d.composite && !inst.stack.has(d.composite.gkey);
     function instance(r, parent, callNode) {
@@ -616,6 +617,7 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     }
     /** The call of a node (a data node: its outputs are the case's intermediates; an execution node: they are filled in by the caller). */
     function callOf(inst, n, d, st, { event = false, data = false } = {}) {
+      st.nodes?.add(`${inst.key}/${n.index}`);
       // the composites this call makes use of: the one it calls, and the bodies an expanded call is inside of
       if (d.callee?.body) st.bodies.add(d.callee.body.gkey);
       for (let i = inst; i.parent; i = i.parent) st.bodies.add(i.gi.res.gkey);
@@ -653,7 +655,7 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     // 4. the cases
     function buildCase(ex) {
       const { inst, n, d } = ex;
-      const st = { data: [], memo: new Map(), visiting: new Set(), recs: [], count: 0, bodies: new Set() };
+      const st = { data: [], memo: new Map(), visiting: new Set(), recs: [], count: 0, bodies: new Set(), nodes: new Set() };
       const call = callOf(inst, n, d, st, { event: d.event });
       if (d.callee) call.outputs = []; // its data pins are read through the composite's own data chain
       for (const o of call.outputs) { o.name = ex.globals.get(o.pin.index) ?? null; o.global = true; }
@@ -670,6 +672,7 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
       // the calling case is entered by the events inside the composite too, each under the id of the call followed by the id of the event
       const events = d.callee?.body ? eventsOf(d.callee.body, inst.stack).map((e) => `${ex.id}.${e}`) : [];
       caseBodies.set(ex, st.bodies);
+      caseNodes.set(ex, st.nodes);
       return {
         id: ex.id, kind: d.callee ? 'composite' : d.event ? 'event' : d.end ? 'end' : terminal ? 'terminal' : 'execution', event: d.event,
         flow: flowOf(d, behavior), callers: null, node: call.node, via: inst.via,
@@ -783,6 +786,9 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     for (const c of cases) if (!seen.has(c.id) && !callersOf.has(c.id)) run(c, true);
     for (const c of cases) if (!seen.has(c.id)) run(c, true);
     const bodiesOf = new Map(cases.map((c, i) => [c, caseBodies.get(execs[i])]));
+    // the nodes of the graph (and of the composite calls expanded in it) that run: the execution nodes of the cases an event reaches, and the data nodes those cases read
+    const usedNodes = new Set();
+    cases.forEach((c, i) => { if (!c.unreachable) for (const k of caseNodes.get(execs[i])) usedNodes.add(k); });
 
     const composite = g.kind === COMPOSITE_BODY_KIND;
     /** How the flow leaves this composite: what its callers are written after (the labels are the strings the body returns or yields). */
@@ -797,7 +803,7 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
       tag: word, namespace: composite ? 'Composite' : SERVER_SERVICES.includes(g.service) ? 'ServerGraphs' : 'ClientGraphs', function: `${word}_${res.guid}`,
       flat, unreachable: false, flow: composite ? bodyFlow() : null, interface: face, cases: ordered, orphans,
     };
-    uses.set(ps, { bodiesOf, faceBodies });
+    uses.set(ps, { bodiesOf, faceBodies, usedNodes });
     return ps;
   }
 
@@ -824,9 +830,16 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     for (const r of graphs) if (r.graph.kind !== COMPOSITE_BODY_KIND) scan(buildOnce(r), false);
     return live;
   }
-  return function pseudocodeOf(res) {
+  function pseudocodeOf(res) {
     const ps = buildOnce(res);
     ps.unreachable = res.graph.kind === COMPOSITE_BODY_KIND && !liveBodies().has(res.gkey);
     return ps;
-  };
+  }
+  /**
+   * The nodes of a graph that something runs, as a Set of `path/index`: `index` is the node's index, `path` the call nodes it is reached through ('' in the
+   * graph itself, `12.5.` for a node of the body that call node 5 of the body that call node 12 of the graph calls). A composite call is a path step only when
+   * the builder expands composites (`expandComposites`); the nodes of a call that is not expanded (a recursive one) are not in the set.
+   */
+  pseudocodeOf.usedNodes = (res) => { buildOnce(res); return uses.get(built.get(res)).usedNodes; };
+  return pseudocodeOf;
 }

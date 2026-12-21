@@ -1,5 +1,5 @@
 # findings
-INFO  declared-but-unused: graph variable "Variable_1" in graph 'New Node Graph' is declared but no node references it by literal name
+INFO  declared-but-unused: graph variable "Variable_1" (Pfb) in graph 'New Node Graph' is declared but no node references it by literal name
 
 # unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'

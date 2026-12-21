@@ -200,6 +200,9 @@ Good to know:
 * **Composites count for whoever calls them.** A use inside a composite is attributed to each graph that calls it, as if the composite were expanded there. `refs --name` shows such entries with
   `[inlined via '<composite>Name']`. The exception: a custom variable, timer, global timer or listener whose name is fixed *inside* the composite (not an input the caller fills in) belongs to the composite itself,
   since it keeps its own variables on entities.
+* **`(UNUSED)` in `refs --name`:** for a custom or graph variable, a use is marked `(UNUSED)` (bright red, first in the Details column) when nothing runs it: a *Set* / *Trigger* node that no event
+  reaches, or a *Get* node that no reachable execution node reads (directly or through other data nodes). This is the same judgement as the `unreachable` cases and the unread data nodes of `code --expand`, so it
+  also works across composites: a composite that exposes a *Get Custom Variable* value pin nobody reads has its *Get* marked, and so has every node of a composite that no graph calls. The overview (no `--name`) has no such marks.
 * **Listeners:** a *When … Changes / Triggered* node does not name what it listens to. The tool follows its execution wire: a chain of name checks gives one entry per name; anything else means the listener runs for
   every name and is shown as the key `* (listener for any name)`.
 * **Literal ids** (`Cfg`, `Pfb`, `Gid`, and large plain integers) are matched against the resources in the file and shown as `CLASS:"name"`. An id is only matched with resources of its own kind of id, by the type
@@ -226,7 +229,7 @@ top graphs by node count:
 ```
 
 Findings are `WARN` (probably wrong) or `INFO` (worth a look). `--kind` / `--name` keep only matching findings (and print no unused resources and no limits); `--top-graphs N` sets how many graphs are listed (default 20). Limit lines
-appear only when something is counted against them.
+appear only when something is counted against them. A finding that names a variable shows its datatype in parentheses behind the name (`custom variable "Player" (Ety) is used in …`); where the references disagree on it, every type is listed, and a name with no known type has none.
 
 ### Findings
 
@@ -249,7 +252,7 @@ appear only when something is counted against them.
 | `missing-filter-graph` | warn | A component chooses a local filter graph that the file does not have. |
 | `missing-prefab-reference` | warn | A prefab id (a `Pfb` pin or variable value, or the prefab an entity is made from) with the shape of an editable id that no prefab, creation or projectile of the file has. |
 | `missing-entity-reference` | warn | An entity id (a `Gid` pin or variable value) with the shape of an editable id that no entity of the file has. |
-| `missing-config-reference` | warn | A config id (a `Cfg` pin or variable value) with the shape of an editable id that no config or graph of the file has. The message names the config type the number belongs to. |
+| `missing-config-reference` | warn | A config id (a `Cfg` pin or variable value) with the shape of an editable id that no config or graph of the file has. The message names the config type the number belongs to. Ids of a custom mini-map or of its image resource are not judged (the file's mini-maps are not read). |
 | `duplicate-branch-value` | warn | A `Multiple Branches` lists a value twice: the game then always takes `Default`. |
 | `graph-node-count-exceeded` | warn | The effective node count (own nodes plus the nodes of every composite it calls) is over the editor limit. |
 | `stale-suppression-comment` | warn | A node comment silences a finding that no longer applies; see below. |

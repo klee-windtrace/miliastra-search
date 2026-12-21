@@ -20,6 +20,7 @@ export const STYLES = {
   metaValue:  { ansi: [],                      md: 'none' },      // their values
   className:  { ansi: ['blue'],                md: 'none' },      // ENTITY_NODE_GRAPH, SIGNAL_NODE_DECL, ...
   warn:       { ansi: ['brightRed'],           md: 'bold' },      // WARN finding level / warnings
+  unused:     { ansi: ['brightRed'],           md: 'bold' },      // "(UNUSED)": a variable reference whose node nothing runs (refs --name)
   info:       { ansi: ['brightBlue'],          md: 'italic' },    // INFO finding level
   findingType:{ ansi: ['gray'],                md: 'none' },      // "used-but-undeclared", ...
   limitOk:    { ansi: ['brightGreen'],         md: 'none' },      // used/max fraction under 80% of its cap

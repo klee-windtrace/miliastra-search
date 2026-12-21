@@ -11,10 +11,10 @@ import { host } from './host.mjs';
 import { fileInfo } from './info.mjs';
 import { fileCheck } from './check.mjs';
 import { fileDump } from './dump.mjs';
-import { fileCode } from './code.mjs';
+import { fileCode, nodeUsage } from './code.mjs';
 import { rawTree } from './raw.mjs';
 import { analyzeBundle } from './analyze.mjs';
-import { buildRefs, buildOverviewRows, loadRules, referenceJson, findingJson, limitsJson, unusedJson } from './refs.mjs';
+import { buildRefs, buildOverviewRows, loadRules, referenceJson, refUnused, findingJson, limitsJson, unusedJson } from './refs.mjs';
 import { MODE_OPTIONS, DEFAULT_TOP_GRAPHS, ALL_PARTS } from './present/options.mjs';
 
 export const SOFTWARE = 'miliastra-search';
@@ -39,12 +39,25 @@ export function reportOptions(mode, o, lang) {
 
 const headerOf = (mode, files, options) => ({ software: SOFTWARE, version: softwareVersion(), mode, files, options });
 
-function refsPayload({ refs }, options) {
+/** `usedOf(file, graph resource)`: the nodes that run in a graph (code.mjs, nodeUsage), worked out per graph when first asked for. */
+function usedNodesOf(bundles, analysis, db) {
+  const byFile = new Map(), cache = new Map();
+  return (file, res) => {
+    let usage = byFile.get(file);
+    if (!usage) { const i = bundles.findIndex((b) => b.file === file); byFile.set(file, usage = nodeUsage(bundles[i], db, { analysis: analysis()[i] })); }
+    const key = `${file}\0${res.gkey}`;
+    if (!cache.has(key)) cache.set(key, usage(res));
+    return cache.get(key);
+  };
+}
+
+function refsPayload({ refs }, options, usedOf) {
   let sel = refs.filter((r) => r.kind !== 'node_type' || options.kind === 'node_type' || options.name); // node types are a listing of their own
   if (options.kind) sel = refs.filter((r) => r.kind === options.kind);
   if (options.name != null) sel = sel.filter((r) => String(r.key) === options.name);
   const view = options.name != null ? 'detail' : 'overview';
-  return { view, entries: view === 'overview' ? buildOverviewRows(sel, { sortDesc: options.sort_desc }) : null, references: sel.map(referenceJson) };
+  // only the references of one name are judged for being unused: it takes the code analysis of the graphs they are in
+  return { view, entries: view === 'overview' ? buildOverviewRows(sel, { sortDesc: options.sort_desc }) : null, references: sel.map((r) => referenceJson(r, view === 'detail' ? refUnused(r, usedOf) : null)) };
 }
 
 function warnsPayload({ findings, limits, unused }, options) {
@@ -67,7 +80,7 @@ export function buildReport(mode, { bundles, db, options }) {
     dump: () => bundles.map((b, i) => fileDump(b, db, { analysis: analysis()[i] })),
     code: () => bundles.map((b, i) => fileCode(b, db, { analysis: analysis()[i], expand: options.expand })),
     check: () => bundles.map((b, i) => fileCheck(b, db, { analysis: analysis()[i] })),
-    refs: () => refsPayload(refsIndex(), options),
+    refs: () => refsPayload(refsIndex(), options, usedNodesOf(bundles, analysis, db)),
     warns: () => warnsPayload(refsIndex(), options),
   };
   if (mode === 'all') {

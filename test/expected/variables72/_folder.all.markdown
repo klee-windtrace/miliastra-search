@@ -911,15 +911,15 @@ Scanned 6 files:
 
 | Level | Type | Message | File |
 | --- | --- | --- | --- |
-| *INFO* | declared-but-unused | graph variable "**Variable\_1**" in graph '*New Node Graph*' is declared but no node references it by literal name | `refs_variable.gil` |
-| *INFO* | declared-but-unused | graph variable "**String**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
-| *INFO* | declared-but-unused | graph variable "**Integer**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
-| *INFO* | declared-but-unused | graph variable "**Faction**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
-| *INFO* | declared-but-unused | graph variable "**Float**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
-| *INFO* | declared-but-unused | graph variable "**Entity**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
-| *INFO* | declared-but-unused | graph variable "**Private**" in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
-| *INFO* | declared-but-unused | graph variable "**Faction**" in graph '*Test5*' is declared but no node references it by literal name | `variables_graph.gia` |
-| *INFO* | declared-but-unused | graph variable "**Status**" in graph '<u>\<status\></u>*Status*' is declared but no node references it by literal name | `variables_graph.gia` |
+| *INFO* | declared-but-unused | graph variable "**Variable\_1**" (*Pfb*) in graph '*New Node Graph*' is declared but no node references it by literal name | `refs_variable.gil` |
+| *INFO* | declared-but-unused | graph variable "**String**" (*Str*) in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
+| *INFO* | declared-but-unused | graph variable "**Integer**" (*Int*) in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
+| *INFO* | declared-but-unused | graph variable "**Faction**" (*Fct*) in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
+| *INFO* | declared-but-unused | graph variable "**Float**" (*Flt*) in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
+| *INFO* | declared-but-unused | graph variable "**Entity**" (*Ety*) in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
+| *INFO* | declared-but-unused | graph variable "**Private**" (*Bol*) in graph '*New Node Graph*' is declared but no node references it by literal name | `variables_graph.gia` |
+| *INFO* | declared-but-unused | graph variable "**Faction**" (*Fct*) in graph '*Test5*' is declared but no node references it by literal name | `variables_graph.gia` |
+| *INFO* | declared-but-unused | graph variable "**Status**" (*Dict*) in graph '<u>\<status\></u>*Status*' is declared but no node references it by literal name | `variables_graph.gia` |
 | *INFO* | custom-variable-type-conflict | custom variable "**On\_Prefab**" is declared with **2** different types: *Str* on "**Empty Model**", "**Same**", "**Value**", +1 more; *Int* on "**Type**" | `variables_beyond.gia` |
 | *INFO* | custom-variable-type-conflict | custom variable "**String**" is declared with **2** different types: *Dict\<Str,Str\>* on "**Stage Entity**"; *Str* on "**Default Template**", "**Default Template(Edit Character)**" | `variables_classic.gil` |
 | *INFO* | custom-variable-type-conflict | custom variable "**Struct**" is declared with **2** different types: *Dict\<Str,Struct\>* on "**Stage Entity**"; *Struct* struct=Struct on "**Default Template**", "**Default Template(Edit Character)**" | `variables_classic.gil` |

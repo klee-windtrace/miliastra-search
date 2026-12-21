@@ -208,6 +208,7 @@ A reference (`references[]`):
 | `resolved_via` | List of rich texts: the steps a name was followed through wires. |
 | `via_composite` | Graph references of the composites the access was inlined from. |
 | `raw_copy` | True for the physical copy inside a composite body (kept here, left out of the overview and the findings). |
+| `unused` | Only for a `custom_variable` / `graph_variable` reference in the `detail` view (`--name`): true when nothing runs its node, false when something does, null otherwise. What counts as unused is in ADVANCED.md. |
 
 ## `warns`
 

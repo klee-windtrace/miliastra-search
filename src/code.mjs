@@ -45,13 +45,27 @@ export function valueJson(val, db) {
   }
 }
 
+const resourceOfBundle = (bundle) => {
+  const resources = resourceGuidIndexOf(bundle);
+  return (val) => { const hit = literalResource(resources, val); return hit ? { class_name: hit.className, name: hit.name } : null; };
+};
+const codeBuilder = (bundle, db, analysis, expand) => pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf: resourceOfBundle(bundle), expandComposites: expand });
+
+/**
+ * Which nodes of a file run: `(graph resource) -> Set` of `path/index` (see `usedNodes` in pseudocode.mjs). The graphs are seen with their composite calls
+ * expanded, so a node of a composite body is judged by what each real caller makes of it.
+ */
+export function nodeUsage(bundle, db, { analysis = null } = {}) {
+  const pseudocodeOf = codeBuilder(bundle, db, analysis ?? analyzeBundle(bundle, db), true);
+  return (res) => pseudocodeOf.usedNodes(res);
+}
+
 /** `expand`: the pseudocode writes a composite call as the nodes of the body (the report holds one or the other, see JSON.md). */
 export function fileCode(bundle, db, { analysis = null, expand = false } = {}) {
   const an = analysis ?? analyzeBundle(bundle, db);
   const { R, dup, nodeLabel } = an;
-  const resources = resourceGuidIndexOf(bundle);
-  const resourceOf = (val) => { const hit = literalResource(resources, val); return hit ? { class_name: hit.className, name: hit.name } : null; };
-  const pseudocodeOf = pseudocodeBuilder(bundle, db, an, { valueJson, resourceOf, expandComposites: expand });
+  const resourceOf = resourceOfBundle(bundle);
+  const pseudocodeOf = codeBuilder(bundle, db, an, expand);
   const hiddenDecl = hiddenDeclarations(bundle);
   const structRef = (id) => (id ? { id, name: R.structName(id) ?? null } : null);
 

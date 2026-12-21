@@ -52,7 +52,7 @@ refs, warns, all:
   --kind <k>         only this kind of reference (warns: of finding): ${KINDS.join(', ')}
                        refs: without --kind the overview lists every kind but node_type; \`--kind node_type\` is a mode of its own, the
                        list of the node types each graph uses
-  --name <n>         only references (warns: findings) with exactly this key; refs lists them one by one (mounted graphs are keyed by their plain name, without the <tag>)
+  --name <n>         only references (warns: findings) with exactly this key; refs lists them one by one (mounted graphs are keyed by their plain name, without the <tag>); a variable use that nothing runs is marked (UNUSED)
 
 refs, all:
   --sort-desc        overview: sort entries by number of references (descending) instead of by key

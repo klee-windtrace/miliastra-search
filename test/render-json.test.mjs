@@ -40,6 +40,7 @@ const CASES = [
   ['refs', [M + 'test_mount.gil'], [], [], {}],
   ['refs', [G + 'sample_2.gia', G + 'sample_1.gia'], ['--kind', 'signal'], [], {}],
   ['refs', [G + 'sample_2.gia'], ['--name', 'Signal_1'], [], {}],
+  ['refs', [C + 'test_All_Composite.gia'], ['--name', 'Static_Var'], [], {}],
   ['refs', [C + 'var_change.gia'], ['--kind', 'node_type'], [], {}],
   ['refs', [C + 'test_All_Composite.gia', 'test/cases/resolution/test_All_Static.gia'], [], ['--match', '^(signal|timer)'], { match: '^(signal|timer)' }],
   ['warns', [G + 'sample_2.gia'], [], [], {}],

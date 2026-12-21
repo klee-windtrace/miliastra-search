@@ -105,7 +105,7 @@ literal_id       "Cfg:2"                            1 Ref: ['<skill>New Characte
 
 # WARNS
 # findings
-INFO  custom-variable-undeclared: custom variable "test" is used in ['<filter>New Filter Node Graph_1'] but no entity, prefab or template declares it
+INFO  custom-variable-undeclared: custom variable "test" (Int) is used in ['<filter>New Filter Node Graph_1'] but no entity, prefab or template declares it
 
 # unused resources
 SKILL_NODE_GRAPH guid='1082130435' '<skill>New Character Skill Node Graph'

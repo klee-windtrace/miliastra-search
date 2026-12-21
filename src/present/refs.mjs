@@ -99,13 +99,13 @@ function refParts(r) {
     ? [G(r.graph), '/', n ? S('nodeIndex', `[${n.index}]`) : (r.mode === 'declaration' ? S('keyword', 'VAR') : '-'), n?.name ? [' ', S('nodeName', n.name)] : '', n?.id != null ? [' ', S('nodeId', `(${n.id})`)] : '']
     : '(definition)';
   const via = r.via_composite.length ? [S('flag', '[inlined via'), ' ', join(r.via_composite.map(G), ' -> '), S('flag', ']')] : '';
-  return { loc, via, note: r.note ? fromRich(r.note) : '' };
+  return { loc, via, note: r.note ? fromRich(r.note) : '', unused: r.unused ? S('unused', '(UNUSED)') : '' };
 }
 
 /** The one-line form of a reference, as spans. */
 export function referenceLine(r, { showFile = true } = {}) {
-  const { loc, via, note } = refParts(r);
-  return [showFile ? [S('fileName', r.file), ':', sep()] : '', S('kind', r.kind), sep(), entryKey(r), sep(), S('mode', r.mode), r.role ? [sep(), S('role', r.display_role)] : '', ' @', sep(), loc, r.pin ? [sep(), fromRich(r.pin)] : '', via ? [sep(), via] : '', r.note ? [' –', sep(), note] : ''];
+  const { loc, via, note, unused } = refParts(r);
+  return [showFile ? [S('fileName', r.file), ':', sep()] : '', S('kind', r.kind), sep(), entryKey(r), sep(), S('mode', r.mode), r.role ? [sep(), S('role', r.display_role)] : '', ' @', sep(), loc, r.pin ? [sep(), fromRich(r.pin)] : '', unused ? [sep(), unused] : '', via ? [sep(), via] : '', r.note ? [' –', sep(), note] : ''];
 }
 
 /** `refs --name`: every matching reference individually. */
@@ -117,8 +117,8 @@ export function refsDetailReport(references, { multi, files, what }) {
   blocks.push({
     t: 'table', cols,
     rows: references.map((r) => {
-      const { loc, via, note } = refParts(r);
-      const details = { lines: [...(via ? [via] : []), ...(r.note ? [note] : [])] };
+      const { loc, via, note, unused } = refParts(r);
+      const details = { lines: [...(unused ? [unused] : []), ...(via ? [via] : []), ...(r.note ? [note] : [])] };
       return [...(multi ? [S('fileName', r.file)] : []), S('kind', r.kind), entryKey(r), S('mode', r.mode), r.role ? S('role', r.display_role) : '', loc, r.pin ? fromRich(r.pin) : '', details];
     }),
     text: references.map((r) => referenceLine(r, { showFile: multi })),
