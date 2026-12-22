@@ -22,7 +22,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS SKILL_NODE_GRAPH class=11 count=1
+CLASS SKILL_NODE_GRAPH class=11 count=1 size=3.56 kb (97.69%)
 
 # DUMP
 GRAPH '<skill>client_var_types' SKILL_NODE_GRAPH class=11 guid='1082130433' kind=21001 service=20002 nodes=23 entry_slot=1

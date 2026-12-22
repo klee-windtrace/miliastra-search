@@ -20,8 +20,8 @@ declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21<br>
 unresolved\_node\_types&nbsp;&nbsp;0<br>
-CLASS SKILL class=8 count=2<br>
-CLASS SKILL\_NODE\_GRAPH class=11 count=15
+CLASS SKILL class=8 count=2 size=4.12 kb (24.35%)<br>
+CLASS SKILL\_NODE\_GRAPH class=11 count=15 size=12.71 kb (75.19%)
 
 ---
 
@@ -45,12 +45,12 @@ declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;57<br>
 unresolved\_node\_types&nbsp;&nbsp;0<br>
-CLASS SKILL class=8 count=7<br>
-CLASS SKILL\_NODE\_GRAPH class=11 count=6<br>
-CLASS CREATION\_SKILL\_GRAPH class=52 count=3<br>
-CLASS CUSTOM\_CREATION\_SKILL class=54 count=2<br>
-CLASS CHARACTER\_CONTROL\_SKILL\_GRAPH class=64 count=3<br>
-CLASS CONTROL\_SKILL class=65 count=3
+CLASS SKILL class=8 count=7 size=6.85 kb (60.09%)<br>
+CLASS SKILL\_NODE\_GRAPH class=11 count=6 size=0.53 kb (4.68%)<br>
+CLASS CREATION\_SKILL\_GRAPH class=52 count=3 size=0.31 kb (2.75%)<br>
+CLASS CUSTOM\_CREATION\_SKILL class=54 count=2 size=0.82 kb (7.19%)<br>
+CLASS CHARACTER\_CONTROL\_SKILL\_GRAPH class=64 count=3 size=0.31 kb (2.70%)<br>
+CLASS CONTROL\_SKILL class=65 count=3 size=2.50 kb (21.88%)
 
 ---
 

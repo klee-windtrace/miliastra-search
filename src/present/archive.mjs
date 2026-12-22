@@ -78,7 +78,7 @@ function llmDocument({ info, graphs, resources, variables, refs }) {
     '',
     '- /llm.md (this document)',
     '- /files.log (all files with their line counts and sizes; read it before anything else, and search the large ones instead of reading them whole)',
-    '## General information about the stage: format, game version, mode, resource counts, folders',
+    '## General information about the stage: format, game version, mode, resource counts and sizes, folders',
     ...list(info),
     '## List of all node graphs and declarations: folder, name, class, GUID, node count',
     ...list(graphs),

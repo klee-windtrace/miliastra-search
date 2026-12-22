@@ -20,8 +20,8 @@ declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 unresolved\_node\_types&nbsp;&nbsp;0<br>
-CLASS ENTITY\_NODE\_GRAPH class=9 count=7<br>
-CLASS COMPOSITE\_NODE\_DECL class=12 count=3
+CLASS ENTITY\_NODE\_GRAPH class=9 count=7 size=10.32 kb (92.40%)<br>
+CLASS COMPOSITE\_NODE\_DECL class=12 count=3 size=0.77 kb (6.90%)
 
 ---
 

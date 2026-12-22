@@ -21,4 +21,4 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS SKILL_NODE_GRAPH class=11 count=1
+CLASS SKILL_NODE_GRAPH class=11 count=1 size=3.56 kb (97.69%)

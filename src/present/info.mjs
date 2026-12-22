@@ -39,6 +39,8 @@ export function infoBlocks(info, { showTag = false, short = false } = {}) {
   const blocks = [];
   const kw = (t) => S('keyword', t);
   const kv = (k, v) => [S('metaKey', k), '=', S('metaValue', v)];
+  // bytes as "X.XX kb (Y.YY%)", the share being of the whole file (of all the files of a shared stage)
+  const share = (bytes) => `${(bytes / 1024).toFixed(2)} kb (${(100 * bytes / info.file_size).toFixed(2)}%)`;
   blocks.push({ t: 'title', spans: ['File ', S('fileName', info.file)], text: [[marker('# '), S('heading', 'FILE'), sep(), S('fileName', info.file)]] });
   const { file, contents } = infoRows(info, { showTag });
   const width = Math.max(...[...file, ...contents].map(([k]) => k.length)); // both tables share the key column, so they read as one
@@ -50,13 +52,13 @@ export function infoBlocks(info, { showTag = false, short = false } = {}) {
   blocks.push({ t: 'heading', level: 2, spans: 'Contents', text: null });
   blocks.push(table(contents));
   blocks.push({ t: 'heading', level: 3, spans: 'Resources by class', text: null });
-  blocks.push({ t: 'table', cols: [{ title: 'Class' }, ...(short ? [] : [{ title: 'Class id', align: 'right' }]), { title: 'Count', align: 'right' }],
-    rows: info.classes.map((c) => [S('className', c.class_name), ...(short ? [] : [c.class_id != null ? String(c.class_id) : '-']), S('count', c.count)]),
-    text: info.classes.map((c) => [kw('CLASS'), sep(), S('className', c.class_name), short ? '' : [sep(), ...kv('class', c.class_id ?? '-')], sep(), ...kv('count', c.count)]) });
+  blocks.push({ t: 'table', cols: [{ title: 'Class' }, ...(short ? [] : [{ title: 'Class id', align: 'right' }]), { title: 'Count', align: 'right' }, { title: 'Size', align: 'right' }],
+    rows: info.classes.map((c) => [S('className', c.class_name), ...(short ? [] : [c.class_id != null ? String(c.class_id) : '-']), S('count', c.count), S('metaValue', share(c.size))]),
+    text: info.classes.map((c) => [kw('CLASS'), sep(), S('className', c.class_name), short ? '' : [sep(), ...kv('class', c.class_id ?? '-')], sep(), ...kv('count', c.count), sep(), ...kv('size', share(c.size))]) });
   if (info.sections && !short) {
     blocks.push({ t: 'heading', level: 3, spans: 'Level sections', text: null });
-    blocks.push({ t: 'table', cols: [{ title: 'Section' }, { title: 'Resources', align: 'right' }, { title: 'Description' }], rows: info.sections.map((s) => [S('metaValue', s.section), S('count', s.count), s.description ?? '']),
-      text: info.sections.map((s) => [kw('SECTION'), sep(), S('metaValue', s.section), sep(), ...kv('resources', s.count), s.description ? [sep(), S('metaKey', 'description'), '=', S('string', s.description)] : '']) });
+    blocks.push({ t: 'table', cols: [{ title: 'Section' }, { title: 'Resources', align: 'right' }, { title: 'Size', align: 'right' }, { title: 'Description' }], rows: info.sections.map((s) => [S('metaValue', s.section), S('count', s.count), S('metaValue', share(s.size)), s.description ?? '']),
+      text: info.sections.map((s) => [kw('SECTION'), sep(), S('metaValue', s.section), sep(), ...kv('resources', s.count), sep(), ...kv('size', share(s.size)), s.description ? [sep(), S('metaKey', 'description'), '=', S('string', s.description)] : '']) });
   }
   const sc = info.shared_creation;
   // section files without a resource are left out of the listing (the JSON report has them all)

@@ -20,35 +20,54 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS TERRAIN_ENTITY class=5 count=1
-CLASS PRESET_POINT class=6 count=1
-CLASS ENTITY_NODE_GRAPH class=9 count=1
-CLASS SKILL_NODE_GRAPH class=11 count=1
-CLASS CAMERA class=13 count=1
-CLASS UI_CONTROL class=15 count=14
-CLASS CLASS class=17 count=1
-CLASS PLAYER_TEMPLATE class=18 count=1
-CLASS CHARACTER_TEMPLATE class=19 count=1
-CLASS INTERFACE_LAYOUT class=20 count=6
-CLASS STATUS_NODE_GRAPH class=22 count=1
-CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1
-CLASS CREATION_STATUS_GRAPH class=53 count=1
-CLASS GIL_CHARACTER_ENTITY class=- count=1
-CLASS GIL_GROWTH_CURVE class=- count=1
-CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-CLASS GIL_LEVEL_ENTITY class=- count=1
-CLASS GIL_PLAYER_ENTITY class=- count=9
-CLASS GIL_RESPAWN_POINT class=- count=1
-SECTION root.4 resources=2 description='templates: prefabs, player and character templates, creation templates'
-SECTION root.5 resources=11 description='entities placed in the level, plus the stage, player and character entities'
-SECTION root.7 resources=1 description='terrains'
-SECTION root.9 resources=20 description='UI: layouts and their controls'
-SECTION root.10.1 resources=5 description='node graphs (entity, status, class, item, skill, filter, creation graphs)'
-SECTION root.11.3 resources=1 description='respawn points'
-SECTION root.11.5 resources=1 description='preset points'
-SECTION root.15 resources=4 description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.18 resources=1 description='cameras'
+CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (5.33%)
+CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.05%)
+CLASS ENTITY_NODE_GRAPH class=9 count=1 size=1.61 kb (2.42%)
+CLASS SKILL_NODE_GRAPH class=11 count=1 size=2.95 kb (4.43%)
+CLASS CAMERA class=13 count=1 size=0.08 kb (0.12%)
+CLASS UI_CONTROL class=15 count=14 size=2.15 kb (3.22%)
+CLASS CLASS class=17 count=1 size=1.66 kb (2.49%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.21 kb (0.31%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (1.51%)
+CLASS INTERFACE_LAYOUT class=20 count=6 size=0.82 kb (1.23%)
+CLASS STATUS_NODE_GRAPH class=22 count=1 size=35.13 kb (52.67%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (3.91%)
+CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1 size=1.31 kb (1.97%)
+CLASS CREATION_STATUS_GRAPH class=53 count=1 size=3.92 kb (5.88%)
+CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.02 kb (1.53%)
+CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (5.74%)
+CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.08%)
+CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.28%)
+CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (2.96%)
+CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.05%)
+SECTION root.2 resources=0 size=0.01 kb (0.02%) description='level name'
+SECTION root.4 resources=2 size=1.21 kb (1.82%) description='templates: prefabs, player and character templates, creation templates'
+SECTION root.5 resources=11 size=3.19 kb (4.78%) description='entities placed in the level, plus the stage, player and character entities'
+SECTION root.6 resources=0 size=1.64 kb (2.46%) description='folder index'
+SECTION root.7 resources=1 size=3.56 kb (5.34%) description='terrains'
+SECTION root.9 resources=20 size=3.00 kb (4.50%) description='UI: layouts and their controls'
+SECTION root.10.1 resources=5 size=44.94 kb (67.37%) description='node graphs (entity, status, class, item, skill, filter, creation graphs)'
+SECTION root.10.3 resources=0 size=0.02 kb (0.03%) description='composite palette: the folders of the composites'
+SECTION root.11.1 resources=0 size=0.05 kb (0.08%) description='level settings'
+SECTION root.11.2 resources=0 size=0.18 kb (0.27%) description='level settings'
+SECTION root.11.3 resources=1 size=0.04 kb (0.05%) description='respawn points'
+SECTION root.11.5 resources=1 size=0.04 kb (0.06%) description='preset points'
+SECTION root.11.6 resources=0 size=0.02 kb (0.04%) description='level settings'
+SECTION root.11.7 resources=0 size=0.00 kb (0.01%) description='level settings'
+SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='level settings'
+SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
+SECTION root.14 resources=0 size=0.08 kb (0.12%)
+SECTION root.15 resources=4 size=8.16 kb (12.23%) description='configs: unit statuses, classes, skills, items and the like'
+SECTION root.18 resources=1 size=0.08 kb (0.12%) description='cameras'
+SECTION root.23 resources=0 size=0.01 kb (0.01%)
+SECTION root.25 resources=0 size=0.16 kb (0.24%) description='peripheral systems: score groups, achievements, leaderboards'
+SECTION root.29 resources=0 size=0.06 kb (0.08%) description='editor info'
+SECTION root.35 resources=0 size=0.01 kb (0.02%)
+SECTION root.36 resources=0 size=0.06 kb (0.09%) description='multi-language texts'
+SECTION root.38 resources=0 size=0.01 kb (0.01%)
+SECTION root.43 resources=0 size=0.01 kb (0.01%) description='engine version'
+SECTION root.46 resources=0 size=0.02 kb (0.04%)
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
 FOLDER /(default)/ graphs=5
 
 # DUMP

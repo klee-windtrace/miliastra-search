@@ -11,10 +11,10 @@
 
 import { unwrapContainer, detectFormat, FILE_TYPES } from './container.mjs';
 import { stagePayloadOf, sliceOf, mergeStage, decodeSettings, countResources } from './shared.mjs';
-import { decodeGil } from './gil.mjs';
+import { decodeGil, sectionSizes } from './gil.mjs';
 import { scanGiaDefinitions, DEFAULT_TAB_RANK } from './mounts.mjs';
 import { loadSchema } from './schema.mjs';
-import { decodeMessage, Census } from './decode.mjs';
+import { decodeMessage, Census, recordSizes } from './decode.mjs';
 
 export const PIN_KIND = { 1: 'in_flow', 2: 'out_flow', 3: 'in_param', 4: 'out_param', 5: 'meta_rpc', 6: 'meta_topic', 13: 'struct_ref', 14: 'struct_key_mod', 15: 'struct_key_set', 16: 'struct_key_select' };
 export const pinKindName = (k) => PIN_KIND[k] || `kind${k}`;
@@ -369,12 +369,14 @@ function makeBundle({ root, file, fileSize, header, problems, det, payload, shar
     modeFlag: ab.mode_flag ?? null,
     exportTag: { name: tag.name, uidMasked: tag.uid ? '#'.repeat(String(tag.uid).length) : null, uid: tag.uid, time: tag.time, fileId: tag.fileId, raw: ab.export_tag ?? null },
     resources: [],
+    sections: det.format === 'gil' ? sectionSizes(payload) : null,
   };
   const entries = [...(ab.resources || []).map((r) => ['primary', r]), ...(ab.dependencies || []).map((r) => ['dependency', r])];
   entries.forEach(([role, r], i) => {
     const res = {
       role, idx: i, classId: r.resource_class ?? 0, className: className(root, r.resource_class ?? 0),
       section: r._gil?.section ?? null,
+      size: r._gil?.size ?? recordSizes.get(r) ?? 0, // the bytes of the resource's own record in the file
       // .gil only: the editor folder / tab the resource is filed in, that folder's position among its siblings (DEFAULT_TAB_RANK
       // for the default tab) and the resource's position inside it (root 6, composite palette). Only graphs, composites and
       // the classes of FOLDER_TYPE_BY_CLASS have them; they drive the order of the resources (see orderResources).

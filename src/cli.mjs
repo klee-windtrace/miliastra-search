@@ -16,7 +16,7 @@ import { unwrapContainer, ContainerError, looksLikeContainer, FILE_TYPES } from 
 const HELP = `miliastra-search - read Miliastra Wonderland .gil/.gia node graphs as searchable text
 
 modes:
-  miliastra-search info  <files|dirs...> [options]   the file itself: format, version, mode, names, how many resources of which class, level sections
+  miliastra-search info  <files|dirs...> [options]   the file itself: format, version, mode, names, how many resources of which class, level sections (with their sizes)
   miliastra-search dump  <files|dirs...> [options]   overview: one line per graph, declaration and resource (with the graphs mounted on it)
   miliastra-search refs  <files|dirs...> [options]   reference index: what uses which variable, timer, signal, composite, struct, mounted graph, ...
   miliastra-search warns <files|dirs...> [options]   findings (lint), resource/graph-size limits, the biggest graphs

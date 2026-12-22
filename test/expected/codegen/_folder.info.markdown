@@ -30,12 +30,12 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| OBJECT | 1 | **1** |
-| ENTITY\_NODE\_GRAPH | 9 | **1** |
-| INTEGER\_FILTER\_GRAPH | 47 | **1** |
-| CREATION\_STATUS\_DECISION\_GRAPH | 51 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| OBJECT | 1 | **1** | 0.57 kb (4.17%) |
+| ENTITY\_NODE\_GRAPH | 9 | **1** | 11.51 kb (84.85%) |
+| INTEGER\_FILTER\_GRAPH | 47 | **1** | 0.78 kb (5.74%) |
+| CREATION\_STATUS\_DECISION\_GRAPH | 51 | **1** | 0.63 kb (4.66%) |
 
 ---
 
@@ -71,11 +71,11 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **10** |
-| COMPOSITE\_NODE\_DECL | 12 | **10** |
-| STATUS\_NODE\_GRAPH | 22 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **10** | 2.47 kb (38.64%) |
+| COMPOSITE\_NODE\_DECL | 12 | **10** | 1.75 kb (27.35%) |
+| STATUS\_NODE\_GRAPH | 22 | **1** | 2.10 kb (32.79%) |
 
 ---
 
@@ -111,7 +111,7 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **3** |
-| COMPOSITE\_NODE\_DECL | 12 | **2** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **3** | 1.90 kb (79.75%) |
+| COMPOSITE\_NODE\_DECL | 12 | **2** | 0.41 kb (16.97%) |

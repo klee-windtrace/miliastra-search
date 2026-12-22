@@ -30,10 +30,10 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| SKILL | 8 | **2** |
-| SKILL\_NODE\_GRAPH | 11 | **15** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| SKILL | 8 | **2** | 4.12 kb (24.35%) |
+| SKILL\_NODE\_GRAPH | 11 | **15** | 12.71 kb (75.19%) |
 
 ---
 
@@ -69,11 +69,11 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| SKILL | 8 | **7** |
-| SKILL\_NODE\_GRAPH | 11 | **6** |
-| CREATION\_SKILL\_GRAPH | 52 | **3** |
-| CUSTOM\_CREATION\_SKILL | 54 | **2** |
-| CHARACTER\_CONTROL\_SKILL\_GRAPH | 64 | **3** |
-| CONTROL\_SKILL | 65 | **3** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| SKILL | 8 | **7** | 6.85 kb (60.09%) |
+| SKILL\_NODE\_GRAPH | 11 | **6** | 0.53 kb (4.68%) |
+| CREATION\_SKILL\_GRAPH | 52 | **3** | 0.31 kb (2.75%) |
+| CUSTOM\_CREATION\_SKILL | 54 | **2** | 0.82 kb (7.19%) |
+| CHARACTER\_CONTROL\_SKILL\_GRAPH | 64 | **3** | 0.31 kb (2.70%) |
+| CONTROL\_SKILL | 65 | **3** | 2.50 kb (21.88%) |

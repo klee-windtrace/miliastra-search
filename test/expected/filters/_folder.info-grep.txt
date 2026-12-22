@@ -1,46 +1,46 @@
-filters_a.gil:CLASS OBJECT class=1 count=13
-filters_a.gil:CLASS OBJECT_ENTITY class=3 count=1
-filters_a.gil:CLASS TERRAIN_ENTITY class=5 count=1
-filters_a.gil:CLASS PRESET_POINT class=6 count=1
-filters_a.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=10
-filters_a.gil:CLASS CAMERA class=13 count=1
-filters_a.gil:CLASS UI_CONTROL class=15 count=14
-filters_a.gil:CLASS CLASS class=17 count=1
-filters_a.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-filters_a.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-filters_a.gil:CLASS INTERFACE_LAYOUT class=20 count=6
-filters_a.gil:CLASS PROJECTILE class=25 count=3
-filters_a.gil:CLASS SCAN_TAG class=45 count=3
-filters_a.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=10
-filters_a.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-filters_a.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-filters_a.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-filters_a.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-filters_a.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-filters_a.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-filters_a.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-filters_b.gia:CLASS UNIT_STATUS class=7 count=3
-filters_b.gia:CLASS BOOLEAN_FILTER_GRAPH class=10 count=10
-filters_b.gia:CLASS SCAN_TAG class=45 count=3
-filters_b.gia:CLASS INTEGER_FILTER_GRAPH class=47 count=1
-filters_b.gia:CLASS VFX_TOOL class=58 count=2
-filters_c.gil:CLASS TERRAIN_ENTITY class=5 count=1
-filters_c.gil:CLASS PRESET_POINT class=6 count=1
-filters_c.gil:CLASS UNIT_STATUS class=7 count=3
-filters_c.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=10
-filters_c.gil:CLASS CAMERA class=13 count=1
-filters_c.gil:CLASS UI_CONTROL class=15 count=14
-filters_c.gil:CLASS CLASS class=17 count=1
-filters_c.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-filters_c.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-filters_c.gil:CLASS INTERFACE_LAYOUT class=20 count=6
-filters_c.gil:CLASS SCAN_TAG class=45 count=3
-filters_c.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=1
-filters_c.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-filters_c.gil:CLASS VFX_TOOL class=58 count=2
-filters_c.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-filters_c.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-filters_c.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-filters_c.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-filters_c.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-filters_c.gil:CLASS GIL_RESPAWN_POINT class=- count=1
+filters_a.gil:CLASS OBJECT class=1 count=13 size=9.71 kb (18.79%)
+filters_a.gil:CLASS OBJECT_ENTITY class=3 count=1 size=1.42 kb (2.75%)
+filters_a.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (6.89%)
+filters_a.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.07%)
+filters_a.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=10 size=1.41 kb (2.72%)
+filters_a.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.15%)
+filters_a.gil:CLASS UI_CONTROL class=15 count=14 size=2.15 kb (4.15%)
+filters_a.gil:CLASS CLASS class=17 count=1 size=1.66 kb (3.22%)
+filters_a.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.21 kb (0.40%)
+filters_a.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (1.94%)
+filters_a.gil:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.82 kb (1.59%)
+filters_a.gil:CLASS PROJECTILE class=25 count=3 size=2.05 kb (3.97%)
+filters_a.gil:CLASS SCAN_TAG class=45 count=3 size=1.07 kb (2.08%)
+filters_a.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=10 size=1.41 kb (2.72%)
+filters_a.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (5.05%)
+filters_a.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.02 kb (1.97%)
+filters_a.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (7.41%)
+filters_a.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.10%)
+filters_a.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.36%)
+filters_a.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (3.83%)
+filters_a.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.06%)
+filters_b.gia:CLASS UNIT_STATUS class=7 count=3 size=0.77 kb (14.57%)
+filters_b.gia:CLASS BOOLEAN_FILTER_GRAPH class=10 count=10 size=1.85 kb (34.85%)
+filters_b.gia:CLASS SCAN_TAG class=45 count=3 size=1.18 kb (22.15%)
+filters_b.gia:CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.17 kb (3.18%)
+filters_b.gia:CLASS VFX_TOOL class=58 count=2 size=1.26 kb (23.80%)
+filters_c.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (12.40%)
+filters_c.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.13%)
+filters_c.gil:CLASS UNIT_STATUS class=7 count=3 size=0.68 kb (2.37%)
+filters_c.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=10 size=1.47 kb (5.13%)
+filters_c.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.28%)
+filters_c.gil:CLASS UI_CONTROL class=15 count=14 size=2.15 kb (7.48%)
+filters_c.gil:CLASS CLASS class=17 count=1 size=1.66 kb (5.80%)
+filters_c.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.21 kb (0.72%)
+filters_c.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (3.50%)
+filters_c.gil:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.82 kb (2.86%)
+filters_c.gil:CLASS SCAN_TAG class=45 count=3 size=1.07 kb (3.74%)
+filters_c.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.14 kb (0.49%)
+filters_c.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (9.10%)
+filters_c.gil:CLASS VFX_TOOL class=58 count=2 size=1.20 kb (4.19%)
+filters_c.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.02 kb (3.55%)
+filters_c.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (13.34%)
+filters_c.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.18%)
+filters_c.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.65%)
+filters_c.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (6.89%)
+filters_c.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.11%)

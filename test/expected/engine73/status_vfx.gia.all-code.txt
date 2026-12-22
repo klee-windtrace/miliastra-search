@@ -22,10 +22,10 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS UNIT_STATUS class=7 count=2
-CLASS SKILL class=8 count=1
-CLASS BOOLEAN_FILTER_GRAPH class=10 count=4
-CLASS VFX_TOOL class=58 count=1
+CLASS UNIT_STATUS class=7 count=2 size=0.90 kb (40.51%)
+CLASS SKILL class=8 count=1 size=0.48 kb (21.70%)
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=4 size=0.62 kb (27.71%)
+CLASS VFX_TOOL class=58 count=1 size=0.15 kb (6.58%)
 
 # DUMP
 GRAPH '<filter>0' BOOLEAN_FILTER_GRAPH class=10 guid='1082130437' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3

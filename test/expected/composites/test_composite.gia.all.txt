@@ -18,13 +18,13 @@ declarations           2
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS OBJECT class=1 count=1
-CLASS OBJECT_ENTITY class=3 count=1
-CLASS SKILL class=8 count=1
-CLASS ENTITY_NODE_GRAPH class=9 count=3
-CLASS COMPOSITE_NODE_DECL class=12 count=2
-CLASS UI_CONTROL class=15 count=14
-CLASS INTERFACE_LAYOUT class=20 count=1
+CLASS OBJECT class=1 count=1 size=0.57 kb (8.64%)
+CLASS OBJECT_ENTITY class=3 count=1 size=0.61 kb (9.34%)
+CLASS SKILL class=8 count=1 size=0.56 kb (8.59%)
+CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.37 kb (20.88%)
+CLASS COMPOSITE_NODE_DECL class=12 count=2 size=0.34 kb (5.16%)
+CLASS UI_CONTROL class=15 count=14 size=2.61 kb (39.87%)
+CLASS INTERFACE_LAYOUT class=20 count=1 size=0.41 kb (6.28%)
 
 # DUMP
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7

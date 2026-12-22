@@ -21,47 +21,47 @@ declarations           9
 structs                1
 mounts                 1
 unresolved_node_types  0
-CLASS OBJECT class=1 count=4
-CLASS CREATION class=2 count=1
-CLASS OBJECT_ENTITY class=3 count=7
-CLASS STATIC_ENTITY class=3 count=3
-CLASS CREATION_ENTITY class=4 count=2
-CLASS TERRAIN_ENTITY class=5 count=3
-CLASS PRESET_POINT class=6 count=2
-CLASS UNIT_STATUS class=7 count=2
-CLASS SKILL class=8 count=1
-CLASS ENTITY_NODE_GRAPH class=9 count=1
-CLASS COMPOSITE_NODE_DECL class=12 count=9
-CLASS CAMERA class=13 count=2
-CLASS UI_CONTROL class=15 count=32
-CLASS CLASS class=17 count=2
-CLASS PLAYER_TEMPLATE class=18 count=2
-CLASS CHARACTER_TEMPLATE class=19 count=2
-CLASS INTERFACE_LAYOUT class=20 count=2
-CLASS UI_CONTROL_GROUP class=21 count=1
-CLASS PROJECTILE class=25 count=1
-CLASS ITEM class=26 count=2
-CLASS STRUCTURE class=29 count=1
-CLASS SHOP_TEMPLATE class=30 count=1
-CLASS CURRENCY class=35 count=1
-CLASS PATH class=38 count=2
-CLASS SHIELD class=39 count=2
-CLASS class#41 class=41 count=1
-CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
-CLASS UNIT_TAG class=44 count=1
-CLASS SCAN_TAG class=45 count=1
-CLASS LIGHT_SOURCE class=48 count=2
-CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-CLASS class#50 class=50 count=1
-CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-CLASS VFX_TOOL class=58 count=2
-CLASS SKILL_VARIABLE class=60 count=1
-CLASS class#61 class=61 count=1
-CLASS CONTROL_SKILL class=65 count=1
-CLASS class#66 class=66 count=1
-CLASS class#67 class=67 count=1
-CLASS class#68 class=68 count=1
-CLASS class#70 class=70 count=1
-CLASS class#72 class=72 count=1
-CLASS class#73 class=73 count=1
+CLASS OBJECT class=1 count=4 size=2.72 kb (5.55%)
+CLASS CREATION class=2 count=1 size=0.89 kb (1.81%)
+CLASS OBJECT_ENTITY class=3 count=7 size=5.18 kb (10.56%)
+CLASS STATIC_ENTITY class=3 count=3 size=1.34 kb (2.73%)
+CLASS CREATION_ENTITY class=4 count=2 size=2.04 kb (4.16%)
+CLASS TERRAIN_ENTITY class=5 count=3 size=3.81 kb (7.76%)
+CLASS PRESET_POINT class=6 count=2 size=0.16 kb (0.33%)
+CLASS UNIT_STATUS class=7 count=2 size=0.32 kb (0.65%)
+CLASS SKILL class=8 count=1 size=0.48 kb (0.99%)
+CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.05 kb (0.11%)
+CLASS COMPOSITE_NODE_DECL class=12 count=9 size=1.61 kb (3.27%)
+CLASS CAMERA class=13 count=2 size=0.26 kb (0.54%)
+CLASS UI_CONTROL class=15 count=32 size=7.78 kb (15.87%)
+CLASS CLASS class=17 count=2 size=3.57 kb (7.28%)
+CLASS PLAYER_TEMPLATE class=18 count=2 size=0.54 kb (1.09%)
+CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.15 kb (4.38%)
+CLASS INTERFACE_LAYOUT class=20 count=2 size=0.87 kb (1.77%)
+CLASS UI_CONTROL_GROUP class=21 count=1 size=0.69 kb (1.41%)
+CLASS PROJECTILE class=25 count=1 size=1.00 kb (2.03%)
+CLASS ITEM class=26 count=2 size=0.26 kb (0.54%)
+CLASS STRUCTURE class=29 count=1 size=0.16 kb (0.33%)
+CLASS SHOP_TEMPLATE class=30 count=1 size=0.15 kb (0.30%)
+CLASS CURRENCY class=35 count=1 size=0.09 kb (0.19%)
+CLASS PATH class=38 count=2 size=0.29 kb (0.60%)
+CLASS SHIELD class=39 count=2 size=0.32 kb (0.65%)
+CLASS class#41 class=41 count=1 size=0.06 kb (0.13%)
+CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2 size=0.18 kb (0.36%)
+CLASS UNIT_TAG class=44 count=1 size=0.05 kb (0.10%)
+CLASS SCAN_TAG class=45 count=1 size=0.40 kb (0.82%)
+CLASS LIGHT_SOURCE class=48 count=2 size=0.23 kb (0.48%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.77 kb (11.76%)
+CLASS class#50 class=50 count=1 size=0.16 kb (0.32%)
+CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.68 kb (1.40%)
+CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.38 kb (2.82%)
+CLASS VFX_TOOL class=58 count=2 size=0.28 kb (0.57%)
+CLASS SKILL_VARIABLE class=60 count=1 size=0.06 kb (0.13%)
+CLASS class#61 class=61 count=1 size=0.70 kb (1.42%)
+CLASS CONTROL_SKILL class=65 count=1 size=0.54 kb (1.10%)
+CLASS class#66 class=66 count=1 size=0.25 kb (0.51%)
+CLASS class#67 class=67 count=1 size=0.07 kb (0.14%)
+CLASS class#68 class=68 count=1 size=0.56 kb (1.15%)
+CLASS class#70 class=70 count=1 size=0.71 kb (1.45%)
+CLASS class#72 class=72 count=1 size=0.06 kb (0.12%)
+CLASS class#73 class=73 count=1 size=0.08 kb (0.16%)

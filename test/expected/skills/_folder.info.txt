@@ -17,8 +17,8 @@ declarations           0
 structs                0
 mounts                 21
 unresolved_node_types  0
-CLASS SKILL class=8 count=2
-CLASS SKILL_NODE_GRAPH class=11 count=15
+CLASS SKILL class=8 count=2 size=4.12 kb (24.35%)
+CLASS SKILL_NODE_GRAPH class=11 count=15 size=12.71 kb (75.19%)
 
 # FILE skill_graphs.gia
 format                 gia
@@ -39,9 +39,9 @@ declarations           0
 structs                0
 mounts                 57
 unresolved_node_types  0
-CLASS SKILL class=8 count=7
-CLASS SKILL_NODE_GRAPH class=11 count=6
-CLASS CREATION_SKILL_GRAPH class=52 count=3
-CLASS CUSTOM_CREATION_SKILL class=54 count=2
-CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=3
-CLASS CONTROL_SKILL class=65 count=3
+CLASS SKILL class=8 count=7 size=6.85 kb (60.09%)
+CLASS SKILL_NODE_GRAPH class=11 count=6 size=0.53 kb (4.68%)
+CLASS CREATION_SKILL_GRAPH class=52 count=3 size=0.31 kb (2.75%)
+CLASS CUSTOM_CREATION_SKILL class=54 count=2 size=0.82 kb (7.19%)
+CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=3 size=0.31 kb (2.70%)
+CLASS CONTROL_SKILL class=65 count=3 size=2.50 kb (21.88%)

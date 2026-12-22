@@ -1,5 +1,5 @@
-test_All_Static.gia:CLASS ENTITY_NODE_GRAPH class=9 count=1
-test_All_Static.gia:CLASS COMPOSITE_NODE_DECL class=12 count=4
-test_All_Static.gia:CLASS SIGNAL_NODE_DECL class=14 count=4
-test_resolution.gia:CLASS ENTITY_NODE_GRAPH class=9 count=5
-test_resolution.gia:CLASS COMPOSITE_NODE_DECL class=12 count=2
+test_All_Static.gia:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=3.83 kb (56.86%)
+test_All_Static.gia:CLASS COMPOSITE_NODE_DECL class=12 count=4 size=1.52 kb (22.59%)
+test_All_Static.gia:CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.30 kb (19.32%)
+test_resolution.gia:CLASS ENTITY_NODE_GRAPH class=9 count=5 size=8.27 kb (94.65%)
+test_resolution.gia:CLASS COMPOSITE_NODE_DECL class=12 count=2 size=0.38 kb (4.40%)

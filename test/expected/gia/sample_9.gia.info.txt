@@ -17,51 +17,51 @@ declarations           12
 structs                1
 mounts                 0
 unresolved_node_types  0
-CLASS OBJECT class=1 count=5
-CLASS CREATION class=2 count=2
-CLASS OBJECT_ENTITY class=3 count=3
-CLASS STATIC_ENTITY class=3 count=1
-CLASS CREATION_ENTITY class=4 count=2
-CLASS TERRAIN_ENTITY class=5 count=1
-CLASS PRESET_POINT class=6 count=1
-CLASS UNIT_STATUS class=7 count=1
-CLASS SKILL class=8 count=1
-CLASS ENTITY_NODE_GRAPH class=9 count=1
-CLASS BOOLEAN_FILTER_GRAPH class=10 count=1
-CLASS SKILL_NODE_GRAPH class=11 count=1
-CLASS COMPOSITE_NODE_DECL class=12 count=10
-CLASS CAMERA class=13 count=1
-CLASS SIGNAL_NODE_DECL class=14 count=2
-CLASS UI_CONTROL class=15 count=14
-CLASS SKILL_RESOURCE class=16 count=1
-CLASS CLASS class=17 count=1
-CLASS PLAYER_TEMPLATE class=18 count=1
-CLASS CHARACTER_TEMPLATE class=19 count=1
-CLASS INTERFACE_LAYOUT class=20 count=1
-CLASS STATUS_NODE_GRAPH class=22 count=1
-CLASS CLASS_NODE_GRAPH class=23 count=1
-CLASS GLOBAL_TIMER class=24 count=1
-CLASS PROJECTILE class=25 count=1
-CLASS ITEM class=26 count=1
-CLASS STRUCTURE class=29 count=1
-CLASS SHOP_TEMPLATE class=30 count=1
-CLASS PATH class=38 count=1
-CLASS SHIELD class=39 count=1
-CLASS class#41 class=41 count=1
-CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=1
-CLASS UNIT_TAG class=44 count=1
-CLASS SCAN_TAG class=45 count=1
-CLASS ITEM_NODE_GRAPH class=46 count=1
-CLASS INTEGER_FILTER_GRAPH class=47 count=1
-CLASS LIGHT_SOURCE class=48 count=1
-CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1
-CLASS CREATION_SKILL_GRAPH class=52 count=1
-CLASS CREATION_STATUS_GRAPH class=53 count=1
-CLASS CUSTOM_CREATION_SKILL class=54 count=1
-CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-CLASS VFX_TOOL class=58 count=1
-CLASS SKILL_VARIABLE class=60 count=1
-CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=1
-CLASS CONTROL_SKILL class=65 count=1
+CLASS OBJECT class=1 count=5 size=2.91 kb (9.31%)
+CLASS CREATION class=2 count=2 size=1.83 kb (5.85%)
+CLASS OBJECT_ENTITY class=3 count=3 size=1.90 kb (6.06%)
+CLASS STATIC_ENTITY class=3 count=1 size=0.46 kb (1.48%)
+CLASS CREATION_ENTITY class=4 count=2 size=1.68 kb (5.38%)
+CLASS TERRAIN_ENTITY class=5 count=1 size=3.59 kb (11.47%)
+CLASS PRESET_POINT class=6 count=1 size=0.08 kb (0.24%)
+CLASS UNIT_STATUS class=7 count=1 size=0.12 kb (0.37%)
+CLASS SKILL class=8 count=1 size=0.57 kb (1.81%)
+CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.07 kb (0.22%)
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=1 size=0.19 kb (0.62%)
+CLASS SKILL_NODE_GRAPH class=11 count=1 size=0.15 kb (0.47%)
+CLASS COMPOSITE_NODE_DECL class=12 count=10 size=1.99 kb (6.37%)
+CLASS CAMERA class=13 count=1 size=0.11 kb (0.35%)
+CLASS SIGNAL_NODE_DECL class=14 count=2 size=0.60 kb (1.92%)
+CLASS UI_CONTROL class=15 count=14 size=2.61 kb (8.34%)
+CLASS SKILL_RESOURCE class=16 count=1 size=0.09 kb (0.28%)
+CLASS CLASS class=17 count=1 size=1.69 kb (5.41%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.26 kb (0.82%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.06 kb (3.40%)
+CLASS INTERFACE_LAYOUT class=20 count=1 size=0.41 kb (1.31%)
+CLASS STATUS_NODE_GRAPH class=22 count=1 size=0.07 kb (0.23%)
+CLASS CLASS_NODE_GRAPH class=23 count=1 size=0.07 kb (0.23%)
+CLASS GLOBAL_TIMER class=24 count=1 size=0.06 kb (0.18%)
+CLASS PROJECTILE class=25 count=1 size=0.71 kb (2.28%)
+CLASS ITEM class=26 count=1 size=0.12 kb (0.39%)
+CLASS STRUCTURE class=29 count=1 size=0.16 kb (0.52%)
+CLASS SHOP_TEMPLATE class=30 count=1 size=0.10 kb (0.33%)
+CLASS PATH class=38 count=1 size=0.12 kb (0.37%)
+CLASS SHIELD class=39 count=1 size=0.16 kb (0.50%)
+CLASS class#41 class=41 count=1 size=0.06 kb (0.20%)
+CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=1 size=0.09 kb (0.27%)
+CLASS UNIT_TAG class=44 count=1 size=0.05 kb (0.15%)
+CLASS SCAN_TAG class=45 count=1 size=0.39 kb (1.25%)
+CLASS ITEM_NODE_GRAPH class=46 count=1 size=0.07 kb (0.23%)
+CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.20 kb (0.63%)
+CLASS LIGHT_SOURCE class=48 count=1 size=0.10 kb (0.33%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.66 kb (8.49%)
+CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1 size=0.17 kb (0.54%)
+CLASS CREATION_SKILL_GRAPH class=52 count=1 size=0.14 kb (0.46%)
+CLASS CREATION_STATUS_GRAPH class=53 count=1 size=0.15 kb (0.48%)
+CLASS CUSTOM_CREATION_SKILL class=54 count=1 size=0.22 kb (0.72%)
+CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.68 kb (2.19%)
+CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.38 kb (4.40%)
+CLASS VFX_TOOL class=58 count=1 size=0.14 kb (0.44%)
+CLASS SKILL_VARIABLE class=60 count=1 size=0.06 kb (0.21%)
+CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=1 size=0.16 kb (0.52%)
+CLASS CONTROL_SKILL class=65 count=1 size=0.54 kb (1.72%)

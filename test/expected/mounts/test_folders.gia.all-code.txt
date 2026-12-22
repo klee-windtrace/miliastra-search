@@ -22,33 +22,33 @@ declarations           6
 structs                0
 mounts                 4
 unresolved_node_types  0
-CLASS OBJECT_ENTITY class=3 count=4
-CLASS STATIC_ENTITY class=3 count=1
-CLASS TERRAIN_ENTITY class=5 count=1
-CLASS PRESET_POINT class=6 count=1
-CLASS ENTITY_NODE_GRAPH class=9 count=5
-CLASS BOOLEAN_FILTER_GRAPH class=10 count=2
-CLASS SKILL_NODE_GRAPH class=11 count=2
-CLASS COMPOSITE_NODE_DECL class=12 count=4
-CLASS CAMERA class=13 count=1
-CLASS SIGNAL_NODE_DECL class=14 count=2
-CLASS UI_CONTROL class=15 count=14
-CLASS CLASS class=17 count=1
-CLASS PLAYER_TEMPLATE class=18 count=1
-CLASS CHARACTER_TEMPLATE class=19 count=1
-CLASS INTERFACE_LAYOUT class=20 count=1
-CLASS STATUS_NODE_GRAPH class=22 count=2
-CLASS CLASS_NODE_GRAPH class=23 count=2
-CLASS ITEM_NODE_GRAPH class=46 count=2
-CLASS INTEGER_FILTER_GRAPH class=47 count=2
-CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=2
-CLASS CREATION_SKILL_GRAPH class=52 count=2
-CLASS CREATION_STATUS_GRAPH class=53 count=2
-CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=2
-CLASS class#66 class=66 count=1
-CLASS class#67 class=67 count=1
-CLASS class#68 class=68 count=1
+CLASS OBJECT_ENTITY class=3 count=4 size=2.48 kb (11.73%)
+CLASS STATIC_ENTITY class=3 count=1 size=0.46 kb (2.18%)
+CLASS TERRAIN_ENTITY class=5 count=1 size=3.59 kb (17.00%)
+CLASS PRESET_POINT class=6 count=1 size=0.08 kb (0.36%)
+CLASS ENTITY_NODE_GRAPH class=9 count=5 size=0.37 kb (1.73%)
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=2 size=0.39 kb (1.86%)
+CLASS SKILL_NODE_GRAPH class=11 count=2 size=0.27 kb (1.27%)
+CLASS COMPOSITE_NODE_DECL class=12 count=4 size=1.08 kb (5.14%)
+CLASS CAMERA class=13 count=1 size=0.11 kb (0.52%)
+CLASS SIGNAL_NODE_DECL class=14 count=2 size=0.67 kb (3.17%)
+CLASS UI_CONTROL class=15 count=14 size=2.61 kb (12.36%)
+CLASS CLASS class=17 count=1 size=1.70 kb (8.03%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.26 kb (1.21%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.07 kb (5.06%)
+CLASS INTERFACE_LAYOUT class=20 count=1 size=0.41 kb (1.95%)
+CLASS STATUS_NODE_GRAPH class=22 count=2 size=0.24 kb (1.14%)
+CLASS CLASS_NODE_GRAPH class=23 count=2 size=0.24 kb (1.12%)
+CLASS ITEM_NODE_GRAPH class=46 count=2 size=0.23 kb (1.10%)
+CLASS INTEGER_FILTER_GRAPH class=47 count=2 size=0.39 kb (1.87%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.66 kb (12.58%)
+CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=2 size=0.29 kb (1.35%)
+CLASS CREATION_SKILL_GRAPH class=52 count=2 size=0.26 kb (1.25%)
+CLASS CREATION_STATUS_GRAPH class=53 count=2 size=0.28 kb (1.31%)
+CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=2 size=0.28 kb (1.30%)
+CLASS class#66 class=66 count=1 size=0.20 kb (0.95%)
+CLASS class#67 class=67 count=1 size=0.05 kb (0.24%)
+CLASS class#68 class=68 count=1 size=0.38 kb (1.82%)
 
 # DUMP
 DECL "Signal_Name" SIGNAL_NODE_DECL class=14 guid='1610613129' category=SEND_SIGNAL

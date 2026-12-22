@@ -32,11 +32,11 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **1** |
-| COMPOSITE\_NODE\_DECL | 12 | **4** |
-| SIGNAL\_NODE\_DECL | 14 | **4** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **1** | 3.83 kb (56.86%) |
+| COMPOSITE\_NODE\_DECL | 12 | **4** | 1.52 kb (22.59%) |
+| SIGNAL\_NODE\_DECL | 14 | **4** | 1.30 kb (19.32%) |
 
 ---
 
@@ -72,10 +72,10 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **5** |
-| COMPOSITE\_NODE\_DECL | 12 | **2** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **5** | 8.27 kb (94.65%) |
+| COMPOSITE\_NODE\_DECL | 12 | **2** | 0.38 kb (4.40%) |
 
 ---
 

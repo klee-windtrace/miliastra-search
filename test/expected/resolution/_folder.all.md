@@ -20,9 +20,9 @@ declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8<
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 unresolved\_node\_types&nbsp;&nbsp;0<br>
-CLASS ENTITY\_NODE\_GRAPH class=9 count=1<br>
-CLASS COMPOSITE\_NODE\_DECL class=12 count=4<br>
-CLASS SIGNAL\_NODE\_DECL class=14 count=4
+CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=3.83 kb (56.86%)<br>
+CLASS COMPOSITE\_NODE\_DECL class=12 count=4 size=1.52 kb (22.59%)<br>
+CLASS SIGNAL\_NODE\_DECL class=14 count=4 size=1.30 kb (19.32%)
 
 ---
 
@@ -46,8 +46,8 @@ declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 unresolved\_node\_types&nbsp;&nbsp;0<br>
-CLASS ENTITY\_NODE\_GRAPH class=9 count=5<br>
-CLASS COMPOSITE\_NODE\_DECL class=12 count=2
+CLASS ENTITY\_NODE\_GRAPH class=9 count=5 size=8.27 kb (94.65%)<br>
+CLASS COMPOSITE\_NODE\_DECL class=12 count=2 size=0.38 kb (4.40%)
 
 ---
 

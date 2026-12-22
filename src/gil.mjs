@@ -13,7 +13,7 @@
 //   * templates/entities from the GUID band (see `band`) and, for projectiles, the base config id
 // Classes that GIA has no number for get a `GIL_*` name and classId null (printed as `class=-`).
 
-import { decodeMessage } from './decode.mjs';
+import { decodeMessage, recordSizes, walkRaw } from './decode.mjs';
 import { scanLevel, FOLDER_BY_SERVICE, FOLDER_BY_CLASS, folderKey, COMPOSITE_FAMILY, DEFAULT_TAB_RANK } from './mounts.mjs';
 import { SKILL_BY_CONFIG_TYPE } from './skills.mjs';
 
@@ -72,20 +72,45 @@ const mirrorRefs = (save) => [
   ...(save.body?.content?.type?.struct_id != null ? [{ structId: save.body.content.type.struct_id, role: 'mirrored-save-content', note: `${save.body.name ?? ''}: ${save.body.content.name ?? ''}` }] : []),
 ];
 
-/** Every non-graph resource in root order. Each: { section, classId|null, className|null, guid, name, mounts?, filters?, dynamic? }. */
+// Root fields that hold several kinds of content: their sections are their sub-fields.
+const SPLIT_ROOTS = new Set([10, 11, 44]);
+const varintLength = (n) => { let len = 1; while (n >= 128) { n = Math.floor(n / 128); len++; } return len; };
+
+/**
+ * The raw sections of a level payload and the bytes each takes in the file, tags and lengths included: [{ section: 'root.4', size }]. Every length-delimited
+ * field that holds something is a section, whether it is interpreted or not; scalar fields are left out.
+ */
+export function sectionSizes(payload) {
+  const sizes = new Map();
+  const walk = (buf, prefix) => {
+    for (const it of walkRaw(buf)) {
+      if (it.wire !== 2 || !it.value.length) continue;
+      if (prefix === 'root' && SPLIT_ROOTS.has(it.field)) { walk(it.value, `root.${it.field}`); continue; }
+      const section = `${prefix}.${it.field}`;
+      sizes.set(section, (sizes.get(section) ?? 0) + varintLength(it.field * 8) + varintLength(it.value.length) + it.value.length);
+    }
+  };
+  walk(payload, 'root');
+  return [...sizes].map(([section, size]) => ({ section, size }));
+}
+
+/** Every non-graph resource in root order. Each: { section, size, classId|null, className|null, guid, name, mounts?, filters?, dynamic? }. */
 function listOpaque(g, raw) {
   const out = [];
-  const add = (section, classId, className, guid, name, extra) => out.push({ section, classId, className, guid: guid ?? null, name: name ?? '', ...extra });
+  // every loop below goes through `each` and adds one resource per element, which is the record the resource takes its size from
+  let size = 0;
+  function* each(list) { for (const x of list || []) { size = recordSizes.get(x); yield x; } }
+  const add = (section, classId, className, guid, name, extra) => out.push({ section, size, classId, className, guid: guid ?? null, name: name ?? '', ...extra });
   // the variables of a player template or player entity: its own custom variables, then those of the in-game saves it does not declare itself
   const saves = saveVariables(g);
   const withSaves = (vars) => (vars ? [...vars, ...saves.filter((s) => !vars.some((v) => v.name === s.name && v.typeId === s.typeId && v.structId === s.structId))] : vars);
   const graphMounts = (info, slotOf) => (info?.graphs || []).map((r) => ({ slot: slotOf(r), graph: r.guid, service: r.service, edits: r.edits }));
-  for (const t of g.templates?.entries || []) {
+  for (const t of each(g.templates?.entries)) {
     const cls = t.config_id === PROJECTILE_BASE_CONFIG && band(t.guid) === 1 ? 25 : TEMPLATE_CLASS_BY_BAND[band(t.guid)];
     const slot = TEMPLATE_SLOT_BY_BAND[band(t.guid)] || 'entity';
     add('root.4', cls ?? 0, cls == null ? 'UNKNOWN_TYPE' : null, t.guid, componentName(t.components), { mounts: graphMounts(raw.templates.get(t.guid), () => slot), filters: raw.templates.get(t.guid)?.filters ?? [], variables: (cls === 18 ? withSaves : (x) => x)(raw.templates.get(t.guid)?.variables ?? null) });
   }
-  for (const e of g.entities?.entries || []) {
+  for (const e of each(g.entities?.entries)) {
     const b = band(e.guid);
     const info = raw.entities.get(e.guid);
     // Player / character entities mirror their template (same name, same graphs): the mounts and filters are reported on the template only.
@@ -96,17 +121,17 @@ function listOpaque(g, raw) {
     else if (ENTITY_CLASS_BY_BAND[b]) add('root.5', ENTITY_CLASS_BY_BAND[b], null, e.guid, componentName(e.components), { mounts, filters, parent: info?.parent ?? null, variables: info?.variables ?? null });
     else add('root.5', null, ENTITY_EXTRA_BY_BAND[b] || 'UNKNOWN_TYPE', e.guid, componentName(e.components), { mounts, filters, parent: info?.parent ?? null, variables: (ENTITY_EXTRA_BY_BAND[b] === 'GIL_PLAYER_ENTITY' ? withSaves : (x) => x)(info?.variables ?? null) });
   }
-  for (const t of g.terrains?.entries || []) add('root.7', 5, null, t.guid, t.info?.name);
-  for (const u of g.ui?.entries || []) {
+  for (const t of each(g.terrains?.entries)) add('root.7', 5, null, t.guid, t.info?.name);
+  for (const u of each(g.ui?.entries)) {
     const name = (u.info || []).find((i) => i.name)?.name?.text ?? '';
     if (u.parent) add('root.9', 15, null, u.guid, name);          // control: has a parent layout
     else if (name) add('root.9', 20, null, u.guid, name);         // layout
     else add('root.9', null, 'GIL_UI_UNNAMED', u.guid, '');
   }
-  for (const p of g.level_settings?.respawn_points?.entries || []) add('root.11.3', null, 'GIL_RESPAWN_POINT', p.guid, p.name);
-  for (const p of g.level_settings?.preset_points?.entries || []) add('root.11.5', 6, null, p.guid, p.name);
-  for (const t of g.global_timers?.entries || []) add('root.12', 24, null, null, t.name);   // timers have no GUID in a level
-  for (const c of g.configs?.entries || []) {
+  for (const p of each(g.level_settings?.respawn_points?.entries)) add('root.11.3', null, 'GIL_RESPAWN_POINT', p.guid, p.name);
+  for (const p of each(g.level_settings?.preset_points?.entries)) add('root.11.5', 6, null, p.guid, p.name);
+  for (const t of each(g.global_timers?.entries)) add('root.12', 24, null, null, t.name);   // timers have no GUID in a level
+  for (const c of each(g.configs?.entries)) {
     const name = componentName(c.components);
     const info = raw.configs.get(c.guid);
     let mounts = [];
@@ -117,17 +142,17 @@ function listOpaque(g, raw) {
     if (CONFIG_CLASS[c.config_type]) add('root.15', CONFIG_CLASS[c.config_type], null, c.guid, name, { mounts, filters: info?.filters ?? [], skillType: info?.skill?.type });
     else add('root.15', null, CONFIG_EXTRA[c.config_type] || `GIL_CONFIG_${c.config_type}`, c.guid, name, { mounts, filters: info?.filters ?? [] });
   }
-  for (const c of g.cameras?.entries || []) add('root.18', 13, null, c.guid, c.info?.name);
-  for (const u of g.unit_tags?.entries || []) add('root.30', 44, null, u.guid, u.name);
-  for (const s of g.save_data?.entries || []) add('root.31', 41, null, s.guid, s.info?.name?.text);
-  for (const s of g.save_data?.sets || []) add('root.31', 41, null, s.guid, s.body?.name, { structRefs: slotRefs(s) });
-  for (const s of g.mirror_saves?.sets || []) add('root.54', 41, null, s.guid, s.body?.name, { structRefs: mirrorRefs(s) });
-  for (const s of g.mirror_saves?.temp || []) add('root.54', 41, null, s.guid, s.body?.name);
-  for (const n of g.player_notifications?.entries || []) add('root.55', null, 'GIL_PLAYER_NOTIFICATION', n.guid, n.body?.name, { structRefs: n.body?.type?.struct_id != null ? [{ structId: n.body.type.struct_id, role: 'player-notification', note: n.body.name ?? '' }] : [] });
-  for (const p of g.paths?.entries || []) add('root.32', 38, null, p.guid, componentName(p.components));
-  for (const d of g.deployment_groups?.entries || []) add('root.33', 43, null, d.guid, d.name);
-  for (const s of g.scene_templates?.kind_a || []) add('root.44.1', 55, null, s.guid, s.name);
-  for (const s of g.scene_templates?.kind_b || []) add('root.44.2', 56, null, s.guid, s.name);
+  for (const c of each(g.cameras?.entries)) add('root.18', 13, null, c.guid, c.info?.name);
+  for (const u of each(g.unit_tags?.entries)) add('root.30', 44, null, u.guid, u.name);
+  for (const s of each(g.save_data?.entries)) add('root.31', 41, null, s.guid, s.info?.name?.text);
+  for (const s of each(g.save_data?.sets)) add('root.31', 41, null, s.guid, s.body?.name, { structRefs: slotRefs(s) });
+  for (const s of each(g.mirror_saves?.sets)) add('root.54', 41, null, s.guid, s.body?.name, { structRefs: mirrorRefs(s) });
+  for (const s of each(g.mirror_saves?.temp)) add('root.54', 41, null, s.guid, s.body?.name);
+  for (const n of each(g.player_notifications?.entries)) add('root.55', null, 'GIL_PLAYER_NOTIFICATION', n.guid, n.body?.name, { structRefs: n.body?.type?.struct_id != null ? [{ structId: n.body.type.struct_id, role: 'player-notification', note: n.body.name ?? '' }] : [] });
+  for (const p of each(g.paths?.entries)) add('root.32', 38, null, p.guid, componentName(p.components));
+  for (const d of each(g.deployment_groups?.entries)) add('root.33', 43, null, d.guid, d.name);
+  for (const s of each(g.scene_templates?.kind_a)) add('root.44.1', 55, null, s.guid, s.name);
+  for (const s of each(g.scene_templates?.kind_b)) add('root.44.2', 56, null, s.guid, s.name);
   return out;
 }
 
@@ -141,19 +166,19 @@ export function decodeGil(payload, root, census) {
   const ng = g.node_graphs || {};
   const raw = scanLevel(payload);
   const resources = [];
-  const push = (e, section) => resources.push({ ...e, _gil: { section, ...(e._gil || {}) } });
+  const push = (e, section, record) => resources.push({ ...e, _gil: { section, size: recordSizes.get(record), ...(e._gil || {}) } });
 
   for (const w of ng.graphs || []) {
     const gr = w.graph;
     const where = FOLDER_BY_SERVICE[gr?.identity?.service_domain];
     const key = where && folderKey(where, gr?.identity?.runtime_id);
     push({ identity: { asset_guid: gr?.identity?.runtime_id }, internal_name: gr?.display_name || '',
-      resource_class: GRAPH_CLASS_BY_SERVICE[gr?.identity?.service_domain] ?? 0, graph_data: { inner: w }, _gil: folderOf(raw, key) }, 'root.10.1');
+      resource_class: GRAPH_CLASS_BY_SERVICE[gr?.identity?.service_domain] ?? 0, graph_data: { inner: w }, _gil: folderOf(raw, key) }, 'root.10.1', w);
   }
   for (const w of ng.interfaces || []) {
     const f = w.interface;
     push({ identity: { asset_guid: f?.id?.shell_ref?.runtime_id }, internal_name: f?.name || '',
-      resource_class: f?.impl?.send_signal ? 14 : 12, interface_data: { inner: w } }, 'root.10.2');
+      resource_class: f?.impl?.send_signal ? 14 : 12, interface_data: { inner: w } }, 'root.10.2', w);
   }
   // The palette lists a composite by its declaration's id (the id nodes call it by), not by the body's GUID, which can differ.
   const declOfBody = new Map();
@@ -169,16 +194,16 @@ export function decodeGil(payload, root, census) {
     const place = inFolder ? { folder: raw.compositeFolders.get(guid), folderRank: raw.compositeRanks.get(guid) }
       : { folder: raw.folders.defaultTab.get(COMPOSITE_FAMILY), folderRank: DEFAULT_TAB_RANK };
     push({ identity: { asset_guid: gr?.identity?.runtime_id }, internal_name: gr?.display_name || '',
-      resource_class: GRAPH_CLASS_BY_SERVICE[gr?.identity?.service_domain] ?? 0, graph_data: { inner: w }, _gil: place }, 'root.10.4');
+      resource_class: GRAPH_CLASS_BY_SERVICE[gr?.identity?.service_domain] ?? 0, graph_data: { inner: w }, _gil: place }, 'root.10.4', w);
   }
   for (const sd of ng.structs || []) {
     push({ identity: { asset_guid: sd.concreteField?.id ?? sd.genericField?.id }, internal_name: '',
-      resource_class: 29, struct_data: { def: sd } }, 'root.10.6');
+      resource_class: 29, struct_data: { def: sd } }, 'root.10.6', sd);
   }
   for (const o of listOpaque(g, raw)) {
     const where = FOLDER_BY_CLASS[o.classId];
     resources.push({ identity: { asset_guid: o.guid ?? undefined }, internal_name: o.name, resource_class: o.classId ?? 0,
-      _gil: { section: o.section, className: o.className, classId: o.classId, mounts: o.mounts || [], filters: o.filters || [], dynamic: o.dynamic, parent: o.parent ?? null, variables: o.variables ?? null, skillType: o.skillType ?? null, structRefs: o.structRefs ?? [],
+      _gil: { section: o.section, size: o.size, className: o.className, classId: o.classId, mounts: o.mounts || [], filters: o.filters || [], dynamic: o.dynamic, parent: o.parent ?? null, variables: o.variables ?? null, skillType: o.skillType ?? null, structRefs: o.structRefs ?? [],
         ...(where && o.guid != null ? folderOf(raw, folderKey(where, o.guid)) : {}) } });
   }
   return {

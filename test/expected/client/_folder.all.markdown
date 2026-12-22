@@ -32,9 +32,9 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| SKILL\_NODE\_GRAPH | 11 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| SKILL\_NODE\_GRAPH | 11 | **1** | 3.56 kb (97.69%) |
 
 ---
 

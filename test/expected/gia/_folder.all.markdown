@@ -32,10 +32,10 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **1** |
-| STATUS\_NODE\_GRAPH | 22 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **1** | 0.74 kb (84.89%) |
+| STATUS\_NODE\_GRAPH | 22 | **1** | 0.05 kb (5.98%) |
 
 ---
 
@@ -71,10 +71,10 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **3** |
-| COMPOSITE\_NODE\_DECL | 12 | **2** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **3** | 1.82 kb (76.26%) |
+| COMPOSITE\_NODE\_DECL | 12 | **2** | 0.49 kb (20.54%) |
 
 ---
 
@@ -110,11 +110,11 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **3** |
-| COMPOSITE\_NODE\_DECL | 12 | **2** |
-| SIGNAL\_NODE\_DECL | 14 | **4** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **3** | 1.57 kb (34.05%) |
+| COMPOSITE\_NODE\_DECL | 12 | **2** | 1.08 kb (23.46%) |
+| SIGNAL\_NODE\_DECL | 14 | **4** | 1.88 kb (40.83%) |
 
 ---
 
@@ -150,11 +150,11 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **1** |
-| COMPOSITE\_NODE\_DECL | 12 | **18** |
-| STRUCTURE | 29 | **2** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **1** | 0.93 kb (11.51%) |
+| COMPOSITE\_NODE\_DECL | 12 | **18** | 5.67 kb (70.21%) |
+| STRUCTURE | 29 | **2** | 1.40 kb (17.34%) |
 
 ---
 
@@ -190,9 +190,9 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **1** | 14.74 kb (99.49%) |
 
 ---
 
@@ -228,9 +228,9 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **1** | 1.53 kb (95.25%) |
 
 ---
 
@@ -266,10 +266,10 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **1** |
-| ITEM\_NODE\_GRAPH | 46 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **1** | 0.21 kb (34.75%) |
+| ITEM\_NODE\_GRAPH | 46 | **1** | 0.31 kb (52.20%) |
 
 ---
 
@@ -305,15 +305,15 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| BOOLEAN\_FILTER\_GRAPH | 10 | **1** |
-| SKILL\_NODE\_GRAPH | 11 | **1** |
-| INTEGER\_FILTER\_GRAPH | 47 | **1** |
-| CREATION\_STATUS\_DECISION\_GRAPH | 51 | **1** |
-| CREATION\_SKILL\_GRAPH | 52 | **1** |
-| CREATION\_STATUS\_GRAPH | 53 | **1** |
-| CHARACTER\_CONTROL\_SKILL\_GRAPH | 64 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| BOOLEAN\_FILTER\_GRAPH | 10 | **1** | 0.49 kb (12.68%) |
+| SKILL\_NODE\_GRAPH | 11 | **1** | 1.01 kb (26.30%) |
+| INTEGER\_FILTER\_GRAPH | 47 | **1** | 0.44 kb (11.44%) |
+| CREATION\_STATUS\_DECISION\_GRAPH | 51 | **1** | 0.48 kb (12.40%) |
+| CREATION\_SKILL\_GRAPH | 52 | **1** | 0.46 kb (11.87%) |
+| CREATION\_STATUS\_GRAPH | 53 | **1** | 0.64 kb (16.50%) |
+| CHARACTER\_CONTROL\_SKILL\_GRAPH | 64 | **1** | 0.26 kb (6.83%) |
 
 ---
 
@@ -349,9 +349,9 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **1** | 0.74 kb (90.61%) |
 
 ---
 
@@ -387,56 +387,56 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| OBJECT | 1 | **5** |
-| CREATION | 2 | **2** |
-| OBJECT\_ENTITY | 3 | **3** |
-| STATIC\_ENTITY | 3 | **1** |
-| CREATION\_ENTITY | 4 | **2** |
-| TERRAIN\_ENTITY | 5 | **1** |
-| PRESET\_POINT | 6 | **1** |
-| UNIT\_STATUS | 7 | **1** |
-| SKILL | 8 | **1** |
-| ENTITY\_NODE\_GRAPH | 9 | **1** |
-| BOOLEAN\_FILTER\_GRAPH | 10 | **1** |
-| SKILL\_NODE\_GRAPH | 11 | **1** |
-| COMPOSITE\_NODE\_DECL | 12 | **10** |
-| CAMERA | 13 | **1** |
-| SIGNAL\_NODE\_DECL | 14 | **2** |
-| UI\_CONTROL | 15 | **14** |
-| SKILL\_RESOURCE | 16 | **1** |
-| CLASS | 17 | **1** |
-| PLAYER\_TEMPLATE | 18 | **1** |
-| CHARACTER\_TEMPLATE | 19 | **1** |
-| INTERFACE\_LAYOUT | 20 | **1** |
-| STATUS\_NODE\_GRAPH | 22 | **1** |
-| CLASS\_NODE\_GRAPH | 23 | **1** |
-| GLOBAL\_TIMER | 24 | **1** |
-| PROJECTILE | 25 | **1** |
-| ITEM | 26 | **1** |
-| STRUCTURE | 29 | **1** |
-| SHOP\_TEMPLATE | 30 | **1** |
-| PATH | 38 | **1** |
-| SHIELD | 39 | **1** |
-| class#41 | 41 | **1** |
-| ENTITY\_DEPLOYMENT\_GROUP | 43 | **1** |
-| UNIT\_TAG | 44 | **1** |
-| SCAN\_TAG | 45 | **1** |
-| ITEM\_NODE\_GRAPH | 46 | **1** |
-| INTEGER\_FILTER\_GRAPH | 47 | **1** |
-| LIGHT\_SOURCE | 48 | **1** |
-| ENVIRONMENT\_CONFIGURATION | 49 | **1** |
-| CREATION\_STATUS\_DECISION\_GRAPH | 51 | **1** |
-| CREATION\_SKILL\_GRAPH | 52 | **1** |
-| CREATION\_STATUS\_GRAPH | 53 | **1** |
-| CUSTOM\_CREATION\_SKILL | 54 | **1** |
-| SCENE\_GENERATION\_TEMPLATE\_A | 55 | **1** |
-| SCENE\_GENERATION\_TEMPLATE\_B | 56 | **2** |
-| VFX\_TOOL | 58 | **1** |
-| SKILL\_VARIABLE | 60 | **1** |
-| CHARACTER\_CONTROL\_SKILL\_GRAPH | 64 | **1** |
-| CONTROL\_SKILL | 65 | **1** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| OBJECT | 1 | **5** | 2.91 kb (9.31%) |
+| CREATION | 2 | **2** | 1.83 kb (5.85%) |
+| OBJECT\_ENTITY | 3 | **3** | 1.90 kb (6.06%) |
+| STATIC\_ENTITY | 3 | **1** | 0.46 kb (1.48%) |
+| CREATION\_ENTITY | 4 | **2** | 1.68 kb (5.38%) |
+| TERRAIN\_ENTITY | 5 | **1** | 3.59 kb (11.47%) |
+| PRESET\_POINT | 6 | **1** | 0.08 kb (0.24%) |
+| UNIT\_STATUS | 7 | **1** | 0.12 kb (0.37%) |
+| SKILL | 8 | **1** | 0.57 kb (1.81%) |
+| ENTITY\_NODE\_GRAPH | 9 | **1** | 0.07 kb (0.22%) |
+| BOOLEAN\_FILTER\_GRAPH | 10 | **1** | 0.19 kb (0.62%) |
+| SKILL\_NODE\_GRAPH | 11 | **1** | 0.15 kb (0.47%) |
+| COMPOSITE\_NODE\_DECL | 12 | **10** | 1.99 kb (6.37%) |
+| CAMERA | 13 | **1** | 0.11 kb (0.35%) |
+| SIGNAL\_NODE\_DECL | 14 | **2** | 0.60 kb (1.92%) |
+| UI\_CONTROL | 15 | **14** | 2.61 kb (8.34%) |
+| SKILL\_RESOURCE | 16 | **1** | 0.09 kb (0.28%) |
+| CLASS | 17 | **1** | 1.69 kb (5.41%) |
+| PLAYER\_TEMPLATE | 18 | **1** | 0.26 kb (0.82%) |
+| CHARACTER\_TEMPLATE | 19 | **1** | 1.06 kb (3.40%) |
+| INTERFACE\_LAYOUT | 20 | **1** | 0.41 kb (1.31%) |
+| STATUS\_NODE\_GRAPH | 22 | **1** | 0.07 kb (0.23%) |
+| CLASS\_NODE\_GRAPH | 23 | **1** | 0.07 kb (0.23%) |
+| GLOBAL\_TIMER | 24 | **1** | 0.06 kb (0.18%) |
+| PROJECTILE | 25 | **1** | 0.71 kb (2.28%) |
+| ITEM | 26 | **1** | 0.12 kb (0.39%) |
+| STRUCTURE | 29 | **1** | 0.16 kb (0.52%) |
+| SHOP\_TEMPLATE | 30 | **1** | 0.10 kb (0.33%) |
+| PATH | 38 | **1** | 0.12 kb (0.37%) |
+| SHIELD | 39 | **1** | 0.16 kb (0.50%) |
+| class#41 | 41 | **1** | 0.06 kb (0.20%) |
+| ENTITY\_DEPLOYMENT\_GROUP | 43 | **1** | 0.09 kb (0.27%) |
+| UNIT\_TAG | 44 | **1** | 0.05 kb (0.15%) |
+| SCAN\_TAG | 45 | **1** | 0.39 kb (1.25%) |
+| ITEM\_NODE\_GRAPH | 46 | **1** | 0.07 kb (0.23%) |
+| INTEGER\_FILTER\_GRAPH | 47 | **1** | 0.20 kb (0.63%) |
+| LIGHT\_SOURCE | 48 | **1** | 0.10 kb (0.33%) |
+| ENVIRONMENT\_CONFIGURATION | 49 | **1** | 2.66 kb (8.49%) |
+| CREATION\_STATUS\_DECISION\_GRAPH | 51 | **1** | 0.17 kb (0.54%) |
+| CREATION\_SKILL\_GRAPH | 52 | **1** | 0.14 kb (0.46%) |
+| CREATION\_STATUS\_GRAPH | 53 | **1** | 0.15 kb (0.48%) |
+| CUSTOM\_CREATION\_SKILL | 54 | **1** | 0.22 kb (0.72%) |
+| SCENE\_GENERATION\_TEMPLATE\_A | 55 | **1** | 0.68 kb (2.19%) |
+| SCENE\_GENERATION\_TEMPLATE\_B | 56 | **2** | 1.38 kb (4.40%) |
+| VFX\_TOOL | 58 | **1** | 0.14 kb (0.44%) |
+| SKILL\_VARIABLE | 60 | **1** | 0.06 kb (0.21%) |
+| CHARACTER\_CONTROL\_SKILL\_GRAPH | 64 | **1** | 0.16 kb (0.52%) |
+| CONTROL\_SKILL | 65 | **1** | 0.54 kb (1.72%) |
 
 ---
 

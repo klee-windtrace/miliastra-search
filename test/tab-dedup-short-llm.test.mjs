@@ -23,7 +23,7 @@ const lines = (r) => r.out.split('\n');
 test('--tab info: one tab between the columns, no padding', () => {
   const l = lines(cli(['info', stage, '--format', 'text', '--tab']));
   assert.ok(l.includes('format\tgil'));
-  assert.ok(l.some((x) => /^CLASS\tSKILL\tclass=8\tcount=\d+$/.test(x)));
+  assert.ok(l.some((x) => /^CLASS\tSKILL\tclass=8\tcount=\d+\tsize=[\d.]+ kb \([\d.]+%\)$/.test(x)));
   assert.ok(l.some((x) => /^FOLDER\t\/Import Assets\/\tgraphs=\d+/.test(x)));
   assert.ok(l.some((x) => /^SECTION\troot\.\d+\tresources=\d+/.test(x)));
   assert.ok(l.includes(`# FILE\tstage_012379.gil`));
@@ -72,7 +72,7 @@ test('--short info: no sections, no class= terms', () => {
   const t = cli(['info', stage, '--format', 'text', '--short']).out;
   assert.doesNotMatch(t, /^SECTION/m);
   assert.doesNotMatch(t, /class=/);
-  assert.match(t, /^CLASS SKILL count=\d+$/m);
+  assert.match(t, /^CLASS SKILL count=\d+ size=[\d.]+ kb \([\d.]+%\)$/m);
   assert.match(t, /^FOLDER /m);
   const md = cli(['info', stage, '--format', 'markdown', '--short']).out;
   assert.doesNotMatch(md, /Level sections|Class id/);

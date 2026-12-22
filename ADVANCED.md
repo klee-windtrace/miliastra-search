@@ -305,6 +305,11 @@ $ node miliastra-search.mjs info stage.gil --key ENTITY_NODE_GRAPH
 The exit code is 1 when the file has no such key (a `.gia` has an `export_name`, not a `level_name`). With several files each value gets a `file:` prefix (`--no-file-prefix` removes it); `--key` cannot be
 combined with `--format json` or `--search` / `--match`. `--short` leaves out the level sections and the `class=` numbers.
 
+**Where the size goes.** Each class and each section has a size, `size=12.34 kb (5.67%)`, the share being of the whole file (for a shared-creation stage, of all its files together):
+
+* A **class** sums the own records of its resources. Data the file keeps elsewhere for them (skill timelines, folder index, signal table) is not in it.
+* A **section** is a raw part of a `.gil`, listed whether or not the tool can read it, so a section with `resources=0` can be large too. The shares add up to nearly 100%.
+
 **Shared creation mode.** A stage saved in shared creation mode is split into a core file (`.gilh`), up to 64 section files (`.gis`, one per section; the one named `<id>_N.gis` is section N) and a local settings file (`.gils`). Give them all (or the folder that holds them): the files of one stage are read together as a single stage named `<id>.gilh+gis`, with the same resources the stage's `.gil` has, and `info` adds the stage id, the id it was created with, the creation time, the files and, per section, its name, whether it is used, and how many resources it holds. A single `.gilh` or `.gis` is read as a stage with the sections that file holds, so references to other sections show up as missing. A `.gils` alone gives the section names and flags (no resources). `ownership` and `category` of a section are raw numbers from the settings.
 
 `check` reports anything it did not fully understand: fields the tool has no definition for, node types it has no name for; add `--strict` for exit code 1 when anything is reported, handy in scripts. `raw` dumps

@@ -1,20 +1,20 @@
-CLASS TERRAIN_ENTITY class=5 count=1
-CLASS PRESET_POINT class=6 count=1
-CLASS ENTITY_NODE_GRAPH class=9 count=1
-CLASS SKILL_NODE_GRAPH class=11 count=1
-CLASS CAMERA class=13 count=1
-CLASS UI_CONTROL class=15 count=14
-CLASS CLASS class=17 count=1
-CLASS PLAYER_TEMPLATE class=18 count=1
-CLASS CHARACTER_TEMPLATE class=19 count=1
-CLASS INTERFACE_LAYOUT class=20 count=6
-CLASS STATUS_NODE_GRAPH class=22 count=1
-CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1
-CLASS CREATION_STATUS_GRAPH class=53 count=1
-CLASS GIL_CHARACTER_ENTITY class=- count=1
-CLASS GIL_GROWTH_CURVE class=- count=1
-CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-CLASS GIL_LEVEL_ENTITY class=- count=1
-CLASS GIL_PLAYER_ENTITY class=- count=9
-CLASS GIL_RESPAWN_POINT class=- count=1
+CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (5.33%)
+CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.05%)
+CLASS ENTITY_NODE_GRAPH class=9 count=1 size=1.61 kb (2.42%)
+CLASS SKILL_NODE_GRAPH class=11 count=1 size=2.95 kb (4.43%)
+CLASS CAMERA class=13 count=1 size=0.08 kb (0.12%)
+CLASS UI_CONTROL class=15 count=14 size=2.15 kb (3.22%)
+CLASS CLASS class=17 count=1 size=1.66 kb (2.49%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.21 kb (0.31%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (1.51%)
+CLASS INTERFACE_LAYOUT class=20 count=6 size=0.82 kb (1.23%)
+CLASS STATUS_NODE_GRAPH class=22 count=1 size=35.13 kb (52.67%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (3.91%)
+CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1 size=1.31 kb (1.97%)
+CLASS CREATION_STATUS_GRAPH class=53 count=1 size=3.92 kb (5.88%)
+CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.02 kb (1.53%)
+CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (5.74%)
+CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.08%)
+CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.28%)
+CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (2.96%)
+CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.05%)

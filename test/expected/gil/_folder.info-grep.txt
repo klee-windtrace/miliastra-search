@@ -1,223 +1,223 @@
-stage_0.gil:CLASS TERRAIN_ENTITY class=5 count=1
-stage_0.gil:CLASS PRESET_POINT class=6 count=1
-stage_0.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-stage_0.gil:CLASS CAMERA class=13 count=1
-stage_0.gil:CLASS UI_CONTROL class=15 count=14
-stage_0.gil:CLASS CLASS class=17 count=1
-stage_0.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-stage_0.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-stage_0.gil:CLASS INTERFACE_LAYOUT class=20 count=1
-stage_0.gil:CLASS STATUS_NODE_GRAPH class=22 count=1
-stage_0.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-stage_0.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-stage_0.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-stage_0.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-stage_0.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-stage_0.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-stage_0.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-stage_0.gil:CLASS GIL_UI_UNNAMED class=- count=3
-stage_012379.gil:CLASS OBJECT class=1 count=5
-stage_012379.gil:CLASS CREATION class=2 count=2
-stage_012379.gil:CLASS OBJECT_ENTITY class=3 count=3
-stage_012379.gil:CLASS STATIC_ENTITY class=3 count=1
-stage_012379.gil:CLASS CREATION_ENTITY class=4 count=2
-stage_012379.gil:CLASS TERRAIN_ENTITY class=5 count=2
-stage_012379.gil:CLASS PRESET_POINT class=6 count=2
-stage_012379.gil:CLASS UNIT_STATUS class=7 count=1
-stage_012379.gil:CLASS SKILL class=8 count=1
-stage_012379.gil:CLASS ENTITY_NODE_GRAPH class=9 count=9
-stage_012379.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=2
-stage_012379.gil:CLASS SKILL_NODE_GRAPH class=11 count=2
-stage_012379.gil:CLASS COMPOSITE_NODE_DECL class=12 count=32
-stage_012379.gil:CLASS CAMERA class=13 count=2
-stage_012379.gil:CLASS SIGNAL_NODE_DECL class=14 count=6
-stage_012379.gil:CLASS UI_CONTROL class=15 count=28
-stage_012379.gil:CLASS SKILL_RESOURCE class=16 count=1
-stage_012379.gil:CLASS CLASS class=17 count=2
-stage_012379.gil:CLASS PLAYER_TEMPLATE class=18 count=2
-stage_012379.gil:CLASS CHARACTER_TEMPLATE class=19 count=2
-stage_012379.gil:CLASS INTERFACE_LAYOUT class=20 count=2
-stage_012379.gil:CLASS STATUS_NODE_GRAPH class=22 count=2
-stage_012379.gil:CLASS CLASS_NODE_GRAPH class=23 count=1
-stage_012379.gil:CLASS GLOBAL_TIMER class=24 count=1
-stage_012379.gil:CLASS PROJECTILE class=25 count=1
-stage_012379.gil:CLASS ITEM class=26 count=1
-stage_012379.gil:CLASS STRUCTURE class=29 count=3
-stage_012379.gil:CLASS SHOP_TEMPLATE class=30 count=1
-stage_012379.gil:CLASS PATH class=38 count=1
-stage_012379.gil:CLASS SHIELD class=39 count=1
-stage_012379.gil:CLASS class#41 class=41 count=1
-stage_012379.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=1
-stage_012379.gil:CLASS UNIT_TAG class=44 count=1
-stage_012379.gil:CLASS SCAN_TAG class=45 count=1
-stage_012379.gil:CLASS ITEM_NODE_GRAPH class=46 count=1
-stage_012379.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=2
-stage_012379.gil:CLASS LIGHT_SOURCE class=48 count=1
-stage_012379.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-stage_012379.gil:CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=2
-stage_012379.gil:CLASS CREATION_SKILL_GRAPH class=52 count=2
-stage_012379.gil:CLASS CREATION_STATUS_GRAPH class=53 count=2
-stage_012379.gil:CLASS CUSTOM_CREATION_SKILL class=54 count=1
-stage_012379.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-stage_012379.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-stage_012379.gil:CLASS VFX_TOOL class=58 count=1
-stage_012379.gil:CLASS SKILL_VARIABLE class=60 count=1
-stage_012379.gil:CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=2
-stage_012379.gil:CLASS CONTROL_SKILL class=65 count=1
-stage_012379.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2
-stage_012379.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-stage_012379.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-stage_012379.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-stage_012379.gil:CLASS GIL_PLAYER_ENTITY class=- count=10
-stage_012379.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-stage_012379.gil:CLASS GIL_UI_UNNAMED class=- count=3
-stage_1.gil:CLASS TERRAIN_ENTITY class=5 count=1
-stage_1.gil:CLASS PRESET_POINT class=6 count=1
-stage_1.gil:CLASS ENTITY_NODE_GRAPH class=9 count=3
-stage_1.gil:CLASS COMPOSITE_NODE_DECL class=12 count=2
-stage_1.gil:CLASS CAMERA class=13 count=1
-stage_1.gil:CLASS UI_CONTROL class=15 count=14
-stage_1.gil:CLASS CLASS class=17 count=1
-stage_1.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-stage_1.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-stage_1.gil:CLASS INTERFACE_LAYOUT class=20 count=1
-stage_1.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-stage_1.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-stage_1.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-stage_1.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-stage_1.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-stage_1.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-stage_1.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-stage_1.gil:CLASS GIL_UI_UNNAMED class=- count=3
-stage_2.gil:CLASS TERRAIN_ENTITY class=5 count=1
-stage_2.gil:CLASS PRESET_POINT class=6 count=1
-stage_2.gil:CLASS ENTITY_NODE_GRAPH class=9 count=3
-stage_2.gil:CLASS COMPOSITE_NODE_DECL class=12 count=2
-stage_2.gil:CLASS CAMERA class=13 count=1
-stage_2.gil:CLASS SIGNAL_NODE_DECL class=14 count=4
-stage_2.gil:CLASS UI_CONTROL class=15 count=14
-stage_2.gil:CLASS CLASS class=17 count=1
-stage_2.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-stage_2.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-stage_2.gil:CLASS INTERFACE_LAYOUT class=20 count=1
-stage_2.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-stage_2.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-stage_2.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-stage_2.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-stage_2.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-stage_2.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-stage_2.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-stage_2.gil:CLASS GIL_UI_UNNAMED class=- count=3
-stage_3.gil:CLASS TERRAIN_ENTITY class=5 count=1
-stage_3.gil:CLASS PRESET_POINT class=6 count=1
-stage_3.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-stage_3.gil:CLASS COMPOSITE_NODE_DECL class=12 count=18
-stage_3.gil:CLASS CAMERA class=13 count=1
-stage_3.gil:CLASS UI_CONTROL class=15 count=14
-stage_3.gil:CLASS CLASS class=17 count=1
-stage_3.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-stage_3.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-stage_3.gil:CLASS INTERFACE_LAYOUT class=20 count=1
-stage_3.gil:CLASS STRUCTURE class=29 count=2
-stage_3.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-stage_3.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-stage_3.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-stage_3.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-stage_3.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-stage_3.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-stage_3.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-stage_3.gil:CLASS GIL_UI_UNNAMED class=- count=3
-stage_6.gil:CLASS TERRAIN_ENTITY class=5 count=1
-stage_6.gil:CLASS PRESET_POINT class=6 count=1
-stage_6.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-stage_6.gil:CLASS CAMERA class=13 count=1
-stage_6.gil:CLASS UI_CONTROL class=15 count=17
-stage_6.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-stage_6.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-stage_6.gil:CLASS INTERFACE_LAYOUT class=20 count=1
-stage_6.gil:CLASS ITEM_NODE_GRAPH class=46 count=1
-stage_6.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-stage_6.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-stage_6.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-stage_6.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-stage_6.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-stage_6.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-stage_6.gil:CLASS GIL_UI_UNNAMED class=- count=3
-stage_7.gil:CLASS TERRAIN_ENTITY class=5 count=1
-stage_7.gil:CLASS PRESET_POINT class=6 count=1
-stage_7.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=1
-stage_7.gil:CLASS SKILL_NODE_GRAPH class=11 count=1
-stage_7.gil:CLASS CAMERA class=13 count=1
-stage_7.gil:CLASS UI_CONTROL class=15 count=14
-stage_7.gil:CLASS CLASS class=17 count=1
-stage_7.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-stage_7.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-stage_7.gil:CLASS INTERFACE_LAYOUT class=20 count=1
-stage_7.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=1
-stage_7.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-stage_7.gil:CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1
-stage_7.gil:CLASS CREATION_SKILL_GRAPH class=52 count=1
-stage_7.gil:CLASS CREATION_STATUS_GRAPH class=53 count=1
-stage_7.gil:CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=1
-stage_7.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-stage_7.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-stage_7.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-stage_7.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-stage_7.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-stage_7.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-stage_7.gil:CLASS GIL_UI_UNNAMED class=- count=3
-stage_9.gil:CLASS OBJECT class=1 count=5
-stage_9.gil:CLASS CREATION class=2 count=2
-stage_9.gil:CLASS OBJECT_ENTITY class=3 count=3
-stage_9.gil:CLASS STATIC_ENTITY class=3 count=1
-stage_9.gil:CLASS CREATION_ENTITY class=4 count=2
-stage_9.gil:CLASS TERRAIN_ENTITY class=5 count=2
-stage_9.gil:CLASS PRESET_POINT class=6 count=2
-stage_9.gil:CLASS UNIT_STATUS class=7 count=1
-stage_9.gil:CLASS SKILL class=8 count=1
-stage_9.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-stage_9.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=1
-stage_9.gil:CLASS SKILL_NODE_GRAPH class=11 count=1
-stage_9.gil:CLASS COMPOSITE_NODE_DECL class=12 count=10
-stage_9.gil:CLASS CAMERA class=13 count=2
-stage_9.gil:CLASS SIGNAL_NODE_DECL class=14 count=2
-stage_9.gil:CLASS UI_CONTROL class=15 count=28
-stage_9.gil:CLASS SKILL_RESOURCE class=16 count=1
-stage_9.gil:CLASS CLASS class=17 count=2
-stage_9.gil:CLASS PLAYER_TEMPLATE class=18 count=2
-stage_9.gil:CLASS CHARACTER_TEMPLATE class=19 count=2
-stage_9.gil:CLASS INTERFACE_LAYOUT class=20 count=2
-stage_9.gil:CLASS STATUS_NODE_GRAPH class=22 count=1
-stage_9.gil:CLASS CLASS_NODE_GRAPH class=23 count=1
-stage_9.gil:CLASS GLOBAL_TIMER class=24 count=1
-stage_9.gil:CLASS PROJECTILE class=25 count=1
-stage_9.gil:CLASS ITEM class=26 count=1
-stage_9.gil:CLASS STRUCTURE class=29 count=1
-stage_9.gil:CLASS SHOP_TEMPLATE class=30 count=1
-stage_9.gil:CLASS PATH class=38 count=1
-stage_9.gil:CLASS SHIELD class=39 count=1
-stage_9.gil:CLASS class#41 class=41 count=1
-stage_9.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=1
-stage_9.gil:CLASS UNIT_TAG class=44 count=1
-stage_9.gil:CLASS SCAN_TAG class=45 count=1
-stage_9.gil:CLASS ITEM_NODE_GRAPH class=46 count=1
-stage_9.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=1
-stage_9.gil:CLASS LIGHT_SOURCE class=48 count=1
-stage_9.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-stage_9.gil:CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1
-stage_9.gil:CLASS CREATION_SKILL_GRAPH class=52 count=1
-stage_9.gil:CLASS CREATION_STATUS_GRAPH class=53 count=1
-stage_9.gil:CLASS CUSTOM_CREATION_SKILL class=54 count=1
-stage_9.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-stage_9.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-stage_9.gil:CLASS VFX_TOOL class=58 count=1
-stage_9.gil:CLASS SKILL_VARIABLE class=60 count=1
-stage_9.gil:CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=1
-stage_9.gil:CLASS CONTROL_SKILL class=65 count=1
-stage_9.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2
-stage_9.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-stage_9.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-stage_9.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-stage_9.gil:CLASS GIL_PLAYER_ENTITY class=- count=10
-stage_9.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-stage_9.gil:CLASS GIL_UI_UNNAMED class=- count=3
+stage_0.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.57 kb (14.62%)
+stage_0.gil:CLASS PRESET_POINT class=6 count=1 size=0.07 kb (0.30%)
+stage_0.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.71 kb (2.91%)
+stage_0.gil:CLASS CAMERA class=13 count=1 size=0.10 kb (0.43%)
+stage_0.gil:CLASS UI_CONTROL class=15 count=14 size=2.38 kb (9.75%)
+stage_0.gil:CLASS CLASS class=17 count=1 size=1.69 kb (6.91%)
+stage_0.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.23 kb (0.93%)
+stage_0.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.26 kb (5.16%)
+stage_0.gil:CLASS INTERFACE_LAYOUT class=20 count=1 size=0.23 kb (0.95%)
+stage_0.gil:CLASS STATUS_NODE_GRAPH class=22 count=1 size=0.03 kb (0.12%)
+stage_0.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.63 kb (10.77%)
+stage_0.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.27 kb (5.21%)
+stage_0.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.86 kb (15.81%)
+stage_0.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.07 kb (0.27%)
+stage_0.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.84%)
+stage_0.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=2.15 kb (8.82%)
+stage_0.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.22%)
+stage_0.gil:CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (1.19%)
+stage_012379.gil:CLASS OBJECT class=1 count=5 size=2.73 kb (3.84%)
+stage_012379.gil:CLASS CREATION class=2 count=2 size=1.75 kb (2.47%)
+stage_012379.gil:CLASS OBJECT_ENTITY class=3 count=3 size=1.73 kb (2.43%)
+stage_012379.gil:CLASS STATIC_ENTITY class=3 count=1 size=0.42 kb (0.59%)
+stage_012379.gil:CLASS CREATION_ENTITY class=4 count=2 size=1.60 kb (2.26%)
+stage_012379.gil:CLASS TERRAIN_ENTITY class=5 count=2 size=7.12 kb (10.03%)
+stage_012379.gil:CLASS PRESET_POINT class=6 count=2 size=0.07 kb (0.10%)
+stage_012379.gil:CLASS UNIT_STATUS class=7 count=1 size=0.09 kb (0.12%)
+stage_012379.gil:CLASS SKILL class=8 count=1 size=0.53 kb (0.75%)
+stage_012379.gil:CLASS ENTITY_NODE_GRAPH class=9 count=9 size=4.74 kb (6.68%)
+stage_012379.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=2 size=0.60 kb (0.85%)
+stage_012379.gil:CLASS SKILL_NODE_GRAPH class=11 count=2 size=1.06 kb (1.50%)
+stage_012379.gil:CLASS COMPOSITE_NODE_DECL class=12 count=32 size=7.62 kb (10.74%)
+stage_012379.gil:CLASS CAMERA class=13 count=2 size=0.16 kb (0.23%)
+stage_012379.gil:CLASS SIGNAL_NODE_DECL class=14 count=6 size=2.12 kb (2.99%)
+stage_012379.gil:CLASS UI_CONTROL class=15 count=28 size=4.29 kb (6.04%)
+stage_012379.gil:CLASS SKILL_RESOURCE class=16 count=1 size=0.05 kb (0.07%)
+stage_012379.gil:CLASS CLASS class=17 count=2 size=3.32 kb (4.68%)
+stage_012379.gil:CLASS PLAYER_TEMPLATE class=18 count=2 size=0.41 kb (0.57%)
+stage_012379.gil:CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.00 kb (2.82%)
+stage_012379.gil:CLASS INTERFACE_LAYOUT class=20 count=2 size=0.43 kb (0.60%)
+stage_012379.gil:CLASS STATUS_NODE_GRAPH class=22 count=2 size=0.07 kb (0.10%)
+stage_012379.gil:CLASS CLASS_NODE_GRAPH class=23 count=1 size=0.04 kb (0.06%)
+stage_012379.gil:CLASS GLOBAL_TIMER class=24 count=1 size=0.03 kb (0.04%)
+stage_012379.gil:CLASS PROJECTILE class=25 count=1 size=0.68 kb (0.96%)
+stage_012379.gil:CLASS ITEM class=26 count=1 size=0.09 kb (0.13%)
+stage_012379.gil:CLASS STRUCTURE class=29 count=3 size=1.24 kb (1.75%)
+stage_012379.gil:CLASS SHOP_TEMPLATE class=30 count=1 size=0.07 kb (0.10%)
+stage_012379.gil:CLASS PATH class=38 count=1 size=0.09 kb (0.13%)
+stage_012379.gil:CLASS SHIELD class=39 count=1 size=0.13 kb (0.18%)
+stage_012379.gil:CLASS class#41 class=41 count=1 size=0.04 kb (0.06%)
+stage_012379.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=1 size=0.04 kb (0.06%)
+stage_012379.gil:CLASS UNIT_TAG class=44 count=1 size=0.02 kb (0.03%)
+stage_012379.gil:CLASS SCAN_TAG class=45 count=1 size=0.35 kb (0.50%)
+stage_012379.gil:CLASS ITEM_NODE_GRAPH class=46 count=1 size=0.04 kb (0.06%)
+stage_012379.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=2 size=0.55 kb (0.78%)
+stage_012379.gil:CLASS LIGHT_SOURCE class=48 count=1 size=0.07 kb (0.10%)
+stage_012379.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.22 kb (7.36%)
+stage_012379.gil:CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=2 size=0.52 kb (0.73%)
+stage_012379.gil:CLASS CREATION_SKILL_GRAPH class=52 count=2 size=0.51 kb (0.71%)
+stage_012379.gil:CLASS CREATION_STATUS_GRAPH class=53 count=2 size=0.69 kb (0.97%)
+stage_012379.gil:CLASS CUSTOM_CREATION_SKILL class=54 count=1 size=0.18 kb (0.26%)
+stage_012379.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.63 kb (0.89%)
+stage_012379.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.28 kb (1.80%)
+stage_012379.gil:CLASS VFX_TOOL class=58 count=1 size=0.11 kb (0.15%)
+stage_012379.gil:CLASS SKILL_VARIABLE class=60 count=1 size=0.03 kb (0.04%)
+stage_012379.gil:CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=2 size=0.31 kb (0.44%)
+stage_012379.gil:CLASS CONTROL_SKILL class=65 count=1 size=0.50 kb (0.71%)
+stage_012379.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2 size=2.03 kb (2.85%)
+stage_012379.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (5.39%)
+stage_012379.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.07%)
+stage_012379.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.26%)
+stage_012379.gil:CLASS GIL_PLAYER_ENTITY class=- count=10 size=2.19 kb (3.09%)
+stage_012379.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.05%)
+stage_012379.gil:CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (0.41%)
+stage_1.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (15.33%)
+stage_1.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.16%)
+stage_1.gil:CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.73 kb (7.45%)
+stage_1.gil:CLASS COMPOSITE_NODE_DECL class=12 count=2 size=0.39 kb (1.67%)
+stage_1.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.34%)
+stage_1.gil:CLASS UI_CONTROL class=15 count=14 size=2.15 kb (9.25%)
+stage_1.gil:CLASS CLASS class=17 count=1 size=1.66 kb (7.16%)
+stage_1.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.21 kb (0.89%)
+stage_1.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (4.31%)
+stage_1.gil:CLASS INTERFACE_LAYOUT class=20 count=1 size=0.21 kb (0.91%)
+stage_1.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (11.25%)
+stage_1.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.01 kb (4.36%)
+stage_1.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (16.50%)
+stage_1.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.23%)
+stage_1.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.81%)
+stage_1.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (8.52%)
+stage_1.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.14%)
+stage_1.gil:CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (1.25%)
+stage_2.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.57 kb (12.71%)
+stage_2.gil:CLASS PRESET_POINT class=6 count=1 size=0.07 kb (0.26%)
+stage_2.gil:CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.42 kb (5.05%)
+stage_2.gil:CLASS COMPOSITE_NODE_DECL class=12 count=2 size=0.98 kb (3.48%)
+stage_2.gil:CLASS CAMERA class=13 count=1 size=0.10 kb (0.37%)
+stage_2.gil:CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.64 kb (5.85%)
+stage_2.gil:CLASS UI_CONTROL class=15 count=14 size=2.38 kb (8.47%)
+stage_2.gil:CLASS CLASS class=17 count=1 size=1.69 kb (6.00%)
+stage_2.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.23 kb (0.81%)
+stage_2.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.26 kb (4.48%)
+stage_2.gil:CLASS INTERFACE_LAYOUT class=20 count=1 size=0.23 kb (0.82%)
+stage_2.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.63 kb (9.36%)
+stage_2.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.27 kb (4.53%)
+stage_2.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.86 kb (13.74%)
+stage_2.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.07 kb (0.23%)
+stage_2.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.73%)
+stage_2.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=2.15 kb (7.67%)
+stage_2.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.19%)
+stage_2.gil:CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (1.03%)
+stage_3.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.57 kb (11.77%)
+stage_3.gil:CLASS PRESET_POINT class=6 count=1 size=0.07 kb (0.24%)
+stage_3.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.84 kb (2.79%)
+stage_3.gil:CLASS COMPOSITE_NODE_DECL class=12 count=18 size=4.71 kb (15.55%)
+stage_3.gil:CLASS CAMERA class=13 count=1 size=0.10 kb (0.34%)
+stage_3.gil:CLASS UI_CONTROL class=15 count=14 size=2.38 kb (7.85%)
+stage_3.gil:CLASS CLASS class=17 count=1 size=1.69 kb (5.56%)
+stage_3.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.23 kb (0.75%)
+stage_3.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.26 kb (4.15%)
+stage_3.gil:CLASS INTERFACE_LAYOUT class=20 count=1 size=0.23 kb (0.76%)
+stage_3.gil:CLASS STRUCTURE class=29 count=2 size=1.18 kb (3.90%)
+stage_3.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.63 kb (8.67%)
+stage_3.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.27 kb (4.19%)
+stage_3.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.86 kb (12.73%)
+stage_3.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.07 kb (0.22%)
+stage_3.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.67%)
+stage_3.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=2.15 kb (7.10%)
+stage_3.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.18%)
+stage_3.gil:CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (0.96%)
+stage_6.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.57 kb (19.88%)
+stage_6.gil:CLASS PRESET_POINT class=6 count=1 size=0.07 kb (0.40%)
+stage_6.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.17 kb (0.97%)
+stage_6.gil:CLASS CAMERA class=13 count=1 size=0.10 kb (0.58%)
+stage_6.gil:CLASS UI_CONTROL class=15 count=17 size=2.76 kb (15.40%)
+stage_6.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.22 kb (1.23%)
+stage_6.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=0.85 kb (4.75%)
+stage_6.gil:CLASS INTERFACE_LAYOUT class=20 count=1 size=0.25 kb (1.37%)
+stage_6.gil:CLASS ITEM_NODE_GRAPH class=46 count=1 size=0.28 kb (1.55%)
+stage_6.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.63 kb (14.64%)
+stage_6.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=0.87 kb (4.82%)
+stage_6.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.07 kb (0.36%)
+stage_6.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (1.14%)
+stage_6.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=2.10 kb (11.71%)
+stage_6.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.30%)
+stage_6.gil:CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (1.62%)
+stage_7.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.57 kb (13.20%)
+stage_7.gil:CLASS PRESET_POINT class=6 count=1 size=0.07 kb (0.27%)
+stage_7.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=1 size=0.45 kb (1.65%)
+stage_7.gil:CLASS SKILL_NODE_GRAPH class=11 count=1 size=0.96 kb (3.57%)
+stage_7.gil:CLASS CAMERA class=13 count=1 size=0.10 kb (0.39%)
+stage_7.gil:CLASS UI_CONTROL class=15 count=14 size=2.38 kb (8.80%)
+stage_7.gil:CLASS CLASS class=17 count=1 size=1.69 kb (6.24%)
+stage_7.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.23 kb (0.84%)
+stage_7.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.26 kb (4.66%)
+stage_7.gil:CLASS INTERFACE_LAYOUT class=20 count=1 size=0.23 kb (0.86%)
+stage_7.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.40 kb (1.47%)
+stage_7.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.63 kb (9.72%)
+stage_7.gil:CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1 size=0.41 kb (1.51%)
+stage_7.gil:CLASS CREATION_SKILL_GRAPH class=52 count=1 size=0.41 kb (1.51%)
+stage_7.gil:CLASS CREATION_STATUS_GRAPH class=53 count=1 size=0.59 kb (2.17%)
+stage_7.gil:CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=1 size=0.21 kb (0.76%)
+stage_7.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.27 kb (4.70%)
+stage_7.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.86 kb (14.27%)
+stage_7.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.07 kb (0.24%)
+stage_7.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.76%)
+stage_7.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=2.15 kb (7.97%)
+stage_7.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.20%)
+stage_7.gil:CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (1.07%)
+stage_9.gil:CLASS OBJECT class=1 count=5 size=3.02 kb (5.28%)
+stage_9.gil:CLASS CREATION class=2 count=2 size=2.07 kb (3.63%)
+stage_9.gil:CLASS OBJECT_ENTITY class=3 count=3 size=1.89 kb (3.31%)
+stage_9.gil:CLASS STATIC_ENTITY class=3 count=1 size=0.44 kb (0.77%)
+stage_9.gil:CLASS CREATION_ENTITY class=4 count=2 size=1.85 kb (3.24%)
+stage_9.gil:CLASS TERRAIN_ENTITY class=5 count=2 size=7.13 kb (12.47%)
+stage_9.gil:CLASS PRESET_POINT class=6 count=2 size=0.11 kb (0.19%)
+stage_9.gil:CLASS UNIT_STATUS class=7 count=1 size=0.09 kb (0.15%)
+stage_9.gil:CLASS SKILL class=8 count=1 size=0.53 kb (0.93%)
+stage_9.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.04 kb (0.07%)
+stage_9.gil:CLASS BOOLEAN_FILTER_GRAPH class=10 count=1 size=0.15 kb (0.26%)
+stage_9.gil:CLASS SKILL_NODE_GRAPH class=11 count=1 size=0.10 kb (0.17%)
+stage_9.gil:CLASS COMPOSITE_NODE_DECL class=12 count=10 size=1.52 kb (2.66%)
+stage_9.gil:CLASS CAMERA class=13 count=2 size=0.18 kb (0.32%)
+stage_9.gil:CLASS SIGNAL_NODE_DECL class=14 count=2 size=0.48 kb (0.84%)
+stage_9.gil:CLASS UI_CONTROL class=15 count=28 size=4.75 kb (8.32%)
+stage_9.gil:CLASS SKILL_RESOURCE class=16 count=1 size=0.05 kb (0.09%)
+stage_9.gil:CLASS CLASS class=17 count=2 size=3.35 kb (5.86%)
+stage_9.gil:CLASS PLAYER_TEMPLATE class=18 count=2 size=0.42 kb (0.74%)
+stage_9.gil:CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.50 kb (4.37%)
+stage_9.gil:CLASS INTERFACE_LAYOUT class=20 count=2 size=0.44 kb (0.78%)
+stage_9.gil:CLASS STATUS_NODE_GRAPH class=22 count=1 size=0.04 kb (0.07%)
+stage_9.gil:CLASS CLASS_NODE_GRAPH class=23 count=1 size=0.04 kb (0.07%)
+stage_9.gil:CLASS GLOBAL_TIMER class=24 count=1 size=0.03 kb (0.05%)
+stage_9.gil:CLASS PROJECTILE class=25 count=1 size=0.75 kb (1.31%)
+stage_9.gil:CLASS ITEM class=26 count=1 size=0.09 kb (0.17%)
+stage_9.gil:CLASS STRUCTURE class=29 count=1 size=0.06 kb (0.10%)
+stage_9.gil:CLASS SHOP_TEMPLATE class=30 count=1 size=0.07 kb (0.12%)
+stage_9.gil:CLASS PATH class=38 count=1 size=0.09 kb (0.16%)
+stage_9.gil:CLASS SHIELD class=39 count=1 size=0.13 kb (0.22%)
+stage_9.gil:CLASS class#41 class=41 count=1 size=0.04 kb (0.08%)
+stage_9.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=1 size=0.04 kb (0.08%)
+stage_9.gil:CLASS UNIT_TAG class=44 count=1 size=0.02 kb (0.03%)
+stage_9.gil:CLASS SCAN_TAG class=45 count=1 size=0.35 kb (0.62%)
+stage_9.gil:CLASS ITEM_NODE_GRAPH class=46 count=1 size=0.04 kb (0.07%)
+stage_9.gil:CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.15 kb (0.27%)
+stage_9.gil:CLASS LIGHT_SOURCE class=48 count=1 size=0.07 kb (0.12%)
+stage_9.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.24 kb (9.17%)
+stage_9.gil:CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1 size=0.11 kb (0.19%)
+stage_9.gil:CLASS CREATION_SKILL_GRAPH class=52 count=1 size=0.10 kb (0.17%)
+stage_9.gil:CLASS CREATION_STATUS_GRAPH class=53 count=1 size=0.10 kb (0.18%)
+stage_9.gil:CLASS CUSTOM_CREATION_SKILL class=54 count=1 size=0.18 kb (0.32%)
+stage_9.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.63 kb (1.11%)
+stage_9.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.28 kb (2.24%)
+stage_9.gil:CLASS VFX_TOOL class=58 count=1 size=0.11 kb (0.19%)
+stage_9.gil:CLASS SKILL_VARIABLE class=60 count=1 size=0.03 kb (0.05%)
+stage_9.gil:CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=1 size=0.10 kb (0.18%)
+stage_9.gil:CLASS CONTROL_SKILL class=65 count=1 size=0.50 kb (0.88%)
+stage_9.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2 size=2.52 kb (4.42%)
+stage_9.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.86 kb (6.75%)
+stage_9.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.07 kb (0.11%)
+stage_9.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.36%)
+stage_9.gil:CLASS GIL_PLAYER_ENTITY class=- count=10 size=2.36 kb (4.14%)
+stage_9.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.09%)
+stage_9.gil:CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (0.51%)

@@ -18,9 +18,9 @@ declarations           7
 structs                0
 mounts                 3
 unresolved_node_types  0
-CLASS OBJECT_ENTITY class=3 count=3
-CLASS ENTITY_NODE_GRAPH class=9 count=8
-CLASS COMPOSITE_NODE_DECL class=12 count=7
+CLASS OBJECT_ENTITY class=3 count=3 size=1.88 kb (41.45%)
+CLASS ENTITY_NODE_GRAPH class=9 count=8 size=1.66 kb (36.54%)
+CLASS COMPOSITE_NODE_DECL class=12 count=7 size=0.92 kb (20.19%)
 
 # DUMP
 GRAPH 'Flows' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=8

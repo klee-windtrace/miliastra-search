@@ -17,7 +17,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS OBJECT class=1 count=1
-CLASS ENTITY_NODE_GRAPH class=9 count=1
-CLASS INTEGER_FILTER_GRAPH class=47 count=1
-CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1
+CLASS OBJECT class=1 count=1 size=0.57 kb (4.17%)
+CLASS ENTITY_NODE_GRAPH class=9 count=1 size=11.51 kb (84.85%)
+CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.78 kb (5.74%)
+CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1 size=0.63 kb (4.66%)

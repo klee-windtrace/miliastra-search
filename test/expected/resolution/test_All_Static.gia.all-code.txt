@@ -22,9 +22,9 @@ declarations           8
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS ENTITY_NODE_GRAPH class=9 count=1
-CLASS COMPOSITE_NODE_DECL class=12 count=4
-CLASS SIGNAL_NODE_DECL class=14 count=4
+CLASS ENTITY_NODE_GRAPH class=9 count=1 size=3.83 kb (56.86%)
+CLASS COMPOSITE_NODE_DECL class=12 count=4 size=1.52 kb (22.59%)
+CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.30 kb (19.32%)
 
 # DUMP
 DECL "Static_1" SIGNAL_NODE_DECL class=14 guid='1610612737' category=SEND_SIGNAL role=dependency

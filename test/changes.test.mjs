@@ -43,10 +43,10 @@ test('code view: graph titles are short, composites state their declaration guid
 
 test('info: sections carry a description, folders count their graphs and other resources', () => {
   const out = text('info', c('mounts', 'test_folders.gil'));
-  assert.match(out, /^SECTION root\.10\.1 resources=\d+ description='node graphs/m);
+  assert.match(out, /^SECTION root\.10\.1 resources=\d+ size=[\d.]+ kb \([\d.]+%\) description='node graphs/m);
   assert.match(out, /^FOLDER \/\(default\)\/ graphs=\d+( resources=\d+)?$/m);
   assert.match(out, /^FOLDER \/My\/ graphs=1$/m, 'graphs first; a zero is left out');
-  assert.doesNotMatch(out, /resources=0|graphs=0/);
+  assert.doesNotMatch(out, /^FOLDER .*(resources=0|graphs=0)/m); // a section may hold no resource
 });
 
 test('refs: mounted graphs follow the order of the graphs, not the alphabet', () => {

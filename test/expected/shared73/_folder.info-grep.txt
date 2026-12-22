@@ -1,178 +1,178 @@
-1073741918.gilh+gis:CLASS OBJECT class=1 count=4
-1073741918.gilh+gis:CLASS CREATION class=2 count=1
-1073741918.gilh+gis:CLASS OBJECT_ENTITY class=3 count=7
-1073741918.gilh+gis:CLASS STATIC_ENTITY class=3 count=3
-1073741918.gilh+gis:CLASS CREATION_ENTITY class=4 count=2
-1073741918.gilh+gis:CLASS TERRAIN_ENTITY class=5 count=3
-1073741918.gilh+gis:CLASS PRESET_POINT class=6 count=2
-1073741918.gilh+gis:CLASS UNIT_STATUS class=7 count=2
-1073741918.gilh+gis:CLASS SKILL class=8 count=1
-1073741918.gilh+gis:CLASS ENTITY_NODE_GRAPH class=9 count=1
-1073741918.gilh+gis:CLASS COMPOSITE_NODE_DECL class=12 count=18
-1073741918.gilh+gis:CLASS CAMERA class=13 count=2
-1073741918.gilh+gis:CLASS UI_CONTROL class=15 count=36
-1073741918.gilh+gis:CLASS CLASS class=17 count=2
-1073741918.gilh+gis:CLASS PLAYER_TEMPLATE class=18 count=2
-1073741918.gilh+gis:CLASS CHARACTER_TEMPLATE class=19 count=2
-1073741918.gilh+gis:CLASS INTERFACE_LAYOUT class=20 count=10
-1073741918.gilh+gis:CLASS GLOBAL_TIMER class=24 count=2
-1073741918.gilh+gis:CLASS PROJECTILE class=25 count=1
-1073741918.gilh+gis:CLASS ITEM class=26 count=2
-1073741918.gilh+gis:CLASS STRUCTURE class=29 count=2
-1073741918.gilh+gis:CLASS SHOP_TEMPLATE class=30 count=1
-1073741918.gilh+gis:CLASS PATH class=38 count=2
-1073741918.gilh+gis:CLASS SHIELD class=39 count=2
-1073741918.gilh+gis:CLASS class#41 class=41 count=8
-1073741918.gilh+gis:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
-1073741918.gilh+gis:CLASS UNIT_TAG class=44 count=1
-1073741918.gilh+gis:CLASS SCAN_TAG class=45 count=1
-1073741918.gilh+gis:CLASS LIGHT_SOURCE class=48 count=2
-1073741918.gilh+gis:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-1073741918.gilh+gis:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-1073741918.gilh+gis:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-1073741918.gilh+gis:CLASS VFX_TOOL class=58 count=2
-1073741918.gilh+gis:CLASS SKILL_VARIABLE class=60 count=1
-1073741918.gilh+gis:CLASS CONTROL_SKILL class=65 count=1
-1073741918.gilh+gis:CLASS GIL_CHARACTER_ENTITY class=- count=2
-1073741918.gilh+gis:CLASS GIL_CONFIG_11 class=- count=1
-1073741918.gilh+gis:CLASS GIL_CONFIG_13 class=- count=1
-1073741918.gilh+gis:CLASS GIL_CONFIG_14 class=- count=1
-1073741918.gilh+gis:CLASS GIL_CONFIG_15 class=- count=1
-1073741918.gilh+gis:CLASS GIL_CONFIG_16 class=- count=1
-1073741918.gilh+gis:CLASS GIL_CONFIG_24 class=- count=1
-1073741918.gilh+gis:CLASS GIL_CONFIG_33 class=- count=1
-1073741918.gilh+gis:CLASS GIL_CONFIG_34 class=- count=2
-1073741918.gilh+gis:CLASS GIL_GROWTH_CURVE class=- count=2
-1073741918.gilh+gis:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-1073741918.gilh+gis:CLASS GIL_LEVEL_ENTITY class=- count=1
-1073741918.gilh+gis:CLASS GIL_PLAYER_ENTITY class=- count=18
-1073741918.gilh+gis:CLASS GIL_PLAYER_NOTIFICATION class=- count=1
-1073741918.gilh+gis:CLASS GIL_RESPAWN_POINT class=- count=2
-1073741919.gil:CLASS OBJECT class=1 count=5
-1073741919.gil:CLASS CREATION class=2 count=1
-1073741919.gil:CLASS OBJECT_ENTITY class=3 count=8
-1073741919.gil:CLASS STATIC_ENTITY class=3 count=3
-1073741919.gil:CLASS CREATION_ENTITY class=4 count=2
-1073741919.gil:CLASS TERRAIN_ENTITY class=5 count=3
-1073741919.gil:CLASS PRESET_POINT class=6 count=2
-1073741919.gil:CLASS UNIT_STATUS class=7 count=3
-1073741919.gil:CLASS SKILL class=8 count=2
-1073741919.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-1073741919.gil:CLASS COMPOSITE_NODE_DECL class=12 count=18
-1073741919.gil:CLASS CAMERA class=13 count=2
-1073741919.gil:CLASS UI_CONTROL class=15 count=36
-1073741919.gil:CLASS CLASS class=17 count=3
-1073741919.gil:CLASS PLAYER_TEMPLATE class=18 count=2
-1073741919.gil:CLASS CHARACTER_TEMPLATE class=19 count=2
-1073741919.gil:CLASS INTERFACE_LAYOUT class=20 count=10
-1073741919.gil:CLASS GLOBAL_TIMER class=24 count=2
-1073741919.gil:CLASS PROJECTILE class=25 count=2
-1073741919.gil:CLASS ITEM class=26 count=2
-1073741919.gil:CLASS STRUCTURE class=29 count=2
-1073741919.gil:CLASS SHOP_TEMPLATE class=30 count=1
-1073741919.gil:CLASS PATH class=38 count=2
-1073741919.gil:CLASS SHIELD class=39 count=2
-1073741919.gil:CLASS class#41 class=41 count=8
-1073741919.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
-1073741919.gil:CLASS UNIT_TAG class=44 count=1
-1073741919.gil:CLASS SCAN_TAG class=45 count=1
-1073741919.gil:CLASS LIGHT_SOURCE class=48 count=2
-1073741919.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-1073741919.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-1073741919.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-1073741919.gil:CLASS VFX_TOOL class=58 count=2
-1073741919.gil:CLASS SKILL_VARIABLE class=60 count=1
-1073741919.gil:CLASS CONTROL_SKILL class=65 count=1
-1073741919.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2
-1073741919.gil:CLASS GIL_CONFIG_11 class=- count=1
-1073741919.gil:CLASS GIL_CONFIG_13 class=- count=1
-1073741919.gil:CLASS GIL_CONFIG_14 class=- count=1
-1073741919.gil:CLASS GIL_CONFIG_15 class=- count=1
-1073741919.gil:CLASS GIL_CONFIG_16 class=- count=1
-1073741919.gil:CLASS GIL_CONFIG_24 class=- count=1
-1073741919.gil:CLASS GIL_CONFIG_33 class=- count=1
-1073741919.gil:CLASS GIL_CONFIG_34 class=- count=2
-1073741919.gil:CLASS GIL_GROWTH_CURVE class=- count=3
-1073741919.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-1073741919.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-1073741919.gil:CLASS GIL_PLAYER_ENTITY class=- count=18
-1073741919.gil:CLASS GIL_PLAYER_NOTIFICATION class=- count=1
-1073741919.gil:CLASS GIL_RESPAWN_POINT class=- count=2
-1073741919.gilh+gis:CLASS OBJECT class=1 count=5
-1073741919.gilh+gis:CLASS CREATION class=2 count=1
-1073741919.gilh+gis:CLASS OBJECT_ENTITY class=3 count=8
-1073741919.gilh+gis:CLASS STATIC_ENTITY class=3 count=3
-1073741919.gilh+gis:CLASS CREATION_ENTITY class=4 count=2
-1073741919.gilh+gis:CLASS TERRAIN_ENTITY class=5 count=3
-1073741919.gilh+gis:CLASS PRESET_POINT class=6 count=2
-1073741919.gilh+gis:CLASS UNIT_STATUS class=7 count=3
-1073741919.gilh+gis:CLASS SKILL class=8 count=2
-1073741919.gilh+gis:CLASS ENTITY_NODE_GRAPH class=9 count=1
-1073741919.gilh+gis:CLASS COMPOSITE_NODE_DECL class=12 count=18
-1073741919.gilh+gis:CLASS CAMERA class=13 count=2
-1073741919.gilh+gis:CLASS UI_CONTROL class=15 count=36
-1073741919.gilh+gis:CLASS CLASS class=17 count=3
-1073741919.gilh+gis:CLASS PLAYER_TEMPLATE class=18 count=2
-1073741919.gilh+gis:CLASS CHARACTER_TEMPLATE class=19 count=2
-1073741919.gilh+gis:CLASS INTERFACE_LAYOUT class=20 count=10
-1073741919.gilh+gis:CLASS GLOBAL_TIMER class=24 count=2
-1073741919.gilh+gis:CLASS PROJECTILE class=25 count=2
-1073741919.gilh+gis:CLASS ITEM class=26 count=2
-1073741919.gilh+gis:CLASS STRUCTURE class=29 count=2
-1073741919.gilh+gis:CLASS SHOP_TEMPLATE class=30 count=1
-1073741919.gilh+gis:CLASS PATH class=38 count=2
-1073741919.gilh+gis:CLASS SHIELD class=39 count=2
-1073741919.gilh+gis:CLASS class#41 class=41 count=8
-1073741919.gilh+gis:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
-1073741919.gilh+gis:CLASS UNIT_TAG class=44 count=1
-1073741919.gilh+gis:CLASS SCAN_TAG class=45 count=1
-1073741919.gilh+gis:CLASS LIGHT_SOURCE class=48 count=2
-1073741919.gilh+gis:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-1073741919.gilh+gis:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-1073741919.gilh+gis:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-1073741919.gilh+gis:CLASS VFX_TOOL class=58 count=2
-1073741919.gilh+gis:CLASS SKILL_VARIABLE class=60 count=1
-1073741919.gilh+gis:CLASS CONTROL_SKILL class=65 count=1
-1073741919.gilh+gis:CLASS GIL_CHARACTER_ENTITY class=- count=2
-1073741919.gilh+gis:CLASS GIL_CONFIG_11 class=- count=1
-1073741919.gilh+gis:CLASS GIL_CONFIG_13 class=- count=1
-1073741919.gilh+gis:CLASS GIL_CONFIG_14 class=- count=1
-1073741919.gilh+gis:CLASS GIL_CONFIG_15 class=- count=1
-1073741919.gilh+gis:CLASS GIL_CONFIG_16 class=- count=1
-1073741919.gilh+gis:CLASS GIL_CONFIG_24 class=- count=1
-1073741919.gilh+gis:CLASS GIL_CONFIG_33 class=- count=1
-1073741919.gilh+gis:CLASS GIL_CONFIG_34 class=- count=2
-1073741919.gilh+gis:CLASS GIL_GROWTH_CURVE class=- count=3
-1073741919.gilh+gis:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-1073741919.gilh+gis:CLASS GIL_LEVEL_ENTITY class=- count=1
-1073741919.gilh+gis:CLASS GIL_PLAYER_ENTITY class=- count=18
-1073741919.gilh+gis:CLASS GIL_PLAYER_NOTIFICATION class=- count=1
-1073741919.gilh+gis:CLASS GIL_RESPAWN_POINT class=- count=2
-1074331650.gil:CLASS OBJECT class=1 count=1
-1074331650.gil:CLASS TERRAIN_ENTITY class=5 count=1
-1074331650.gil:CLASS PRESET_POINT class=6 count=1
-1074331650.gil:CLASS CAMERA class=13 count=1
-1074331650.gil:CLASS UI_CONTROL class=15 count=18
-1074331650.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-1074331650.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-1074331650.gil:CLASS INTERFACE_LAYOUT class=20 count=6
-1074331650.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-1074331650.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-1074331650.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-1074331650.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-1074331650.gil:CLASS GIL_PLAYER_ENTITY class=- count=17
-1074331650.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-1074331650.gilh+gis:CLASS OBJECT class=1 count=1
-1074331650.gilh+gis:CLASS TERRAIN_ENTITY class=5 count=1
-1074331650.gilh+gis:CLASS PRESET_POINT class=6 count=1
-1074331650.gilh+gis:CLASS CAMERA class=13 count=1
-1074331650.gilh+gis:CLASS UI_CONTROL class=15 count=18
-1074331650.gilh+gis:CLASS PLAYER_TEMPLATE class=18 count=1
-1074331650.gilh+gis:CLASS CHARACTER_TEMPLATE class=19 count=1
-1074331650.gilh+gis:CLASS INTERFACE_LAYOUT class=20 count=6
-1074331650.gilh+gis:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-1074331650.gilh+gis:CLASS GIL_CHARACTER_ENTITY class=- count=1
-1074331650.gilh+gis:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-1074331650.gilh+gis:CLASS GIL_LEVEL_ENTITY class=- count=1
-1074331650.gilh+gis:CLASS GIL_PLAYER_ENTITY class=- count=17
-1074331650.gilh+gis:CLASS GIL_RESPAWN_POINT class=- count=1
+1073741918.gilh+gis:CLASS OBJECT class=1 count=4 size=2.57 kb (3.32%)
+1073741918.gilh+gis:CLASS CREATION class=2 count=1 size=0.85 kb (1.10%)
+1073741918.gilh+gis:CLASS OBJECT_ENTITY class=3 count=7 size=4.83 kb (6.25%)
+1073741918.gilh+gis:CLASS STATIC_ENTITY class=3 count=3 size=1.23 kb (1.59%)
+1073741918.gilh+gis:CLASS CREATION_ENTITY class=4 count=2 size=1.94 kb (2.51%)
+1073741918.gilh+gis:CLASS TERRAIN_ENTITY class=5 count=3 size=3.72 kb (4.81%)
+1073741918.gilh+gis:CLASS PRESET_POINT class=6 count=2 size=0.08 kb (0.11%)
+1073741918.gilh+gis:CLASS UNIT_STATUS class=7 count=2 size=0.26 kb (0.33%)
+1073741918.gilh+gis:CLASS SKILL class=8 count=1 size=0.45 kb (0.58%)
+1073741918.gilh+gis:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.03 kb (0.04%)
+1073741918.gilh+gis:CLASS COMPOSITE_NODE_DECL class=12 count=18 size=2.39 kb (3.09%)
+1073741918.gilh+gis:CLASS CAMERA class=13 count=2 size=0.20 kb (0.26%)
+1073741918.gilh+gis:CLASS UI_CONTROL class=15 count=36 size=9.31 kb (12.06%)
+1073741918.gilh+gis:CLASS CLASS class=17 count=2 size=3.50 kb (4.54%)
+1073741918.gilh+gis:CLASS PLAYER_TEMPLATE class=18 count=2 size=0.42 kb (0.55%)
+1073741918.gilh+gis:CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.02 kb (2.61%)
+1073741918.gilh+gis:CLASS INTERFACE_LAYOUT class=20 count=10 size=3.06 kb (3.96%)
+1073741918.gilh+gis:CLASS GLOBAL_TIMER class=24 count=2 size=0.05 kb (0.07%)
+1073741918.gilh+gis:CLASS PROJECTILE class=25 count=1 size=0.96 kb (1.25%)
+1073741918.gilh+gis:CLASS ITEM class=26 count=2 size=0.21 kb (0.27%)
+1073741918.gilh+gis:CLASS STRUCTURE class=29 count=2 size=0.12 kb (0.16%)
+1073741918.gilh+gis:CLASS SHOP_TEMPLATE class=30 count=1 size=0.11 kb (0.14%)
+1073741918.gilh+gis:CLASS PATH class=38 count=2 size=0.24 kb (0.31%)
+1073741918.gilh+gis:CLASS SHIELD class=39 count=2 size=0.26 kb (0.34%)
+1073741918.gilh+gis:CLASS class#41 class=41 count=8 size=0.40 kb (0.52%)
+1073741918.gilh+gis:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2 size=0.09 kb (0.12%)
+1073741918.gilh+gis:CLASS UNIT_TAG class=44 count=1 size=0.02 kb (0.02%)
+1073741918.gilh+gis:CLASS SCAN_TAG class=45 count=1 size=0.37 kb (0.47%)
+1073741918.gilh+gis:CLASS LIGHT_SOURCE class=48 count=2 size=0.17 kb (0.22%)
+1073741918.gilh+gis:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.67 kb (7.35%)
+1073741918.gilh+gis:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.63 kb (0.82%)
+1073741918.gilh+gis:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.29 kb (1.67%)
+1073741918.gilh+gis:CLASS VFX_TOOL class=58 count=2 size=0.22 kb (0.29%)
+1073741918.gilh+gis:CLASS SKILL_VARIABLE class=60 count=1 size=0.03 kb (0.04%)
+1073741918.gilh+gis:CLASS CONTROL_SKILL class=65 count=1 size=0.50 kb (0.65%)
+1073741918.gilh+gis:CLASS GIL_CHARACTER_ENTITY class=- count=2 size=2.04 kb (2.64%)
+1073741918.gilh+gis:CLASS GIL_CONFIG_11 class=- count=1 size=0.06 kb (0.08%)
+1073741918.gilh+gis:CLASS GIL_CONFIG_13 class=- count=1 size=0.06 kb (0.08%)
+1073741918.gilh+gis:CLASS GIL_CONFIG_14 class=- count=1 size=0.05 kb (0.06%)
+1073741918.gilh+gis:CLASS GIL_CONFIG_15 class=- count=1 size=0.04 kb (0.06%)
+1073741918.gilh+gis:CLASS GIL_CONFIG_16 class=- count=1 size=0.08 kb (0.10%)
+1073741918.gilh+gis:CLASS GIL_CONFIG_24 class=- count=1 size=0.11 kb (0.15%)
+1073741918.gilh+gis:CLASS GIL_CONFIG_33 class=- count=1 size=0.09 kb (0.12%)
+1073741918.gilh+gis:CLASS GIL_CONFIG_34 class=- count=2 size=0.16 kb (0.21%)
+1073741918.gilh+gis:CLASS GIL_GROWTH_CURVE class=- count=2 size=7.66 kb (9.92%)
+1073741918.gilh+gis:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.06 kb (0.07%)
+1073741918.gilh+gis:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.26%)
+1073741918.gilh+gis:CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (5.38%)
+1073741918.gilh+gis:CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
+1073741918.gilh+gis:CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.08%)
+1073741919.gil:CLASS OBJECT class=1 count=5 size=3.11 kb (3.68%)
+1073741919.gil:CLASS CREATION class=2 count=1 size=0.85 kb (1.01%)
+1073741919.gil:CLASS OBJECT_ENTITY class=3 count=8 size=5.38 kb (6.36%)
+1073741919.gil:CLASS STATIC_ENTITY class=3 count=3 size=1.23 kb (1.45%)
+1073741919.gil:CLASS CREATION_ENTITY class=4 count=2 size=1.94 kb (2.29%)
+1073741919.gil:CLASS TERRAIN_ENTITY class=5 count=3 size=3.72 kb (4.39%)
+1073741919.gil:CLASS PRESET_POINT class=6 count=2 size=0.08 kb (0.10%)
+1073741919.gil:CLASS UNIT_STATUS class=7 count=3 size=0.34 kb (0.41%)
+1073741919.gil:CLASS SKILL class=8 count=2 size=0.99 kb (1.16%)
+1073741919.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.03 kb (0.03%)
+1073741919.gil:CLASS COMPOSITE_NODE_DECL class=12 count=18 size=2.39 kb (2.82%)
+1073741919.gil:CLASS CAMERA class=13 count=2 size=0.20 kb (0.24%)
+1073741919.gil:CLASS UI_CONTROL class=15 count=36 size=9.31 kb (11.00%)
+1073741919.gil:CLASS CLASS class=17 count=3 size=5.16 kb (6.10%)
+1073741919.gil:CLASS PLAYER_TEMPLATE class=18 count=2 size=0.42 kb (0.50%)
+1073741919.gil:CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.02 kb (2.38%)
+1073741919.gil:CLASS INTERFACE_LAYOUT class=20 count=10 size=3.06 kb (3.62%)
+1073741919.gil:CLASS GLOBAL_TIMER class=24 count=2 size=0.05 kb (0.06%)
+1073741919.gil:CLASS PROJECTILE class=25 count=2 size=1.65 kb (1.95%)
+1073741919.gil:CLASS ITEM class=26 count=2 size=0.21 kb (0.24%)
+1073741919.gil:CLASS STRUCTURE class=29 count=2 size=0.12 kb (0.14%)
+1073741919.gil:CLASS SHOP_TEMPLATE class=30 count=1 size=0.11 kb (0.13%)
+1073741919.gil:CLASS PATH class=38 count=2 size=0.24 kb (0.28%)
+1073741919.gil:CLASS SHIELD class=39 count=2 size=0.26 kb (0.31%)
+1073741919.gil:CLASS class#41 class=41 count=8 size=0.40 kb (0.48%)
+1073741919.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2 size=0.09 kb (0.11%)
+1073741919.gil:CLASS UNIT_TAG class=44 count=1 size=0.02 kb (0.02%)
+1073741919.gil:CLASS SCAN_TAG class=45 count=1 size=0.37 kb (0.43%)
+1073741919.gil:CLASS LIGHT_SOURCE class=48 count=2 size=0.17 kb (0.20%)
+1073741919.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.67 kb (6.71%)
+1073741919.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.63 kb (0.75%)
+1073741919.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.29 kb (1.52%)
+1073741919.gil:CLASS VFX_TOOL class=58 count=2 size=0.22 kb (0.26%)
+1073741919.gil:CLASS SKILL_VARIABLE class=60 count=1 size=0.03 kb (0.04%)
+1073741919.gil:CLASS CONTROL_SKILL class=65 count=1 size=0.50 kb (0.60%)
+1073741919.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2 size=2.04 kb (2.41%)
+1073741919.gil:CLASS GIL_CONFIG_11 class=- count=1 size=0.06 kb (0.07%)
+1073741919.gil:CLASS GIL_CONFIG_13 class=- count=1 size=0.06 kb (0.07%)
+1073741919.gil:CLASS GIL_CONFIG_14 class=- count=1 size=0.05 kb (0.05%)
+1073741919.gil:CLASS GIL_CONFIG_15 class=- count=1 size=0.04 kb (0.05%)
+1073741919.gil:CLASS GIL_CONFIG_16 class=- count=1 size=0.08 kb (0.09%)
+1073741919.gil:CLASS GIL_CONFIG_24 class=- count=1 size=0.11 kb (0.13%)
+1073741919.gil:CLASS GIL_CONFIG_33 class=- count=1 size=0.09 kb (0.11%)
+1073741919.gil:CLASS GIL_CONFIG_34 class=- count=2 size=0.16 kb (0.19%)
+1073741919.gil:CLASS GIL_GROWTH_CURVE class=- count=3 size=11.49 kb (13.58%)
+1073741919.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.06 kb (0.07%)
+1073741919.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.24%)
+1073741919.gil:CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (4.91%)
+1073741919.gil:CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
+1073741919.gil:CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.08%)
+1073741919.gilh+gis:CLASS OBJECT class=1 count=5 size=3.11 kb (3.27%)
+1073741919.gilh+gis:CLASS CREATION class=2 count=1 size=0.85 kb (0.89%)
+1073741919.gilh+gis:CLASS OBJECT_ENTITY class=3 count=8 size=5.38 kb (5.66%)
+1073741919.gilh+gis:CLASS STATIC_ENTITY class=3 count=3 size=1.23 kb (1.29%)
+1073741919.gilh+gis:CLASS CREATION_ENTITY class=4 count=2 size=1.94 kb (2.04%)
+1073741919.gilh+gis:CLASS TERRAIN_ENTITY class=5 count=3 size=3.72 kb (3.91%)
+1073741919.gilh+gis:CLASS PRESET_POINT class=6 count=2 size=0.08 kb (0.09%)
+1073741919.gilh+gis:CLASS UNIT_STATUS class=7 count=3 size=0.34 kb (0.36%)
+1073741919.gilh+gis:CLASS SKILL class=8 count=2 size=0.99 kb (1.04%)
+1073741919.gilh+gis:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.03 kb (0.03%)
+1073741919.gilh+gis:CLASS COMPOSITE_NODE_DECL class=12 count=18 size=2.39 kb (2.51%)
+1073741919.gilh+gis:CLASS CAMERA class=13 count=2 size=0.20 kb (0.21%)
+1073741919.gilh+gis:CLASS UI_CONTROL class=15 count=36 size=9.31 kb (9.79%)
+1073741919.gilh+gis:CLASS CLASS class=17 count=3 size=5.16 kb (5.42%)
+1073741919.gilh+gis:CLASS PLAYER_TEMPLATE class=18 count=2 size=0.42 kb (0.44%)
+1073741919.gilh+gis:CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.02 kb (2.12%)
+1073741919.gilh+gis:CLASS INTERFACE_LAYOUT class=20 count=10 size=3.06 kb (3.22%)
+1073741919.gilh+gis:CLASS GLOBAL_TIMER class=24 count=2 size=0.05 kb (0.05%)
+1073741919.gilh+gis:CLASS PROJECTILE class=25 count=2 size=1.65 kb (1.74%)
+1073741919.gilh+gis:CLASS ITEM class=26 count=2 size=0.21 kb (0.22%)
+1073741919.gilh+gis:CLASS STRUCTURE class=29 count=2 size=0.12 kb (0.13%)
+1073741919.gilh+gis:CLASS SHOP_TEMPLATE class=30 count=1 size=0.11 kb (0.12%)
+1073741919.gilh+gis:CLASS PATH class=38 count=2 size=0.24 kb (0.25%)
+1073741919.gilh+gis:CLASS SHIELD class=39 count=2 size=0.26 kb (0.28%)
+1073741919.gilh+gis:CLASS class#41 class=41 count=8 size=0.40 kb (0.43%)
+1073741919.gilh+gis:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2 size=0.09 kb (0.09%)
+1073741919.gilh+gis:CLASS UNIT_TAG class=44 count=1 size=0.02 kb (0.02%)
+1073741919.gilh+gis:CLASS SCAN_TAG class=45 count=1 size=0.37 kb (0.39%)
+1073741919.gilh+gis:CLASS LIGHT_SOURCE class=48 count=2 size=0.17 kb (0.18%)
+1073741919.gilh+gis:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.67 kb (5.97%)
+1073741919.gilh+gis:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.63 kb (0.67%)
+1073741919.gilh+gis:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.29 kb (1.36%)
+1073741919.gilh+gis:CLASS VFX_TOOL class=58 count=2 size=0.22 kb (0.23%)
+1073741919.gilh+gis:CLASS SKILL_VARIABLE class=60 count=1 size=0.03 kb (0.03%)
+1073741919.gilh+gis:CLASS CONTROL_SKILL class=65 count=1 size=0.50 kb (0.53%)
+1073741919.gilh+gis:CLASS GIL_CHARACTER_ENTITY class=- count=2 size=2.04 kb (2.15%)
+1073741919.gilh+gis:CLASS GIL_CONFIG_11 class=- count=1 size=0.06 kb (0.06%)
+1073741919.gilh+gis:CLASS GIL_CONFIG_13 class=- count=1 size=0.06 kb (0.07%)
+1073741919.gilh+gis:CLASS GIL_CONFIG_14 class=- count=1 size=0.05 kb (0.05%)
+1073741919.gilh+gis:CLASS GIL_CONFIG_15 class=- count=1 size=0.04 kb (0.05%)
+1073741919.gilh+gis:CLASS GIL_CONFIG_16 class=- count=1 size=0.08 kb (0.08%)
+1073741919.gilh+gis:CLASS GIL_CONFIG_24 class=- count=1 size=0.11 kb (0.12%)
+1073741919.gilh+gis:CLASS GIL_CONFIG_33 class=- count=1 size=0.09 kb (0.10%)
+1073741919.gilh+gis:CLASS GIL_CONFIG_34 class=- count=2 size=0.16 kb (0.17%)
+1073741919.gilh+gis:CLASS GIL_GROWTH_CURVE class=- count=3 size=11.49 kb (12.08%)
+1073741919.gilh+gis:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.06 kb (0.06%)
+1073741919.gilh+gis:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.21%)
+1073741919.gilh+gis:CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (4.37%)
+1073741919.gilh+gis:CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.05%)
+1073741919.gilh+gis:CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.07%)
+1074331650.gil:CLASS OBJECT class=1 count=1 size=0.92 kb (4.45%)
+1074331650.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (17.27%)
+1074331650.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.18%)
+1074331650.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.40%)
+1074331650.gil:CLASS UI_CONTROL class=15 count=18 size=2.65 kb (12.86%)
+1074331650.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.24 kb (1.14%)
+1074331650.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=0.69 kb (3.34%)
+1074331650.gil:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.84 kb (4.08%)
+1074331650.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (12.67%)
+1074331650.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=0.70 kb (3.40%)
+1074331650.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.26%)
+1074331650.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.91%)
+1074331650.gil:CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.22 kb (20.47%)
+1074331650.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.16%)
+1074331650.gilh+gis:CLASS OBJECT class=1 count=1 size=0.92 kb (3.19%)
+1074331650.gilh+gis:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (12.38%)
+1074331650.gilh+gis:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.13%)
+1074331650.gilh+gis:CLASS CAMERA class=13 count=1 size=0.08 kb (0.29%)
+1074331650.gilh+gis:CLASS UI_CONTROL class=15 count=18 size=2.65 kb (9.22%)
+1074331650.gilh+gis:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.24 kb (0.82%)
+1074331650.gilh+gis:CLASS CHARACTER_TEMPLATE class=19 count=1 size=0.69 kb (2.40%)
+1074331650.gilh+gis:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.84 kb (2.92%)
+1074331650.gilh+gis:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (9.09%)
+1074331650.gilh+gis:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=0.70 kb (2.44%)
+1074331650.gilh+gis:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.18%)
+1074331650.gilh+gis:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.65%)
+1074331650.gilh+gis:CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.22 kb (14.68%)
+1074331650.gilh+gis:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.11%)

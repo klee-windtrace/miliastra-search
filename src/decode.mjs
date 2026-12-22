@@ -72,6 +72,9 @@ function previewRaw(wire, raw, v) {
     : `${raw.length} bytes 0x${toHex(raw.subarray(0, 24))}${raw.length > 24 ? '…' : ''}`;
 }
 
+/** The bytes (tag and length included) each element of a repeated message field takes in the file, by the decoded object. */
+export const recordSizes = new WeakMap();
+
 /**
  * Decode `buf` as message type `msg` (from parseProto). Returns a plain object; absent fields are absent.
  * A singular message field that occurs more than once is merged (protobuf semantics), not replaced; `into` continues an
@@ -81,6 +84,7 @@ export function decodeMessage(buf, msg, census, path = msg.full, into = null) {
   const obj = into || {};
   let pos = 0;
   while (pos < buf.length) {
+    const start = pos;
     let lo, hi;
     [lo, hi, pos] = readVarint(buf, pos);
     const field = (lo >>> 3) | (hi << 29);
@@ -109,6 +113,7 @@ export function decodeMessage(buf, msg, census, path = msg.full, into = null) {
     if (f.msg) {
       if (wire !== 2) { census.add(`${path}.${f.name}`, field, wire, 'wire-type-mismatch(expected message)'); continue; }
       value = decodeMessage(raw, f.msg, census, `${path}.${f.name}`, f.repeated ? null : obj[f.name] ?? null);
+      if (f.repeated) recordSizes.set(value, pos - start);
     } else {
       const want = SCALAR_WIRE[f.scalar];
       if (f.repeated && wire === 2 && want !== 2) { // packed repeated scalars

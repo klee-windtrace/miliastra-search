@@ -1,81 +1,81 @@
-refs_variable.gil:CLASS OBJECT class=1 count=1
-refs_variable.gil:CLASS OBJECT_ENTITY class=3 count=1
-refs_variable.gil:CLASS TERRAIN_ENTITY class=5 count=1
-refs_variable.gil:CLASS PRESET_POINT class=6 count=1
-refs_variable.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-refs_variable.gil:CLASS CAMERA class=13 count=1
-refs_variable.gil:CLASS UI_CONTROL class=15 count=14
-refs_variable.gil:CLASS CLASS class=17 count=1
-refs_variable.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-refs_variable.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-refs_variable.gil:CLASS INTERFACE_LAYOUT class=20 count=6
-refs_variable.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-refs_variable.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-refs_variable.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-refs_variable.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-refs_variable.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-refs_variable.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-refs_variable.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-variables_beyond.gia:CLASS OBJECT class=1 count=1
-variables_beyond.gia:CLASS CREATION class=2 count=2
-variables_beyond.gia:CLASS OBJECT_ENTITY class=3 count=6
-variables_beyond.gia:CLASS CREATION_ENTITY class=4 count=2
-variables_beyond.gia:CLASS CLASS class=17 count=1
-variables_beyond.gia:CLASS PLAYER_TEMPLATE class=18 count=2
-variables_beyond.gia:CLASS CHARACTER_TEMPLATE class=19 count=2
-variables_classic.gil:CLASS TERRAIN_ENTITY class=5 count=1
-variables_classic.gil:CLASS PRESET_POINT class=6 count=1
-variables_classic.gil:CLASS COMPOSITE_NODE_DECL class=12 count=9
-variables_classic.gil:CLASS CAMERA class=13 count=1
-variables_classic.gil:CLASS UI_CONTROL class=15 count=17
-variables_classic.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-variables_classic.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-variables_classic.gil:CLASS INTERFACE_LAYOUT class=20 count=6
-variables_classic.gil:CLASS STRUCTURE class=29 count=1
-variables_classic.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-variables_classic.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-variables_classic.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-variables_classic.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-variables_classic.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-variables_classic.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-variables_graph.gia:CLASS OBJECT class=1 count=3
-variables_graph.gia:CLASS OBJECT_ENTITY class=3 count=5
-variables_graph.gia:CLASS ENTITY_NODE_GRAPH class=9 count=2
-variables_graph.gia:CLASS PLAYER_TEMPLATE class=18 count=1
-variables_graph.gia:CLASS CHARACTER_TEMPLATE class=19 count=1
-variables_graph.gia:CLASS STATUS_NODE_GRAPH class=22 count=1
-variables_ref.gil:CLASS OBJECT class=1 count=1
-variables_ref.gil:CLASS TERRAIN_ENTITY class=5 count=1
-variables_ref.gil:CLASS PRESET_POINT class=6 count=1
-variables_ref.gil:CLASS CAMERA class=13 count=1
-variables_ref.gil:CLASS UI_CONTROL class=15 count=14
-variables_ref.gil:CLASS CLASS class=17 count=1
-variables_ref.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-variables_ref.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-variables_ref.gil:CLASS INTERFACE_LAYOUT class=20 count=6
-variables_ref.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-variables_ref.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-variables_ref.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-variables_ref.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-variables_ref.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-variables_ref.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-variables_ref.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-variables_save.gil:CLASS TERRAIN_ENTITY class=5 count=1
-variables_save.gil:CLASS PRESET_POINT class=6 count=1
-variables_save.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-variables_save.gil:CLASS COMPOSITE_NODE_DECL class=12 count=36
-variables_save.gil:CLASS CAMERA class=13 count=1
-variables_save.gil:CLASS UI_CONTROL class=15 count=14
-variables_save.gil:CLASS CLASS class=17 count=1
-variables_save.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-variables_save.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-variables_save.gil:CLASS INTERFACE_LAYOUT class=20 count=6
-variables_save.gil:CLASS STRUCTURE class=29 count=4
-variables_save.gil:CLASS class#41 class=41 count=2
-variables_save.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-variables_save.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-variables_save.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-variables_save.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-variables_save.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-variables_save.gil:CLASS GIL_PLAYER_ENTITY class=- count=9
-variables_save.gil:CLASS GIL_RESPAWN_POINT class=- count=1
+refs_variable.gil:CLASS OBJECT class=1 count=1 size=0.55 kb (2.33%)
+refs_variable.gil:CLASS OBJECT_ENTITY class=3 count=1 size=0.63 kb (2.65%)
+refs_variable.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (15.06%)
+refs_variable.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.15%)
+refs_variable.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.08 kb (0.34%)
+refs_variable.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.33%)
+refs_variable.gil:CLASS UI_CONTROL class=15 count=14 size=2.15 kb (9.09%)
+refs_variable.gil:CLASS CLASS class=17 count=1 size=1.66 kb (7.04%)
+refs_variable.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.21 kb (0.88%)
+refs_variable.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (4.25%)
+refs_variable.gil:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.82 kb (3.47%)
+refs_variable.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (11.05%)
+refs_variable.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.02 kb (4.31%)
+refs_variable.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (16.20%)
+refs_variable.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.22%)
+refs_variable.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.79%)
+refs_variable.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (8.37%)
+refs_variable.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.14%)
+variables_beyond.gia:CLASS OBJECT class=1 count=1 size=0.60 kb (4.69%)
+variables_beyond.gia:CLASS CREATION class=2 count=2 size=1.72 kb (13.37%)
+variables_beyond.gia:CLASS OBJECT_ENTITY class=3 count=6 size=3.82 kb (29.69%)
+variables_beyond.gia:CLASS CREATION_ENTITY class=4 count=2 size=1.86 kb (14.43%)
+variables_beyond.gia:CLASS CLASS class=17 count=1 size=1.96 kb (15.19%)
+variables_beyond.gia:CLASS PLAYER_TEMPLATE class=18 count=2 size=0.59 kb (4.61%)
+variables_beyond.gia:CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.24 kb (17.37%)
+variables_classic.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (6.89%)
+variables_classic.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.07%)
+variables_classic.gil:CLASS COMPOSITE_NODE_DECL class=12 count=9 size=2.80 kb (5.42%)
+variables_classic.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.16%)
+variables_classic.gil:CLASS UI_CONTROL class=15 count=17 size=2.47 kb (4.79%)
+variables_classic.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=2.77 kb (5.36%)
+variables_classic.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=3.40 kb (6.58%)
+variables_classic.gil:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.83 kb (1.62%)
+variables_classic.gil:CLASS STRUCTURE class=29 count=1 size=0.52 kb (1.00%)
+variables_classic.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (5.05%)
+variables_classic.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=3.41 kb (6.60%)
+variables_classic.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.10%)
+variables_classic.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=1.47 kb (2.84%)
+variables_classic.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=25.01 kb (48.43%)
+variables_classic.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.06%)
+variables_graph.gia:CLASS OBJECT class=1 count=3 size=1.92 kb (25.37%)
+variables_graph.gia:CLASS OBJECT_ENTITY class=3 count=5 size=3.47 kb (45.98%)
+variables_graph.gia:CLASS ENTITY_NODE_GRAPH class=9 count=2 size=0.38 kb (5.08%)
+variables_graph.gia:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.32 kb (4.24%)
+variables_graph.gia:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.19 kb (15.74%)
+variables_graph.gia:CLASS STATUS_NODE_GRAPH class=22 count=1 size=0.19 kb (2.48%)
+variables_ref.gil:CLASS OBJECT class=1 count=1 size=0.53 kb (2.36%)
+variables_ref.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (15.72%)
+variables_ref.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.18%)
+variables_ref.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.35%)
+variables_ref.gil:CLASS UI_CONTROL class=15 count=14 size=2.15 kb (9.48%)
+variables_ref.gil:CLASS CLASS class=17 count=1 size=1.66 kb (7.35%)
+variables_ref.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.21 kb (0.91%)
+variables_ref.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (4.44%)
+variables_ref.gil:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.82 kb (3.62%)
+variables_ref.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (11.53%)
+variables_ref.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.02 kb (4.50%)
+variables_ref.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (16.91%)
+variables_ref.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.23%)
+variables_ref.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.54 kb (2.40%)
+variables_ref.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (8.74%)
+variables_ref.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.14%)
+variables_save.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (9.36%)
+variables_save.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.10%)
+variables_save.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=1.37 kb (3.60%)
+variables_save.gil:CLASS COMPOSITE_NODE_DECL class=12 count=36 size=7.71 kb (20.29%)
+variables_save.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.21%)
+variables_save.gil:CLASS UI_CONTROL class=15 count=14 size=2.15 kb (5.65%)
+variables_save.gil:CLASS CLASS class=17 count=1 size=1.66 kb (4.38%)
+variables_save.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.76 kb (2.00%)
+variables_save.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (2.64%)
+variables_save.gil:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.82 kb (2.16%)
+variables_save.gil:CLASS STRUCTURE class=29 count=4 size=1.43 kb (3.76%)
+variables_save.gil:CLASS class#41 class=41 count=2 size=0.15 kb (0.41%)
+variables_save.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (6.87%)
+variables_save.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.02 kb (2.68%)
+variables_save.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (10.07%)
+variables_save.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.14%)
+variables_save.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.49%)
+variables_save.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=6.97 kb (18.34%)
+variables_save.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.08%)

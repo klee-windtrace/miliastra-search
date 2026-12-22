@@ -32,10 +32,10 @@
 
 ### Resources by class
 
-| Class | Class id | Count |
-| --- | ---: | ---: |
-| ENTITY\_NODE\_GRAPH | 9 | **7** |
-| COMPOSITE\_NODE\_DECL | 12 | **3** |
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **7** | 10.32 kb (92.40%) |
+| COMPOSITE\_NODE\_DECL | 12 | **3** | 0.77 kb (6.90%) |
 
 ---
 

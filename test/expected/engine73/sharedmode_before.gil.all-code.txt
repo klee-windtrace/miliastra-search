@@ -20,76 +20,100 @@ declarations           18
 structs                2
 mounts                 2
 unresolved_node_types  0
-CLASS OBJECT class=1 count=4
-CLASS CREATION class=2 count=1
-CLASS OBJECT_ENTITY class=3 count=7
-CLASS STATIC_ENTITY class=3 count=3
-CLASS CREATION_ENTITY class=4 count=2
-CLASS TERRAIN_ENTITY class=5 count=3
-CLASS PRESET_POINT class=6 count=2
-CLASS UNIT_STATUS class=7 count=2
-CLASS SKILL class=8 count=1
-CLASS ENTITY_NODE_GRAPH class=9 count=1
-CLASS COMPOSITE_NODE_DECL class=12 count=18
-CLASS CAMERA class=13 count=2
-CLASS UI_CONTROL class=15 count=36
-CLASS CLASS class=17 count=2
-CLASS PLAYER_TEMPLATE class=18 count=2
-CLASS CHARACTER_TEMPLATE class=19 count=2
-CLASS INTERFACE_LAYOUT class=20 count=10
-CLASS GLOBAL_TIMER class=24 count=2
-CLASS PROJECTILE class=25 count=1
-CLASS ITEM class=26 count=2
-CLASS STRUCTURE class=29 count=2
-CLASS SHOP_TEMPLATE class=30 count=1
-CLASS PATH class=38 count=2
-CLASS SHIELD class=39 count=2
-CLASS class#41 class=41 count=8
-CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
-CLASS UNIT_TAG class=44 count=1
-CLASS SCAN_TAG class=45 count=1
-CLASS LIGHT_SOURCE class=48 count=2
-CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-CLASS VFX_TOOL class=58 count=2
-CLASS SKILL_VARIABLE class=60 count=1
-CLASS CONTROL_SKILL class=65 count=1
-CLASS GIL_CHARACTER_ENTITY class=- count=2
-CLASS GIL_CONFIG_11 class=- count=1
-CLASS GIL_CONFIG_13 class=- count=1
-CLASS GIL_CONFIG_14 class=- count=1
-CLASS GIL_CONFIG_15 class=- count=1
-CLASS GIL_CONFIG_16 class=- count=1
-CLASS GIL_CONFIG_24 class=- count=1
-CLASS GIL_CONFIG_33 class=- count=1
-CLASS GIL_CONFIG_34 class=- count=2
-CLASS GIL_GROWTH_CURVE class=- count=2
-CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-CLASS GIL_LEVEL_ENTITY class=- count=1
-CLASS GIL_PLAYER_ENTITY class=- count=18
-CLASS GIL_PLAYER_NOTIFICATION class=- count=1
-CLASS GIL_RESPAWN_POINT class=- count=2
-SECTION root.4 resources=10 description='templates: prefabs, player and character templates, creation templates'
-SECTION root.5 resources=33 description='entities placed in the level, plus the stage, player and character entities'
-SECTION root.7 resources=3 description='terrains'
-SECTION root.9 resources=46 description='UI: layouts and their controls'
-SECTION root.10.1 resources=1 description='node graphs (entity, status, class, item, skill, filter, creation graphs)'
-SECTION root.10.2 resources=18 description='node declarations: signals and composite declarations'
-SECTION root.10.6 resources=2 description='struct definitions'
-SECTION root.11.3 resources=2 description='respawn points'
-SECTION root.11.5 resources=2 description='preset points'
-SECTION root.12 resources=2 description='global timers'
-SECTION root.15 resources=31 description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.18 resources=2 description='cameras'
-SECTION root.30 resources=1 description='unit tags'
-SECTION root.31 resources=7 description='save data: in-game saves'
-SECTION root.32 resources=2 description='paths'
-SECTION root.33 resources=2 description='deployment groups'
-SECTION root.44.1 resources=1 description='scene templates, first list'
-SECTION root.44.2 resources=2 description='scene templates, second list'
-SECTION root.54 resources=1 description='mirrored saves'
-SECTION root.55 resources=1 description='player notifications'
+CLASS OBJECT class=1 count=4 size=2.57 kb (3.44%)
+CLASS CREATION class=2 count=1 size=0.85 kb (1.14%)
+CLASS OBJECT_ENTITY class=3 count=7 size=4.83 kb (6.46%)
+CLASS STATIC_ENTITY class=3 count=3 size=1.23 kb (1.64%)
+CLASS CREATION_ENTITY class=4 count=2 size=1.94 kb (2.60%)
+CLASS TERRAIN_ENTITY class=5 count=3 size=3.72 kb (4.97%)
+CLASS PRESET_POINT class=6 count=2 size=0.08 kb (0.11%)
+CLASS UNIT_STATUS class=7 count=2 size=0.26 kb (0.34%)
+CLASS SKILL class=8 count=1 size=0.45 kb (0.60%)
+CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.03 kb (0.04%)
+CLASS COMPOSITE_NODE_DECL class=12 count=18 size=2.39 kb (3.20%)
+CLASS CAMERA class=13 count=2 size=0.20 kb (0.27%)
+CLASS UI_CONTROL class=15 count=36 size=9.31 kb (12.46%)
+CLASS CLASS class=17 count=2 size=3.50 kb (4.69%)
+CLASS PLAYER_TEMPLATE class=18 count=2 size=0.42 kb (0.56%)
+CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.02 kb (2.70%)
+CLASS INTERFACE_LAYOUT class=20 count=10 size=3.06 kb (4.10%)
+CLASS GLOBAL_TIMER class=24 count=2 size=0.05 kb (0.07%)
+CLASS PROJECTILE class=25 count=1 size=0.96 kb (1.29%)
+CLASS ITEM class=26 count=2 size=0.21 kb (0.28%)
+CLASS STRUCTURE class=29 count=2 size=0.12 kb (0.16%)
+CLASS SHOP_TEMPLATE class=30 count=1 size=0.11 kb (0.15%)
+CLASS PATH class=38 count=2 size=0.24 kb (0.32%)
+CLASS SHIELD class=39 count=2 size=0.26 kb (0.35%)
+CLASS class#41 class=41 count=8 size=0.40 kb (0.54%)
+CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2 size=0.09 kb (0.12%)
+CLASS UNIT_TAG class=44 count=1 size=0.02 kb (0.02%)
+CLASS SCAN_TAG class=45 count=1 size=0.37 kb (0.49%)
+CLASS LIGHT_SOURCE class=48 count=2 size=0.17 kb (0.23%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.67 kb (7.59%)
+CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.63 kb (0.85%)
+CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.29 kb (1.73%)
+CLASS VFX_TOOL class=58 count=2 size=0.22 kb (0.30%)
+CLASS SKILL_VARIABLE class=60 count=1 size=0.03 kb (0.04%)
+CLASS CONTROL_SKILL class=65 count=1 size=0.50 kb (0.68%)
+CLASS GIL_CHARACTER_ENTITY class=- count=2 size=2.04 kb (2.73%)
+CLASS GIL_CONFIG_11 class=- count=1 size=0.06 kb (0.08%)
+CLASS GIL_CONFIG_13 class=- count=1 size=0.06 kb (0.08%)
+CLASS GIL_CONFIG_14 class=- count=1 size=0.05 kb (0.06%)
+CLASS GIL_CONFIG_15 class=- count=1 size=0.04 kb (0.06%)
+CLASS GIL_CONFIG_16 class=- count=1 size=0.08 kb (0.10%)
+CLASS GIL_CONFIG_24 class=- count=1 size=0.11 kb (0.15%)
+CLASS GIL_CONFIG_33 class=- count=1 size=0.09 kb (0.13%)
+CLASS GIL_CONFIG_34 class=- count=2 size=0.16 kb (0.22%)
+CLASS GIL_GROWTH_CURVE class=- count=2 size=7.66 kb (10.25%)
+CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.06 kb (0.08%)
+CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.27%)
+CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (5.56%)
+CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
+CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.09%)
+SECTION root.2 resources=0 size=0.01 kb (0.02%) description='level name'
+SECTION root.4 resources=10 size=6.82 kb (9.13%) description='templates: prefabs, player and character templates, creation templates'
+SECTION root.5 resources=33 size=14.39 kb (19.27%) description='entities placed in the level, plus the stage, player and character entities'
+SECTION root.6 resources=0 size=3.23 kb (4.33%) description='folder index'
+SECTION root.7 resources=3 size=3.72 kb (4.98%) description='terrains'
+SECTION root.8 resources=0 size=3.56 kb (4.76%) description='prefab editing area: open prefab drafts and their instances'
+SECTION root.9 resources=46 size=12.43 kb (16.63%) description='UI: layouts and their controls'
+SECTION root.10.1 resources=1 size=0.03 kb (0.04%) description='node graphs (entity, status, class, item, skill, filter, creation graphs)'
+SECTION root.10.2 resources=18 size=2.39 kb (3.20%) description='node declarations: signals and composite declarations'
+SECTION root.10.3 resources=0 size=0.02 kb (0.03%) description='composite palette: the folders of the composites'
+SECTION root.10.6 resources=2 size=0.12 kb (0.16%) description='struct definitions'
+SECTION root.11.1 resources=0 size=0.07 kb (0.09%) description='level settings'
+SECTION root.11.2 resources=0 size=0.19 kb (0.25%) description='level settings'
+SECTION root.11.3 resources=2 size=0.07 kb (0.09%) description='respawn points'
+SECTION root.11.4 resources=0 size=0.05 kb (0.07%) description='level settings'
+SECTION root.11.5 resources=2 size=0.08 kb (0.11%) description='preset points'
+SECTION root.11.6 resources=0 size=0.03 kb (0.04%) description='level settings'
+SECTION root.11.7 resources=0 size=0.02 kb (0.03%) description='level settings'
+SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='level settings'
+SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
+SECTION root.12 resources=2 size=0.05 kb (0.07%) description='global timers'
+SECTION root.14 resources=0 size=0.16 kb (0.21%)
+SECTION root.15 resources=31 size=20.14 kb (26.95%) description='configs: unit statuses, classes, skills, items and the like'
+SECTION root.16 resources=0 size=1.58 kb (2.11%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.18 resources=2 size=0.20 kb (0.27%) description='cameras'
+SECTION root.20 resources=0 size=0.98 kb (1.31%)
+SECTION root.22 resources=0 size=0.28 kb (0.37%) description='component names'
+SECTION root.23 resources=0 size=0.03 kb (0.04%)
+SECTION root.25 resources=0 size=0.21 kb (0.28%) description='peripheral systems: score groups, achievements, leaderboards'
+SECTION root.29 resources=0 size=0.06 kb (0.08%) description='editor info'
+SECTION root.30 resources=1 size=0.02 kb (0.03%) description='unit tags'
+SECTION root.31 resources=7 size=0.37 kb (0.49%) description='save data: in-game saves'
+SECTION root.32 resources=2 size=0.24 kb (0.33%) description='paths'
+SECTION root.33 resources=2 size=0.09 kb (0.12%) description='deployment groups'
+SECTION root.35 resources=0 size=0.71 kb (0.95%)
+SECTION root.36 resources=0 size=0.17 kb (0.23%) description='multi-language texts'
+SECTION root.38 resources=0 size=0.01 kb (0.01%)
+SECTION root.43 resources=0 size=0.01 kb (0.01%) description='engine version'
+SECTION root.44.1 resources=1 size=0.63 kb (0.85%) description='scene templates, first list'
+SECTION root.44.2 resources=2 size=1.29 kb (1.73%) description='scene templates, second list'
+SECTION root.46 resources=0 size=0.05 kb (0.06%)
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
+SECTION root.54 resources=1 size=0.04 kb (0.06%) description='mirrored saves'
+SECTION root.55 resources=1 size=0.05 kb (0.07%) description='player notifications'
 FOLDER /(default)/ graphs=1 resources=6
 
 # DUMP

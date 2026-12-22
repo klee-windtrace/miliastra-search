@@ -20,7 +20,7 @@ declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 unresolved\_node\_types&nbsp;&nbsp;0<br>
-CLASS SKILL\_NODE\_GRAPH class=11 count=1
+CLASS SKILL\_NODE\_GRAPH class=11 count=1 size=3.56 kb (97.69%)
 
 ---
 

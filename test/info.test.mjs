@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { parseBundle } from '../src/model.mjs';
 import { NodeDb } from '../src/nodedb.mjs';
 import { fileInfo } from '../src/info.mjs';
-import { here, readSample } from './helpers.mjs';
+import { here, casesDir, readSample } from './helpers.mjs';
 import { run } from './expected.mjs';
 
 const db = new NodeDb();
@@ -29,8 +29,8 @@ test('info: gia facts line, content counts and one CLASS line per resource class
   assert.match(out, /^# FILE sample_3\.gia$/m, 'a file is shown by its name only');
   assert.match(out, /^format +gia\ndetected_by +header\nfile_size +\d+\ncontainer_file_type +gia\n/m, 'File and Contents are two-column key/value lines');
   assert.match(out, /^engine_version +7\.0\.0\nmode +beyond\nexport_name +sample_3\.gia\nnode_db_version +\S+\nresources +\d+\n/m);
-  assert.match(out, /^CLASS ENTITY_NODE_GRAPH class=9 count=1$/m);
-  assert.match(out, /^CLASS STRUCTURE class=29 count=2$/m);
+  assert.match(out, /^CLASS ENTITY_NODE_GRAPH class=9 count=1 size=\S+ kb \(\S+%\)$/m);
+  assert.match(out, /^CLASS STRUCTURE class=29 count=2 size=\S+ kb \(\S+%\)$/m);
 });
 
 test('info: a .gil also lists its sections (and folders), which add up to the resource count', () => {
@@ -40,7 +40,7 @@ test('info: a .gil also lists its sections (and folders), which add up to the re
   assert.equal(i.sections.reduce((n, s) => n + s.count, 0), i.resources);
   assert.ok(i.sections.some((s) => s.section === 'root.10.1'), 'graphs live in root.10.1');
   const out = run(['info', gilPath, '--format', 'text']);
-  assert.match(out, /^SECTION root\.10\.1 resources=\d+ description='node graphs[^']*'$/m);
+  assert.match(out, /^SECTION root\.10\.1 resources=\d+ size=\d+\.\d\d kb \(\d+\.\d\d%\) description='node graphs[^']*'$/m);
   assert.match(out, /^format +gil$/m);
 });
 
@@ -64,12 +64,12 @@ test('dump/code start with the content, not the file facts; with several files e
 
 test('info works in every format, with several files, and greps like the other modes', () => {
   for (const fmt of ['text', 'color', 'md', 'htm', 'markdown', 'html']) assert.ok(run(['info', giaPath, gilPath, '--format', fmt]).length > 100, fmt);
-  assert.match(run(['info', giaPath, '--format', 'markdown']), /^\| Class \| Class id \| Count \|$/m);
+  assert.match(run(['info', giaPath, '--format', 'markdown']), /^\| Class \| Class id \| Count \| Size \|$/m);
   assert.match(run(['info', giaPath, '--format', 'markdown']), /^\| Property \| Value \|$/m, 'File and Contents are tables in the document formats'); 
   assert.match(run(['info', giaPath, '--format', 'html']), /<h1>File <span class="fileName">/);
   const grep = run(['info', giaPath, gilPath, '--match', '^CLASS ENTITY_NODE_GRAPH', '--format', 'text']);
   const counts = (p) => fileInfo(parseBundle(fs.readFileSync(path.join(here, '..', p)), { file: p }), db).classes.find((c) => c.class_name === 'ENTITY_NODE_GRAPH').count;
-  assert.deepEqual(lines(grep), [`sample_3.gia:CLASS ENTITY_NODE_GRAPH class=9 count=${counts(giaPath)}`, `stage_1.gil:CLASS ENTITY_NODE_GRAPH class=9 count=${counts(gilPath)}`]);
+  assert.deepEqual(lines(grep).map((l) => l.replace(/ size=.*/, '')), [`sample_3.gia:CLASS ENTITY_NODE_GRAPH class=9 count=${counts(giaPath)}`, `stage_1.gil:CLASS ENTITY_NODE_GRAPH class=9 count=${counts(gilPath)}`]);
 });
 
 test('info --format json: one item per file, every key always there; cannot be combined with grep', () => {
@@ -148,3 +148,24 @@ test('info: a folder lists its graphs, then its other resources; zeros are left 
   for (const f of i.folders) assert.ok(text.includes(`FOLDER /${f.name}/${f.graphs ? ` graphs=${f.graphs}` : ''}${f.resources ? ` resources=${f.resources}` : ''}\n`), f.name);
   assert.match(run(['info', file, '--format', 'html']), /<th>Folder<\/th><th class="right">Graphs<\/th><th class="right">Resources<\/th>/);
 });
+
+test('info: classes and sections say how many bytes they take; sections cover the payload, classes their records', () => {
+  for (const f of ['gil/stage_9.gil', 'gia/sample_1.gia']) {
+    const file = path.join(casesDir, f);
+    const info = JSON.parse(run(['info', file, '--format', 'json'])).info[0];
+    const total = (rows) => rows.reduce((n, r) => n + r.size, 0);
+    assert.ok(info.classes.every((c) => c.size > 0), f);
+    assert.ok(total(info.classes) < info.file_size, f);
+    const line = run(['info', file]).split('\n').find((l) => l.startsWith('CLASS '));
+    assert.ok(line.endsWith(` size=${(info.classes[0].size / 1024).toFixed(2)} kb (${(100 * info.classes[0].size / info.file_size).toFixed(2)}%)`), line);
+    if (!info.sections) continue;
+    // all but the container, the scalar fields and the wrappers of the split roots
+    assert.ok(total(info.sections) < info.file_size && total(info.sections) > 0.98 * info.file_size, `${total(info.sections)} of ${info.file_size}`);
+    for (const s of info.sections) assert.ok(s.size > 0, s.section);
+    // the graphs of root.10.1 and root.10.4 are its only content: their records make up the section but for its tags
+    const graphBytes = info.classes.filter((c) => /_GRAPH$/.test(c.class_name)).reduce((n, c) => n + c.size, 0);
+    const graphSections = total(info.sections.filter((s) => s.section === 'root.10.1' || s.section === 'root.10.4'));
+    assert.ok(Math.abs(graphSections - graphBytes) <= 16, `${graphSections} vs ${graphBytes}`);
+  }
+});
+

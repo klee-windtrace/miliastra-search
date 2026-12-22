@@ -15,29 +15,46 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS TERRAIN_ENTITY class=5 count=1
-CLASS PRESET_POINT class=6 count=1
-CLASS ENTITY_NODE_GRAPH class=9 count=1
-CLASS CAMERA class=13 count=1
-CLASS UI_CONTROL class=15 count=17
-CLASS PLAYER_TEMPLATE class=18 count=1
-CLASS CHARACTER_TEMPLATE class=19 count=1
-CLASS INTERFACE_LAYOUT class=20 count=1
-CLASS ITEM_NODE_GRAPH class=46 count=1
-CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-CLASS GIL_CHARACTER_ENTITY class=- count=1
-CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-CLASS GIL_LEVEL_ENTITY class=- count=1
-CLASS GIL_PLAYER_ENTITY class=- count=9
-CLASS GIL_RESPAWN_POINT class=- count=1
-CLASS GIL_UI_UNNAMED class=- count=3
-SECTION root.4 resources=2 description='templates: prefabs, player and character templates, creation templates'
-SECTION root.5 resources=11 description='entities placed in the level, plus the stage, player and character entities'
-SECTION root.7 resources=1 description='terrains'
-SECTION root.9 resources=21 description='UI: layouts and their controls'
-SECTION root.10.1 resources=2 description='node graphs (entity, status, class, item, skill, filter, creation graphs)'
-SECTION root.11.3 resources=1 description='respawn points'
-SECTION root.11.5 resources=1 description='preset points'
-SECTION root.15 resources=2 description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.18 resources=1 description='cameras'
+CLASS TERRAIN_ENTITY class=5 count=1 size=3.57 kb (19.88%)
+CLASS PRESET_POINT class=6 count=1 size=0.07 kb (0.40%)
+CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.17 kb (0.97%)
+CLASS CAMERA class=13 count=1 size=0.10 kb (0.58%)
+CLASS UI_CONTROL class=15 count=17 size=2.76 kb (15.40%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.22 kb (1.23%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=0.85 kb (4.75%)
+CLASS INTERFACE_LAYOUT class=20 count=1 size=0.25 kb (1.37%)
+CLASS ITEM_NODE_GRAPH class=46 count=1 size=0.28 kb (1.55%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.63 kb (14.64%)
+CLASS GIL_CHARACTER_ENTITY class=- count=1 size=0.87 kb (4.82%)
+CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.07 kb (0.36%)
+CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (1.14%)
+CLASS GIL_PLAYER_ENTITY class=- count=9 size=2.10 kb (11.71%)
+CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.30%)
+CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (1.62%)
+SECTION root.2 resources=0 size=0.07 kb (0.37%) description='level name'
+SECTION root.4 resources=2 size=1.08 kb (6.00%) description='templates: prefabs, player and character templates, creation templates'
+SECTION root.5 resources=11 size=3.17 kb (17.68%) description='entities placed in the level, plus the stage, player and character entities'
+SECTION root.6 resources=0 size=2.27 kb (12.66%) description='folder index'
+SECTION root.7 resources=1 size=3.57 kb (19.90%) description='terrains'
+SECTION root.9 resources=21 size=3.33 kb (18.55%) description='UI: layouts and their controls'
+SECTION root.10.1 resources=2 size=0.45 kb (2.52%) description='node graphs (entity, status, class, item, skill, filter, creation graphs)'
+SECTION root.11.1 resources=0 size=0.06 kb (0.36%) description='level settings'
+SECTION root.11.2 resources=0 size=0.36 kb (2.01%) description='level settings'
+SECTION root.11.3 resources=1 size=0.06 kb (0.32%) description='respawn points'
+SECTION root.11.5 resources=1 size=0.07 kb (0.41%) description='preset points'
+SECTION root.11.6 resources=0 size=0.02 kb (0.11%) description='level settings'
+SECTION root.11.7 resources=0 size=0.00 kb (0.02%) description='level settings'
+SECTION root.11.8 resources=0 size=0.01 kb (0.03%) description='level settings'
+SECTION root.11.9 resources=0 size=0.00 kb (0.02%) description='level settings'
+SECTION root.14 resources=0 size=0.08 kb (0.44%)
+SECTION root.15 resources=2 size=2.70 kb (15.03%) description='configs: unit statuses, classes, skills, items and the like'
+SECTION root.18 resources=1 size=0.11 kb (0.60%) description='cameras'
+SECTION root.23 resources=0 size=0.01 kb (0.05%)
+SECTION root.25 resources=0 size=0.23 kb (1.28%) description='peripheral systems: score groups, achievements, leaderboards'
+SECTION root.29 resources=0 size=0.06 kb (0.32%) description='editor info'
+SECTION root.35 resources=0 size=0.01 kb (0.05%)
+SECTION root.36 resources=0 size=0.08 kb (0.45%) description='multi-language texts'
+SECTION root.38 resources=0 size=0.01 kb (0.04%)
+SECTION root.43 resources=0 size=0.01 kb (0.04%) description='engine version'
+SECTION root.46 resources=0 size=0.02 kb (0.14%)
 FOLDER /(default)/ graphs=2

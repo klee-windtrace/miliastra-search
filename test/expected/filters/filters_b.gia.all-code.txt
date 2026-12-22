@@ -22,11 +22,11 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS UNIT_STATUS class=7 count=3
-CLASS BOOLEAN_FILTER_GRAPH class=10 count=10
-CLASS SCAN_TAG class=45 count=3
-CLASS INTEGER_FILTER_GRAPH class=47 count=1
-CLASS VFX_TOOL class=58 count=2
+CLASS UNIT_STATUS class=7 count=3 size=0.77 kb (14.57%)
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=10 size=1.85 kb (34.85%)
+CLASS SCAN_TAG class=45 count=3 size=1.18 kb (22.15%)
+CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.17 kb (3.18%)
+CLASS VFX_TOOL class=58 count=2 size=1.26 kb (23.80%)
 
 # DUMP
 GRAPH '<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH class=10 guid='1082130461' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3

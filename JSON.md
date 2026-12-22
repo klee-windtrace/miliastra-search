@@ -79,8 +79,8 @@ Roles in use: `key` (a variable, signal, timer, composite or struct name), `grap
 | `export_name`, `primary`, `dependencies`, `export_tag` | `.gia` only, else null. `export_tag` = `{ raw, uid, time, file_id }`, and only with the option `show_tag` (null otherwise). |
 | `resources`, `graphs`, `nodes`, `composite_bodies`, `declarations`, `structs`, `mounts`, `unresolved_node_types` | Counts. |
 | `container_warnings` | Problems of a `--lenient` decode. |
-| `classes` | `[{ class_name, class_id, count }]`, one per resource class, in class-id order. |
-| `sections` | `.gil` only: `[{ section, count, description }]`, the level sections (`root.10.1`, ...). |
+| `classes` | `[{ class_name, class_id, count, size }]`, one per resource class, in class-id order. `size` = the bytes of the records of its resources in the file. |
+| `sections` | `.gil` only: `[{ section, count, size, description }]`, every raw section of the level that holds something (`root.10.1`, ...), interpreted or not: the resources listed from it (can be 0) and its bytes. |
 | `folders` | `.gil` only: `[{ name, graphs, resources }]`, the editor's resource folders. |
 
 ## `dump`

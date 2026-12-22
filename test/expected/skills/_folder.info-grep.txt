@@ -1,8 +1,8 @@
-skill_bow.gia:CLASS SKILL class=8 count=2
-skill_bow.gia:CLASS SKILL_NODE_GRAPH class=11 count=15
-skill_graphs.gia:CLASS SKILL class=8 count=7
-skill_graphs.gia:CLASS SKILL_NODE_GRAPH class=11 count=6
-skill_graphs.gia:CLASS CREATION_SKILL_GRAPH class=52 count=3
-skill_graphs.gia:CLASS CUSTOM_CREATION_SKILL class=54 count=2
-skill_graphs.gia:CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=3
-skill_graphs.gia:CLASS CONTROL_SKILL class=65 count=3
+skill_bow.gia:CLASS SKILL class=8 count=2 size=4.12 kb (24.35%)
+skill_bow.gia:CLASS SKILL_NODE_GRAPH class=11 count=15 size=12.71 kb (75.19%)
+skill_graphs.gia:CLASS SKILL class=8 count=7 size=6.85 kb (60.09%)
+skill_graphs.gia:CLASS SKILL_NODE_GRAPH class=11 count=6 size=0.53 kb (4.68%)
+skill_graphs.gia:CLASS CREATION_SKILL_GRAPH class=52 count=3 size=0.31 kb (2.75%)
+skill_graphs.gia:CLASS CUSTOM_CREATION_SKILL class=54 count=2 size=0.82 kb (7.19%)
+skill_graphs.gia:CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=3 size=0.31 kb (2.70%)
+skill_graphs.gia:CLASS CONTROL_SKILL class=65 count=3 size=2.50 kb (21.88%)

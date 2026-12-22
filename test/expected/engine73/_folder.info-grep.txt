@@ -1,180 +1,180 @@
-classic_normal.gil:CLASS TERRAIN_ENTITY class=5 count=1
-classic_normal.gil:CLASS PRESET_POINT class=6 count=1
-classic_normal.gil:CLASS CAMERA class=13 count=1
-classic_normal.gil:CLASS UI_CONTROL class=15 count=18
-classic_normal.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-classic_normal.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-classic_normal.gil:CLASS INTERFACE_LAYOUT class=20 count=6
-classic_normal.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-classic_normal.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-classic_normal.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-classic_normal.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-classic_normal.gil:CLASS GIL_PLAYER_ENTITY class=- count=17
-classic_normal.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-save_mirror.gil:CLASS TERRAIN_ENTITY class=5 count=1
-save_mirror.gil:CLASS PRESET_POINT class=6 count=1
-save_mirror.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-save_mirror.gil:CLASS COMPOSITE_NODE_DECL class=12 count=45
-save_mirror.gil:CLASS CAMERA class=13 count=1
-save_mirror.gil:CLASS UI_CONTROL class=15 count=15
-save_mirror.gil:CLASS CLASS class=17 count=1
-save_mirror.gil:CLASS PLAYER_TEMPLATE class=18 count=1
-save_mirror.gil:CLASS CHARACTER_TEMPLATE class=19 count=1
-save_mirror.gil:CLASS INTERFACE_LAYOUT class=20 count=6
-save_mirror.gil:CLASS STRUCTURE class=29 count=5
-save_mirror.gil:CLASS class#41 class=41 count=4
-save_mirror.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1
-save_mirror.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1
-save_mirror.gil:CLASS GIL_GROWTH_CURVE class=- count=1
-save_mirror.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-save_mirror.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-save_mirror.gil:CLASS GIL_PLAYER_ENTITY class=- count=17
-save_mirror.gil:CLASS GIL_RESPAWN_POINT class=- count=1
-sharedmode_after.gil:CLASS OBJECT class=1 count=4
-sharedmode_after.gil:CLASS CREATION class=2 count=1
-sharedmode_after.gil:CLASS OBJECT_ENTITY class=3 count=7
-sharedmode_after.gil:CLASS STATIC_ENTITY class=3 count=3
-sharedmode_after.gil:CLASS CREATION_ENTITY class=4 count=2
-sharedmode_after.gil:CLASS TERRAIN_ENTITY class=5 count=3
-sharedmode_after.gil:CLASS PRESET_POINT class=6 count=2
-sharedmode_after.gil:CLASS UNIT_STATUS class=7 count=2
-sharedmode_after.gil:CLASS SKILL class=8 count=1
-sharedmode_after.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-sharedmode_after.gil:CLASS COMPOSITE_NODE_DECL class=12 count=18
-sharedmode_after.gil:CLASS CAMERA class=13 count=2
-sharedmode_after.gil:CLASS UI_CONTROL class=15 count=36
-sharedmode_after.gil:CLASS CLASS class=17 count=2
-sharedmode_after.gil:CLASS PLAYER_TEMPLATE class=18 count=2
-sharedmode_after.gil:CLASS CHARACTER_TEMPLATE class=19 count=2
-sharedmode_after.gil:CLASS INTERFACE_LAYOUT class=20 count=10
-sharedmode_after.gil:CLASS GLOBAL_TIMER class=24 count=2
-sharedmode_after.gil:CLASS PROJECTILE class=25 count=1
-sharedmode_after.gil:CLASS ITEM class=26 count=2
-sharedmode_after.gil:CLASS STRUCTURE class=29 count=2
-sharedmode_after.gil:CLASS SHOP_TEMPLATE class=30 count=1
-sharedmode_after.gil:CLASS PATH class=38 count=2
-sharedmode_after.gil:CLASS SHIELD class=39 count=2
-sharedmode_after.gil:CLASS class#41 class=41 count=8
-sharedmode_after.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
-sharedmode_after.gil:CLASS UNIT_TAG class=44 count=1
-sharedmode_after.gil:CLASS SCAN_TAG class=45 count=1
-sharedmode_after.gil:CLASS LIGHT_SOURCE class=48 count=2
-sharedmode_after.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-sharedmode_after.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-sharedmode_after.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-sharedmode_after.gil:CLASS VFX_TOOL class=58 count=2
-sharedmode_after.gil:CLASS SKILL_VARIABLE class=60 count=1
-sharedmode_after.gil:CLASS CONTROL_SKILL class=65 count=1
-sharedmode_after.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2
-sharedmode_after.gil:CLASS GIL_CONFIG_11 class=- count=1
-sharedmode_after.gil:CLASS GIL_CONFIG_13 class=- count=1
-sharedmode_after.gil:CLASS GIL_CONFIG_14 class=- count=1
-sharedmode_after.gil:CLASS GIL_CONFIG_15 class=- count=1
-sharedmode_after.gil:CLASS GIL_CONFIG_16 class=- count=1
-sharedmode_after.gil:CLASS GIL_CONFIG_24 class=- count=1
-sharedmode_after.gil:CLASS GIL_CONFIG_33 class=- count=1
-sharedmode_after.gil:CLASS GIL_CONFIG_34 class=- count=2
-sharedmode_after.gil:CLASS GIL_GROWTH_CURVE class=- count=2
-sharedmode_after.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-sharedmode_after.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-sharedmode_after.gil:CLASS GIL_PLAYER_ENTITY class=- count=18
-sharedmode_after.gil:CLASS GIL_PLAYER_NOTIFICATION class=- count=1
-sharedmode_after.gil:CLASS GIL_RESPAWN_POINT class=- count=2
-sharedmode_before.gia:CLASS OBJECT class=1 count=4
-sharedmode_before.gia:CLASS CREATION class=2 count=1
-sharedmode_before.gia:CLASS OBJECT_ENTITY class=3 count=7
-sharedmode_before.gia:CLASS STATIC_ENTITY class=3 count=3
-sharedmode_before.gia:CLASS CREATION_ENTITY class=4 count=2
-sharedmode_before.gia:CLASS TERRAIN_ENTITY class=5 count=3
-sharedmode_before.gia:CLASS PRESET_POINT class=6 count=2
-sharedmode_before.gia:CLASS UNIT_STATUS class=7 count=2
-sharedmode_before.gia:CLASS SKILL class=8 count=1
-sharedmode_before.gia:CLASS ENTITY_NODE_GRAPH class=9 count=1
-sharedmode_before.gia:CLASS COMPOSITE_NODE_DECL class=12 count=9
-sharedmode_before.gia:CLASS CAMERA class=13 count=2
-sharedmode_before.gia:CLASS UI_CONTROL class=15 count=32
-sharedmode_before.gia:CLASS CLASS class=17 count=2
-sharedmode_before.gia:CLASS PLAYER_TEMPLATE class=18 count=2
-sharedmode_before.gia:CLASS CHARACTER_TEMPLATE class=19 count=2
-sharedmode_before.gia:CLASS INTERFACE_LAYOUT class=20 count=2
-sharedmode_before.gia:CLASS UI_CONTROL_GROUP class=21 count=1
-sharedmode_before.gia:CLASS PROJECTILE class=25 count=1
-sharedmode_before.gia:CLASS ITEM class=26 count=2
-sharedmode_before.gia:CLASS STRUCTURE class=29 count=1
-sharedmode_before.gia:CLASS SHOP_TEMPLATE class=30 count=1
-sharedmode_before.gia:CLASS CURRENCY class=35 count=1
-sharedmode_before.gia:CLASS PATH class=38 count=2
-sharedmode_before.gia:CLASS SHIELD class=39 count=2
-sharedmode_before.gia:CLASS class#41 class=41 count=1
-sharedmode_before.gia:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
-sharedmode_before.gia:CLASS UNIT_TAG class=44 count=1
-sharedmode_before.gia:CLASS SCAN_TAG class=45 count=1
-sharedmode_before.gia:CLASS LIGHT_SOURCE class=48 count=2
-sharedmode_before.gia:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-sharedmode_before.gia:CLASS class#50 class=50 count=1
-sharedmode_before.gia:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-sharedmode_before.gia:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-sharedmode_before.gia:CLASS VFX_TOOL class=58 count=2
-sharedmode_before.gia:CLASS SKILL_VARIABLE class=60 count=1
-sharedmode_before.gia:CLASS class#61 class=61 count=1
-sharedmode_before.gia:CLASS CONTROL_SKILL class=65 count=1
-sharedmode_before.gia:CLASS class#66 class=66 count=1
-sharedmode_before.gia:CLASS class#67 class=67 count=1
-sharedmode_before.gia:CLASS class#68 class=68 count=1
-sharedmode_before.gia:CLASS class#70 class=70 count=1
-sharedmode_before.gia:CLASS class#72 class=72 count=1
-sharedmode_before.gia:CLASS class#73 class=73 count=1
-sharedmode_before.gil:CLASS OBJECT class=1 count=4
-sharedmode_before.gil:CLASS CREATION class=2 count=1
-sharedmode_before.gil:CLASS OBJECT_ENTITY class=3 count=7
-sharedmode_before.gil:CLASS STATIC_ENTITY class=3 count=3
-sharedmode_before.gil:CLASS CREATION_ENTITY class=4 count=2
-sharedmode_before.gil:CLASS TERRAIN_ENTITY class=5 count=3
-sharedmode_before.gil:CLASS PRESET_POINT class=6 count=2
-sharedmode_before.gil:CLASS UNIT_STATUS class=7 count=2
-sharedmode_before.gil:CLASS SKILL class=8 count=1
-sharedmode_before.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1
-sharedmode_before.gil:CLASS COMPOSITE_NODE_DECL class=12 count=18
-sharedmode_before.gil:CLASS CAMERA class=13 count=2
-sharedmode_before.gil:CLASS UI_CONTROL class=15 count=36
-sharedmode_before.gil:CLASS CLASS class=17 count=2
-sharedmode_before.gil:CLASS PLAYER_TEMPLATE class=18 count=2
-sharedmode_before.gil:CLASS CHARACTER_TEMPLATE class=19 count=2
-sharedmode_before.gil:CLASS INTERFACE_LAYOUT class=20 count=10
-sharedmode_before.gil:CLASS GLOBAL_TIMER class=24 count=2
-sharedmode_before.gil:CLASS PROJECTILE class=25 count=1
-sharedmode_before.gil:CLASS ITEM class=26 count=2
-sharedmode_before.gil:CLASS STRUCTURE class=29 count=2
-sharedmode_before.gil:CLASS SHOP_TEMPLATE class=30 count=1
-sharedmode_before.gil:CLASS PATH class=38 count=2
-sharedmode_before.gil:CLASS SHIELD class=39 count=2
-sharedmode_before.gil:CLASS class#41 class=41 count=8
-sharedmode_before.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2
-sharedmode_before.gil:CLASS UNIT_TAG class=44 count=1
-sharedmode_before.gil:CLASS SCAN_TAG class=45 count=1
-sharedmode_before.gil:CLASS LIGHT_SOURCE class=48 count=2
-sharedmode_before.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2
-sharedmode_before.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1
-sharedmode_before.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2
-sharedmode_before.gil:CLASS VFX_TOOL class=58 count=2
-sharedmode_before.gil:CLASS SKILL_VARIABLE class=60 count=1
-sharedmode_before.gil:CLASS CONTROL_SKILL class=65 count=1
-sharedmode_before.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2
-sharedmode_before.gil:CLASS GIL_CONFIG_11 class=- count=1
-sharedmode_before.gil:CLASS GIL_CONFIG_13 class=- count=1
-sharedmode_before.gil:CLASS GIL_CONFIG_14 class=- count=1
-sharedmode_before.gil:CLASS GIL_CONFIG_15 class=- count=1
-sharedmode_before.gil:CLASS GIL_CONFIG_16 class=- count=1
-sharedmode_before.gil:CLASS GIL_CONFIG_24 class=- count=1
-sharedmode_before.gil:CLASS GIL_CONFIG_33 class=- count=1
-sharedmode_before.gil:CLASS GIL_CONFIG_34 class=- count=2
-sharedmode_before.gil:CLASS GIL_GROWTH_CURVE class=- count=2
-sharedmode_before.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1
-sharedmode_before.gil:CLASS GIL_LEVEL_ENTITY class=- count=1
-sharedmode_before.gil:CLASS GIL_PLAYER_ENTITY class=- count=18
-sharedmode_before.gil:CLASS GIL_PLAYER_NOTIFICATION class=- count=1
-sharedmode_before.gil:CLASS GIL_RESPAWN_POINT class=- count=2
-status_vfx.gia:CLASS UNIT_STATUS class=7 count=2
-status_vfx.gia:CLASS SKILL class=8 count=1
-status_vfx.gia:CLASS BOOLEAN_FILTER_GRAPH class=10 count=4
-status_vfx.gia:CLASS VFX_TOOL class=58 count=1
+classic_normal.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (19.06%)
+classic_normal.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.19%)
+classic_normal.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.44%)
+classic_normal.gil:CLASS UI_CONTROL class=15 count=18 size=2.65 kb (14.19%)
+classic_normal.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.24 kb (1.26%)
+classic_normal.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=0.69 kb (3.69%)
+classic_normal.gil:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.84 kb (4.50%)
+classic_normal.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (13.99%)
+classic_normal.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=0.70 kb (3.76%)
+classic_normal.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.28%)
+classic_normal.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (1.00%)
+classic_normal.gil:CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.22 kb (22.59%)
+classic_normal.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.17%)
+save_mirror.gil:CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (7.84%)
+save_mirror.gil:CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.08%)
+save_mirror.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=7.44 kb (16.38%)
+save_mirror.gil:CLASS COMPOSITE_NODE_DECL class=12 count=45 size=10.37 kb (22.84%)
+save_mirror.gil:CLASS CAMERA class=13 count=1 size=0.08 kb (0.17%)
+save_mirror.gil:CLASS UI_CONTROL class=15 count=15 size=2.75 kb (6.05%)
+save_mirror.gil:CLASS CLASS class=17 count=1 size=1.66 kb (3.66%)
+save_mirror.gil:CLASS PLAYER_TEMPLATE class=18 count=1 size=0.27 kb (0.60%)
+save_mirror.gil:CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (2.21%)
+save_mirror.gil:CLASS INTERFACE_LAYOUT class=20 count=6 size=0.83 kb (1.82%)
+save_mirror.gil:CLASS STRUCTURE class=29 count=5 size=1.57 kb (3.45%)
+save_mirror.gil:CLASS class#41 class=41 count=4 size=0.29 kb (0.64%)
+save_mirror.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (5.75%)
+save_mirror.gil:CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.02 kb (2.24%)
+save_mirror.gil:CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (8.43%)
+save_mirror.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.12%)
+save_mirror.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.41%)
+save_mirror.gil:CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.81 kb (10.61%)
+save_mirror.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.07%)
+sharedmode_after.gil:CLASS OBJECT class=1 count=4 size=2.57 kb (3.43%)
+sharedmode_after.gil:CLASS CREATION class=2 count=1 size=0.85 kb (1.14%)
+sharedmode_after.gil:CLASS OBJECT_ENTITY class=3 count=7 size=4.83 kb (6.46%)
+sharedmode_after.gil:CLASS STATIC_ENTITY class=3 count=3 size=1.23 kb (1.64%)
+sharedmode_after.gil:CLASS CREATION_ENTITY class=4 count=2 size=1.94 kb (2.60%)
+sharedmode_after.gil:CLASS TERRAIN_ENTITY class=5 count=3 size=3.72 kb (4.97%)
+sharedmode_after.gil:CLASS PRESET_POINT class=6 count=2 size=0.08 kb (0.11%)
+sharedmode_after.gil:CLASS UNIT_STATUS class=7 count=2 size=0.26 kb (0.34%)
+sharedmode_after.gil:CLASS SKILL class=8 count=1 size=0.45 kb (0.60%)
+sharedmode_after.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.03 kb (0.04%)
+sharedmode_after.gil:CLASS COMPOSITE_NODE_DECL class=12 count=18 size=2.39 kb (3.20%)
+sharedmode_after.gil:CLASS CAMERA class=13 count=2 size=0.20 kb (0.27%)
+sharedmode_after.gil:CLASS UI_CONTROL class=15 count=36 size=9.31 kb (12.46%)
+sharedmode_after.gil:CLASS CLASS class=17 count=2 size=3.50 kb (4.69%)
+sharedmode_after.gil:CLASS PLAYER_TEMPLATE class=18 count=2 size=0.42 kb (0.56%)
+sharedmode_after.gil:CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.02 kb (2.70%)
+sharedmode_after.gil:CLASS INTERFACE_LAYOUT class=20 count=10 size=3.06 kb (4.09%)
+sharedmode_after.gil:CLASS GLOBAL_TIMER class=24 count=2 size=0.05 kb (0.07%)
+sharedmode_after.gil:CLASS PROJECTILE class=25 count=1 size=0.96 kb (1.29%)
+sharedmode_after.gil:CLASS ITEM class=26 count=2 size=0.21 kb (0.28%)
+sharedmode_after.gil:CLASS STRUCTURE class=29 count=2 size=0.12 kb (0.16%)
+sharedmode_after.gil:CLASS SHOP_TEMPLATE class=30 count=1 size=0.11 kb (0.15%)
+sharedmode_after.gil:CLASS PATH class=38 count=2 size=0.24 kb (0.32%)
+sharedmode_after.gil:CLASS SHIELD class=39 count=2 size=0.26 kb (0.35%)
+sharedmode_after.gil:CLASS class#41 class=41 count=8 size=0.40 kb (0.54%)
+sharedmode_after.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2 size=0.09 kb (0.12%)
+sharedmode_after.gil:CLASS UNIT_TAG class=44 count=1 size=0.02 kb (0.02%)
+sharedmode_after.gil:CLASS SCAN_TAG class=45 count=1 size=0.37 kb (0.49%)
+sharedmode_after.gil:CLASS LIGHT_SOURCE class=48 count=2 size=0.17 kb (0.23%)
+sharedmode_after.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.67 kb (7.59%)
+sharedmode_after.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.63 kb (0.85%)
+sharedmode_after.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.29 kb (1.73%)
+sharedmode_after.gil:CLASS VFX_TOOL class=58 count=2 size=0.22 kb (0.30%)
+sharedmode_after.gil:CLASS SKILL_VARIABLE class=60 count=1 size=0.03 kb (0.04%)
+sharedmode_after.gil:CLASS CONTROL_SKILL class=65 count=1 size=0.50 kb (0.68%)
+sharedmode_after.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2 size=2.04 kb (2.73%)
+sharedmode_after.gil:CLASS GIL_CONFIG_11 class=- count=1 size=0.06 kb (0.08%)
+sharedmode_after.gil:CLASS GIL_CONFIG_13 class=- count=1 size=0.06 kb (0.08%)
+sharedmode_after.gil:CLASS GIL_CONFIG_14 class=- count=1 size=0.05 kb (0.06%)
+sharedmode_after.gil:CLASS GIL_CONFIG_15 class=- count=1 size=0.04 kb (0.06%)
+sharedmode_after.gil:CLASS GIL_CONFIG_16 class=- count=1 size=0.08 kb (0.10%)
+sharedmode_after.gil:CLASS GIL_CONFIG_24 class=- count=1 size=0.11 kb (0.15%)
+sharedmode_after.gil:CLASS GIL_CONFIG_33 class=- count=1 size=0.09 kb (0.13%)
+sharedmode_after.gil:CLASS GIL_CONFIG_34 class=- count=2 size=0.16 kb (0.22%)
+sharedmode_after.gil:CLASS GIL_GROWTH_CURVE class=- count=2 size=7.66 kb (10.25%)
+sharedmode_after.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.06 kb (0.08%)
+sharedmode_after.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.27%)
+sharedmode_after.gil:CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (5.55%)
+sharedmode_after.gil:CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
+sharedmode_after.gil:CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.09%)
+sharedmode_before.gia:CLASS OBJECT class=1 count=4 size=2.72 kb (5.55%)
+sharedmode_before.gia:CLASS CREATION class=2 count=1 size=0.89 kb (1.81%)
+sharedmode_before.gia:CLASS OBJECT_ENTITY class=3 count=7 size=5.18 kb (10.56%)
+sharedmode_before.gia:CLASS STATIC_ENTITY class=3 count=3 size=1.34 kb (2.73%)
+sharedmode_before.gia:CLASS CREATION_ENTITY class=4 count=2 size=2.04 kb (4.16%)
+sharedmode_before.gia:CLASS TERRAIN_ENTITY class=5 count=3 size=3.81 kb (7.76%)
+sharedmode_before.gia:CLASS PRESET_POINT class=6 count=2 size=0.16 kb (0.33%)
+sharedmode_before.gia:CLASS UNIT_STATUS class=7 count=2 size=0.32 kb (0.65%)
+sharedmode_before.gia:CLASS SKILL class=8 count=1 size=0.48 kb (0.99%)
+sharedmode_before.gia:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.05 kb (0.11%)
+sharedmode_before.gia:CLASS COMPOSITE_NODE_DECL class=12 count=9 size=1.61 kb (3.27%)
+sharedmode_before.gia:CLASS CAMERA class=13 count=2 size=0.26 kb (0.54%)
+sharedmode_before.gia:CLASS UI_CONTROL class=15 count=32 size=7.78 kb (15.87%)
+sharedmode_before.gia:CLASS CLASS class=17 count=2 size=3.57 kb (7.28%)
+sharedmode_before.gia:CLASS PLAYER_TEMPLATE class=18 count=2 size=0.54 kb (1.09%)
+sharedmode_before.gia:CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.15 kb (4.38%)
+sharedmode_before.gia:CLASS INTERFACE_LAYOUT class=20 count=2 size=0.87 kb (1.77%)
+sharedmode_before.gia:CLASS UI_CONTROL_GROUP class=21 count=1 size=0.69 kb (1.41%)
+sharedmode_before.gia:CLASS PROJECTILE class=25 count=1 size=1.00 kb (2.03%)
+sharedmode_before.gia:CLASS ITEM class=26 count=2 size=0.26 kb (0.54%)
+sharedmode_before.gia:CLASS STRUCTURE class=29 count=1 size=0.16 kb (0.33%)
+sharedmode_before.gia:CLASS SHOP_TEMPLATE class=30 count=1 size=0.15 kb (0.30%)
+sharedmode_before.gia:CLASS CURRENCY class=35 count=1 size=0.09 kb (0.19%)
+sharedmode_before.gia:CLASS PATH class=38 count=2 size=0.29 kb (0.60%)
+sharedmode_before.gia:CLASS SHIELD class=39 count=2 size=0.32 kb (0.65%)
+sharedmode_before.gia:CLASS class#41 class=41 count=1 size=0.06 kb (0.13%)
+sharedmode_before.gia:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2 size=0.18 kb (0.36%)
+sharedmode_before.gia:CLASS UNIT_TAG class=44 count=1 size=0.05 kb (0.10%)
+sharedmode_before.gia:CLASS SCAN_TAG class=45 count=1 size=0.40 kb (0.82%)
+sharedmode_before.gia:CLASS LIGHT_SOURCE class=48 count=2 size=0.23 kb (0.48%)
+sharedmode_before.gia:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.77 kb (11.76%)
+sharedmode_before.gia:CLASS class#50 class=50 count=1 size=0.16 kb (0.32%)
+sharedmode_before.gia:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.68 kb (1.40%)
+sharedmode_before.gia:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.38 kb (2.82%)
+sharedmode_before.gia:CLASS VFX_TOOL class=58 count=2 size=0.28 kb (0.57%)
+sharedmode_before.gia:CLASS SKILL_VARIABLE class=60 count=1 size=0.06 kb (0.13%)
+sharedmode_before.gia:CLASS class#61 class=61 count=1 size=0.70 kb (1.42%)
+sharedmode_before.gia:CLASS CONTROL_SKILL class=65 count=1 size=0.54 kb (1.10%)
+sharedmode_before.gia:CLASS class#66 class=66 count=1 size=0.25 kb (0.51%)
+sharedmode_before.gia:CLASS class#67 class=67 count=1 size=0.07 kb (0.14%)
+sharedmode_before.gia:CLASS class#68 class=68 count=1 size=0.56 kb (1.15%)
+sharedmode_before.gia:CLASS class#70 class=70 count=1 size=0.71 kb (1.45%)
+sharedmode_before.gia:CLASS class#72 class=72 count=1 size=0.06 kb (0.12%)
+sharedmode_before.gia:CLASS class#73 class=73 count=1 size=0.08 kb (0.16%)
+sharedmode_before.gil:CLASS OBJECT class=1 count=4 size=2.57 kb (3.44%)
+sharedmode_before.gil:CLASS CREATION class=2 count=1 size=0.85 kb (1.14%)
+sharedmode_before.gil:CLASS OBJECT_ENTITY class=3 count=7 size=4.83 kb (6.46%)
+sharedmode_before.gil:CLASS STATIC_ENTITY class=3 count=3 size=1.23 kb (1.64%)
+sharedmode_before.gil:CLASS CREATION_ENTITY class=4 count=2 size=1.94 kb (2.60%)
+sharedmode_before.gil:CLASS TERRAIN_ENTITY class=5 count=3 size=3.72 kb (4.97%)
+sharedmode_before.gil:CLASS PRESET_POINT class=6 count=2 size=0.08 kb (0.11%)
+sharedmode_before.gil:CLASS UNIT_STATUS class=7 count=2 size=0.26 kb (0.34%)
+sharedmode_before.gil:CLASS SKILL class=8 count=1 size=0.45 kb (0.60%)
+sharedmode_before.gil:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.03 kb (0.04%)
+sharedmode_before.gil:CLASS COMPOSITE_NODE_DECL class=12 count=18 size=2.39 kb (3.20%)
+sharedmode_before.gil:CLASS CAMERA class=13 count=2 size=0.20 kb (0.27%)
+sharedmode_before.gil:CLASS UI_CONTROL class=15 count=36 size=9.31 kb (12.46%)
+sharedmode_before.gil:CLASS CLASS class=17 count=2 size=3.50 kb (4.69%)
+sharedmode_before.gil:CLASS PLAYER_TEMPLATE class=18 count=2 size=0.42 kb (0.56%)
+sharedmode_before.gil:CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.02 kb (2.70%)
+sharedmode_before.gil:CLASS INTERFACE_LAYOUT class=20 count=10 size=3.06 kb (4.10%)
+sharedmode_before.gil:CLASS GLOBAL_TIMER class=24 count=2 size=0.05 kb (0.07%)
+sharedmode_before.gil:CLASS PROJECTILE class=25 count=1 size=0.96 kb (1.29%)
+sharedmode_before.gil:CLASS ITEM class=26 count=2 size=0.21 kb (0.28%)
+sharedmode_before.gil:CLASS STRUCTURE class=29 count=2 size=0.12 kb (0.16%)
+sharedmode_before.gil:CLASS SHOP_TEMPLATE class=30 count=1 size=0.11 kb (0.15%)
+sharedmode_before.gil:CLASS PATH class=38 count=2 size=0.24 kb (0.32%)
+sharedmode_before.gil:CLASS SHIELD class=39 count=2 size=0.26 kb (0.35%)
+sharedmode_before.gil:CLASS class#41 class=41 count=8 size=0.40 kb (0.54%)
+sharedmode_before.gil:CLASS ENTITY_DEPLOYMENT_GROUP class=43 count=2 size=0.09 kb (0.12%)
+sharedmode_before.gil:CLASS UNIT_TAG class=44 count=1 size=0.02 kb (0.02%)
+sharedmode_before.gil:CLASS SCAN_TAG class=45 count=1 size=0.37 kb (0.49%)
+sharedmode_before.gil:CLASS LIGHT_SOURCE class=48 count=2 size=0.17 kb (0.23%)
+sharedmode_before.gil:CLASS ENVIRONMENT_CONFIGURATION class=49 count=2 size=5.67 kb (7.59%)
+sharedmode_before.gil:CLASS SCENE_GENERATION_TEMPLATE_A class=55 count=1 size=0.63 kb (0.85%)
+sharedmode_before.gil:CLASS SCENE_GENERATION_TEMPLATE_B class=56 count=2 size=1.29 kb (1.73%)
+sharedmode_before.gil:CLASS VFX_TOOL class=58 count=2 size=0.22 kb (0.30%)
+sharedmode_before.gil:CLASS SKILL_VARIABLE class=60 count=1 size=0.03 kb (0.04%)
+sharedmode_before.gil:CLASS CONTROL_SKILL class=65 count=1 size=0.50 kb (0.68%)
+sharedmode_before.gil:CLASS GIL_CHARACTER_ENTITY class=- count=2 size=2.04 kb (2.73%)
+sharedmode_before.gil:CLASS GIL_CONFIG_11 class=- count=1 size=0.06 kb (0.08%)
+sharedmode_before.gil:CLASS GIL_CONFIG_13 class=- count=1 size=0.06 kb (0.08%)
+sharedmode_before.gil:CLASS GIL_CONFIG_14 class=- count=1 size=0.05 kb (0.06%)
+sharedmode_before.gil:CLASS GIL_CONFIG_15 class=- count=1 size=0.04 kb (0.06%)
+sharedmode_before.gil:CLASS GIL_CONFIG_16 class=- count=1 size=0.08 kb (0.10%)
+sharedmode_before.gil:CLASS GIL_CONFIG_24 class=- count=1 size=0.11 kb (0.15%)
+sharedmode_before.gil:CLASS GIL_CONFIG_33 class=- count=1 size=0.09 kb (0.13%)
+sharedmode_before.gil:CLASS GIL_CONFIG_34 class=- count=2 size=0.16 kb (0.22%)
+sharedmode_before.gil:CLASS GIL_GROWTH_CURVE class=- count=2 size=7.66 kb (10.25%)
+sharedmode_before.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.06 kb (0.08%)
+sharedmode_before.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.27%)
+sharedmode_before.gil:CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (5.56%)
+sharedmode_before.gil:CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
+sharedmode_before.gil:CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.09%)
+status_vfx.gia:CLASS UNIT_STATUS class=7 count=2 size=0.90 kb (40.51%)
+status_vfx.gia:CLASS SKILL class=8 count=1 size=0.48 kb (21.70%)
+status_vfx.gia:CLASS BOOLEAN_FILTER_GRAPH class=10 count=4 size=0.62 kb (27.71%)
+status_vfx.gia:CLASS VFX_TOOL class=58 count=1 size=0.15 kb (6.58%)

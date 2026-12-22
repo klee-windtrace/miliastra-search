@@ -168,8 +168,8 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["class_name", "class_id", "count"],
-            "properties": { "class_name": { "$ref": "#/$defs/str" }, "class_id": { "$ref": "#/$defs/intOrNull" }, "count": { "$ref": "#/$defs/int" } }
+            "required": ["class_name", "class_id", "count", "size"],
+            "properties": { "class_name": { "$ref": "#/$defs/str" }, "class_id": { "$ref": "#/$defs/intOrNull" }, "count": { "$ref": "#/$defs/int" }, "size": { "$ref": "#/$defs/int" } }
           }
         },
         "sections": {
@@ -179,10 +179,11 @@
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["section", "count", "description"],
+                "required": ["section", "count", "size", "description"],
                 "properties": {
                   "section": { "$ref": "#/$defs/str" },
                   "count": { "$ref": "#/$defs/int" },
+                  "size": { "$ref": "#/$defs/int" },
                   "description": { "$ref": "#/$defs/strOrNull" }
                 }
               }

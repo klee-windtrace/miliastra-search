@@ -1,9 +1,9 @@
-codetest_1.gia:CLASS OBJECT class=1 count=1
-codetest_1.gia:CLASS ENTITY_NODE_GRAPH class=9 count=1
-codetest_1.gia:CLASS INTEGER_FILTER_GRAPH class=47 count=1
-codetest_1.gia:CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1
-codetest_2.gia:CLASS ENTITY_NODE_GRAPH class=9 count=10
-codetest_2.gia:CLASS COMPOSITE_NODE_DECL class=12 count=10
-codetest_2.gia:CLASS STATUS_NODE_GRAPH class=22 count=1
-data_order.gia:CLASS ENTITY_NODE_GRAPH class=9 count=3
-data_order.gia:CLASS COMPOSITE_NODE_DECL class=12 count=2
+codetest_1.gia:CLASS OBJECT class=1 count=1 size=0.57 kb (4.17%)
+codetest_1.gia:CLASS ENTITY_NODE_GRAPH class=9 count=1 size=11.51 kb (84.85%)
+codetest_1.gia:CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.78 kb (5.74%)
+codetest_1.gia:CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1 size=0.63 kb (4.66%)
+codetest_2.gia:CLASS ENTITY_NODE_GRAPH class=9 count=10 size=2.47 kb (38.64%)
+codetest_2.gia:CLASS COMPOSITE_NODE_DECL class=12 count=10 size=1.75 kb (27.35%)
+codetest_2.gia:CLASS STATUS_NODE_GRAPH class=22 count=1 size=2.10 kb (32.79%)
+data_order.gia:CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.90 kb (79.75%)
+data_order.gia:CLASS COMPOSITE_NODE_DECL class=12 count=2 size=0.41 kb (16.97%)

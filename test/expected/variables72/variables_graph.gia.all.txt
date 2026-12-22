@@ -18,12 +18,12 @@ declarations           0
 structs                0
 mounts                 9
 unresolved_node_types  0
-CLASS OBJECT class=1 count=3
-CLASS OBJECT_ENTITY class=3 count=5
-CLASS ENTITY_NODE_GRAPH class=9 count=2
-CLASS PLAYER_TEMPLATE class=18 count=1
-CLASS CHARACTER_TEMPLATE class=19 count=1
-CLASS STATUS_NODE_GRAPH class=22 count=1
+CLASS OBJECT class=1 count=3 size=1.92 kb (25.37%)
+CLASS OBJECT_ENTITY class=3 count=5 size=3.47 kb (45.98%)
+CLASS ENTITY_NODE_GRAPH class=9 count=2 size=0.38 kb (5.08%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.32 kb (4.24%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.19 kb (15.74%)
+CLASS STATUS_NODE_GRAPH class=22 count=1 size=0.19 kb (2.48%)
 
 # DUMP
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0

@@ -20,10 +20,10 @@ declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 unresolved\_node\_types&nbsp;&nbsp;0<br>
-CLASS OBJECT class=1 count=1<br>
-CLASS ENTITY\_NODE\_GRAPH class=9 count=1<br>
-CLASS INTEGER\_FILTER\_GRAPH class=47 count=1<br>
-CLASS CREATION\_STATUS\_DECISION\_GRAPH class=51 count=1
+CLASS OBJECT class=1 count=1 size=0.57 kb (4.17%)<br>
+CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=11.51 kb (84.85%)<br>
+CLASS INTEGER\_FILTER\_GRAPH class=47 count=1 size=0.78 kb (5.74%)<br>
+CLASS CREATION\_STATUS\_DECISION\_GRAPH class=51 count=1 size=0.63 kb (4.66%)
 
 ---
 
@@ -47,9 +47,9 @@ declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 unresolved\_node\_types&nbsp;&nbsp;0<br>
-CLASS ENTITY\_NODE\_GRAPH class=9 count=10<br>
-CLASS COMPOSITE\_NODE\_DECL class=12 count=10<br>
-CLASS STATUS\_NODE\_GRAPH class=22 count=1
+CLASS ENTITY\_NODE\_GRAPH class=9 count=10 size=2.47 kb (38.64%)<br>
+CLASS COMPOSITE\_NODE\_DECL class=12 count=10 size=1.75 kb (27.35%)<br>
+CLASS STATUS\_NODE\_GRAPH class=22 count=1 size=2.10 kb (32.79%)
 
 ---
 
@@ -73,8 +73,8 @@ declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 unresolved\_node\_types&nbsp;&nbsp;0<br>
-CLASS ENTITY\_NODE\_GRAPH class=9 count=3<br>
-CLASS COMPOSITE\_NODE\_DECL class=12 count=2
+CLASS ENTITY\_NODE\_GRAPH class=9 count=3 size=1.90 kb (79.75%)<br>
+CLASS COMPOSITE\_NODE\_DECL class=12 count=2 size=0.41 kb (16.97%)
 
 ---
 

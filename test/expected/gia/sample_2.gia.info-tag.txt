@@ -21,6 +21,6 @@ declarations           6
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS ENTITY_NODE_GRAPH class=9 count=3
-CLASS COMPOSITE_NODE_DECL class=12 count=2
-CLASS SIGNAL_NODE_DECL class=14 count=4
+CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.57 kb (34.05%)
+CLASS COMPOSITE_NODE_DECL class=12 count=2 size=1.08 kb (23.46%)
+CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.88 kb (40.83%)

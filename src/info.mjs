@@ -11,6 +11,18 @@ export const modeName = (bundle) => (bundle.modeFlag == null ? 'beyond' : bundle
 
 // What each level section of a .gil holds (see gil.mjs / FORMAT.md; the numbers are the root fields of the file).
 export const SECTION_DESCRIPTIONS = {
+  'root.2': 'level name',
+  'root.6': 'folder index',
+  'root.8': 'prefab editing area: open prefab drafts and their instances',
+  'root.10.3': 'composite palette: the folders of the composites',
+  'root.10.5': 'signal table',
+  'root.11': 'level settings',
+  'root.16': 'skill timelines: a second copy of the timeline of each skill in root.15',
+  'root.22': 'component names',
+  'root.25': 'peripheral systems: score groups, achievements, leaderboards',
+  'root.29': 'editor info',
+  'root.36': 'multi-language texts',
+  'root.43': 'engine version',
   'root.4': 'templates: prefabs, player and character templates, creation templates',
   'root.5': 'entities placed in the level, plus the stage, player and character entities',
   'root.7': 'terrains',
@@ -36,6 +48,15 @@ export const SECTION_DESCRIPTIONS = {
 
 const countBy = (items, keyOf) => { const m = new Map(); for (const x of items) { const k = keyOf(x); m.set(k, (m.get(k) || 0) + 1); } return m; };
 
+/** One row per raw section of a level, in the order of the root fields, with the number of resources listed from it. */
+function sectionRows(bundle) {
+  const counts = countBy(bundle.resources, (r) => r.section);
+  return bundle.sections.map(({ section, size }) => ({
+    section, count: counts.get(section) ?? 0, size,
+    description: SECTION_DESCRIPTIONS[section] ?? SECTION_DESCRIPTIONS[section.replace(/(root\.\d+)\.\d+$/, '$1')] ?? null,
+  })).sort((a, b) => a.section.localeCompare(b.section, undefined, { numeric: true }));
+}
+
 /**
  * What `info` reports about one decoded file. Every key is present: a fact that does not apply to this kind of file (the level name of a
  * .gia, the sections of a .gil, ...) is null. The export tag is in the data only with `showTag`; otherwise `export_tag` is null, as for a .gil.
@@ -45,9 +66,12 @@ export function fileInfo(bundle, db, { showTag = false, analysis = null } = {}) 
   const isGil = bundle.format === 'gil';
   const res = bundle.resources;
   const kinds = countBy(res, (r) => r.kind);
-  // one row per resource class, in class-id order (unknown classes last)
-  const classes = [...countBy(res, (r) => `${r.classId ?? ''}\0${r.className}`)].map(([k, count]) => {
-    const [id, name] = k.split('\0'); return { class_name: name, class_id: id === '' ? null : Number(id), count };
+  // one row per resource class, in class-id order (unknown classes last); `size` sums the records of its resources
+  const classKey = (r) => `${r.classId ?? ''}\0${r.className}`;
+  const classSizes = new Map();
+  for (const r of res) classSizes.set(classKey(r), (classSizes.get(classKey(r)) || 0) + r.size);
+  const classes = [...countBy(res, classKey)].map(([k, count]) => {
+    const [id, name] = k.split('\0'); return { class_name: name, class_id: id === '' ? null : Number(id), count, size: classSizes.get(k) };
   }).sort((a, b) => (a.class_id ?? 1e9) - (b.class_id ?? 1e9) || a.class_name.localeCompare(b.class_name));
   // the editor's resource folders (graphs, composites, prefabs, statuses, skills, ... are filed in them), with the number of graphs and of
   // other resources in each, in the order the resources are listed. Folders of different resource types that share a name are counted together.
@@ -81,8 +105,7 @@ export function fileInfo(bundle, db, { showTag = false, analysis = null } = {}) 
     container_warnings: bundle.warnings,
     export_tag: isGil || !showTag ? null : { raw: bundle.exportTag.raw ?? null, uid: bundle.exportTag.uid ?? null, time: bundle.exportTag.time ?? null, file_id: bundle.exportTag.fileId ?? null },
     classes,
-    sections: isGil ? [...countBy(res, (r) => r.section ?? '?')].map(([section, count]) => ({ section, count, description: SECTION_DESCRIPTIONS[section] ?? null }))
-      .sort((a, b) => a.section.localeCompare(b.section, undefined, { numeric: true })) : null,
+    sections: isGil ? sectionRows(bundle) : null,
     folders: isGil ? [...countBy(filed, folderLabel)].map(([name, total]) => { const graphs = filed.filter((r) => r.kind === 'graph' && folderLabel(r) === name).length; return { name, graphs, resources: total - graphs }; }) : null,
   };
 }

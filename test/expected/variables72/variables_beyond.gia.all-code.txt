@@ -22,13 +22,13 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
-CLASS OBJECT class=1 count=1
-CLASS CREATION class=2 count=2
-CLASS OBJECT_ENTITY class=3 count=6
-CLASS CREATION_ENTITY class=4 count=2
-CLASS CLASS class=17 count=1
-CLASS PLAYER_TEMPLATE class=18 count=2
-CLASS CHARACTER_TEMPLATE class=19 count=2
+CLASS OBJECT class=1 count=1 size=0.60 kb (4.69%)
+CLASS CREATION class=2 count=2 size=1.72 kb (13.37%)
+CLASS OBJECT_ENTITY class=3 count=6 size=3.82 kb (29.69%)
+CLASS CREATION_ENTITY class=4 count=2 size=1.86 kb (14.43%)
+CLASS CLASS class=17 count=1 size=1.96 kb (15.19%)
+CLASS PLAYER_TEMPLATE class=18 count=2 size=0.59 kb (4.61%)
+CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.24 kb (17.37%)
 
 # DUMP
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
