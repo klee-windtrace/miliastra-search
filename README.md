@@ -41,10 +41,11 @@ The first word says what to print:
 |---|---|
 | `code` | The code of every graph. |
 | `refs` | Who uses each variable, signal, timer, composite, … |
+| `calls` | Every signal, composite and node, node by node, with its wires and values. |
 | `warns` | Likely problems, unused prefabs and graphs, editor limits and the largest graphs. |
 | `dump` | An overview of everything in the stage. |
 | `info` | The file itself: format, game version, name, counts. |
-| `all` | `info`, `dump`, `refs` and `warns` in one report. |
+| `all` | `info`, `dump`, `refs`, `calls` and `warns` in one report. |
 | `llm` | Everything a language model needs to read your stage, as one plain text or as a TAR archive of small files. |
 | `check`, `raw` | Diagnostics, for when the game has changed and something is not understood. |
 

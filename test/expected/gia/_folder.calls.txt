@@ -1,0 +1,191 @@
+# FILE sample_0_main.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Entity_Is_Created                   'Graph'                                  $0001  out(0) => Double_Branch$0004; used: Event_Source_Entity; dropped: Event_Source_GUID
+# execution node calls
+Destroy_Entity                           'Graph'                                  $0006  in(0) <= Double_Branch$0004 out(No); Target_Entity <= Get_Node_Graph_Variable<"Graph_Var">$0008  out(0) => void
+Double_Branch                            'Graph'                                  $0004  in(0) <= When_Entity_Is_Created$0001; Condition <= Equal$0003  out(Yes) => Print_String$0005; out(No) => Destroy_Entity$0006
+Print_String                             'Graph'                                  $0005  in(0) <= Double_Branch$0004 out(Yes); String = "Created"  out(0) => void
+# data node reads
+Equal                                    'Graph'                                  $0003  Input_1 <= Get_Self_Entity$0002; Input_2 <= When_Entity_Is_Created$0001.Event_Source_Entity  used: Result
+Get_Node_Graph_Variable<"Graph_Var">     'Graph'                                  $0008  Variable_Name = "Graph_Var"  used: Variable_Value
+Get_Self_Entity                          'Graph'                                  $0002    used: Self_Entity
+# FILE sample_1.gia
+# signal calls
+(none)
+# composite calls
+Create Composite Node                    'New Node Graph'                         $0001    used: Value
+Create Composite Node                    'New Node Graph'                         $0005    used: Value
+Create Composite Node(1)                 'New Node Graph'                         $0015  in(0) <= Multiple_Branches$0009 out(1); Input <= 'Create Composite Node'$0001; _3D_Vector = Vec(1, 2, 3)  out(Yes) => Set_Preset_Status$0004; out(No) => void; used: X_Component; dropped: Z_Component
+# event nodes
+When_Entering_Collision_Trigger          '<composite>Create Composite Node(1)'    $0006  out(0) => Print_String$0001; used: Trigger_ID; dropped: Entering_Entity, Entering_Entity_GUID, Trigger_Entity, Trigger_Entity_GUID
+When_Exiting_Collision_Trigger           '<composite>Create Composite Node(1)'    $0008  out(0) => Double_Branch$0011; dropped: Exiting_Entity, Exiting_Entity_GUID, Trigger_Entity, Trigger_Entity_GUID, Trigger_ID
+When_Tab_Is_Selected                     'New Node Graph'                         $0003  out(0) => Multiple_Branches$0009; used: Event_Source_Entity, Tab_ID; dropped: Event_Source_GUID, Selector_Entity, GUID
+# execution node calls
+Double_Branch                            '<composite>Create Composite Node(1)'    $0011  in(0) <= When_Exiting_Collision_Trigger$0008, entry(0); Condition <= Equal$0010  out(Yes) => exit(Yes); out(No) => exit(No)
+Multiple_Branches                        'New Node Graph'                         $0009  in(0) <= When_Tab_Is_Selected$0003; Control_Expression <= When_Tab_Is_Selected$0003.Tab_ID  out(Default) => void; out(1) => 'Create Composite Node(1)'$0015
+Print_String                             '<composite>Create Composite Node(1)'    $0001  in(0) <= When_Entering_Collision_Trigger$0006, entry(0); String <= Data_Type_Conversion$0002  out(0) => exit(Yes)
+Set_Local_Variable                       'New Node Graph'                         $0016  in(0) <= Set_Preset_Status$0004; Local_Variable = undefined (default); Value <= 'Create Composite Node(1)'$0015.X_Component  out(0) => void
+Set_Preset_Status                        'New Node Graph'                         $0004  in(0) <= 'Create Composite Node(1)'$0015 out(Yes); Target_Entity <= When_Tab_Is_Selected$0003.Event_Source_Entity; Preset_Status_Index <= 'Create Composite Node'$0005; Preset_Status_Value <= 'Create Composite Node'$0005  out(0) => Set_Local_Variable$0016
+# data node reads
+Data_Type_Conversion                     '<composite>Create Composite Node(1)'    $0002  Input <= In.Input  used: Output
+Equal                                    '<composite>Create Composite Node(1)'    $0010  Input_1 <= When_Entering_Collision_Trigger$0006.Trigger_ID; Input_2 <= In.Input  used: Result
+Get_Local_Variable                       '<composite>Create Composite Node'       $0001  Initial_Value = 42  used: Value; dropped: Local_Variable
+Split_3D_Vector                          '<composite>Create Composite Node(1)'    $0021  _3D_Vector <= In._3D_Vector  used: X_Component, Z_Component; dropped: Y_Component
+# FILE sample_2.gia
+# signal calls
+send   Signal_1                                 'Both'                                   $0004
+send   Signal_1                                 UNUSED 'Send'                            $0002
+listen Signal_1                                 'Both'                                   $0002  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+listen Signal_1                                 'Receive'                                $0002  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+send   Signal_2                                 'Both'                                   $0006  Parameter_1 = 0 (default); Parameter_2 = 0.00 (default); Parameter_3 = Vec(0, 0, 0) (default); Parameter_4 = false (default); Parameter_5 = null (default); Parameter_6 = null (default); Parameter_7 = null (default); Parameter_8 = null (default); Parameter_9 <= Monitor_Signal<"Signal_2">$0007.Parameter_9; Parameter_10 = "" (default)
+send   Signal_2                                 'Send'                                   $0004  Parameter_1 <= When_Timer_Is_Triggered$0005.Timer_Sequence_ID; Parameter_2 = 4.00; Parameter_3 = Vec(1, 2, 3); Parameter_4 = true; Parameter_5 <= When_Timer_Is_Triggered$0005.Event_Source_GUID; Parameter_6 <= When_Timer_Is_Triggered$0005.Event_Source_Entity; Parameter_7 = 5; Parameter_8 = 6; Parameter_9 = [] (default); Parameter_10 <= When_Timer_Is_Triggered$0005.Timer_Name
+listen Signal_2                                 'Both'                                   $0007  used: Parameter_9; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Parameter_1, Parameter_2, Parameter_3, Parameter_4, Parameter_5, Parameter_6, Parameter_7, Parameter_8, Parameter_10
+listen Signal_2                                 'Receive'                                $0005  used: Parameter_10; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Parameter_1, Parameter_2, Parameter_3, Parameter_4, Parameter_5, Parameter_6, Parameter_7, Parameter_8, Parameter_9
+# composite calls
+(none)
+# event nodes
+Monitor_Signal<"Signal_1">               'Both'                                   $0002  out(0) => Send_Signal<"Signal_1">$0004; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+Monitor_Signal<"Signal_1">               'Receive'                                $0002  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+Monitor_Signal<"Signal_2">               'Both'                                   $0007  out(0) => Send_Signal<"Signal_2">$0006; used: Parameter_9; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Parameter_1, Parameter_2, Parameter_3, Parameter_4, Parameter_5, Parameter_6, Parameter_7, Parameter_8, Parameter_10
+Monitor_Signal<"Signal_2">               'Receive'                                $0005  out(0) => Print_String$0006; used: Parameter_10; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Parameter_1, Parameter_2, Parameter_3, Parameter_4, Parameter_5, Parameter_6, Parameter_7, Parameter_8, Parameter_9
+When_Timer_Is_Triggered                  'Send'                                   $0005  out(0) => Send_Signal<"Signal_2">$0004; used: Event_Source_Entity, Event_Source_GUID, Timer_Name, Timer_Sequence_ID; dropped: Number_of_Loops, context_GUID
+# execution node calls
+Print_String                             'Receive'                                $0006  in(0) <= Monitor_Signal<"Signal_2">$0005; String <= Monitor_Signal<"Signal_2">$0005.Parameter_10  out(0) => void
+Send_Signal<"Signal_1">                  'Both'                                   $0004  in(0) <= Monitor_Signal<"Signal_1">$0002  out(0) => Send_Signal<"Signal_2">$0006
+Send_Signal<"Signal_1">                  UNUSED 'Send'                            $0002  in(0) <= void  out(0) => void
+Send_Signal<"Signal_2">                  'Both'                                   $0006  in(0) <= Send_Signal<"Signal_1">$0004, Monitor_Signal<"Signal_2">$0007; Parameter_1 = 0 (default); Parameter_2 = 0.00 (default); Parameter_3 = Vec(0, 0, 0) (default); Parameter_4 = false (default); Parameter_5 = null (default); Parameter_6 = null (default); Parameter_7 = null (default); Parameter_8 = null (default); Parameter_9 <= Monitor_Signal<"Signal_2">$0007.Parameter_9; Parameter_10 = "" (default)  out(0) => void
+Send_Signal<"Signal_2">                  'Send'                                   $0004  in(0) <= When_Timer_Is_Triggered$0005; Parameter_1 <= When_Timer_Is_Triggered$0005.Timer_Sequence_ID; Parameter_2 = 4.00; Parameter_3 = Vec(1, 2, 3); Parameter_4 = true; Parameter_5 <= When_Timer_Is_Triggered$0005.Event_Source_GUID; Parameter_6 <= When_Timer_Is_Triggered$0005.Event_Source_Entity; Parameter_7 = 5; Parameter_8 = 6; Parameter_9 = [] (default); Parameter_10 <= When_Timer_Is_Triggered$0005.Timer_Name  out(0) => void
+# data node reads
+(none)
+# FILE sample_3.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Entity_Is_Removed_Destroyed         'Structs'                                $0008  out(0) => Modify_Structure<"Structure">$0002; dropped: Event_Source_GUID
+# execution node calls
+Modify_Structure<"Structure">            'Structs'                                $0002  in(0) <= When_Entity_Is_Removed_Destroyed$0008; Structure <= Assemble_Structure<"Structure">$0004; Add_variable_1 = "" (default); 是否设置_Add_variable_1 <= Split_Structure<"Structure">$0006; 是否设置_Add_variable_1_2 = true  out(0) => Modify_Structure<"Structure_1">$0010
+Modify_Structure<"Structure_1">          'Structs'                                $0010  in(0) <= Modify_Structure<"Structure">$0002; Structure_1 = {} (default); Add_variable_1 = [] (default); 是否设置_Add_variable_1 <= Split_Structure<"Structure_1">$0014.Add_variable_1; Add_variable_2 = true; 是否设置_Add_variable_2 = Enum(No) (default); Add_variable_3 = false; 是否设置_Add_variable_3 <= Assemble_Structure<"Structure">$0004; Add_variable_4 = true; 是否设置_Add_variable_4 = Enum(No) (default); 是否设置_Add_variable_4_2 = false  out(0) => void
+# data node reads
+Assemble_Structure<"Structure">          'Structs'                                $0004  Add_variable_1 = "9"  used: Structure
+Assemble_Structure<"Structure_1">        'Structs'                                $0013  Add_variable_1 = [] (default); Add_variable_2 = 8; Add_variable_3 = {} (default); Add_variable_4 = [] (default)  used: Structure_1
+Split_Structure<"Structure">             'Structs'                                $0006  Structure <= Assemble_Structure<"Structure">$0004  used: Add_variable_1
+Split_Structure<"Structure_1">           'Structs'                                $0014  Structure_1 <= Assemble_Structure<"Structure_1">$0013  used: Add_variable_1; dropped: Add_variable_2, Add_variable_3, Add_variable_4
+# FILE sample_4.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Character_Revives                   'Lists'                                  $0014  out(0) => Clear_List$0001; dropped: Character_Entity
+# execution node calls
+Clear_Dictionary                         'Lists'                                  $0005  in(0) <= Concatenate_List$0003; Dictionary <= Assembly_Dictionary$0006  out(0) => Insert_Value_Into_List$0013
+Clear_List                               'Lists'                                  $0001  in(0) <= When_Character_Revives$0014; List <= Assembly_List$0002  out(0) => Concatenate_List$0003
+Concatenate_List                         'Lists'                                  $0003  in(0) <= Clear_List$0001; Target_List <= Assembly_List$0004; Input_List <= Get_List_of_Values_From_Dictionary$0007  out(0) => Clear_Dictionary$0005
+Insert_Value_Into_List                   'Lists'                                  $0013  in(0) <= Clear_Dictionary$0005; List <= Assembly_List$0002; Insert_ID = 0; Insert_Value <= _3D_Vector_Dot_Product$0012  out(0) => void
+# data node reads
+_3D_Vector_Dot_Product                   'Lists'                                  $0012  _3D_Vector_1 <= Create_3D_Vector$0011; _3D_Vector_2 <= Create_3D_Vector$0011  used: Result
+_3D_Vector_Zero_Vector                   'Lists'                                  $0009    used: _0_0_0
+Assembly_Dictionary                      'Lists'                                  $0006  Key_0 = 10; Value_0 = 20  used: Dictionary
+Assembly_List                            'Lists'                                  $0002  _0 = 0.00 (default)  used: List
+Assembly_List                            'Lists'                                  $0004  _0 = "2"; _1 = "3"  used: List
+Create_3D_Vector                         'Lists'                                  $0011  X_Component <= Split_3D_Vector$0010.X_Component; Y_Component = 44.00; Z_Component = 55.00  used: _3D_Vector
+Create_Dictionary                        'Lists'                                  $0008  Key_List = [] (default); Value_List = [] (default)  used: Dictionary
+Get_List_of_Values_From_Dictionary       'Lists'                                  $0007  Dictionary <= Create_Dictionary$0008  used: Value_List
+Split_3D_Vector                          'Lists'                                  $0010  _3D_Vector <= _3D_Vector_Zero_Vector$0009  used: X_Component; dropped: Y_Component, Z_Component
+# FILE sample_5.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Custom_Variable_Changes             'Variables'                              $0001  out(0) => Double_Branch$0006; used: Event_Source_Entity, Post_Change_Value; dropped: Event_Source_GUID, Variable_Name, Pre_Change_Value
+When_Node_Graph_Variable_Changes         'Variables'                              $0003  out(0) => Multiple_Branches$0004; used: Variable_Name, Post_Change_Value; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value
+# execution node calls
+Double_Branch                            'Variables'                              $0006  in(0) <= When_Custom_Variable_Changes$0001; Condition <= Get_Node_Graph_Variable<"Variable_1">$0007  out(Yes) => Set_Local_Variable$0008; out(No) => void
+Multiple_Branches                        'Variables'                              $0004  in(0) <= When_Node_Graph_Variable_Changes$0003; Control_Expression <= When_Node_Graph_Variable_Changes$0003.Variable_Name  out(Default) => Set_Node_Graph_Variable<"Variable_1">$0005
+Set_Custom_Variable<"Test">              'Variables'                              $0010  in(0) <= Set_Local_Variable$0008; Target_Entity <= When_Custom_Variable_Changes$0001.Event_Source_Entity; Variable_Name = "Test"; Variable_Value <= Get_Local_Variable$0009.Value; Trigger_Event = true (default)  out(0) => void
+Set_Local_Variable                       'Variables'                              $0008  in(0) <= Double_Branch$0006 out(Yes); Local_Variable <= Get_Local_Variable$0009.Local_Variable; Value <= When_Custom_Variable_Changes$0001.Post_Change_Value  out(0) => Set_Custom_Variable<"Test">$0010
+Set_Node_Graph_Variable<"Variable_1">    'Variables'                              $0005  in(0) <= Multiple_Branches$0004; Variable_Name = "Variable_1"; Variable_Value <= When_Node_Graph_Variable_Changes$0003.Post_Change_Value; Trigger_Event = false  out(0) => void
+# data node reads
+Get_Custom_Variable<"Test">              'Variables'                              $0011  Target_Entity = null (default); Variable_Name = "Test"  used: Variable_Value
+Get_Local_Variable                       'Variables'                              $0009  Initial_Value <= Get_Custom_Variable<"Test">$0011  used: Local_Variable, Value
+Get_Node_Graph_Variable<"Variable_1">    'Variables'                              $0007  Variable_Name = "Variable_1"  used: Variable_Value
+# FILE sample_6.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_All_Player_s_Characters_Are_Revived 'New Node Graph'                         $0001  out(0) => Revive_the_active_character$0002; used: Player_Entity
+When_Floating_Interaction_Page_is_Triggered 'New Node Graph_1'                       $0001  out(0) => Teleport_Player_Classic_Mode$0002; used: Player_Entity; dropped: Player_GUID, Floating_Interaction_Page_Index, Interactive_Item_Index, List_Index, Selected_List_Item
+# execution node calls
+Revive_the_active_character              'New Node Graph'                         $0002  in(0) <= When_All_Player_s_Characters_Are_Revived$0001; Player_Entity <= When_All_Player_s_Characters_Are_Revived$0001  out(0) => void
+Teleport_Player_Classic_Mode             'New Node Graph_1'                       $0002  in(0) <= When_Floating_Interaction_Page_is_Triggered$0001; Player_Entity <= When_Floating_Interaction_Page_is_Triggered$0001.Player_Entity; Target_Location = Vec(1, 1, 1); Target_Rotation = Vec(2, 2, 2)  out(0) => void
+# data node reads
+(none)
+# FILE sample_7.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+Execute_only_by_sequence                 '<creation>New Creation Status Decision Node Graph' $0001  out(1) => void; out(2) => Multiple_Branches$0002
+Execute_only_by_sequence                 '<creation>New Creation Status Node Graph' $0001  out(1) => Tactic_Ground_Escape$0002
+Node_Graph_Starts                        '<skill>New Character Control Skill Node Graph' $0001  out(0) => Complete_Current_Pre_Aim$0002
+Node_Graph_Starts                        '<skill>New Character Skill Node Graph'  $0001  out(0) => Play_Timed_Effects$0003
+Node_Graph_Starts                        '<creation>New Creation Skill Node Graph' $0001  out(0) => Taunt_Target$0002
+# execution node calls
+Complete_Current_Pre_Aim                 '<skill>New Character Control Skill Node Graph' $0002  in(0) <= Node_Graph_Starts$0001  out(0) => void
+Multiple_Branches                        '<creation>New Creation Status Decision Node Graph' $0002  in(0) <= Execute_only_by_sequence$0001 out(2); Control_Expression = undefined (default); valid_pin_list = undefined (default)  out(Default) => Switch_to_self_execution_status$0003; out(1) => void; out(2) => void; out(3) => void; out(4) => void; out(5) => void; out(6) => void; out(7) => void; out(8) => void; out(9) => void; out(10) => void
+Node_Graph_End_Boolean                   '<filter>New Filter Node Graph'          $0001  Output_Result_Boolean <= Less_Than$0002; Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Integer                   '<filter>New Filter Node Graph_1'        $0001  Output_Result_Integer <= Get_Custom_Variable<"test">$0002; Filter_Return_Type = Enum(Return Integer) (default)
+Play_Timed_Effects                       '<skill>New Character Skill Node Graph'  $0003  in(0) <= Node_Graph_Starts$0001; Special_Effects_Asset_Configuration_ID = 2; Location <= _3D_Vector_Zoom__sic__Scaling$0004; Rotate <= Get_Ray_Detection_Result$0005.On_Hit_Location; Zoom_Multiplier = 0.00 (default); Special_Effects_Asset = 0 (default); Play_Default_Sound_Effect = true (default)  out(0) => void
+Switch_to_self_execution_status          '<creation>New Creation Status Decision Node Graph' $0003  in(0) <= Multiple_Branches$0002 out(Default); Execute = true (default); Status_Node_Graph_Configuration_ID = 1082130435; Autonomous_Logic_Parameter_ID = 0  out(Failed_Execution) => void
+Tactic_Ground_Escape                     '<creation>New Creation Status Node Graph' $0002  in(0) <= Execute_only_by_sequence$0001 out(1); Execute = true (default); Escape_Trigger_Distance = 0.00 (default); Movement_Speed = Enum(Walk) (default); Maximum_Escape_Angle = 0.00 (default); Minimum_Escape_Segments = 0 (default); Maximum_Escape_Segments = 0 (default); Minimum_Escape_Distance = 0.00 (default); Maximum_Escape_Distance = 0.00 (default); Escape_Trigger_CD = 1.00 (default); Clear_aggro_and_cancel_tactic_after_countdown = 0.00 (default); Whether_restricted_by_territory = true (default); Tactical_Context = "" (default); Can_skill_be_interrupted = false (default)  out(Failed_Execution) => void
+Taunt_Target                             '<creation>New Creation Skill Node Graph' $0002  in(0) <= Node_Graph_Starts$0001; Taunter_Entity <= Traverse_Entity_List$0004; Target_Entity = null (default)  out(0) => void
+Traverse_Entity_List                     UNUSED '<creation>New Creation Skill Node Graph' $0004  in(0) <= void; Entity_List = [] (default)  out(0) => void; out(Execute) => void; used: Current_Entity
+# data node reads
+_3D_Vector_Zoom__sic__Scaling            '<skill>New Character Skill Node Graph'  $0004  Zoom_Multiplier = 0.00 (default); _3D_Vector = Vec(0, 0, 0) (default)  used: Result
+Get_Custom_Variable<"test">              '<filter>New Filter Node Graph_1'        $0002  Target_Entity <= Get_Self_Entity$0003; Variable_Name = "test"  used: Variable_Value
+Get_List_Length                          '<filter>New Filter Node Graph'          $0003  Input_List = undefined (default)  used: Length
+Get_Ray_Detection_Result                 '<skill>New Character Skill Node Graph'  $0005  Detect_Initiator_Entity <= Get_Self_Entity$0006; Launch_Location = Vec(0, 0, 0) (default); Launch_Direction = Vec(0, 0, 0) (default); Max_Ray_Length = 0.00 (default); Faction_Filter = Enum(No | Default | None) (default); Entity_Type_Filter = [] (default); Hit_Layer_Filter = [] (default)  used: On_Hit_Location; dropped: On_Hit_Entity
+Get_Self_Entity                          '<skill>New Character Skill Node Graph'  $0006    used: Self_Entity
+Get_Self_Entity                          '<filter>New Filter Node Graph_1'        $0003    used: Self_Entity
+Less_Than                                '<filter>New Filter Node Graph'          $0002  _1 <= Get_List_Length$0003; _2 = 0  used: Result
+# FILE sample_8.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Entity_Is_Created                   'Graph'                                  $0001  out(0) => Double_Branch$0004; used: Event_Source_Entity; dropped: Event_Source_GUID
+# execution node calls
+Destroy_Entity                           'Graph'                                  $0006  in(0) <= Double_Branch$0004 out(No); Target_Entity <= Get_Node_Graph_Variable<"Graph_Var">$0008  out(0) => void
+Double_Branch                            'Graph'                                  $0004  in(0) <= When_Entity_Is_Created$0001; Condition <= Equal$0003  out(Yes) => Print_String$0005; out(No) => Destroy_Entity$0006
+Print_String                             'Graph'                                  $0005  in(0) <= Double_Branch$0004 out(Yes); String = "Created"  out(0) => void
+# data node reads
+Equal                                    'Graph'                                  $0003  Input_1 <= Get_Self_Entity$0002; Input_2 <= When_Entity_Is_Created$0001.Event_Source_Entity  used: Result
+Get_Node_Graph_Variable<"Graph_Var">     'Graph'                                  $0008  Variable_Name = "Graph_Var"  used: Variable_Value
+Get_Self_Entity                          'Graph'                                  $0002    used: Self_Entity
+# FILE sample_9.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+Execute_only_by_sequence                 '<creation>New Creation Status Decision Node Graph' $0001
+Execute_only_by_sequence                 '<creation>New Creation Status Node Graph' $0001
+Node_Graph_Starts                        '<skill>New Character Control Skill Node Graph' $0001  out(0) => void
+Node_Graph_Starts                        '<skill>New Character Skill Node Graph'  $0001  out(0) => void
+Node_Graph_Starts                        '<creation>New Creation Skill Node Graph' $0001  out(0) => void
+# execution node calls
+Node_Graph_End_Boolean                   '<filter>New Filter Node Graph'          $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Integer                   '<filter>New Filter Node Graph_1'        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+# data node reads
+(none)

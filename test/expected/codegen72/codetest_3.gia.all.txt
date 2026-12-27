@@ -50,6 +50,60 @@ timer            "3" (onetime)                      1 start: ['Composite with ev
 timer            "4" (onetime)                      1 start: ['Composite with event'], 0 stop: [], 1 listen: ['Composite with event']
 timer            "Delay" (onetime)                  3 start: ['Nested event'], 0 stop: [], 3 listen: ['Nested event']
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+Naive execution delay<"1">               'Composite with event'                   $0007  in(0) <= When_Entity_Is_Created$0008; Delay = 1.00; Timer_Name = "1"  out(0) => 'Wrapped (Custom Variable)'<"X">$0018
+Naive execution delay<"2">               'Composite with event'                   $0010  in(0) <= 'Wrapped (Custom Variable)'<"Y">$0019; Delay = 2.00; Timer_Name = "2"  out(0) => void
+Naive execution delay<"3">               'Composite with event'                   $0012  in(0) <= Double_Branch$0013 out(Yes); Delay = 3.00; Timer_Name = "3"  out(0) => 'Wrapped (Custom Variable)'<"Z">$0020
+Naive execution delay<"4">               'Composite with event'                   $0021  in(0) <= void; Delay = 4.00; Timer_Name = "4"  out(0) => void
+Naive execution delay<"Delay">           '<composite>Test Delay Print'            $0002  in(0) <= Print_String$0004; Delay <= In.Delay; Timer_Name = "Delay"  out(0) => Print_String$0003
+Test Delay Print                         'Nested event'                           $0006  in(0) <= void; Delay = 1.00  out(0) => void
+Test Delay Print                         'Nested event'                           $0008  in(0) <= When_Entity_Is_Created$0007; Delay = 2.00  out(0) => 'Test Delay Print'$0009
+Test Delay Print                         'Nested event'                           $0009  in(0) <= 'Test Delay Print'$0008; Delay = 3.00  out(0) => void
+Wrapped (Custom Variable)                UNUSED 'Dead composite'                  $0009  in(0) <= void; Target_Entity <= When_Entity_Is_Created$0004.Event_Source_Entity; Variable_Name <= Data_Type_Conversion$0007; Variable_Value = 3; Trigger_Event = false  out(0) => void; dropped: Variable_Value
+Wrapped (Custom Variable)<"1">           'Dead composite'                         $0003  in(0) <= When_Entity_Is_Created$0004; Target_Entity = null (default); Variable_Name = "1"; Variable_Value = 1; Trigger_Event = false  out(0) => Print_String$0006; dropped: Variable_Value
+Wrapped (Custom Variable)<"2">           'Dead composite'                         $0008  in(0) <= void; Target_Entity = null (default); Variable_Name = "2"; Variable_Value = 2; Trigger_Event = false  out(0) => void; used: Variable_Value
+Wrapped (Custom Variable)<"4">           UNUSED 'Dead composite'                  $0010  in(0) <= void; Target_Entity = null (default); Variable_Name = "4"; Variable_Value = 4; Trigger_Event = false  out(0) => void; dropped: Variable_Value
+Wrapped (Custom Variable)<"5">           UNUSED 'Dead composite'                  $0013  in(0) <= Print_String$0011; Target_Entity = null (default); Variable_Name = "5"; Variable_Value = 5; Trigger_Event = false  out(0) => Print_String$0014; dropped: Variable_Value
+Wrapped (Custom Variable)<"A">           'Cycle with no entry'                    $0002  in(0) <= Finite_Loop$0003 out(Loop_Body); Target_Entity = null (default); Variable_Name = "A"; Variable_Value <= Finite_Loop$0003; Trigger_Event = true  out(0) => Multiple_Branches$0004; used: Variable_Value
+Wrapped (Custom Variable)<"B">           UNUSED 'Cycle with no entry'             $0017  in(0) <= Finite_Loop$0016 out(Loop_Body); Target_Entity = null (default); Variable_Name = "B"; Variable_Value <= Finite_Loop$0016; Trigger_Event = true  out(0) => Multiple_Branches$0015; used: Variable_Value
+Wrapped (Custom Variable)<"X">           'Composite with event'                   $0018  in(0) <= 'Naive execution delay'<"1">$0007; Target_Entity = null (default); Variable_Name = "X"; Variable_Value = 0; Trigger_Event = true  out(0) => void; dropped: Variable_Value
+Wrapped (Custom Variable)<"Y">           UNUSED 'Composite with event'            $0019  in(0) <= void; Target_Entity = null (default); Variable_Name = "Y"; Variable_Value = 0; Trigger_Event = true  out(0) => 'Naive execution delay'<"2">$0010; dropped: Variable_Value
+Wrapped (Custom Variable)<"Z">           'Composite with event'                   $0020  in(0) <= 'Naive execution delay'<"3">$0012, Double_Branch$0013 out(No); Target_Entity = null (default); Variable_Name = "Z"; Variable_Value = 0; Trigger_Event = true  out(0) => void; dropped: Variable_Value
+# event nodes
+When_Entity_Is_Created                   'Composite with event'                   $0008  out(0) => 'Naive execution delay'<"1">$0007; dropped: Event_Source_Entity, Event_Source_GUID
+When_Entity_Is_Created                   'Cycle with no entry'                    $0001  out(0) => Finite_Loop$0003 in(0); dropped: Event_Source_Entity, Event_Source_GUID
+When_Entity_Is_Created                   'Dead composite'                         $0004  out(0) => 'Wrapped (Custom Variable)'<"1">$0003; used: Event_Source_Entity; dropped: Event_Source_GUID
+When_Entity_Is_Created                   'Nested event'                           $0007  out(0) => 'Test Delay Print'$0008; dropped: Event_Source_Entity, Event_Source_GUID
+When_Timer_Is_Triggered                  '<composite>Naive execution delay'       $0001  out(0) => Double_Branch$0002; used: Timer_Name; dropped: Event_Source_Entity, Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
+# execution node calls
+Break_Loop                               'Cycle with no entry'                    $0005  in(0) <= Multiple_Branches$0004 out(3)  out(0) => Finite_Loop$0003 in(Break_Loop)
+Break_Loop                               UNUSED 'Cycle with no entry'             $0014  in(0) <= Multiple_Branches$0015 out(3)  out(0) => Finite_Loop$0016 in(Break_Loop)
+Clear_List                               UNUSED 'Cycle with no entry'             $0007  in(0) <= void; List = undefined (default)  out(0) => Finite_Loop$0016 in(0)
+Double_Branch                            UNUSED 'Composite with event'            $0013  in(0) <= void; Condition = true  out(Yes) => 'Naive execution delay'<"3">$0012; out(No) => 'Wrapped (Custom Variable)'<"Z">$0020
+Double_Branch                            '<composite>Naive execution delay'       $0002  in(0) <= When_Timer_Is_Triggered$0001; Condition <= Equal$0003  out(Yes) => exit(0); out(No) => void
+Finite_Loop                              'Cycle with no entry'                    $0003  in(0) <= When_Entity_Is_Created$0001; in(Break_Loop) <= Break_Loop$0005; Loop_Start_Value = 1; Loop_Termination_Value = 5  out(Loop_Body) => 'Wrapped (Custom Variable)'<"A">$0002; out(Loop_Complete) => Settle_Stage$0006; used: Current_Loop_Value
+Finite_Loop                              UNUSED 'Cycle with no entry'             $0016  in(0) <= Clear_List$0007; in(Break_Loop) <= Break_Loop$0014; Loop_Start_Value = 1; Loop_Termination_Value = 5  out(Loop_Body) => 'Wrapped (Custom Variable)'<"B">$0017; out(Loop_Complete) => Settle_Stage$0013; used: Current_Loop_Value
+Multiple_Branches                        'Cycle with no entry'                    $0004  in(0) <= 'Wrapped (Custom Variable)'<"A">$0002; Control_Expression <= 'Wrapped (Custom Variable)'<"A">$0002  out(Default) => void; out(3) => Break_Loop$0005
+Multiple_Branches                        UNUSED 'Cycle with no entry'             $0015  in(0) <= 'Wrapped (Custom Variable)'<"B">$0017; Control_Expression <= 'Wrapped (Custom Variable)'<"B">$0017  out(Default) => void; out(3) => Break_Loop$0014
+Print_String                             'Dead composite'                         $0006  in(0) <= 'Wrapped (Custom Variable)'<"1">$0003; String <= Data_Type_Conversion$0007  out(0) => void
+Print_String                             UNUSED 'Dead composite'                  $0011  in(0) <= void; String = "" (default)  out(0) => 'Wrapped (Custom Variable)'<"5">$0013
+Print_String                             UNUSED 'Dead composite'                  $0014  in(0) <= 'Wrapped (Custom Variable)'<"5">$0013; String = "" (default)  out(0) => void
+Print_String                             '<composite>Test Delay Print'            $0003  in(0) <= 'Naive execution delay'<"Delay">$0002; String = "Two"  out(0) => exit(0)
+Print_String                             '<composite>Test Delay Print'            $0004  in(0) <= entry(0); String = "One"  out(0) => 'Naive execution delay'<"Delay">$0002
+Set_Custom_Variable                      '<composite>Wrapped (Custom Variable)'   $0001  in(0) <= entry(0); Target_Entity <= In.Target_Entity; Variable_Name <= In.Variable_Name; Variable_Value <= In.Variable_Value; Trigger_Event <= In.Trigger_Event  out(0) => exit(0)
+Settle_Stage                             'Cycle with no entry'                    $0006  in(0) <= Finite_Loop$0003 out(Loop_Complete); Success = false (default)  out(0) => void
+Settle_Stage                             UNUSED 'Cycle with no entry'             $0013  in(0) <= Finite_Loop$0016 out(Loop_Complete); Success = false (default)  out(0) => void
+Start_Timer                              '<composite>Naive execution delay'       $0004  in(0) <= entry(0); Target_Entity <= Get_Self_Entity$0006; Timer_Name <= In.Timer_Name; Loop = false; Timer_Sequence <= Assembly_List$0005  out(0) => void
+# data node reads
+Assembly_List                            '<composite>Naive execution delay'       $0005  _0 <= In.Delay  used: List
+Data_Type_Conversion                     'Dead composite'                         $0007  Input <= 'Wrapped (Custom Variable)'<"2">$0008  used: Output
+Equal                                    '<composite>Naive execution delay'       $0003  Input_1 <= When_Timer_Is_Triggered$0001.Timer_Name; Input_2 <= In.Timer_Name  used: Result
+Get_Custom_Variable                      '<composite>Wrapped (Custom Variable)'   $0002  Target_Entity <= In.Target_Entity; Variable_Name <= In.Variable_Name  used: Variable_Value
+Get_Self_Entity                          '<composite>Naive execution delay'       $0006    used: Self_Entity
+
 # WARNS
 # findings
 INFO  dynamic-reference: [1] Set Custom Variable in#1 "Variable Name" in graph 'Dead composite': name is computed at runtime (Data Type Conversion output "Output" is computed at runtime); cannot be resolved statically

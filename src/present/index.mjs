@@ -8,6 +8,7 @@ import { printCode } from './code.mjs';
 import { printAll } from './all.mjs';
 import { partOf } from './parts.mjs';
 import { printRefs } from './refs.mjs';
+import { printCalls } from './calls.mjs';
 import { printWarns } from './warns.mjs';
 import { printCheck, checkFailed } from './check.mjs';
 import { printRaw } from './raw.mjs';
@@ -15,7 +16,7 @@ import { printRaw } from './raw.mjs';
 export { createPrinter, makeGrep, GrepError, resolveFormat, FORMAT_NAMES, checkFailed, partOf };
 
 
-const PRINTERS = { info: printInfo, dump: printDump, code: printCode, refs: printRefs, warns: printWarns, check: printCheck, raw: printRaw, all: printAll };
+const PRINTERS = { info: printInfo, dump: printDump, code: printCode, refs: printRefs, calls: printCalls, warns: printWarns, check: printCheck, raw: printRaw, all: printAll };
 
 /** The modes a report can be of. */
 export const RENDERABLE_MODES = Object.keys(PRINTERS);
@@ -24,7 +25,7 @@ export const RENDERABLE_MODES = Object.keys(PRINTERS);
  * Render a report in `format` (text, color, md, htm, markdown, html or json). Returns { text, err, code }: what to print to stdout, the lines for
  * stderr, and the exit code the content asks for (1 when --search / --match found nothing or when something asked for is not there).
  * opts: { format, search, match, context, noFilePrefix, key, details, allPins } – the presentation options of the command line; `key` is
- * info's --key, `details` (dump) adds the numeric values, `allPins` (code) the pins without value or wire,
+ * info's --key, `details` (dump) adds the numeric values, `allPins` (code) the pins without value or wire ((calls) the hidden inputs),
  * `pseudocode` (code) prints each graph as a function; --search / --match then choose graphs by name and --context does nothing; `optimize` (with `pseudocode`)
  * writes the code shorter, `lazy` (with `pseudocode`) writes what crosses a composite's boundary as lazy values, `dedup` (dump) lists resources that differ in
  * their guid only once, `short` (info) leaves out the level sections and class ids, `tab` (text and color) separates the columns of a line with tabs.

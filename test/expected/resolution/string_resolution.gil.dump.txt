@@ -1,0 +1,94 @@
+GRAPH /(default)/'Badwired' ENTITY_NODE_GRAPH guid='1073741835' nodes=15
+GRAPH /(default)/'Chain' ENTITY_NODE_GRAPH guid='1073741828' nodes=8
+GRAPH /(default)/'Compose' ENTITY_NODE_GRAPH guid='1073741826' nodes=20
+GRAPH /(default)/'Custom' ENTITY_NODE_GRAPH guid='1073741834' nodes=8
+GRAPH /(default)/'Mount_1' ENTITY_NODE_GRAPH guid='1073741829' nodes=3
+GRAPH /(default)/'Mount_2' ENTITY_NODE_GRAPH guid='1073741831' nodes=3
+GRAPH /(default)/'Mount_3' ENTITY_NODE_GRAPH guid='1073741832' nodes=3
+GRAPH /(default)/'Source' ENTITY_NODE_GRAPH guid='1073741825' nodes=43
+GRAPH /(default)/'Wired' ENTITY_NODE_GRAPH guid='1073741833' nodes=12
+GRAPH /(default)/'<composite>Gets' ENTITY_NODE_GRAPH guid='1610612738' nodes=7
+GRAPH /(default)/'<composite>Reads' ENTITY_NODE_GRAPH guid='1610612737' nodes=7
+GRAPH /(default)/'<composite>Sets' ENTITY_NODE_GRAPH guid='1610612739' nodes=12
+GRAPH /(default)/'<composite>Test1' ENTITY_NODE_GRAPH guid='1610612740' nodes=4
+GRAPH /(default)/'<composite>Test2' ENTITY_NODE_GRAPH guid='1610612741' nodes=2
+GRAPH /(default)/'<composite>Test4' ENTITY_NODE_GRAPH guid='1610612742' nodes=1
+GRAPH /(default)/'<composite>Test5' ENTITY_NODE_GRAPH guid='1610612743' nodes=4
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
+MOUNT 'Mount_2' -> GIL_LEVEL_ENTITY "Stage Entity" entity
+RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
+MOUNT 'Mount_3' -> PLAYER_TEMPLATE "Default Template" player
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE guid='1119879169'
+RESOURCE "Character Camera" CAMERA guid='1073741825'
+RESOURCE /(default)/"Empty Model" OBJECT guid='1077936129' parent=(entities: 0)
+MOUNT 'Mount_3' -> OBJECT "Empty Model" entity
+RESOURCE "Terrain01" TERRAIN_ENTITY guid='1073741825'
+RESOURCE "Default Layout" INTERFACE_LAYOUT guid='1073741825'
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT guid='1073741844'
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT guid='1073741845'
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT guid='1073741846'
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT guid='1073741847'
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT guid='1073741848'
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION guid='1186988033'
+RESOURCE "Create Preset Point" PRESET_POINT guid='1073741825'
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT guid='1073741825'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324737'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324738'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324739'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324740'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324741'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324742'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324743'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324744'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324745'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324746'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324747'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324748'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324749'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324750'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324751'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324752'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324753'
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY guid='1090519041'
+RESOURCE "Mini-Map" UI_CONTROL guid='1073741826'
+RESOURCE "Custom Button 1" UI_CONTROL guid='1073741827'
+RESOURCE "Custom Button 2" UI_CONTROL guid='1073741828'
+RESOURCE "Skill Area" UI_CONTROL guid='1073741829'
+RESOURCE "Team Information" UI_CONTROL guid='1073741830'
+RESOURCE "Character HP Bar" UI_CONTROL guid='1073741831'
+RESOURCE "Joystick" UI_CONTROL guid='1073741832'
+RESOURCE "Creation HP Bar" UI_CONTROL guid='1073741833'
+RESOURCE "Exit Button" UI_CONTROL guid='1073741834'
+RESOURCE "Voice-Over" UI_CONTROL guid='1073741835'
+RESOURCE "Tab" UI_CONTROL guid='1073741836'
+RESOURCE "Chat Button" UI_CONTROL guid='1073741837'
+RESOURCE "Network Status" UI_CONTROL guid='1073741838'
+RESOURCE "Struggle Button" UI_CONTROL guid='1073741839'
+RESOURCE "Elemental Sight" UI_CONTROL guid='1073741840'
+RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741841'
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741842'
+RESOURCE "Function Button Area" UI_CONTROL guid='1073741843'
+GRAPH_VARIABLE 'Badwired' 'Var_1' : Str = 'Correct_1'
+GRAPH_VARIABLE 'Badwired' 'Var_2' : Str = ''
+GRAPH_VARIABLE 'Compose' 'G_Const' : Str = 'Init'
+GRAPH_VARIABLE 'Compose' 'G_Empty' : Str = ''
+GRAPH_VARIABLE 'Compose' 'G_Set' : Str = ''
+GRAPH_VARIABLE 'Compose' 'G_Disagree' : Str = 'One'
+GRAPH_VARIABLE 'Compose' 'G_Same' : Str = ''
+GRAPH_VARIABLE 'Compose' 'G_Diff' : Str = ''
+GRAPH_VARIABLE 'Custom' 'Var' : Str = ''
+GRAPH_VARIABLE 'Mount_1' 'G_Over' : Str (public) = 'Older'
+GRAPH_VARIABLE 'Mount_2' 'G_Over' : Str (public) = 'Older'
+GRAPH_VARIABLE 'Mount_3' 'G_Over' : Str (public) = 'Older'
+GRAPH_VARIABLE 'Source' 'G_Const' : Str = 'Init'
+GRAPH_VARIABLE 'Source' 'G_Empty' : Str = ''
+GRAPH_VARIABLE 'Source' 'G_Set' : Str = ''
+GRAPH_VARIABLE 'Source' 'G_Disagree' : Str = 'One'
+GRAPH_VARIABLE 'Source' 'G_Same' : Str = ''
+GRAPH_VARIABLE 'Source' 'G_Diff' : Str = ''
+GRAPH_VARIABLE 'Wired' 'Var_1' : Str = 'Correct_1'
+GRAPH_VARIABLE 'Wired' 'Var_2' : Str = ''
+VARIABLE Stage 1094713345:"Stage Entity" 'G_Over' {'Mount_2'} : Str = 'Newer'
+VARIABLE Player 1086324737:"Default Template" 'G_Over' {'Mount_3'} : Str = 'Player'
+VARIABLE 1077936129:"Empty Model" 'G_Over' {'Mount_3'} : Str = 'Prefab'

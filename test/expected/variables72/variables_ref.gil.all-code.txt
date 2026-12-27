@@ -123,6 +123,18 @@ literal_id       "Cfg:1090519041" (CLASS:"Custom Class") 1 Variables: GIL_LEVEL_
 literal_id       "Gid:1094713345" (GIL_LEVEL_ENTITY:"Stage Entity") 2 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "GUID"; GIL_LEVEL_ENTITY:"Stage Entity" "Dict"
 literal_id       "Pfb:1077936129" (OBJECT:"Empty Model") 2 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "Prefab"; GIL_LEVEL_ENTITY:"Stage Entity" "Dict"
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+
 # WARNS
 # findings
 (no findings)

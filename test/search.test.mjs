@@ -58,7 +58,7 @@ test('no matching line: exit 1', () => {
 test('--help names the modes of every option', () => {
   const h = cli('--help').stdout;
   for (const opt of ['--search', '--match', '--context', '--kind', '--name', '--sort-desc', '--top-graphs', '--all-pins', '--show-tag', '--with-code', '--details', '--strict', '--lang', '--db', '--input', '--lenient', '--format', '--output']) assert.ok(h.includes(opt), opt);
-  for (const mode of ['info', 'dump', 'code', 'refs', 'warns', 'check', 'raw', 'all']) assert.match(h, new RegExp(`miliastra-search ${mode} `));
+  for (const mode of ['info', 'dump', 'code', 'refs', 'calls', 'warns', 'check', 'raw', 'all']) assert.match(h, new RegExp(`miliastra-search ${mode} `));
   assert.doesNotMatch(h, /--regex|--no-code|--no-resource|\bsearch +<files/);
 });
 

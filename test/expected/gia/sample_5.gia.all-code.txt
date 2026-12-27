@@ -34,6 +34,25 @@ custom_variable  "Test" (Int)                       1 get: ['Variables'], 0 set:
 graph_variable   "* (listener for any name)"        1 listen: ['Variables']
 graph_variable   "Variable_1" (Bol)                 ['Variables']: 1 get, 1 set
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Custom_Variable_Changes             'Variables'                              $0001  out(0) => Double_Branch$0006; used: Event_Source_Entity, Post_Change_Value; dropped: Event_Source_GUID, Variable_Name, Pre_Change_Value
+When_Node_Graph_Variable_Changes         'Variables'                              $0003  out(0) => Multiple_Branches$0004; used: Variable_Name, Post_Change_Value; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value
+# execution node calls
+Double_Branch                            'Variables'                              $0006  in(0) <= When_Custom_Variable_Changes$0001; Condition <= Get_Node_Graph_Variable<"Variable_1">$0007  out(Yes) => Set_Local_Variable$0008; out(No) => void
+Multiple_Branches                        'Variables'                              $0004  in(0) <= When_Node_Graph_Variable_Changes$0003; Control_Expression <= When_Node_Graph_Variable_Changes$0003.Variable_Name  out(Default) => Set_Node_Graph_Variable<"Variable_1">$0005
+Set_Custom_Variable<"Test">              'Variables'                              $0010  in(0) <= Set_Local_Variable$0008; Target_Entity <= When_Custom_Variable_Changes$0001.Event_Source_Entity; Variable_Name = "Test"; Variable_Value <= Get_Local_Variable$0009.Value; Trigger_Event = true (default)  out(0) => void
+Set_Local_Variable                       'Variables'                              $0008  in(0) <= Double_Branch$0006 out(Yes); Local_Variable <= Get_Local_Variable$0009.Local_Variable; Value <= When_Custom_Variable_Changes$0001.Post_Change_Value  out(0) => Set_Custom_Variable<"Test">$0010
+Set_Node_Graph_Variable<"Variable_1">    'Variables'                              $0005  in(0) <= Multiple_Branches$0004; Variable_Name = "Variable_1"; Variable_Value <= When_Node_Graph_Variable_Changes$0003.Post_Change_Value; Trigger_Event = false  out(0) => void
+# data node reads
+Get_Custom_Variable<"Test">              'Variables'                              $0011  Target_Entity = null (default); Variable_Name = "Test"  used: Variable_Value
+Get_Local_Variable                       'Variables'                              $0009  Initial_Value <= Get_Custom_Variable<"Test">$0011  used: Local_Variable, Value
+Get_Node_Graph_Variable<"Variable_1">    'Variables'                              $0007  Variable_Name = "Variable_1"  used: Variable_Value
+
 # WARNS
 # findings
 INFO  catch-all-listener: [1] When Custom Variable Changes in graph 'Variables' also runs code for every name: [6] Double Branch: condition is not an Equal comparison

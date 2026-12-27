@@ -113,6 +113,29 @@ RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=r
 composite        "Create Composite Node"            2 call: ['New Node Graph']
 composite        "Create Composite Node(1)"         1 call: ['New Node Graph']
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+Create Composite Node                    'New Node Graph'                         $0001    used: Value
+Create Composite Node                    'New Node Graph'                         $0005    used: Value
+Create Composite Node(1)                 'New Node Graph'                         $0015  in(0) <= Multiple_Branches$0009 out(1); Input <= 'Create Composite Node'$0001; _3D_Vector = Vec(1, 2, 3)  out(Yes) => Set_Preset_Status$0004; out(No) => void; used: X_Component; dropped: Z_Component
+# event nodes
+When_Entering_Collision_Trigger          '<composite>Create Composite Node(1)'    $0006  out(0) => Print_String$0001; used: Trigger_ID; dropped: Entering_Entity, Entering_Entity_GUID, Trigger_Entity, Trigger_Entity_GUID
+When_Exiting_Collision_Trigger           '<composite>Create Composite Node(1)'    $0008  out(0) => Double_Branch$0011; dropped: Exiting_Entity, Exiting_Entity_GUID, Trigger_Entity, Trigger_Entity_GUID, Trigger_ID
+When_Tab_Is_Selected                     'New Node Graph'                         $0003  out(0) => Multiple_Branches$0009; used: Event_Source_Entity, Tab_ID; dropped: Event_Source_GUID, Selector_Entity, GUID
+# execution node calls
+Double_Branch                            '<composite>Create Composite Node(1)'    $0011  in(0) <= When_Exiting_Collision_Trigger$0008, entry(0); Condition <= Equal$0010  out(Yes) => exit(Yes); out(No) => exit(No)
+Multiple_Branches                        'New Node Graph'                         $0009  in(0) <= When_Tab_Is_Selected$0003; Control_Expression <= When_Tab_Is_Selected$0003.Tab_ID  out(Default) => void; out(1) => 'Create Composite Node(1)'$0015
+Print_String                             '<composite>Create Composite Node(1)'    $0001  in(0) <= When_Entering_Collision_Trigger$0006, entry(0); String <= Data_Type_Conversion$0002  out(0) => exit(Yes)
+Set_Local_Variable                       'New Node Graph'                         $0016  in(0) <= Set_Preset_Status$0004; Local_Variable = undefined (default); Value <= 'Create Composite Node(1)'$0015.X_Component  out(0) => void
+Set_Preset_Status                        'New Node Graph'                         $0004  in(0) <= 'Create Composite Node(1)'$0015 out(Yes); Target_Entity <= When_Tab_Is_Selected$0003.Event_Source_Entity; Preset_Status_Index <= 'Create Composite Node'$0005; Preset_Status_Value <= 'Create Composite Node'$0005  out(0) => Set_Local_Variable$0016
+# data node reads
+Data_Type_Conversion                     '<composite>Create Composite Node(1)'    $0002  Input <= In.Input  used: Output
+Equal                                    '<composite>Create Composite Node(1)'    $0010  Input_1 <= When_Entering_Collision_Trigger$0006.Trigger_ID; Input_2 <= In.Input  used: Result
+Get_Local_Variable                       '<composite>Create Composite Node'       $0001  Initial_Value = 42  used: Value; dropped: Local_Variable
+Split_3D_Vector                          '<composite>Create Composite Node(1)'    $0021  _3D_Vector <= In._3D_Vector  used: X_Component, Z_Component; dropped: Y_Component
+
 # WARNS
 # findings
 (no findings)

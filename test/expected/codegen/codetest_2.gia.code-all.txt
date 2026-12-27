@@ -6,6 +6,7 @@ GRAPH '<status>Status' STATUS_NODE_GRAPH (guid 1073741830)
 '<status>Status'/[2] Multiple Branches (3) out.flow#1 "0" -> [3] Remove Unit Status (301) in.flow#0
 '<status>Status'/[2] Multiple Branches (3) in#0 "Control Expression" <- [1] When Unit Status Changes (300) out#7 "Original Status Stacks" : Int
 '<status>Status'/[2] Multiple Branches (3) in#0 "Control Expression" = 0 : Int (also wired)
+'<status>Status'/[2] Multiple Branches (3) in#1 "valid_pin_list" = [0] : L<Int>
 '<status>Status'/[3] Remove Unit Status (301) @(892.5714,88.28571)
 '<status>Status'/[3] Remove Unit Status (301) out.flow#0 -> [5] Set Node Graph Variable (323) in.flow#0
 '<status>Status'/[3] Remove Unit Status (301) in#0 "Remove Target Entity" <- [1] When Unit Status Changes (300) out#0 "Event Source Entity" : Ety
@@ -132,6 +133,7 @@ GRAPH '<composite>With Event' ENTITY_NODE_GRAPH (guid 1610612744, decl 161061274
 '<composite>With Event'/[31] Multiple Branches (3/4) variant=C<T:Str> @(417.1875,32.1875)
 '<composite>With Event'/[31] Multiple Branches (3/4) in#0 "Control Expression" <- [30] When Timer Is Triggered (83) out#2 "Timer Name" : Str
 '<composite>With Event'/[31] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'<composite>With Event'/[31] Multiple Branches (3/4) in#1 "valid_pin_list" = ['timer'] : L<Str>
 '<composite>With Event'/[32] Set Custom Variable (22) @(-262.8125,47.1875)
 '<composite>With Event'/[32] Set Custom Variable (22) in#0 "Target Entity" <- [33] Get Self Entity (73) out#0 "Self Entity" : Ety
 '<composite>With Event'/[32] Set Custom Variable (22) in#1 "Variable Name" = 'none' : Str

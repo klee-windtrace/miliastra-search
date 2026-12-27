@@ -1,0 +1,48 @@
+# findings
+INFO  dynamic-reference: [1] Stop Global Timer in#1 "Timer Name" in graph 'Badwired': name is computed at runtime (wired from [2] Get Node Graph Variable; graph variable name is not static (value set by [10] Set Local Variable is not static: Get Corresponding Value From List output "Value" is computed at runtime)); cannot be resolved statically
+INFO  dynamic-reference: [2] Get Node Graph Variable in#0 "Variable Name" in graph 'Badwired': name is computed at runtime (wired from [8] Get Local Variable; value set by [10] Set Local Variable is not static: Get Corresponding Value From List output "Value" is computed at runtime); cannot be resolved statically
+INFO  dynamic-reference: [3] Stop Global Timer in#1 "Timer Name" in graph 'Badwired': name is computed at runtime (wired from [4] Get Node Graph Variable; graph variable "Var_2" may be set by an unknown Set: [11] Set Node Graph Variable sets a variable whose name is not static); cannot be resolved statically
+INFO  dynamic-reference: [11] Set Node Graph Variable in#0 "Variable Name" in graph 'Badwired': name is computed at runtime (wired from [12] Get Local Variable; value set by [14] Set Local Variable is not static: Get Corresponding Value From List output "Value" is computed at runtime); cannot be resolved statically
+INFO  dynamic-reference: [27] Pause Timer in#1 "Timer Name" in graph 'Compose': name is computed at runtime (wired from [10] Gets; graph variable "G_Unknown" is not declared in the graph); cannot be resolved statically
+INFO  dynamic-reference: [33] Pause Timer in#1 "Timer Name" in graph 'Compose': name is computed at runtime (wired from [10] Gets; [32] Get Node Graph Variable graph variable "G_Disagree" may hold different values: 'One', 'Two'); cannot be resolved statically
+INFO  dynamic-reference: [38] Pause Timer in#1 "Timer Name" in graph 'Compose': name is computed at runtime (wired from [10] Gets; [41] Get Node Graph Variable graph variable "G_Diff" may hold different values: '2', '1'); cannot be resolved statically
+INFO  dynamic-reference: [2] Resume Timer in#1 "Timer Name" in graph 'Mount_3': name is computed at runtime (wired from [1] Get Node Graph Variable; [1] Get Node Graph Variable graph variable "G_Over" may hold different values: 'Player', 'Prefab'); cannot be resolved statically
+INFO  dynamic-reference: [14] Stop Timer in#1 "Timer Name" in graph 'Source': name is computed at runtime (wired from [12] Get Local Variable; [12] Get Local Variable may hold different values: 'Src', 'Dst'); cannot be resolved statically
+INFO  dynamic-reference: [27] Pause Timer in#1 "Timer Name" in graph 'Source': name is computed at runtime (wired from [25] Get Node Graph Variable; graph variable "G_Unknown" is not declared in the graph); cannot be resolved statically
+INFO  dynamic-reference: [33] Pause Timer in#1 "Timer Name" in graph 'Source': name is computed at runtime (wired from [32] Get Node Graph Variable; [32] Get Node Graph Variable graph variable "G_Disagree" may hold different values: 'One', 'Two'); cannot be resolved statically
+INFO  dynamic-reference: [38] Pause Timer in#1 "Timer Name" in graph 'Source': name is computed at runtime (wired from [41] Get Node Graph Variable; [41] Get Node Graph Variable graph variable "G_Diff" may hold different values: '2', '1'); cannot be resolved statically
+INFO  dynamic-reference: [45] Stop Timer in#1 "Timer Name" in graph 'Source': name is computed at runtime (wired from [44] Get Local Variable; [44] Get Local Variable may hold different values: 'New', 'Old'); cannot be resolved statically
+INFO  dynamic-reference: [14] Stop Timer in#1 "Timer Name" in graph 'Compose': name is computed at runtime ([12] Get Local Variable may hold different values: 'Src', 'Dst'); cannot be resolved statically
+INFO  dynamic-reference: [45] Stop Timer in#1 "Timer Name" in graph 'Compose': name is computed at runtime ([44] Get Local Variable may hold different values: 'New', 'Old'); cannot be resolved statically
+INFO  declared-but-unused: graph variable "Var_1" (Str) in graph 'Badwired' is declared but no node references it by literal name (graph also has dynamic-name accesses, so it may still be used)
+WARN  used-but-undeclared: graph variable "G_Unknown" (Str) is referenced in graph 'Compose' but not declared there
+WARN  used-but-undeclared: graph variable "G_Unknown" (Str) is referenced in graph 'Source' but not declared there
+INFO  custom-variable-undeclared: custom variable "E" (Str) is used in ['Custom'] but no entity, prefab or template declares it
+
+# unused resources
+OBJECT (prefab) guid='1077936129' "Empty Model"
+ENTITY_NODE_GRAPH guid='1073741835' 'Badwired'
+ENTITY_NODE_GRAPH guid='1073741828' 'Chain'
+ENTITY_NODE_GRAPH guid='1073741826' 'Compose'
+ENTITY_NODE_GRAPH guid='1073741834' 'Custom'
+ENTITY_NODE_GRAPH guid='1073741829' 'Mount_1'
+ENTITY_NODE_GRAPH guid='1073741825' 'Source'
+ENTITY_NODE_GRAPH guid='1073741833' 'Wired'
+
+# limits
+composites: 7/1000 declared
+prefabs (OBJECT): 1/1000
+PRESET_POINT: 1/2000
+ENVIRONMENT_CONFIGURATION: 1/50
+TERRAIN_ENTITY: 1/1200
+
+top graphs by node count:
+'Compose': 46/3000 nodes
+'Source': 43/3000 nodes
+'Custom': 19/3000 nodes
+'Badwired': 15/3000 nodes
+'Wired': 12/3000 nodes
+'Chain': 8/3000 nodes
+'Mount_1': 3/3000 nodes
+'Mount_2': 3/3000 nodes
+'Mount_3': 3/3000 nodes

@@ -94,6 +94,7 @@ GRAPH '<composite>Create Composite Node(6)' ENTITY_NODE_GRAPH (guid 1610612743, 
 '<composite>Create Composite Node(6)'/PORTMAP ext.in#0 "Control Expression" -> [11] Multiple Branches (3/4) in#0 "Control Expression"
 '<composite>Create Composite Node(6)'/[11] Multiple Branches (3/4) variant=C<T:Str> @(0,0)
 '<composite>Create Composite Node(6)'/[11] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str
+'<composite>Create Composite Node(6)'/[11] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Static_Global'] : L<Str>
 GRAPH '<composite>Create Composite Node(8)' ENTITY_NODE_GRAPH (guid 1610612745, decl 1610612753) role=dependency
 '<composite>Create Composite Node(8)'/PORTMAP ext.out#0 "Value" -> [33] Get Local Variable (18/2656) out#1 "Value"
 '<composite>Create Composite Node(8)'/[33] Get Local Variable (18/2656) variant=C<T:Str> @(0,0)
@@ -152,6 +153,7 @@ GRAPH '<composite>Create Composite Node(17)' ENTITY_NODE_GRAPH (guid 1610612754,
 '<composite>Create Composite Node(17)'/PORTMAP ext.in#0 "Control Expression" -> [7] Multiple Branches (3/4) in#0 "Control Expression"
 '<composite>Create Composite Node(17)'/[7] Multiple Branches (3/4) variant=C<T:Str> @(0,0)
 '<composite>Create Composite Node(17)'/[7] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str
+'<composite>Create Composite Node(17)'/[7] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Static_Graph'] : L<Str>
 GRAPH '<composite>Create Composite Node(18)' ENTITY_NODE_GRAPH (guid 1610612755, decl 1610612763) role=dependency
 '<composite>Create Composite Node(18)'/PORTMAP ext.in.flow#0 -> [41] Set Node Graph Variable (323) in.flow#0
 '<composite>Create Composite Node(18)'/PORTMAP ext.out.flow#0 -> [41] Set Node Graph Variable (323) out.flow#0
@@ -200,6 +202,7 @@ GRAPH '<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH (guid 1610612738, 
 '<composite>Create Composite Node(1)'/PORTMAP ext.in#0 "Control Expression" -> [2] Multiple Branches (3/4) in#0 "Control Expression"
 '<composite>Create Composite Node(1)'/[2] Multiple Branches (3/4) variant=C<T:Str> @(0,0)
 '<composite>Create Composite Node(1)'/[2] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str
+'<composite>Create Composite Node(1)'/[2] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Static_Var'] : L<Str>
 GRAPH '<composite>Create Composite Node(5)' ENTITY_NODE_GRAPH (guid 1610612742, decl 1610612750) role=dependency
 '<composite>Create Composite Node(5)'/PORTMAP ext.in.flow#0 -> [31] Start Global Timer (311) in.flow#0
 '<composite>Create Composite Node(5)'/PORTMAP ext.out.flow#0 -> [31] Start Global Timer (311) out.flow#0
@@ -212,6 +215,7 @@ GRAPH '<composite>Create Composite Node(3)' ENTITY_NODE_GRAPH (guid 1610612740, 
 '<composite>Create Composite Node(3)'/PORTMAP ext.in#0 "Control Expression" -> [10] Multiple Branches (3/4) in#0 "Control Expression"
 '<composite>Create Composite Node(3)'/[10] Multiple Branches (3/4) variant=C<T:Str> @(0,0)
 '<composite>Create Composite Node(3)'/[10] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str
+'<composite>Create Composite Node(3)'/[10] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Static_Timer'] : L<Str>
 GRAPH '<composite>Create Composite Node(7)' ENTITY_NODE_GRAPH (guid 1610612744, decl 1610612752) role=dependency
 '<composite>Create Composite Node(7)'/PORTMAP ext.out.flow#0 -> [14] When Global Timer Is Triggered (315) out.flow#0
 '<composite>Create Composite Node(7)'/PORTMAP ext.out#0 "Event Source Entity" -> [14] When Global Timer Is Triggered (315) out#0 "Event Source Entity"

@@ -7,6 +7,7 @@ GRAPH 'VAR_TEST' ENTITY_NODE_GRAPH (guid 1073741841)
 'VAR_TEST'/[2] Multiple Branches (3/4) out.flow#1 "Var1" -> [14] Settle Stage (77) in.flow#0
 'VAR_TEST'/[2] Multiple Branches (3/4) in#0 "Control Expression" <- [1] When Custom Variable Changes (36) out#2 "Variable Name" : Str
 'VAR_TEST'/[2] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'VAR_TEST'/[2] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Var1'] : L<Str>
 'VAR_TEST'/[3] When Entity Is Created (71) @(-208,314)
 'VAR_TEST'/[3] When Entity Is Created (71) out.flow#0 -> [9] VAR_TEST_1 (1610612743) in.flow#0
 'VAR_TEST'/[9] VAR_TEST_1 (1610612743) user=COMPOSITE @(200,314)
@@ -43,3 +44,4 @@ GRAPH '<composite>VAR_TEST_3' ENTITY_NODE_GRAPH (guid 1610612745, decl 161061274
 '<composite>VAR_TEST_3'/[7] Multiple Branches (3/4) variant=C<T:Str> @(211.5,0.5)
 '<composite>VAR_TEST_3'/[7] Multiple Branches (3/4) in#0 "Control Expression" <- [6] When Custom Variable Changes (36/37) out#2 "Variable Name" : Str
 '<composite>VAR_TEST_3'/[7] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'<composite>VAR_TEST_3'/[7] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Var2'] : L<Str>

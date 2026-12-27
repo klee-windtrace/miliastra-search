@@ -44,10 +44,11 @@ applies to; an option that does not apply to a mode is ignored.
 | `dump` | An overview: one line per graph and declaration, and a list of every other resource in the stage (with where each graph is mounted), then the variables of the graphs, the custom variables of the prefabs and what entities change in them. |
 | `code` | The code: every graph node by node, with its pins, values and wires (or as pseudocode). |
 | `refs` | The reference index: for every named thing, who uses it and how. |
+| `calls` | Every node instance with what its inputs are given and where its outputs go: signal calls, composite calls, event nodes, execution node calls, data node reads. |
 | `warns` | Findings (likely problems), unused resources, resource and graph-size limits, and the largest graphs. |
 | `check` | Whether the tool understood the whole file: unknown fields and node types it has no name for. |
 | `raw` | A schema-less dump of one file, for when the game has changed and nothing else works. |
-| `all` | `info`, `dump`, `refs` and `warns` one after the other, each under its own heading (`# INFO`, ...). Add `--with-code` for `code` too (a lot of text, so it is off by default). It takes the options of every mode. |
+| `all` | `info`, `dump`, `refs`, `calls` and `warns` one after the other, each under its own heading (`# INFO`, ...). Add `--with-code` for `code` too (a lot of text, so it is off by default). It takes the options of every mode. |
 | `llm` | Everything a language model needs to read your stage, as one plain text or an archive of small files. See [below](#for-a-language-model-llm). |
 
 ## Reading graphs: `code` and `dump`
@@ -65,7 +66,7 @@ pin. To find everything that reads a node's output, search for `<- [5] Monitor S
 are explicit: `<node#1234>`, `<unknown-enum:2811>`, `UNRESOLVED …`. In `code`, the declarations and structs come before the graphs.
 
 `--all-pins` also shows pins with no value and no wire. Values nobody edited are shown, marked `(default)`, except the pins the game hides (`is_bp_var` of Get / Set Custom Variable) when they hold nothing but the
-default. The 100 placeholder inputs the editor stores on every Assembly List / Dictionary are not shown: only the `Count` and the slots up to it; without a stored `Count` the game's default applies, one slot for a list
+default. The unused slots of an Assembly List / Dictionary (100 of them) and of Get Entity Type List (10) are not shown: only the `Count` and the slots up to it; without a stored `Count` the game's default applies, one slot for a list
 and two for a dictionary.
 
 ### Pseudocode
@@ -81,34 +82,40 @@ ServerGraphs['Both'] = async function Entity_1073741828($,node){
         Event: $.event,
         Signal_Name: "Signal_1",
       });
-      void "node_0004"; // Send_Signal
+      void "node_0004"; // Send_Signal<"Signal_1">
     }
-    case 'node_0004':{ // called from 'event_0002: Monitor_Signal'
+    case 'node_0004':{ // called from 'event_0002: Monitor_Signal<"Signal_1">'
       Send_Signal({
         Signal_Name: "Signal_1",
       });
-      void "node_0006"; // Send_Signal
+      void "node_0006"; // Send_Signal<"Signal_2">
     }
     ...
 ```
 
 * **Cases.** Every node that has flow pins is a `case`; events are the entry points. The cases are listed in the order the flow takes: from each event, what it reaches, depth first, so a case is usually followed by the
-  case it passes the flow to (`void "node_0005";`). A comment after each `case` lists the cases that send the flow to it, and every jump says which node it goes to. A flow that runs into an output nothing is wired to
-  ends the case with `return Exit();`. What no event reaches starts with `throw 'unreachable';` and comes last.
-* **Data nodes** are written out in full before each node that needs them (`const { Out: Ety_02 } = Division("data_0007", { ... })`), so a node whose output is read twice appears twice; the id in `data_0007` is the
+  case it passes the flow to (`void "node_0005";`). A comment after each `case` lists the cases that send the flow to it, and every jump says which node it goes to (`Name<"subtitle">` in these comments is the same as in `calls`). A flow that runs into an output nothing is wired to
+  ends the case with `return Exit();`. What no event reaches starts with `throw 'unreachable';` and comes last. The order hangs on the events' node ids and on the order of the outputs and wires, not on how long a branch is,
+  so two versions of a graph compare well.
+* **Data nodes** are written out in full before each node that needs them (`const { Out: Ety_02 } = Division$0007({ ... })`), so a node whose output is read twice appears twice; `$0007` is the
   node id in the editor. A node's outputs that nothing reads are left out; every use of an intermediate (`Flt_01`, `$.Bol_005`) carries a comment with the node and pin it comes from (`// Division.Result`). The comment you wrote on a node in the editor is printed in front of the node's statement as `/// your text` (dark blue in color output); the `//` comments are the tool's own notes.
-  Data nodes that no node reads are written last, in a `case 'orphaned':`.
+  Data nodes that no node reads are written last, in a `case 'orphaned':`, in the order of their node ids.
 * **Every input is given**, also the ones the file does not store: a value nobody edited is the game's default and is marked `// (default)`. Pins that say nothing the node does not (the operator of a math,
-  comparison, logic or type conversion node, the `Count` of a list or dictionary assembly, a timer's `context_GUID`) are left out until `--all-pins`.
+  comparison, logic or type conversion node, the `Count` of a list or dictionary assembly, a timer's `context_GUID`, the internal `_0` that some client nodes store, the input of a constant node such as Pi) are left out until `--all-pins`, and so is the case list of a Multiple Branches.
+
+The editor has 100 input slots on every Assembly List and Assembly Dictionary and ten on Get Entity Type List, whatever the node holds. The slots beyond its `Count` (and beyond the last wired slot) are
+hidden on purpose in `dump` and `code`, also with `--all-pins`: otherwise each such node would add up to 100 empty entries.
 * **Constants** read `Flt(0.00)` (at least two decimals), `Bol(true)` / `Bol(false)`, `Ety(null)`. A pin type the file does not tell is `Any`. A dictionary says what it maps, `Dict(Ety,Int,x)`; when nothing tells
   (the file, the declaration or the wires of the node), it is `Dict(x)`, and `Dict(Any,Int,x)` when only one side is known.
 * **Composites** are not flattened into their callers: a composite is a function of its own (`Composite['Name']`), and every call node is an *instance* named after its node id (`Comp_0012`), given to the composite as
   the second argument. The call is written after how the composite passes the flow on: one that always leaves through one output is just called (`await Composite['Name']($, "Comp_0012", { inputs }, $.input); // .Next=="0"`),
   one that leaves through exactly one of its outputs is an `if` / `else` or a `switch` on `.Next`, and only a composite that may leave several times, or does something after it gave the flow back, is a
   `for await ($.next of Composite['Name'](...)) { switch($.next) { ... } }`. A call that only reads data pins is `const { Out: Ety_02 } = Composite['Name']($, "Comp_0012", { inputs })`. What the execution
-  nodes of a composite give out is filed under the name of the instance (`$$.Ety_001`), and its local variables are named after it (`Comp + "_Var_0005"`).
+  nodes of a composite give out is filed under the name of the instance (`$$.Ety_001`), and its local variables are named after it (`Comp + "_Var_0005"`). A composite that nothing
+  reachable uses starts with `// UNUSED COMPOSITE`; one with an event is in use wherever a graph holds a call of it. A case that only an input of the composite enters is `case 'input: 0':{ // case 'node_0002'`.
 * **Special nodes.** A Double Branch is an `if` / `else` on its `Next`; a Multiple Branches a `switch` whose `default:` is its first output; every *Get Local Variable* is given a name of its own as first argument
-  (`Get_Local_Variable("Var_0005", { ... })`), since each one creates a different variable; a filter graph (no execution at all) is one expression ending in its *Node Graph End* call.
+  (`Get_Local_Variable("Var_0005", { ... })`), since each one creates a different variable. One whose *Initial Value* is not wired is declared once at the top of its function
+  (`const Var_0005 = Get_Local_Variable("Var_0005", {Initial_Value: Bol(false)});`) and read as `Bol(Var_0005.Value)`; a filter graph (no execution at all) is one expression ending in its *Node Graph End* call.
 * Graphs are filed by kind: `ServerGraphs[...]` (entity, status, class and item graphs), `ClientGraphs[...]` and `Composite[...]`. In the `html` format every use of a variable and every jump is a link to its source;
   the `htm` format has no links.
 
@@ -117,7 +124,7 @@ Options of the pseudocode:
 | Option | Effect |
 |---|---|
 | `--expand` | Write a composite call as the nodes of the composite's body, as if they stood where the call is; every case that comes from a composite is marked `// in composite Name (node_0012)`. |
-| `--optimize` | Write it shorter: a node with one output is read directly (`const Ety_01 = Get_Self_Entity().Self_Entity;`) instead of destructured, and an intermediate that is read only once is not declared: the call stands where it is read, inside a typecast of its type (`Ety(Get_Self_Entity().Self_Entity)`). |
+| `--optimize` | Write it shorter: a node with one output is read directly (`const Ety_01 = Get_Self_Entity().Self_Entity;`) instead of destructured, an intermediate that is read only once is not declared: the call stands where it is read, inside a typecast of its type (`Ety(Get_Self_Entity$0004({}).Self_Entity)`), and a data node given one value without a comment has it on the line of the call (`Get_Node_Graph_Variable$0005({Variable_Name: "Stage"})`). A composite call with one wired flow input is given its name (`"input: 0"`) and the jumps to it do not set `$.input`. |
 | `--lazy` | Write the values that cross a composite's boundary as lazy ones, which shows when a composite really reads its inputs and when its outputs are calculated: `lazy(()=> Node(...))` for a data node whose value goes into a composite, `unlz(value)` where a native node reads a lazy value. A comment block before the first graph explains the conventions (it is left out of a search). Code with no composite in it is not touched. |
 | `--all-pins` | Also the outputs nothing reads. |
 
@@ -187,7 +194,7 @@ double quotes.
 | Option | Effect |
 |---|---|
 | `--kind K` | Limits it to one kind: `graph_variable`, `custom_variable`, `timer`, `global_timer`, `signal`, `composite`, `struct`, `mount`, `node_type`, `literal_id`. `node_type` is a listing of its own: the overview leaves it out, only `--kind node_type` (or `--name`) shows which node types the graphs use. |
-| `--name N` | Lists every single use of the exact name `N`, node by node (`refs --kind signal --name Signal_2`). |
+| `--name N` | Lists every single use of the exact name `N`, node by node (`refs --kind signal --name Signal_2`). `calls --name` selects rows, see below. |
 | `--sort-desc` | Orders the overview by number of uses. |
 
 A variable's type is shown after its name, `"Var" (Int)`, in server and client graphs alike. A variable's uses are counted as `get`, `set`, `trigger` and `listen`; a *Set* whose **Trigger Event** is on (or wired, so
@@ -195,8 +202,12 @@ not known to be off) is a `trigger`, not a `set`.
 
 Good to know:
 
-* **Names that are wired in instead of typed are followed**: through *Get Local Variable*, through *Get Node Graph Variable* (its declared value; a runtime *Set* is not tracked), and through composites. If a name
-  cannot be known without running the graph, it is listed as `<dynamic>`.
+* **Names that are wired in instead of typed are followed** through composites and variable reads, as long as the name is certain. A read of a
+  local or node graph variable counts only when the initial value and every *Set* that can write the variable give the same text. An empty
+  initial value does not count (for a published graph variable, the value is what the hosts that mount the graph set, or the stored one where a
+  host leaves it or nothing mounts the graph; mounts that differ make the name `<dynamic>`), so a variable that starts empty and is set to one name resolves to it; a *Set* that writes an empty string
+  does count. Two different values, a value computed at run time, or (for node graph variables) a *Set Node Graph Variable* anywhere in the
+  graph whose variable name is not known make the name `<dynamic>`.
 * **Composites count for whoever calls them.** A use inside a composite is attributed to each graph that calls it, as if the composite were expanded there. `refs --name` shows such entries with
   `[inlined via '<composite>Name']`. The exception: a custom variable, timer, global timer or listener whose name is fixed *inside* the composite (not an input the caller fills in) belongs to the composite itself,
   since it keeps its own variables on entities.
@@ -212,6 +223,61 @@ Good to know:
 * **Mounts:** a file records which graph is attached to which host (prefab, entity, creation, stage entity, player or character template, status, class) and which graphs a skill calls. `refs` has a `mount` kind
   (listed in the order of the graphs; one column per slot: `entity`, `player`, `character`, `status`, `skill`, `filter`; the Rich formats (`markdown`, `html`) split the table into one table per group of columns, `mount | entity | player | character`, `mount | status`, `mount | skill`, `mount | filter`, a small gap apart) and `dump` prints `MOUNT` lines.
 * Names and ids are local to one file, so signals and structs are matched by name, and a finding such as "signal sent but never listened to" only knows the files you passed in.
+
+## Every use, node by node: `calls`
+
+```
+$ node miliastra-search.mjs calls my_export.gia
+# signal calls
+send   Signal_2                                 'Send'                                   $0004  Parameter_1 <= When_Timer_Is_Triggered$0005.Timer_Sequence_ID; Parameter_2 = 4.00 (default); ...
+listen Static_1                                 'Main' [inlined via 'Create Composite Node(20)'] $0023$0027 dropped: Event_Source_Entity, ...
+# composite calls
+Create Composite Node(1)                 'New Node Graph'                         $0015  in(0) <= Print_String$0014; Input <= 'Create Composite Node'$0001  out(Yes) => Set_Preset_Status$0004; out(No) => void; used: X_Component; dropped: Z_Component
+# event nodes
+Monitor_Signal<"Signal_2">               'Receive'                                $0005  out(0) => Print_String$0006; used: Parameter_10; dropped: Event_Source_Entity, ...
+# execution node calls
+Print_String                             'Receive'                                $0006  in(0) <= Monitor_Signal<"Signal_2">$0005; String <= Monitor_Signal<"Signal_2">$0005.Parameter_10  out(0) => void
+# data node reads
+Get_Node_Graph_Variable<"Graph_Var">     'Graph'                                  $0008  Variable_Name = "Graph_Var"  used: Variable_Value
+```
+
+Five tables per input file, sorted by name so that all uses of one thing are together. Where `refs` says *which graphs* use something, `calls` shows *each node*
+that does, with its wires and values.
+
+| Table | One row per | Columns |
+|---|---|---|
+| **signal calls** | signal that a graph sends or listens to, composite calls followed | role, signal, graph, node, pins (what is sent, or the outputs that are read or not) |
+| **composite calls** | call of a composite | name, graph, node, inputs, outputs |
+| **event nodes** | native node where a flow starts | name, graph, node, outputs |
+| **execution node calls** | other native node with flow pins | name, graph, node, inputs, outputs |
+| **data node reads** | native node without flow pins | name, graph, node, inputs, outputs |
+
+The last four list the nodes of every graph once, a composite's body being a graph of its own. Signal nodes are among them, with all their pins.
+The signal table shows what the graphs really send and listen to: a signal node inside a composite has a row for each place a graph calls it from, directly or
+through other composites, with the composite's inputs replaced by what that call gives them. A composite no graph calls is not in it.
+
+| In a row | Meaning |
+|---|---|
+| `Name<"subtitle">` | A node, with the name that tells it apart from others of its kind (variable, timer, signal, struct, motion device, camera, ability unit), when it is typed in (and not empty), or wired to a value that is certain (the rules under [Finding uses](#finding-uses-refs)). For a composite it is the value of its first String input. |
+| `$0005` | The node's index in the graph, as the editor numbers it. |
+| `$0023$0027` | Node `$0027` of a composite's body, reached through the call node `$0023` (one id per level of calls). |
+| `[inlined via 'Name']` | The composites a signal node is in, outermost first. |
+| `input <= Node$0005.Output` | A wire. `.Output` is left out when the node has one data output. Composites are in `'single quotes'`. |
+| `UNUSED 'Graph'` | Nothing runs the node: no event leads to it, or, for a data node, nothing that runs reads it. A composite's node is judged by the places it is called from; mounting plays no part. |
+| `input = value` | A value typed in; `(default)` behind it: nothing is wired and nobody edited it, so it is the game's default. Only enums and vectors say their type: `Enum(No)`, `Vec(1, 2, 3)`. |
+| `input <= In.Name` | An input of the composite whose body the node is in. |
+| `in(pin) <= Node$0003 out(Yes)` | What leads to a flow input: `out(...)` is named when the source has more than one flow output, `entry(pin)` is a flow input of the composite, `void` is nothing. |
+| `out(pin) => Node$0007 in(Break_Loop)` | Where the flow goes (`void`: nowhere; `exit(pin)`: out of the composite); `in(...)` is named when the target has more than one flow input. |
+| `used: a, b` / `dropped: c` | The data outputs that something reads, and those nothing reads. |
+
+*Execute only by sequence* lists its flow outputs up to the last wired one, here and in the pseudocode. Pin names are those of the pseudocode. `--all-pins` adds
+the inputs a node's title already says or the game hides. In `markdown` / `html` each entry of a cell is a line of its own.
+
+`--name N` keeps the rows whose first column (signal, composite or node) is exactly `N`; other columns are not searched. A node name matches with any subtitle. A node whose title carries a correction (below) is named by the whole of it, `..._sic_...`;
+`--name 'Monitor_Signal<"Signal_2">'` matches that one only.
+
+**Corrected titles.** Where an official translation of a node title is wrong, misleading or a bare symbol, the tool shows `official title _sic_ correction`:
+the title the game and its documentation use, then the right one (or only the part that differs).
 
 ## Problems and limits: `warns`
 
@@ -346,6 +412,7 @@ For a model that can unpack an archive and search files, so that it reads only w
 | `info/<stage>.txt` | The `info` part, per input file. |
 | `dump/graphs.<stage>.txt`, `dump/resources.<stage>.txt`, `dump/variables.<stage>.txt` | The `dump` part, per input file: graphs and declarations; resources; variables. |
 | `refs/<kind>.txt` | The `refs` overview, one file per kind that has references. |
+| `calls/signals.<stage>.txt`, `calls/composites.<stage>.txt`, `calls/event_nodes.<stage>.txt`, `calls/exec_nodes.<stage>.txt`, `calls/data_nodes.<stage>.txt` | The five tables of `calls`, per input file (an empty one says `(none)`). |
 | `warns/findings.txt`, `warns/unused.txt`, `warns/limits.txt` | The sections of `warns`; `limits.txt` ends with the biggest graphs. |
 | `code/readme.txt` | The conventions of the pseudocode, and the warnings about the input files. |
 | `code/contents.txt` | Which file holds which graph: `"tag/file.js": /folder/'<tag>graph name'`, sorted by tag, folder and name; with several input files the line ends with `[file]`. |

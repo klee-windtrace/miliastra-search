@@ -15,8 +15,11 @@ OBJECT (prefab) guid='1077936130' "Cuboid" [sharedmode_before.gil]
 OBJECT (prefab) guid='1077936131' "Teen Male" [sharedmode_before.gil]
 OBJECT (prefab) guid='1077936132' "Challenge Coin Loot" [sharedmode_before.gil]
 OBJECT (prefab) guid='1077936133' "Prefab Group" [sharedmode_before.gil]
+ENTITY_NODE_GRAPH guid='1073741825' 'Graph' [nested_signals.gia]
 
 # limits
+composites: 4/1000 declared
+signals: 2/99 declared
 prefabs (OBJECT): 12/1000
 dynamic entities (OBJECT_ENTITY): 21/3000
 ENTITY_DEPLOYMENT_GROUP: 6/500
@@ -30,6 +33,7 @@ GLOBAL_TIMER: 4/50
 static entities: 9
 
 top graphs by node count:
+'Graph': 30/3000 nodes [nested_signals.gia]
 'New Node Graph': 20/3000 nodes [save_mirror.gil]
 '<filter>0': 1/3000 nodes [status_vfx.gia]
 '<filter>1': 1/3000 nodes [status_vfx.gia]

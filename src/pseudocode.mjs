@@ -9,15 +9,17 @@
 //   * a composite body shown on its own is a function of its own: the data pins it hands out, and the cases a flow can enter at,
 //   * names (functions, keys, variables) are plain identifiers, numbered per case (intermediates) and per graph (outputs of execution nodes); the names
 //     of flow pins are strings, so an unnamed one is just its index,
-//   * every call of a data node says which node it is (`id`): the id of the node as the editor shows it, `data_0007`, `Var_0005` for a Get Local Variable
+//   * every call of a data node says which node it is (`id`): the index of the node as the editor shows it, `0007`, `Var_0005` for a Get Local Variable
 //     (one variable per node), and the instance of a composite call is `Comp_0012`; an execution node is known by the id of its case,
+//   * a Get Local Variable whose inputs are wired to nothing is a variable of the whole function (`locals`), declared once; its reads are `local`
+//     expressions. It is read as if it were computed once, although the game runs the node for every execution node that needs it,
 //   * every output says how many times it is read (`uses`), and every read of a variable names the node and pin it comes from (`from`), so a style can
 //     leave out what nobody reads or write a value where it is used.
 //   * the cases are ordered by the flow: from each event (a composite that has events inside is one) the cases its flow reaches, depth first, in pin and
 //     wire order, so that a case is as often as possible followed by the case it jumps to; whatever no event reaches comes last and is marked `unreachable`,
 //     and so is a composite body that no reachable code enters or reads,
 //   * every input pin a node has is given: a pin the file does not store has the game's default (or the zero value of its type), a stored value nobody edited
-//     is the default as well (`set` false); only the slots a node does not have (Assembly List beyond its count, the branches Multiple Branches does not use) are left out.
+//     is the default as well (`set` false); only the slots a node does not have (Assembly List and the like beyond its count, the branches Multiple Branches does not use) are left out.
 // Nothing here is shown or hidden because of an option of the command line: unset pins and unedited values are in the data.
 //   pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf, expandComposites }) -> (graph resource) -> { tag, function, cases }
 import { pinKindName, typeName } from './model.mjs';
@@ -25,6 +27,8 @@ import { pinTypeLabel, graphLabel } from './analyze.mjs';
 import { host } from './host.mjs';
 import { graphRef } from './present/doc.mjs';
 import { analyzeFlow } from './flow.mjs';
+import { StaticResolver } from './staticres.mjs';
+import { ident } from './ident.mjs';
 
 const COMPOSITE_BODY_KIND = 21002;
 const COMPOSITE_CATEGORY = 1000; // `category` of a composite's declaration
@@ -41,23 +45,27 @@ function codegenRules() {
   const choice = new Map(r.choice.flatMap((c) => c.nodes.map((id) => [id, { form: c.form, defaultFirst: c.default === 'first' }])));
   const hidden = new Map(r.hiddenInputs.flatMap((h) => h.nodes.map((id) => [id, new Set(h.pins)])));
   const redundant = new Map(r.redundantInputs.flatMap((h) => h.nodes.map((id) => [id, new Set(h.pins)])));
-  return { choice, hidden, redundant, redundantEnums: new Set(r.redundantEnums), graphEnd: new Set(r.graphEnd), localVariable: new Set(r.localVariable) };
+  const dummy = new Map(r.dummyMetaPins.flatMap((h) => h.nodes.map((id) => [id, new Set(h.pins)])));
+  return { choice, hidden, redundant, dummy, redundantEnums: new Set(r.redundantEnums), graphEnd: new Set(r.graphEnd), localVariable: new Set(r.localVariable) };
+}
+/** An event node with ten or more flow outputs runs them in turn (Execute only by sequence): the ones behind the last wired one say nothing. */
+export const isSequenceEvent = (d) => d.event && d.outFlow.length >= 10;
+/** `outputs` without the trailing ones that lead nowhere (`leads(output)`). */
+export function trimSequence(outputs, leads) {
+  let end = outputs.length;
+  while (end && !leads(outputs[end - 1])) end--;
+  return outputs.slice(0, end);
+}
+
+/** data/ref-rules.json `subtitlePins`: node id -> the pin { kind, index } that holds the name telling apart the nodes of that kind. */
+function subtitlePins() {
+  const { nodes } = JSON.parse(host.data('data/ref-rules.json')).subtitlePins;
+  const kinds = { in_param: IN_PARAM, meta_rpc: META_RPC };
+  return new Map(nodes.flatMap((r) => { const [kind, index] = r.pin.split(':'); return r.nodes.map((id) => [id, { kind: kinds[kind], index: Number(index) }]); }));
 }
 // the interval of a filter graph when the file does not store one (seconds)
 const DEFAULT_EVALUATION_INTERVAL = 0.3;
 
-const RESERVED = new Set(['await', 'break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do', 'else', 'enum', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'yield', 'let', 'static', 'async', 'of']);
-
-/**
- * A name as a JavaScript identifier: runs of characters an identifier cannot hold become one underscore, a leading digit gets an underscore in front,
- * and the name of a reserved word does too. '' when nothing is left.
- */
-export function ident(text) {
-  let t = String(text ?? '').replace(/[^\p{ID_Continue}$]+/gu, '_').replace(/^_+|_+$/g, '');
-  if (!t) return '';
-  if (!/^[\p{ID_Start}$_]/u.test(t) || RESERVED.has(t)) t = '_' + t;
-  return t;
-}
 /**
  * A flow pin's name as the string that stands for it (a branch label, a flow input): the pin is only ever named by this string, so a number stays a number
  * and nothing is put in front of it. '' when nothing is left.
@@ -159,8 +167,10 @@ function defaultValueOf(type, dflt) {
 export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf, expandComposites = false }) {
   const { R, nodeLabel, dup } = analysis;
   const rules = codegenRules();
+  const subtitles = subtitlePins();
   const bodyByDecl = new Map();
   for (const r of bundle.resources) if (r.kind === 'graph' && r.graph?.kind === COMPOSITE_BODY_KIND) { const d = R.declForBody(r); if (d) bodyByDecl.set(d.guid, r); }
+  const statics = new StaticResolver(bundle, R, bundle.resources.filter((r) => r.kind === 'graph' && r.graph));
 
   const infoCache = new Map();
   const pinRef = (kind, index, name) => ({ kind: pinKindName(kind), index, name: name ?? null });
@@ -276,9 +286,12 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     d.choice = rules.choice.get(rule) ?? null;
     d.hidden = rules.hidden.get(rule) ?? null;
     d.redundant = rules.redundant.get(rule) ?? null;
+    d.dummy = rules.dummy.get(rule) ?? null;
     d.end = rules.graphEnd.has(rule);
     d.localVar = rules.localVariable.has(rule);
-    d.exec = d.inFlow.length > 0 || d.outFlow.length > 0 || d.end; // a graph's end node has no flow pins, it is what the graph runs
+    // a graph's end node has no flow pins, it is what the graph runs; neither may a composite with events inside, which its events run wherever it is placed
+    // (`d` is cached with its `callee` by now, which is all `eventsOf` reads of a call: composites that call each other end there)
+    d.exec = d.inFlow.length > 0 || d.outFlow.length > 0 || d.end || (d.callee?.body != null && eventsOf(d.callee.body, new Set()).length > 0);
     d.event = !d.callee && d.inFlow.length === 0 && d.outFlow.length > 0;
 
     // generic pins take their type from the node's variant, or from what the file says about the pins it stores
@@ -319,11 +332,11 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     d.outData = keyed(indexes(OUT_PARAM, gi.outRefs.get(n.index) ?? []).map((index) => ({ index, name: pinName(OUT_PARAM, index), key: null, type: typeWord(outType(index)), dict: outDict(index) })));
     // what the node is given: every input it has (the file stores a pin only for the ones that were wired or edited), and the meta pins (a signal node's
     // "Signal Name" is one). The slots a node does not have are no inputs: Assembly List beyond its count, the case list of a Multiple Branches that is named
-    // by its branches.
+    // by its branches: the case list the file stores is listed as a hidden argument, the slots beyond the Count are left out.
     const given = (index) => n.pins.some((p) => p.kind === IN_PARAM && p.index === index);
     const virtual = (index) => R.isPlaceholderPin(n, info, { kind: IN_PARAM, index }) || R.isHiddenPin(info, { kind: IN_PARAM, index });
-    const present = n.pins.filter((p) => (p.kind === IN_PARAM || p.kind === META_RPC || p.kind === META_TOPIC) && !R.isPlaceholderPin(n, info, p) && !R.isHiddenPin(info, p))
-      .map((pin) => ({ kind: pin.kind, index: pin.index, name: pinName(pin.kind, pin.index), key: null, pin }));
+    const present = n.pins.filter((p) => (p.kind === IN_PARAM || p.kind === META_RPC || p.kind === META_TOPIC) && !R.isPlaceholderPin(n, info, p))
+      .map((pin) => ({ kind: pin.kind, index: pin.index, name: pinName(pin.kind, pin.index), key: null, pin, virtual: pin.kind === IN_PARAM && virtual(pin.index) }));
     const absent = indexes(IN_PARAM, []).filter((index) => !given(index) && !virtual(index)).map((index) => ({ kind: IN_PARAM, index, name: pinName(IN_PARAM, index), key: null, pin: null }));
     d.inData = keyed([...present, ...absent].sort((a, b) => a.kind - b.kind || a.index - b.index), d.event ? ['Event'] : []);
     if (d.callee) {
@@ -333,6 +346,118 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
       for (const o of d.outFlow) if (keys.outflows.has(o.index)) o.key = keys.outflows.get(o.index);
     }
     return d;
+  }
+
+  /**
+   * The subtitle of a node, written `Name<"subtitle">`: the signal or the struct it is bound to, else the string its subtitle pin holds. The pin of a composite
+   * call is the first String input of the composite's declaration. A wired pin has a subtitle when its value is static (staticres.mjs); null otherwise, and
+   * when the value is empty. `frames` is the composite call stack the node is looked at through (`[{ gr, nodeIdx }]`, outermost first).
+   */
+  function subtitleOf(gi, n, d, frames = []) {
+    let at;
+    if (d.callee) {
+      const iface = d.info.user.iface, backend = iface.id?.shell && SERVER_SERVICES.includes(iface.id.shell.service) ? 1 : 2;
+      const first = iface.inputs.find((p) => p.type?.shell != null && typeName(backend, p.type.shell) === 'Str');
+      at = first ? { kind: IN_PARAM, index: first.index } : null;
+    } else if (d.info.user) return d.info.extra.signal ?? d.info.extra.struct ?? null;
+    else at = subtitles.get(d.info.shellId);
+    if (!at) return null;
+    if (at.kind === IN_PARAM) {
+      const res = statics.resolvePin(gi.res, n.index, at.index, { frames });
+      return res.kind === 'value' ? res.v : null;
+    }
+    // a meta pin takes no wire
+    const value = literalOf({ gi }, n, n.pins.find((p) => p.kind === at.kind && p.index === at.index))?.value;
+    return value?.kind === 'str' && value.value !== '' ? value.value : null;
+  }
+  /** The composite call stack of an instance, as the frames of the static resolver. */
+  const framesOf = (inst) => (inst.parent ? [...framesOf(inst.parent), { gr: inst.parent.gi.res, nodeIdx: inst.callNode.index }] : []);
+  const subtitleAt = (inst, n, d) => subtitleOf(inst.gi, n, d, framesOf(inst));
+
+  // ---- what a pin holds without a wire ------------------------------------------------------------------------------------------------------------------
+  const blank = { name: null, type: null, dict: null, value: null, node: null, pin: null, enum: null, resource: null, from: null, subtitle: null };
+  // the enum family a pin takes its values from: the pin's own, else the only family that has the value
+  function enumFamily(d, pin, value) {
+    let fam = null;
+    if (d.info.user) { const f = d.info.user.iface, list = pin.kind === IN_PARAM ? f.inputs : pin.kind === OUT_PARAM ? f.outputs : f.metaPins; fam = list.find((p) => p.index === pin.index)?.type?.enumId ?? null; }
+    else {
+      let t = db.pinDef(d.info.shellId, pinKindName(pin.kind), pin.index)?.type;
+      const m = /^R<(\w+)>$/.exec(t ?? '');
+      if (m) t = d.params[m[1]];
+      const e = /^E<(\d+)>$/.exec(t ?? '');
+      fam = e ? Number(e[1]) : null;
+    }
+    if (fam == null) { const fams = [...new Set(db.enumCandidates(value.value).map((x) => x.family))]; if (fams.length === 1) fam = fams[0]; }
+    return fam;
+  }
+  function enumOf(d, pin, value) {
+    if (value.kind !== 'enum') return null;
+    const fam = enumFamily(d, pin, value);
+    const entry = fam != null ? db.enums[fam] : null;
+    const family = entry ? db.pick(entry) ?? null : null, name = entry ? db.pick(entry.values?.[value.value]) ?? null : value.names.join(' | ') || null;
+    return family == null && name == null ? null : { family, name };
+  }
+  /** What a dictionary input maps (datatype words): the value's own binding, else the declaration of the pin; null for any other value. */
+  function inputDict(d, index, raw) {
+    if (raw?.keyType) return dictOfNames(raw.keyType, raw.valueType);
+    if (d.info.user) { const t = d.info.user.iface.inputs.find((q) => q.index === index)?.type; const backend = d.info.user.iface.id?.shell && SERVER_SERVICES.includes(d.info.user.iface.id.shell.service) ? 1 : 2; return t?.mapKey != null ? dictOfNames(typeName(backend, t.mapKey), typeName(backend, t.mapValue)) : null; }
+    return dictOfDb(db.pinDef(d.info.shellId, 'in_param', index)?.type, d.params);
+  }
+  const literalOf = (inst, n, pin) => {
+    const value = valueJson(pin?.value, db);
+    if (!value) return null;
+    const d = describe(inst.gi, n);
+    return { kind: 'literal', ...blank, type: pin.typeId == null ? null : typeWord(pinTypeLabel(pin, inst.gi.g)), dict: value.kind === 'map' ? inputDict(d, pin.index, pin.value) : null, value, enum: enumOf(d, pin, value), resource: resourceOf(pin.value) };
+  };
+  /** What an input pin holds that nobody edited and nothing is wired to: the default of the pin (the node's own declaration for a composite), else the zero of its type. */
+  function defaultOf(inst, n, index) {
+    const d = describe(inst.gi, n), info = d.info, pin = { kind: IN_PARAM, index };
+    let type = null, raw = null;
+    if (info.user) {
+      const ty = info.user.iface.inputs.find((q) => q.index === index)?.type;
+      const backend = info.user.iface.id?.shell && SERVER_SERVICES.includes(info.user.iface.id.shell.service) ? 1 : 2;
+      type = ty?.enumId != null ? `E<${ty.enumId}>` : ty?.shell != null ? typeName(backend, ty.shell) : null;
+      // a boolean parameter is typed as an enum in the signature; its shell type says what it is
+      if (ty?.shell != null && typeName(backend, ty.shell) === 'Bol') type = 'Bol';
+      raw = ty?.defaultValue ?? null;
+    } else {
+      const def = info.shellId != null ? db.pinDef(info.shellId, 'in_param', index) : null;
+      type = dbType(def?.type, d.params);
+      raw = defaultValueOf(type, def?.default);
+    }
+    let value = raw ? valueJson({ ...raw, set: false }, db) : null;
+    if (!value) { raw = defaultValueOf(type, undefined); value = raw ? valueJson(raw, db) : null; }
+    if (!value) return { kind: 'unset', ...blank, type: typeWord(type) };
+    value.set = false;
+    return { kind: 'literal', ...blank, type: typeWord(type), dict: value.kind === 'map' ? inputDict(d, index, null) : null, value, enum: enumOf(d, pin, value), resource: null };
+  }
+  /**
+   * Whether an input is only worth showing when every pin is asked for: an input the game hides in its editor, while it holds its default; one that says what
+   * the node's title or its other pins already say (the operator of a math node, the Count of an assembly); the case list of a named Multiple Branches.
+   * `pin` is an entry of `inputPins`, `expr` what feeds it.
+   */
+  function hiddenInput(d, pin, expr) {
+    return !!pin.virtual || (pin.kind === META_RPC && !!d.dummy?.has(pin.index)) || (pin.kind === IN_PARAM && expr?.kind === 'literal' && !!(
+      (d.hidden?.has(pin.index) && !expr.value.set) || d.redundant?.has(pin.index)
+      || (!d.info.user && expr.value.kind === 'enum' && rules.redundantEnums.has(enumFamily(d, { kind: IN_PARAM, index: pin.index }, expr.value)))));
+  }
+  /**
+   * The pins a node is given, in the order they are written: its inputs and meta pins, and the inputs that stand for a pin of the composite this graph is
+   * the body of (or a body is expanded into), which have no pin of their own in the file.
+   */
+  function inputPins(gi, n, d) {
+    const pins = [...d.inData];
+    const taken = new Set(pins.map((a) => a.key));
+    for (const k of gi.inDataPorts.keys()) {
+      const [node, index] = k.split(':').map(Number);
+      if (node !== n.index || pins.some((a) => a.kind === IN_PARAM && a.index === index)) continue;
+      const name = R.pinName(d.info, { kind: IN_PARAM, index, uid: null }).name ?? null;
+      let key = ident(name) || `_${index}`;
+      if (taken.has(key)) key = `${key}_${index}`;
+      taken.add(key);
+      pins.push({ kind: IN_PARAM, index, name, key });
+    }
+    return pins.sort((x, y) => x.kind - y.kind || x.index - y.index);
   }
 
   // ---- how the flow leaves a node: its execution type ---------------------------------------------------------------------------------------------------
@@ -415,6 +540,7 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     const caseBodies = new Map(); // execution node -> the bodies its case makes use of
     const caseNodes = new Map();  // execution node -> the nodes its case runs or reads, as `usedNodes` names them
     let faceBodies = new Set(); // the bodies the outputs of a composite make use of
+    const locals = new Map(); // key of a node -> the declaration of a local variable of constants
     const canExpand = (inst, d) => d.composite && !inst.stack.has(d.composite.gkey);
     function instance(r, parent, callNode) {
       const gi = graphInfo(r);
@@ -457,6 +583,19 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     for (const ex of execs) for (const r of ex.recs) ex.globals.set(r.index, `${r.type}_${pad(r.num, gwidth)}`);
 
     // 2. where the flow goes
+    /** The name a flow input is told to the node by. */
+    const inputName = (d, index) => {
+      const label = flowLabel(d.inFlow.find((p) => p.index === index)?.name) || String(index);
+      return d.callee ? `input: ${label}` : label;
+    };
+    /** The name of the only flow input of a composite call that a wire or a flow input of the enclosing composite leads to, or null. */
+    function soleInput(inst, n, d) {
+      if (!d.callee) return null;
+      const wired = new Set();
+      for (const list of inst.gi.flowOut.values()) for (const to of list) if (to.node === n.index) wired.add(to.index);
+      for (const list of inst.gi.inFlowPorts.values()) for (const m of list) if (m.node === n.index) wired.add(m.pin);
+      return wired.size === 1 ? inputName(d, [...wired][0]) : null;
+    }
     const missingNode = (gi, index) => nodeRef(gi, index);
     function enter(inst, nodeIdx, inIdx) { // the flow arrives at flow input `inIdx` of a node
       const tn = inst.gi.byIdx.get(nodeIdx);
@@ -470,8 +609,8 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
       const ex = exByKey.get(`${inst.key}/${tn.index}`);
       if (!ex) return [];
       // a node with several flow inputs (a loop's "Break Loop") is told which one the flow came through
-      const pin = d.inFlow.find((p) => p.index === inIdx), label = flowLabel(pin?.name) || String(inIdx);
-      return [{ id: ex.id, exit: null, label: null, input: d.callee ? `input: ${label}` : d.inFlow.length > 1 ? label : null, function: d.fn }];
+      const input = d.callee || d.inFlow.length > 1 ? inputName(d, inIdx) : null;
+      return [{ id: ex.id, exit: null, label: null, input, sole: soleInput(inst, tn, d) != null, function: d.fn, subtitle: subtitleAt(inst, tn, d) }];
     }
     function flowTargets(inst, nodeIdx, outIdx) {
       const out = [];
@@ -480,67 +619,18 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
         if (inst.parent) out.push(...flowTargets(inst.parent, inst.callNode.index, ext));
         else {
           const pin = externalPin(inst.gi, OUT_FLOW, ext), label = inst.gi.keys?.outflows.get(ext) ?? (flowLabel(pin.name) || String(ext));
-          out.push({ id: `exit_${label}`, exit: pin, label, input: null, function: null });
+          out.push({ id: `exit_${label}`, exit: pin, label, input: null, sole: false, function: null, subtitle: null });
         }
       }
       return out.filter((t, i) => out.findIndex((u) => u.id === t.id && u.input === t.input) === i);
     }
+    // the flow inputs of a composite, each with every jump it makes: one input of the composite can lead to several pins
+    const entries = [...root.gi.inFlowPorts].map(([ext, list]) => {
+      const pin = externalPin(root.gi, IN_FLOW, ext), targets = list.flatMap((m) => enter(root, m.node, m.pin));
+      return { pin, label: flowLabel(pin.name) || String(ext), targets: targets.filter((t, i) => targets.findIndex((u) => u.id === t.id && u.input === t.input) === i) };
+    });
 
     // 3. what the pins of a node are fed with, while one case collects the data nodes it needs
-    const blank = { name: null, type: null, dict: null, value: null, node: null, pin: null, enum: null, resource: null, from: null };
-    // the enum family a pin takes its values from: the pin's own, else the only family that has the value
-    function enumFamily(d, pin, value) {
-      let fam = null;
-      if (d.info.user) { const f = d.info.user.iface, list = pin.kind === IN_PARAM ? f.inputs : pin.kind === OUT_PARAM ? f.outputs : f.metaPins; fam = list.find((p) => p.index === pin.index)?.type?.enumId ?? null; }
-      else {
-        let t = db.pinDef(d.info.shellId, pinKindName(pin.kind), pin.index)?.type;
-        const m = /^R<(\w+)>$/.exec(t ?? '');
-        if (m) t = d.params[m[1]];
-        const e = /^E<(\d+)>$/.exec(t ?? '');
-        fam = e ? Number(e[1]) : null;
-      }
-      if (fam == null) { const fams = [...new Set(db.enumCandidates(value.value).map((x) => x.family))]; if (fams.length === 1) fam = fams[0]; }
-      return fam;
-    }
-    function enumOf(d, pin, value) {
-      if (value.kind !== 'enum') return null;
-      const fam = enumFamily(d, pin, value);
-      const entry = fam != null ? db.enums[fam] : null;
-      const family = entry ? db.pick(entry) ?? null : null, name = entry ? db.pick(entry.values?.[value.value]) ?? null : value.names.join(' | ') || null;
-      return family == null && name == null ? null : { family, name };
-    }
-    /** What a dictionary input maps (datatype words): the value's own binding, else the declaration of the pin; null for any other value. */
-    function inputDict(d, index, raw) {
-      if (raw?.keyType) return dictOfNames(raw.keyType, raw.valueType);
-      if (d.info.user) { const t = d.info.user.iface.inputs.find((q) => q.index === index)?.type; const backend = d.info.user.iface.id?.shell && SERVER_SERVICES.includes(d.info.user.iface.id.shell.service) ? 1 : 2; return t?.mapKey != null ? dictOfNames(typeName(backend, t.mapKey), typeName(backend, t.mapValue)) : null; }
-      return dictOfDb(db.pinDef(d.info.shellId, 'in_param', index)?.type, d.params);
-    }
-    const literalOf = (inst, n, pin) => {
-      const value = valueJson(pin?.value, db);
-      if (!value) return null;
-      const d = describe(inst.gi, n);
-      return { kind: 'literal', ...blank, type: pin.typeId == null ? null : typeWord(pinTypeLabel(pin, inst.gi.g)), dict: value.kind === 'map' ? inputDict(d, pin.index, pin.value) : null, value, enum: enumOf(d, pin, value), resource: resourceOf(pin.value) };
-    };
-    /** What an input pin holds that nobody edited and nothing is wired to: the default of the pin (the node's own declaration for a composite), else the zero of its type. */
-    function defaultOf(inst, n, index) {
-      const d = describe(inst.gi, n), info = d.info, pin = { kind: IN_PARAM, index };
-      let type = null, raw = null;
-      if (info.user) {
-        const ty = info.user.iface.inputs.find((q) => q.index === index)?.type;
-        const backend = info.user.iface.id?.shell && SERVER_SERVICES.includes(info.user.iface.id.shell.service) ? 1 : 2;
-        type = ty?.enumId != null ? `E<${ty.enumId}>` : ty?.shell != null ? typeName(backend, ty.shell) : null;
-        raw = ty?.defaultValue ?? null;
-      } else {
-        const def = info.shellId != null ? db.pinDef(info.shellId, 'in_param', index) : null;
-        type = dbType(def?.type, d.params);
-        raw = defaultValueOf(type, def?.default);
-      }
-      let value = raw ? valueJson({ ...raw, set: false }, db) : null;
-      if (!value) { raw = defaultValueOf(type, undefined); value = raw ? valueJson(raw, db) : null; }
-      if (!value) return { kind: 'unset', ...blank, type: typeWord(type) };
-      value.set = false;
-      return { kind: 'literal', ...blank, type: typeWord(type), dict: value.kind === 'map' ? inputDict(d, index, null) : null, value, enum: enumOf(d, pin, value), resource: null };
-    }
     function inputExpr(inst, n, index, st, kind = IN_PARAM) {
       if (kind !== IN_PARAM) return literalOf(inst, n, n.pins.find((p) => p.kind === kind && p.index === index));
       const src = inst.gi.dataIn.get(`${n.index}:${index}`)?.[0];
@@ -567,9 +657,11 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
         for (let i = inst; i.parent; i = i.parent) st.bodies.add(i.gi.res.gkey); // reading what an expanded body's node gives out makes use of the body
         if (!name) return { kind: 'missing', ...blank, node: nodeRef(inst.gi, srcIdx) };
         ex.reads.set(outIdx, (ex.reads.get(outIdx) ?? 0) + 1);
-        return { kind: 'global', ...blank, name, node: nodeRef(inst.gi, srcIdx), pin: pinRef(OUT_PARAM, outIdx, d.outData.find((o) => o.index === outIdx)?.name), from: `${d.fn}.${d.outData.find((o) => o.index === outIdx)?.key}` };
+        return { kind: 'global', ...blank, name, node: nodeRef(inst.gi, srcIdx), pin: pinRef(OUT_PARAM, outIdx, d.outData.find((o) => o.index === outIdx)?.name), from: `${d.fn}.${d.outData.find((o) => o.index === outIdx)?.key}`, subtitle: subtitleAt(inst, sn, d) };
       }
       const key = `${inst.key}/${sn.index}`;
+      // a local variable of constants is declared once for the whole function; one that only the unread chains need stays in them
+      if (d.localVar && (locals.has(key) || (!st.orphans && !isWired(inst, sn)))) return localExpr(inst, sn, d, outIdx, st);
       let recs = st.memo.get(key);
       if (!recs) {
         if (st.visiting.has(key)) return { kind: 'missing', ...blank, node: nodeRef(inst.gi, srcIdx) }; // a data loop
@@ -584,18 +676,48 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
       }
       const rec = recs.get(outIdx);
       if (!rec) return { kind: 'missing', ...blank, node: nodeRef(inst.gi, srcIdx) };
-      const e = { kind: 'var', ...blank, node: nodeRef(inst.gi, srcIdx), pin: rec.objs[0].pin, from: `${d.fn}.${rec.objs[0].key}` };
+      // a local variable is told by its own name, as its title says nothing about which one it is
+      const e = { kind: 'var', ...blank, node: nodeRef(inst.gi, srcIdx), pin: rec.objs[0].pin, from: `${d.localVar ? idOf(inst, sn, d).name : d.fn}.${rec.objs[0].key}`, subtitle: subtitleAt(inst, sn, d) };
       rec.objs.push(e);
       return e;
     }
+    /** Whether a wire feeds an input of a node, also through the pins of the composite calls an expanded body is inside of. */
+    function isWired(inst, n) {
+      const fed = (at, node, pin) => {
+        if (at.gi.dataIn.has(`${node}:${pin}`)) return true;
+        const ext = at.gi.inDataPorts.get(`${node}:${pin}`);
+        return ext != null && at.parent != null && fed(at.parent, at.callNode.index, ext);
+      };
+      return describe(inst.gi, n).inData.some((a) => a.kind === IN_PARAM && fed(inst, n.index, a.index))
+        || [...inst.gi.inDataPorts.keys()].some((k) => { const [node, pin] = k.split(':').map(Number); return node === n.index && fed(inst, node, pin); });
+    }
+    /** The read of an output of a local variable that is declared once (`locals`); the declaration is made at its first read. */
+    function localExpr(inst, n, d, outIdx, st) {
+      const key = `${inst.key}/${n.index}`;
+      let local = locals.get(key);
+      if (!local) {
+        const own = { data: [], memo: new Map(), visiting: new Set(), recs: [], count: 0, bodies: new Set(), nodes: new Set() };
+        const call = callOf(inst, n, d, own, { data: true });
+        for (const o of call.outputs) o.name = call.id.name;
+        locals.set(key, local = { call, bodies: own.bodies, nodes: own.nodes });
+        printed.add(key);
+      }
+      for (const b of local.bodies) st.bodies.add(b);
+      for (const k of local.nodes) st.nodes?.add(k);
+      const o = local.call.outputs.find((x) => x.pin.index === outIdx);
+      if (!o) return { kind: 'missing', ...blank, node: nodeRef(inst.gi, n.index) };
+      o.uses++;
+      const name = local.call.id.name;
+      return { kind: 'local', ...blank, name, type: o.type, dict: o.dict, node: nodeRef(inst.gi, n.index), pin: o.pin, from: `${name}.${o.key}` };
+    }
     /**
-     * Which node a call of a data node is (the execution nodes are known by the id of their case): `data_0007`, behind the ids of the calls an expanded
-     * body is inside of. A Get Local Variable makes a variable of its own wherever it is placed (the variable is what its output pin points at), so it is
+     * Which node a call of a data node is (the execution nodes are known by the id of their case): `0007`, behind the indexes of the calls an expanded
+     * body is inside of (`0005.0007`). A Get Local Variable makes a variable of its own wherever it is placed (the variable is what its output pin points at), so it is
      * `Var_0005`, behind the names of the instances it is in. A composite call is named by its instance instead.
      */
     function idOf(inst, n, d, data) {
       if (d.localVar) return { kind: 'var', name: `${inst.tag}Var_${pad(n.index, 4)}` };
-      if (data && !d.callee) return { kind: 'data', name: `${inst.prefix}data_${pad(n.index, 4)}` };
+      if (data && !d.callee) return { kind: 'data', name: [...inst.key.split('.').filter(Boolean), n.index].map((i) => pad(i, 4)).join('.') };
       return null;
     }
     /** The constant a filter graph's end node takes as an argument after its pins, the graph's evaluation interval, or null. */
@@ -624,30 +746,13 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
       const args = [];
       if (event) args.push({ pin: null, key: 'Event', expr: { kind: 'event', ...blank }, hidden: false });
       // the data nodes the inputs need are collected first (in pin order), so that they come out before the call
-      const pins = [...d.inData];
-      // an input that stands for a pin of the composite this graph is the body of (or a body is expanded into) has no pin of its own in the file
-      const taken = new Set(pins.map((a) => a.key));
-      for (const k of inst.gi.inDataPorts.keys()) {
-        const [node, index] = k.split(':').map(Number);
-        if (node !== n.index || pins.some((a) => a.kind === IN_PARAM && a.index === index)) continue;
-        const name = R.pinName(d.info, { kind: IN_PARAM, index, uid: null }).name ?? null;
-        let key = ident(name) || `_${index}`;
-        if (taken.has(key)) key = `${key}_${index}`;
-        taken.add(key);
-        pins.push({ kind: IN_PARAM, index, name, key });
-      }
-      pins.sort((x, y) => x.kind - y.kind || x.index - y.index);
-      for (const a of pins) {
+      for (const a of inputPins(inst.gi, n, d)) {
         const expr = inputExpr(inst, n, a.index, st, a.kind);
-        // an input the game hides in its editor is only worth a line when it holds something other than its default; one that says what the node's title or
-        // its other pins already say (the operator of a math node, the Count of an assembly) is not
-        const hidden = a.kind === IN_PARAM && expr?.kind === 'literal' && !!(
-          (d.hidden?.has(a.index) && !expr.value.set) || d.redundant?.has(a.index)
-          || (!d.info.user && expr.value.kind === 'enum' && rules.redundantEnums.has(enumFamily(d, { kind: IN_PARAM, index: a.index }, expr.value))));
+        const hidden = hiddenInput(d, a, expr);
         args.push({ pin: pinRef(a.kind, a.index, a.name), key: a.key, expr, hidden });
       }
       return {
-        node: nodeRef(inst.gi, n.index), graph: graphKey(inst.gi.res), via: inst.via, comment: n.comment ?? null, function: d.fn, composite: d.callee ? { name: d.callee.name, instance: `${inst.tag}${inst.comp.get(n.index)}` } : null, id: idOf(inst, n, d, data), input: d.input && !data, args, extra: extraOf(inst, n, d),
+        node: nodeRef(inst.gi, n.index), graph: graphKey(inst.gi.res), via: inst.via, comment: n.comment ?? null, function: d.fn, composite: d.callee ? { name: d.callee.name, instance: `${inst.tag}${inst.comp.get(n.index)}` } : null, id: idOf(inst, n, d, data), input: d.input && !data, sole_input: data ? null : soleInput(inst, n, d), args, extra: extraOf(inst, n, d),
         outputs: d.outData.map((o) => ({ pin: pinRef(OUT_PARAM, o.index, o.name), key: o.key, type: o.type, dict: o.dict, name: null, global: false, uses: 0 })),
       };
     }
@@ -663,12 +768,10 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
 
       const behavior = behaviorOf(inst.gi, n);
       // a flow output the node does not leave through (a composite's output its body never reaches) is wired to nothing that runs
-      const next = d.outFlow.filter((p) => behavior.pins.includes(p.index)).map((p) => ({ pin: pinRef(OUT_FLOW, p.index, p.name), label: p.key, targets: flowTargets(inst, n.index, p.index) }));
+      let next = d.outFlow.filter((p) => behavior.pins.includes(p.index)).map((p) => ({ pin: pinRef(OUT_FLOW, p.index, p.name), label: p.key, targets: flowTargets(inst, n.index, p.index) }));
+      if (isSequenceEvent(d)) next = trimSequence(next, (b) => b.targets.length > 0);
       const terminal = !next.some((b) => b.targets.length);
-      const ports = inst.parent ? [] : [...inst.gi.inFlowPorts].filter(([, list]) => list.some((m) => m.node === n.index)).map(([ext]) => {
-        const pin = externalPin(inst.gi, IN_FLOW, ext);
-        return { pin, label: flowLabel(pin.name) || String(ext) };
-      });
+      const ports = entries.filter((p) => p.targets.some((t) => t.id === ex.id));
       // the calling case is entered by the events inside the composite too, each under the id of the call followed by the id of the event
       const events = d.callee?.body ? eventsOf(d.callee.body, inst.stack).map((e) => `${ex.id}.${e}`) : [];
       caseBodies.set(ex, st.bodies);
@@ -701,9 +804,10 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
       return { inputs, data: st.data, outputs };
     }
     /**
-     * The data nodes no case writes and no output of a composite is made of, as chains: the node that comes last of the longest chain of data wires among the
-     * nodes left is written by itself (nothing reads it, so it assigns nothing), behind the data nodes it needs that are not written yet; then the search is
-     * made again, until every node is written. A composite call needs all of its inputs, whatever its body does with them. Null when nothing is left.
+     * The data nodes no case writes and no output of a composite is made of, as chains: of the nodes left, the first one (in node order) that no other of them
+     * reads is written by itself (nothing reads it, so it assigns nothing), behind the data nodes it needs that are not written yet; then the search is made
+     * again, until every node is written. The order hangs on the node indexes alone, so adding to a chain does not move the others. A composite call needs
+     * all of its inputs, whatever its body does with them. Null when nothing is left.
      */
     function orphanChains() {
       let left = datas.filter((x) => !printed.has(x.key));
@@ -718,24 +822,11 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
         }
         if (!providers.has(x.key)) providers.set(x.key, new Set());
       }
-      const st = { data: [], memo: new Map(), visiting: new Set(), recs: [], count: 0, bodies: new Set() };
+      const st = { data: [], memo: new Map(), visiting: new Set(), recs: [], count: 0, bodies: new Set(), orphans: true };
       const chains = [];
       while (left.length) {
-        const inLeft = new Set(left.map((x) => x.key)), depth = new Map(), open = new Set(), read = new Set();
-        const deep = (key) => {
-          if (depth.has(key)) return depth.get(key);
-          if (open.has(key)) return 0; // a data loop
-          open.add(key);
-          let longest = 0;
-          for (const p of providers.get(key) ?? []) if (inLeft.has(p)) { read.add(p); longest = Math.max(longest, deep(p)); }
-          open.delete(key);
-          depth.set(key, longest + 1);
-          return longest + 1;
-        };
-        for (const x of left) deep(x.key);
-        const ends = left.filter((x) => !read.has(x.key));
-        let best = null;
-        for (const x of ends.length ? ends : left) if (!best || depth.get(x.key) > depth.get(best.key)) best = x;
+        const read = new Set(left.flatMap((x) => [...(providers.get(x.key) ?? [])]));
+        const best = left.find((x) => !read.has(x.key)) ?? left[0]; // a data loop has no node that nothing reads
         const before = st.data.length;
         st.visiting.add(best.key);
         const call = callOf(best.inst, best.n, best.d, st, { data: true });
@@ -753,15 +844,18 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     // what a composite hands out reads the outputs of its execution nodes too, so it is built before the reads are counted
     const face = g.kind === COMPOSITE_BODY_KIND ? interfaceOf() : null;
     const orphans = orphanChains();
+    // in node order, whatever read them first
+    const order = new Map(datas.map((x, i) => [x.key, i]));
+    const variables = [...locals].sort((a, b) => order.get(a[0]) - order.get(b[0])).map(([, local]) => local.call);
     // the output of an execution node is read by cases anywhere in the graph, so it is counted once all of them are built
     cases.forEach((c, i) => { for (const o of c.call.outputs) o.uses = execs[i].reads.get(o.pin.index) ?? 0; });
 
     // who sends the flow to a case: the nodes whose flow outputs are wired to it (a case that is entered by an event has none to name)
-    const callersOf = new Map();
+    const callersOf = new Map(), subtitles = new Map(cases.map((c, i) => [c, subtitleAt(execs[i].inst, execs[i].n, execs[i].d)]));
     for (const c of cases) for (const b of c.next) for (const t of b.targets) {
       if (t.exit) continue;
       const list = callersOf.get(t.id) ?? callersOf.set(t.id, []).get(t.id);
-      if (!list.some((x) => x.id === c.id)) list.push({ id: c.id, function: c.call.function });
+      if (!list.some((x) => x.id === c.id)) list.push({ id: c.id, function: c.call.function, subtitle: subtitles.get(c) });
     }
     // a composite that has events inside is entered by them, as an event is: without callers it has none to list
     cases.forEach((c) => { c.callers = c.event || (c.events.length && !callersOf.get(c.id)?.length) ? null : callersOf.get(c.id) ?? []; });
@@ -801,7 +895,7 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
     const flat = cases.length === 1 && cases[0].kind === 'end' && !orphans;
     const ps = {
       tag: word, namespace: composite ? 'Composite' : SERVER_SERVICES.includes(g.service) ? 'ServerGraphs' : 'ClientGraphs', function: `${word}_${res.guid}`,
-      flat, unreachable: false, flow: composite ? bodyFlow() : null, interface: face, cases: ordered, orphans,
+      flat, unreachable: false, flow: composite ? bodyFlow() : null, interface: face, locals: variables, cases: ordered, orphans,
     };
     uses.set(ps, { bodiesOf, faceBodies, usedNodes });
     return ps;
@@ -809,7 +903,8 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
 
   // ---- what the file makes use of -------------------------------------------------------------------------------------------------------------------
   // A graph that is not a composite body is run by its events. A composite body is run when reachable code enters one of its instances (flow, events inside)
-  // or reads its data; what a body's own reachable cases use is in turn used, and so is what its outputs use.
+  // or reads its data; what a body's own reachable cases use is in turn used, and so is what its outputs use. A call of a composite with events is a
+  // reachable case of its own, wired or not (`describe`).
   const built = new Map(), uses = new Map(); // graph resource -> pseudocode, pseudocode -> { bodiesOf, faceBodies }
   const buildOnce = (res) => { let ps = built.get(res); if (!ps) built.set(res, ps = build(res)); return ps; };
   let live = null;
@@ -841,5 +936,22 @@ export function pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf,
    * the builder expands composites (`expandComposites`); the nodes of a call that is not expanded (a recursive one) are not in the set.
    */
   pseudocodeOf.usedNodes = (res) => { buildOnce(res); return uses.get(built.get(res)).usedNodes; };
+  /**
+   * The nodes of one graph as they stand in it (composite calls are not expanded), for listings of single nodes (calls.mjs): what a node is (`describe`),
+   * its pins, and what an input holds when nothing is wired to it.
+   */
+  pseudocodeOf.graphView = (res) => {
+    const gi = graphInfo(res), here = { gi };
+    return {
+      gi,
+      describe: (n) => describe(gi, n),
+      inputPins: (n) => inputPins(gi, n, describe(gi, n)),
+      hiddenInput: (n, pin, expr) => hiddenInput(describe(gi, n), pin, expr),
+      storedValue: (n, pin) => literalOf(here, n, n.pins.find((p) => p.kind === pin.kind && p.index === pin.index)),
+      defaultValue: (n, index) => defaultOf(here, n, index),
+      subtitle: (n, frames) => subtitleOf(gi, n, describe(gi, n), frames),
+      externalPin: (kind, index) => externalPin(gi, kind, index),
+    };
+  };
   return pseudocodeOf;
 }

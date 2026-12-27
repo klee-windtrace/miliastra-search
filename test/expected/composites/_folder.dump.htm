@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dump composite_order.gia, test_All_Composite.gia, test_composite.gia, test_composite.gil, var_change.gia</title>
+<title>dump composite_order.gia, test_All_Composite.gia, test_composite.gia, test_composite.gil, test_remap.gia, var_change.gia</title>
 <style>
 :root{color-scheme:dark;--bg:#0C0C0C;--panel:#161616;--line:#2e2e2e;--fg:#CCCCCC;--muted:#767676;--accent:#61D6D6}
 *{box-sizing:border-box}
@@ -84,6 +84,15 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.callName{font-weight:700;color:#16C60C}
+.compositeRef{color:#C19C00}
+.subtitle{color:#C19C00}
+.flowName{color:#3A96DD}
+.callId{color:#E74856}
+.unusedRow{color:#C50F1F}
+.defaultNote{color:#767676}
+.droppedName{color:#E74856}
+.nodeRefId{color:#767676}
 .kind{color:#881798}
 .role{color:#3B78FF}
 .count{color:#F2F2F2}
@@ -210,6 +219,10 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="heading">RESOURCE</span> "<span class="declName">Voice Chat Button</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741838</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Voice Chat Hint Queue</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741839</span>'
 <span class="heading">GRAPH_VARIABLE</span> '<span class="graphName">New Node Graph</span>' '<span class="variableName">Var_1</span>' : <span class="typeName">Int</span> <span class="arrow">=</span> <span class="number">1</span></pre>
+<h1><span class="heading">FILE</span> <span class="fileName">test_remap.gia</span></h1>
+<pre class="lines"><span class="heading">GRAPH</span> '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Test_Double</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1610612765</span>' <span class="metaKey">nodes</span>=<span class="metaValue">3</span> <span class="metaKey">role</span>=<span class="metaValue">dependency</span>
+<span class="heading">GRAPH</span> '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Test_Remap</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1610612748</span>' <span class="metaKey">nodes</span>=<span class="metaValue">2</span> <span class="metaKey">role</span>=<span class="metaValue">dependency</span>
+<span class="heading">GRAPH</span> '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Test_Triple</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1610612756</span>' <span class="metaKey">nodes</span>=<span class="metaValue">3</span> <span class="metaKey">role</span>=<span class="metaValue">dependency</span></pre>
 <h1><span class="heading">FILE</span> <span class="fileName">var_change.gia</span></h1>
 <pre class="lines"><span class="heading">GRAPH</span> '<span class="graphName">VAR_TEST</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741841</span>' <span class="metaKey">nodes</span>=<span class="metaValue">7</span>
 <span class="heading">GRAPH</span> '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">VAR_TEST_1</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1610612743</span>' <span class="metaKey">nodes</span>=<span class="metaValue">1</span> <span class="metaKey">role</span>=<span class="metaValue">dependency</span>

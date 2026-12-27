@@ -1,0 +1,71 @@
+# FILE refs_variable.gil
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+# FILE variables_beyond.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+# FILE variables_classic.gil
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+# FILE variables_graph.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+# FILE variables_ref.gil
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+# FILE variables_save.gil
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Entity_Is_Created                   'Player'                                 $0005  out(0) => Multiple_Branches$0004; dropped: Event_Source_Entity, Event_Source_GUID
+# execution node calls
+Multiple_Branches                        'Player'                                 $0004  in(0) <= When_Entity_Is_Created$0005; Control_Expression <= Addition$0006  out(Default) => void
+# data node reads
+Addition                                 'Player'                                 $0006  _0 <= Get_List_Length$0003; _1 <= Get_List_Length$0007  used: Result
+Get_Custom_Variable<"1_chip_1">          'Player'                                 $0001  Target_Entity <= Get_Self_Entity$0002; Variable_Name = "1_chip_1"  used: Variable_Value
+Get_Custom_Variable<"Norm1">             'Player'                                 $0008  Target_Entity <= Get_Self_Entity$0002; Variable_Name = "Norm1"  used: Variable_Value
+Get_List_Length                          'Player'                                 $0003  List <= Get_Custom_Variable<"1_chip_1">$0001  used: Length
+Get_List_Length                          'Player'                                 $0007  List <= Get_Custom_Variable<"Norm1">$0008  used: Length
+Get_Self_Entity                          'Player'                                 $0002    used: Self_Entity

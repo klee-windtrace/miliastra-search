@@ -1,0 +1,29 @@
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+Node_Graph_End_Boolean                   '<filter>Bubble_Bool'                    $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>CharDis_Bool'                   $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>CreaDis_Bool'                   $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Hit_Bool'                       $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Loot_Bool'                      $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Nameplate_Bool'                 $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Proj_Bool'                      $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Scan_Bool'                      $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Tab_Bool'                       $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>VFX_Bool'                       $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Integer                   '<filter>Bubble_Int'                     $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>CharDis_Int'                    $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>CreaDis_Int'                    $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>Hit_Int'                        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>Loot_Int'                       $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>Nameplate_Int'                  $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>Proj_Int'                       $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>Scan_Int'                       $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>Tab_Int'                        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>VFX_Int'                        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+# data node reads
+(none)

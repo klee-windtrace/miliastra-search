@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parseStrict } from '../scripts/mihoyobin.mjs';
-import { SERVER_TYPES, CLIENT_TYPES, readNode, readDefault, constraintOf, buildDb, compareDb, findNodeDir, readGameVersion, textMapFiles, run, typeStr } from '../scripts/build-db.mjs';
+import { SERVER_TYPES, CLIENT_TYPES, readNode, readDefault, constraintOf, buildDb, compareDb, findNodeDir, readGameVersion, textMapFiles, run, typeStr, checkSubtitlePins, subtitleCandidates, RESOLVER_PINS } from '../scripts/build-db.mjs';
 import * as model from '../src/model.mjs';
 import { lenField as ld, varField as vf } from './helpers.mjs';
 
@@ -342,4 +342,44 @@ test('cli: the comparison is printed and --out is written; defaults; --help; bad
   const empty = tmp();
   assert.equal(run(['--genshin', empty], w, e), 1); assert.match(err, /no game resources found/);
   fs.rmSync(drive, { recursive: true, force: true }); fs.rmSync(empty, { recursive: true, force: true });
+});
+
+const rules = { subtitlePins: { nodes: [{ pin: 'in_param:0', nodes: [1, 2] }, { pin: 'meta_rpc:0', nodes: [3] }] } };
+const named = (en, chs = en) => ({ names: { EN: en, CHS: chs } });
+const subtitleDb = () => ({ nodes: {
+  1: { id: 1, ...named('Get Thing'), pins: { 'in_param:0': { ...named('Name'), type: 'Str' } } },
+  2: { id: 2, ...named('Set Thing'), pins: { 'in_param:0': { ...named('Name'), type: 'Str' } } },
+  3: { id: 3, ...named('Send'), pins: { 'client_exec:0': named('Signal Name') } },
+} });
+const subtitleLines = (built, ref) => checkSubtitlePins(built, ref, rules).filter((l) => l.startsWith('CHANGED') && !l.includes('variable pin')).join('\n');
+
+test('subtitle pins: unchanged pins are not listed', () => {
+  assert.equal(subtitleLines(subtitleDb(), subtitleDb()), '');
+  assert.equal(subtitleLines(subtitleDb(), null), '');
+});
+
+test('subtitle pins: renamed nodes and pins, moved pins, types, removed nodes', () => {
+  const built = subtitleDb();
+  built.nodes[1].names.CHS = 'X';
+  built.nodes[1].pins = { 'in_param:0': { ...named('Count'), type: 'Int' }, 'in_param:1': { ...named('Name'), type: 'Str' } };
+  delete built.nodes[2];
+  built.nodes[3].pins['client_exec:0'] = named('Signal');
+  const out = subtitleLines(built, subtitleDb());
+  assert.match(out, /^CHANGED {2}1 "Get Thing" in_param:0: node renamed: CHS "Get Thing" -> "X"; pin renamed: EN "Name" -> "Count", CHS "Name" -> "Count" \("Name" is at in_param:1\); pin type changed: Str -> Int; not a String pin \(type Int\); String pins added: in_param:1 "Name"; String pins gone: in_param:0 "Name"$/m);
+  assert.match(out, /^CHANGED {2}2 "Set Thing" in_param:0: node removed \(was "Set Thing"\)$/m);
+  assert.match(out, /^CHANGED {2}3 "Send" client_exec:0: pin renamed: .*; not the Signal Name pin \(named "Signal"\)$/m);
+});
+
+test('subtitle candidates: fixed String inputs and Signal Name pins of nodes the reference does not have', () => {
+  const built = subtitleDb();
+  built.nodes[10] = { id: 10, ...named('New Node'), pins: { 'in_param:0': { ...named('pin'), type: 'Str' }, 'in_param:1': { ...named('any'), type: 'R<T>' }, 'out_param:0': { ...named('out'), type: 'Str' } } };
+  built.nodes[11] = { id: 11, ...named('Node 2'), pins: { 'in_param:0': { ...named('other pin'), type: 'Str' }, 'client_exec:0': named('Signal Name') } };
+  built.nodes[12] = { id: 12, ...named('Numbers'), pins: { 'in_param:0': { ...named('n'), type: 'Int' } } };
+  assert.deepEqual(subtitleCandidates(built, subtitleDb(), rules).map((c) => c.label), ['New_Node.pin', 'Node_2.other_pin', 'Node_2.Signal_Name']);
+});
+
+test('the shipped database has every pin a subtitle depends on', () => {
+  const shipped = JSON.parse(fs.readFileSync(new URL('../data/nodes.json', import.meta.url), 'utf8'));
+  assert.deepEqual(checkSubtitlePins(shipped, shipped).filter((l) => l.startsWith('CHANGED')), []);
+  for (const [id, key] of RESOLVER_PINS) assert.ok(shipped.nodes[id].pins[key], `${id} ${key}`);
 });

@@ -1,0 +1,15 @@
+string_resolution.gil:# signal calls
+string_resolution.gil:Test1<"A">                               'Custom'                                 $0012  Str1 = "A"; Str2 = "B"; Int3 = 0  out(0) => Send_Signal$0013
+string_resolution.gil:Test2<"C">                               UNUSED 'Custom'                          $0011  in(0) <= void; Condition = true; String = "C"  out(Yes) => Send_Signal$0013; out(No) => void
+string_resolution.gil:Test4<"D">                               UNUSED 'Custom'                          $0019  in(0) <= Set_Node_Graph_Variable<"Var">$0015; String <= Get_Node_Graph_Variable<"Var">$0016  out(0) => Send_Signal$0013
+string_resolution.gil:Test5<"E">                               UNUSED 'Custom'                          $0025  in(0) <= void; Target_Entity = null (default); Variable_Name = "E"; Variable_Value = "F"  out(0) => Send_Signal$0013
+string_resolution.gil:Monitor_Signal                           '<composite>Test1'                       $0004  out(0) => exit(0); dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+string_resolution.gil:Send_Signal                              'Custom'                                 $0013  in(0) <= 'Test2'<"C">$0011 out(Yes), 'Test1'<"A">$0012, 'Test4'<"D">$0019, 'Test5'<"E">$0025  out(0) => void
+test_All_Static.gia:# signal calls
+test_All_Static.gia:listen Static_1                                 'All_Static'                             $0027  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+test_All_Static.gia:listen Static_2                                 'All_Static'                             $0028  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+test_All_Static.gia:Monitor_Signal<"Static_1">               'All_Static'                             $0027  out(0) => Send_Signal<"Static_2">$0029; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+test_All_Static.gia:Monitor_Signal<"Static_2">               'All_Static'                             $0028  out(0) => Send_Signal<"Static_1">$0030; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+test_All_Static.gia:Send_Signal<"Static_1">                  'All_Static'                             $0030  in(0) <= Monitor_Signal<"Static_2">$0028  out(0) => void
+test_All_Static.gia:Send_Signal<"Static_2">                  'All_Static'                             $0029  in(0) <= Monitor_Signal<"Static_1">$0027  out(0) => void
+test_resolution.gia:# signal calls

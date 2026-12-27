@@ -1,0 +1,61 @@
+# signal calls
+send   Static_1                                 'All_Composite' [inlined via 'Create Composite Node(24)'] $0027$0030
+listen Static_1                                 'All_Composite' [inlined via 'Create Composite Node(20)'] $0023$0027 dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+send   Static_2                                 'All_Composite' [inlined via 'Create Composite Node(19)'] $0022$0029
+listen Static_2                                 'All_Composite' [inlined via 'Create Composite Node(25)'] $0028$0028 dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+# composite calls
+Create Composite Node                    'All_Composite'                          $0001    out(0) => 'Create Composite Node(1)'$0002; used: Event_Source_Entity, Variable_Name
+Create Composite Node(1)                 'All_Composite'                          $0002  in(0) <= 'Create Composite Node'$0001; Control_Expression <= 'Create Composite Node'$0001.Variable_Name  out(1) => 'Create Composite Node(15)'$0018
+Create Composite Node(10)                'All_Composite'                          $0013    used: Value
+Create Composite Node(11)<"Static_Timer"> 'All_Composite'                          $0014  in(0) <= 'Create Composite Node(4)'$0006; Timer_Name <= 'Create Composite Node(10)'$0013; Target_Entity <= 'Create Composite Node(2)'$0003.Event_Source_Entity
+Create Composite Node(12)                'All_Composite'                          $0015    used: Value
+Create Composite Node(13)<"Static_Var">  'All_Composite'                          $0016  Target_Entity <= 'Create Composite Node'$0001.Event_Source_Entity; Variable_Name <= 'Create Composite Node(12)'$0015  used: Variable_Value
+Create Composite Node(14)<"Static_Var">  'All_Composite'                          $0017  in(0) <= 'Create Composite Node(15)'$0018; Variable_Value <= 'Create Composite Node(13)'<"Static_Var">$0016; Variable_Name <= 'Create Composite Node(12)'$0015; Target_Entity <= 'Create Composite Node'$0001.Event_Source_Entity
+Create Composite Node(15)                'All_Composite'                          $0018  in(0) <= 'Create Composite Node(1)'$0002; Target_Entity <= 'Create Composite Node'$0001.Event_Source_Entity  out(0) => 'Create Composite Node(14)'<"Static_Var">$0017
+Create Composite Node(16)                'All_Composite'                          $0019    out(0) => 'Create Composite Node(17)'$0020; used: Variable_Name
+Create Composite Node(17)                'All_Composite'                          $0020  in(0) <= 'Create Composite Node(16)'$0019; Control_Expression <= 'Create Composite Node(16)'$0019  out(1) => 'Create Composite Node(18)'$0021
+Create Composite Node(18)                'All_Composite'                          $0021  in(0) <= 'Create Composite Node(17)'$0020  out(0) => 'Create Composite Node(21)'<"Static_Graph">$0024
+Create Composite Node(19)                'All_Composite'                          $0022  in(0) <= 'Create Composite Node(20)'$0023
+Create Composite Node(2)                 'All_Composite'                          $0003    out(0) => 'Create Composite Node(3)'$0005; used: Event_Source_Entity, Timer_Name
+Create Composite Node(20)                'All_Composite'                          $0023    out(0) => 'Create Composite Node(19)'$0022
+Create Composite Node(21)<"Static_Graph"> 'All_Composite'                          $0024  in(0) <= 'Create Composite Node(18)'$0021; Variable_Name <= 'Create Composite Node(23)'$0026; Variable_Value <= 'Create Composite Node(22)'<"Static_Graph">$0025
+Create Composite Node(22)<"Static_Graph"> 'All_Composite'                          $0025  Variable_Name <= 'Create Composite Node(23)'$0026  used: Variable_Value
+Create Composite Node(23)                'All_Composite'                          $0026    used: Value
+Create Composite Node(24)                'All_Composite'                          $0027  in(0) <= 'Create Composite Node(25)'$0028
+Create Composite Node(25)                'All_Composite'                          $0028    out(0) => 'Create Composite Node(24)'$0027
+Create Composite Node(3)                 'All_Composite'                          $0005  in(0) <= 'Create Composite Node(2)'$0003; Control_Expression <= 'Create Composite Node(2)'$0003.Timer_Name  out(1) => 'Create Composite Node(4)'$0006
+Create Composite Node(4)                 'All_Composite'                          $0006  in(0) <= 'Create Composite Node(3)'$0005; Target_Entity <= 'Create Composite Node(2)'$0003.Event_Source_Entity  out(0) => 'Create Composite Node(11)'<"Static_Timer">$0014
+Create Composite Node(5)                 'All_Composite'                          $0008  in(0) <= 'Create Composite Node(6)'$0009; Target_Entity <= 'Create Composite Node(7)'$0010.Event_Source_Entity  out(0) => 'Create Composite Node(9)'<"Static_Global">$0012
+Create Composite Node(6)                 'All_Composite'                          $0009  in(0) <= 'Create Composite Node(7)'$0010; Control_Expression <= 'Create Composite Node(7)'$0010.Timer_Name  out(1) => 'Create Composite Node(5)'$0008
+Create Composite Node(7)                 'All_Composite'                          $0010    out(0) => 'Create Composite Node(6)'$0009; used: Event_Source_Entity, Timer_Name
+Create Composite Node(8)                 'All_Composite'                          $0011    used: Value
+Create Composite Node(9)<"Static_Global"> 'All_Composite'                          $0012  in(0) <= 'Create Composite Node(5)'$0008; Timer_Name <= 'Create Composite Node(8)'$0011; Target_Entity <= 'Create Composite Node(7)'$0010.Event_Source_Entity
+# event nodes
+Monitor_Signal<"Static_1">               '<composite>Create Composite Node(20)'   $0027  out(0) => exit(0); dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+Monitor_Signal<"Static_2">               '<composite>Create Composite Node(25)'   $0028  out(0) => exit(0); dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+When_Custom_Variable_Changes             '<composite>Create Composite Node'       $0001  out(0) => exit(0); used: Event_Source_Entity, Variable_Name; dropped: Event_Source_GUID, Pre_Change_Value, Post_Change_Value
+When_Global_Timer_Is_Triggered           '<composite>Create Composite Node(7)'    $0014  out(0) => exit(0); used: Event_Source_Entity, Timer_Name; dropped: Event_Source_GUID
+When_Node_Graph_Variable_Changes         '<composite>Create Composite Node(16)'   $0004  out(0) => exit(0); used: Variable_Name; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value, Post_Change_Value
+When_Timer_Is_Triggered                  '<composite>Create Composite Node(2)'    $0006  out(0) => exit(0); used: Event_Source_Entity, Timer_Name; dropped: Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
+# execution node calls
+Multiple_Branches                        '<composite>Create Composite Node(1)'    $0002  in(0) <= entry(0); Control_Expression <= In.Control_Expression  out(Default) => void; out(Static_Var) => exit(1)
+Multiple_Branches                        '<composite>Create Composite Node(17)'   $0007  in(0) <= entry(0); Control_Expression <= In.Control_Expression  out(Default) => void; out(Static_Graph) => exit(1)
+Multiple_Branches                        '<composite>Create Composite Node(3)'    $0010  in(0) <= entry(0); Control_Expression <= In.Control_Expression  out(Default) => void; out(Static_Timer) => exit(1)
+Multiple_Branches                        '<composite>Create Composite Node(6)'    $0011  in(0) <= entry(0); Control_Expression <= In.Control_Expression  out(Default) => void; out(Static_Global) => exit(1)
+Send_Signal<"Static_1">                  '<composite>Create Composite Node(24)'   $0030  in(0) <= entry(0)  out(0) => void
+Send_Signal<"Static_2">                  '<composite>Create Composite Node(19)'   $0029  in(0) <= entry(0)  out(0) => void
+Set_Custom_Variable                      '<composite>Create Composite Node(14)'   $0038  in(0) <= entry(0); Target_Entity <= In.Target_Entity; Variable_Name <= In.Variable_Name; Variable_Value <= In.Variable_Value; Trigger_Event = false  out(0) => void
+Set_Custom_Variable<"Static_Var">        '<composite>Create Composite Node(15)'   $0037  in(0) <= entry(0); Target_Entity <= In.Target_Entity; Variable_Name = "Static_Var"; Variable_Value = 0.00; Trigger_Event = true (default)  out(0) => exit(0)
+Set_Node_Graph_Variable                  '<composite>Create Composite Node(21)'   $0042  in(0) <= entry(0); Variable_Name <= In.Variable_Name; Variable_Value <= In.Variable_Value; Trigger_Event = false  out(0) => void
+Set_Node_Graph_Variable<"Static_Graph">  '<composite>Create Composite Node(18)'   $0041  in(0) <= entry(0); Variable_Name = "Static_Graph"; Variable_Value = undefined (default); Trigger_Event = true (default)  out(0) => exit(0)
+Start_Global_Timer<"Static_Global">      '<composite>Create Composite Node(5)'    $0031  in(0) <= entry(0); Target_Entity <= In.Target_Entity; Timer_Name = "Static_Global"  out(0) => exit(0)
+Start_Timer<"Static_Timer">              '<composite>Create Composite Node(4)'    $0034  in(0) <= entry(0); Target_Entity <= In.Target_Entity; Timer_Name = "Static_Timer"; Loop = false; Timer_Sequence = undefined (default)  out(0) => exit(0)
+Stop_Global_Timer                        '<composite>Create Composite Node(9)'    $0032  in(0) <= entry(0); Target_Entity <= In.Target_Entity; Timer_Name <= In.Timer_Name  out(0) => void
+Stop_Timer                               '<composite>Create Composite Node(11)'   $0035  in(0) <= entry(0); Target_Entity <= In.Target_Entity; Timer_Name <= In.Timer_Name  out(0) => void
+# data node reads
+Get_Custom_Variable                      '<composite>Create Composite Node(13)'   $0040  Target_Entity <= In.Target_Entity; Variable_Name <= In.Variable_Name  used: Variable_Value
+Get_Local_Variable                       '<composite>Create Composite Node(10)'   $0036  Initial_Value = "Static_Timer"  used: Value; dropped: Local_Variable
+Get_Local_Variable                       '<composite>Create Composite Node(12)'   $0039  Initial_Value = "Static_Var"  used: Value; dropped: Local_Variable
+Get_Local_Variable                       '<composite>Create Composite Node(23)'   $0043  Initial_Value = "Static_Graph"  used: Value; dropped: Local_Variable
+Get_Local_Variable                       '<composite>Create Composite Node(8)'    $0033  Initial_Value = "Static_Global"  used: Value; dropped: Local_Variable
+Get_Node_Graph_Variable                  '<composite>Create Composite Node(22)'   $0044  Variable_Name <= In.Variable_Name  used: Variable_Value

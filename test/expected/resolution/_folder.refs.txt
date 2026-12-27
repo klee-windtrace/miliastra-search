@@ -1,6 +1,14 @@
 composite        "Create Composite Node"            6 call: ['Dynamic'; 'Indirect'; 'Static'; '<composite>Create Composite Node(1)']
 composite        "Create Composite Node(1)"         3 call: ['Dynamic'; 'Indirect'; 'Static']
+composite        "Gets"                             1 call: ['Compose']
+composite        "Reads"                            1 call: ['Compose']
+composite        "Sets"                             1 call: ['Compose']
+composite        "Test1"                            1 call: ['Custom']
+composite        "Test2"                            1 call: ['Custom']
+composite        "Test4"                            1 call: ['Custom']
+composite        "Test5"                            1 call: ['Custom']
 custom_variable  "* (listener for any name)"        1 listen: ['Dynamic']
+custom_variable  "E" (Str)                          0 get: [], 0 set: [], 1 trigger: ['Custom']
 custom_variable  "Static_Var" (Flt)                 1 get: ['All_Static'], 1 set: ['All_Static'], 1 trigger: ['All_Static'], 1 listen: ['All_Static']
 custom_variable  "test" (Str)                       1 get: ['Dynamic'], 0 set: []
 custom_variable  "test1"                            1 get: ['Indirect'], 0 set: []
@@ -8,8 +16,34 @@ custom_variable  "var1"                             0 get: [], 0 set: [], 2 list
 custom_variable  "var2"                             0 get: [], 0 set: [], 2 listen: ['Dynamic'; 'Static']
 custom_variable  "var3"                             0 get: [], 0 set: [], 2 listen: ['Dynamic'; 'Static']
 global_timer     "* (listener for any name)"        1 listen: ['Dynamic']
+global_timer     "<dynamic>"                        2 stop: ['Badwired']
+global_timer     "Correct_1"                        1 stop: ['Wired']
+global_timer     "Correct_2"                        1 stop: ['Wired']
 global_timer     "Static_Global"                    1 start: ['All_Static'], 1 stop: ['All_Static'], 1 listen: ['All_Static']
 global_timer     "test3"                            1 get-time: ['Indirect']
+graph_variable   "G_Const" (Str)                    ['Source']: 1 get, 0 set
+graph_variable   "G_Diff" (Str)                     ['Source']: 1 get, 2 set
+graph_variable   "G_Disagree" (Str)                 ['Source']: 1 get, 1 set
+graph_variable   "G_Empty" (Str)                    ['Source']: 1 get, 0 set
+graph_variable   "G_Same" (Str)                     ['Source']: 1 get, 2 set
+graph_variable   "G_Set" (Str)                      ['Source']: 1 get, 1 set
+graph_variable   "G_Unknown" (Str)                  ['Source']: 1 get, 0 set
+graph_variable   "G_Const" (Str)                    ['Compose']: 1 get, 0 set
+graph_variable   "G_Diff" (Str)                     ['Compose']: 1 get, 2 set
+graph_variable   "G_Disagree" (Str)                 ['Compose']: 1 get, 1 set
+graph_variable   "G_Empty" (Str)                    ['Compose']: 1 get, 0 set
+graph_variable   "G_Same" (Str)                     ['Compose']: 1 get, 2 set
+graph_variable   "G_Set" (Str)                      ['Compose']: 1 get, 1 set
+graph_variable   "G_Unknown" (Str)                  ['Compose']: 1 get, 0 set
+graph_variable   "G_Over" (Str)                     ['Mount_1']: 1 get, 0 set
+graph_variable   "G_Over" (Str)                     ['Mount_2']: 1 get, 0 set
+graph_variable   "G_Over" (Str)                     ['Mount_3']: 1 get, 0 set
+graph_variable   "Var_1" (Str)                      ['Wired']: 1 get, 0 set
+graph_variable   "Var_2" (Str)                      ['Wired']: 1 get, 1 set
+graph_variable   "Var" (Str)                        ['Custom']: 1 get, 0 set, 1 trigger
+graph_variable   "<dynamic>" (Str)                  ['Badwired']: 1 get, 1 set
+graph_variable   "Var_1" (Str)                      ['Badwired']: 0 get, 0 set
+graph_variable   "Var_2" (Str)                      ['Badwired']: 1 get, 0 set
 graph_variable   "Static_Graph" (L<Gid>)            ['All_Static']: 1 get, 1 set, 1 trigger, 1 listen
 graph_variable   "gvar1"                            ['Static']: 0 get, 0 set, 2 listen
 graph_variable   "gvar3"                            ['Static']: 0 get, 0 set, 1 listen
@@ -19,9 +53,22 @@ graph_variable   "* (listener for any name)"        1 listen: ['Dynamic']
 graph_variable   "gvar1"                            ['Dynamic']: 0 get, 0 set, 1 listen
 graph_variable   "name" (Str)                       ['Dynamic']: 1 get, 0 set
 graph_variable   "test2" (Str)                      ['Indirect']: 2 get, 0 set
+mount            'Mount_2'                          1 entity: GIL_LEVEL_ENTITY:"Stage Entity"
+mount            'Mount_3'                          1 player: PLAYER_TEMPLATE:"Default Template", 1 entity: OBJECT:"Empty Model"
 signal           "Static_1"                         1 listen: ['All_Static'], 1 send: ['All_Static']
 signal           "Static_2"                         1 listen: ['All_Static'], 1 send: ['All_Static']
-timer            "<dynamic>"                        0 start: [], 0 stop: [], 1 listen: ['Dynamic']
+timer            "<dynamic>"                        0 start: [], 4 stop: ['Source'; 'Compose'], 6 pause: ['Compose'; 'Source'], 1 resume: ['Mount_3'], 1 listen: ['Dynamic']
+timer            "<unset>"                          0 start: [], 2 stop: ['Source'; 'Compose'], 2 pause: ['Compose'; 'Source']
+timer            "Agree"                            0 start: [], 2 stop: ['Source'; 'Compose']
+timer            "Change"                           0 start: [], 0 stop: [], 2 pause: ['Compose'; 'Source']
+timer            "Changed"                          0 start: [], 2 stop: ['Source'; 'Compose']
+timer            "Const"                            0 start: [], 2 stop: ['Source'; '<composite>Reads']
+timer            "Correct"                          0 start: [], 0 stop: [], 2 pause: ['Compose'; 'Source']
+timer            "Init"                             0 start: [], 0 stop: [], 2 pause: ['Compose'; 'Source']
+timer            "Initial"                          0 start: [], 2 stop: ['Source'; 'Compose']
+timer            "Name"                             1 start: ['Chain'], 0 stop: []
+timer            "Newer"                            0 start: [], 0 stop: [], 1 resume: ['Mount_2']
+timer            "Older"                            0 start: [], 0 stop: [], 1 resume: ['Mount_1']
 timer            "Static_Timer" (onetime)           1 start: ['All_Static'], 1 stop: ['All_Static'], 1 listen: ['All_Static']
 timer            "test4"                            0 start: [], 1 stop: ['Indirect']
 timer            "tm"                               0 start: [], 0 stop: [], 1 listen: ['Static']

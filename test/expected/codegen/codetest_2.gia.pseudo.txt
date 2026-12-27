@@ -33,7 +33,7 @@ ServerGraphs['Status'] = async function Status_1073741830($,node){
         Removal_Reason: Enum("Unit Status Removal Reason", "Dispelled"), // (default)
         Remover_Entity: $.Ety_004, // When_Unit_Status_Changes.Applier_Entity
       });
-      void "node_0005"; // Set_Node_Graph_Variable
+      void "node_0005"; // Set_Node_Graph_Variable<"gvar">
     }
     case 'node_0005':{ // called from 'node_0003: Remove_Unit_Status'
       const {
@@ -48,7 +48,7 @@ ServerGraphs['Status'] = async function Status_1073741830($,node){
       $.input = "input: 0";
       void "node_0012"; // Linear_Flow
     }
-    case 'node_0012':{ // called from 'node_0005: Set_Node_Graph_Variable'
+    case 'node_0012':{ // called from 'node_0005: Set_Node_Graph_Variable<"gvar">'
       await Composite['Linear Flow']($, "Comp_0012", {}, $.input); // .Next=="0"
       $.input = "input: 1";
       await GoTo("node_0021"); // Two_In_One_Out
@@ -78,7 +78,7 @@ ServerGraphs['Status'] = async function Status_1073741830($,node){
       for await ($.next of Composite['With Event']($, "Comp_0036", {}, node === "node_0036" ? $.input : node.slice(node.indexOf('.')+1))) {
         switch($.next){
           case "0":
-            await GoTo("node_0034"); // Set_Custom_Variable
+            await GoTo("node_0034"); // Set_Custom_Variable<"x">
             break;
           default:
             return;
@@ -99,9 +99,9 @@ ServerGraphs['Status'] = async function Status_1073741830($,node){
         Variable_Value: Bol_01, // Exposed_Local.Value
         Trigger_Event: Bol_01, // Exposed_Local.Value
       });
-      void "node_0039"; // Set_Custom_Variable
+      void "node_0039"; // Set_Custom_Variable<"y">
     }
-    case 'node_0039':{ // called from 'node_0034: Set_Custom_Variable'
+    case 'node_0039':{ // called from 'node_0034: Set_Custom_Variable<"x">'
       const {
         Consume: Bol_01,
       } = Composite['Exposed Native']($, "Comp_0046", {
@@ -114,9 +114,9 @@ ServerGraphs['Status'] = async function Status_1073741830($,node){
         Variable_Value: Bol_01, // Exposed_Native.Consume
         Trigger_Event: Bol_01, // Exposed_Native.Consume
       });
-      void "node_0040"; // Set_Custom_Variable
+      void "node_0040"; // Set_Custom_Variable<"z">
     }
-    case 'node_0040':{ // called from 'node_0039: Set_Custom_Variable'
+    case 'node_0040':{ // called from 'node_0039: Set_Custom_Variable<"y">'
       const {
         Result: Bol_01,
       } = Composite['Exposed Computed']($, "Comp_0054", {});
@@ -175,8 +175,7 @@ Composite['Calling Twice'] = function Composite_1610612743($,Comp,In = {},node){
   let next;
   return (async function* GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0019':{ // no callers
+      case 'input: 0':{ // case 'node_0019'
         ({
           Next: next,
         } = Double_Branch({
@@ -222,7 +221,7 @@ Composite['Exposed Computed'] = function Composite_1610612748($,Comp,In = {},nod
   if (!node){
     const {
       Result: Bol_01,
-    } = Greater_Than("data_0047", {
+    } = Greater_Than$0047({
       Left_Value: $$.Int_002, // Add_Unit_Status.Slot_ID
       Right_Value: $$.Int_002, // Add_Unit_Status.Slot_ID
     });
@@ -233,8 +232,7 @@ Composite['Exposed Computed'] = function Composite_1610612748($,Comp,In = {},nod
   }
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0048':{ // no callers
+      case 'input: 0':{ // case 'node_0048'
         ({
           Slot_ID: $$.Int_002,
         } = Add_Unit_Status({
@@ -253,21 +251,15 @@ Composite['Exposed Computed'] = function Composite_1610612748($,Comp,In = {},nod
 Composite['Exposed Local'] = function Composite_1610612745($,Comp,In = {
   Target_Entity: Ety,
 },node){
+  const Var_0037 = Get_Local_Variable(Comp + "_Var_0037", {Initial_Value: Bol(true)});
   if (!node){
-    const {
-      Value: Bol_02,
-    } = Get_Local_Variable(Comp + "_Var_0037", {
-      Initial_Value: Bol(true),
-    });
-
     return {
-      Value: Bol_02, // Get_Local_Variable.Value
+      Value: Bol(Var_0037.Value),
     };
   }
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0038':{ // no callers
+      case 'input: 0':{ // case 'node_0038'
         Forwarding_Event({
           Target_Entity: In.Target_Entity,
         });
@@ -288,8 +280,7 @@ Composite['Exposed Native'] = function Composite_1610612746($,Comp,In = {
   }
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0044':{ // no callers
+      case 'input: 0':{ // case 'node_0044'
         ({
           Consume: $$.Bol_001,
         } = Consume_Gift_Box({
@@ -306,8 +297,7 @@ Composite['Exposed Native'] = function Composite_1610612746($,Comp,In = {
 Composite['Linear Flow'] = function Composite_1610612738($,Comp,In = {},node){
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0008':{ // no callers
+      case 'input: 0':{ // case 'node_0008'
         Set_Node_Graph_Variable({
           Variable_Name: "gvar",
           Variable_Value: Int(0),
@@ -320,15 +310,10 @@ Composite['Linear Flow'] = function Composite_1610612738($,Comp,In = {},node){
 };
 
 Composite['Simple Data'] = function Composite_1610612737($,Comp,In = {},node){
+  const Var_0004 = Get_Local_Variable(Comp + "_Var_0004", {Initial_Value: Int(42)});
   if (!node){
-    const {
-      Value: Int_02,
-    } = Get_Local_Variable(Comp + "_Var_0004", {
-      Initial_Value: Int(42),
-    });
-
     return {
-      Value: Int_02, // Get_Local_Variable.Value
+      Value: Int(Var_0004.Value),
     };
   }
 };
@@ -336,8 +321,7 @@ Composite['Simple Data'] = function Composite_1610612737($,Comp,In = {},node){
 Composite['Terminal'] = function Composite_1610612739($,Comp,In = {},node){
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0013':{ // no callers
+      case 'input: 0':{ // case 'node_0013'
         Break_Loop();
         return Exit();
       }
@@ -351,8 +335,7 @@ Composite['Two Exclusive Outs'] = function Composite_1610612742($,Comp,In = {
   let next;
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0010':{ // no callers
+      case 'input: 0':{ // case 'node_0010'
         ({
           Next: next,
         } = Double_Branch({
@@ -371,15 +354,13 @@ Composite['Two Exclusive Outs'] = function Composite_1610612742($,Comp,In = {
 Composite['Two In One Out'] = function Composite_1610612741($,Comp,In = {},node){
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0017':{ // no callers
+      case 'input: 0':{ // case 'node_0017'
         Print_String({
           String: "First",
         });
         return { Next: "0" };
       }
-      case 'input: 1':
-      case 'node_0018':{ // no callers
+      case 'input: 1':{ // case 'node_0018'
         Print_String({
           String: "Second",
         });
@@ -415,11 +396,10 @@ Composite['With Event'] = function Composite_1610612744($,Comp,In = {},node){
             return yield "0";
         }
       }
-      case 'input: 0':
-      case 'node_0032':{ // no callers
+      case 'input: 0':{ // case 'node_0032'
         const {
           Self_Entity: Ety_01,
-        } = Get_Self_Entity("data_0033", {});
+        } = Get_Self_Entity$0033({});
 
         Set_Custom_Variable({
           Target_Entity: Ety_01, // Get_Self_Entity.Self_Entity

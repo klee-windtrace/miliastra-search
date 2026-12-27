@@ -1,0 +1,69 @@
+# FILE string_resolution.gil
+format                 gil
+detected_by            header
+file_size              47517
+container_file_type    gil
+engine_version         7.3.0
+mode                   classic
+level_name             string_resolution
+node_db_version        7.3.0
+stage_id               1074331652
+origin_id              1074331652
+created                2026-12-26T15:56:12Z
+resources              75
+graphs                 16
+nodes                  152
+composite_bodies       7
+declarations           7
+structs                0
+mounts                 3
+unresolved_node_types  0
+CLASS OBJECT class=1 count=1 size=0.59 kb (1.27%)
+CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (7.67%)
+CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.09%)
+CLASS ENTITY_NODE_GRAPH class=9 count=16 size=24.08 kb (51.89%)
+CLASS COMPOSITE_NODE_DECL class=12 count=7 size=1.79 kb (3.86%)
+CLASS CAMERA class=13 count=1 size=0.08 kb (0.18%)
+CLASS UI_CONTROL class=15 count=18 size=2.65 kb (5.71%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.26 kb (0.55%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=0.69 kb (1.48%)
+CLASS INTERFACE_LAYOUT class=20 count=6 size=0.84 kb (1.81%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (5.63%)
+CLASS GIL_CHARACTER_ENTITY class=- count=1 size=0.70 kb (1.51%)
+CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.11%)
+CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.24 kb (0.52%)
+CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.57 kb (9.84%)
+CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.07%)
+SECTION root.2 resources=0 size=0.02 kb (0.04%) description='level name'
+SECTION root.4 resources=3 size=1.54 kb (3.31%) description='templates: prefabs, player and character templates, creation templates'
+SECTION root.5 resources=19 size=5.51 kb (11.88%) description='entities placed in the level, plus the stage, player and character entities'
+SECTION root.6 resources=0 size=1.84 kb (3.97%) description='folder index'
+SECTION root.7 resources=1 size=3.56 kb (7.67%) description='terrains'
+SECTION root.8 resources=0 size=0.62 kb (1.34%) description='prefab editing area: open prefab drafts and their instances'
+SECTION root.9 resources=24 size=3.53 kb (7.60%) description='UI: layouts and their controls'
+SECTION root.10.1 resources=9 size=19.17 kb (41.31%) description='node graphs (entity, status, class, item, skill, filter, creation graphs)'
+SECTION root.10.2 resources=7 size=1.79 kb (3.86%) description='node declarations: signals and composite declarations'
+SECTION root.10.3 resources=0 size=0.02 kb (0.05%) description='composite palette: the folders of the composites'
+SECTION root.10.4 resources=7 size=4.91 kb (10.58%) description='composite bodies: the graphs inside composite nodes'
+SECTION root.11.1 resources=0 size=0.06 kb (0.14%) description='level settings'
+SECTION root.11.2 resources=0 size=0.28 kb (0.60%) description='level settings'
+SECTION root.11.3 resources=1 size=0.04 kb (0.08%) description='respawn points'
+SECTION root.11.5 resources=1 size=0.04 kb (0.09%) description='preset points'
+SECTION root.11.6 resources=0 size=0.02 kb (0.04%) description='level settings'
+SECTION root.11.7 resources=0 size=0.00 kb (0.01%) description='level settings'
+SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='level settings'
+SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
+SECTION root.14 resources=0 size=0.16 kb (0.34%)
+SECTION root.15 resources=2 size=2.67 kb (5.75%) description='configs: unit statuses, classes, skills, items and the like'
+SECTION root.18 resources=1 size=0.08 kb (0.18%) description='cameras'
+SECTION root.22 resources=0 size=0.02 kb (0.05%) description='component names'
+SECTION root.23 resources=0 size=0.01 kb (0.02%)
+SECTION root.25 resources=0 size=0.17 kb (0.36%) description='peripheral systems: score groups, achievements, leaderboards'
+SECTION root.29 resources=0 size=0.06 kb (0.12%) description='editor info'
+SECTION root.35 resources=0 size=0.01 kb (0.03%)
+SECTION root.36 resources=0 size=0.07 kb (0.15%) description='multi-language texts'
+SECTION root.38 resources=0 size=0.01 kb (0.01%)
+SECTION root.43 resources=0 size=0.01 kb (0.02%) description='engine version'
+SECTION root.46 resources=0 size=0.05 kb (0.10%)
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
+FOLDER /(default)/ graphs=16 resources=1

@@ -52,7 +52,7 @@ test('llm --tar: every line of the one text of llm is in some file, and the file
     for (const [name, text] of files) if (name !== 'llm.md' && name !== 'files.log') for (const l of lines(text)) have.set(l, (have.get(l) ?? 0) + 1);
     // left aside: blank lines, the headings of the parts, the end mark, and the FILE lines, which the archive places once per file
     const missing = lines(cli(['llm', ...inputs]).out).filter((l) => {
-      if (l === '' || /^# (INFO|DUMP|REFS|CODE|END|FILE\t.*)$/.test(l)) return false;
+      if (l === '' || /^# (INFO|DUMP|REFS|CALLS|CODE|END|FILE\t.*)$/.test(l)) return false;
       const n = have.get(l) ?? 0;
       have.set(l, n - 1);
       return n <= 0;

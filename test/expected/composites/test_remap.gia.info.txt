@@ -1,0 +1,21 @@
+# FILE test_remap.gia
+format                 gia
+detected_by            header
+file_size              1751
+container_file_type    gia
+engine_version         7.3.0
+mode                   beyond
+export_name            test_remap.gia
+node_db_version        7.3.0
+resources              6
+primary                1
+dependencies           5
+graphs                 3
+nodes                  8
+composite_bodies       3
+declarations           3
+structs                0
+mounts                 0
+unresolved_node_types  0
+CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.00 kb (58.48%)
+CLASS COMPOSITE_NODE_DECL class=12 count=3 size=0.63 kb (36.95%)

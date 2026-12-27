@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>warns composite_order.gia, test_All_Composite.gia, test_composite.gia, test_composite.gil, var_change.gia</title>
+<title>warns composite_order.gia, test_All_Composite.gia, test_composite.gia, test_composite.gil, test_remap.gia, var_change.gia</title>
 <style>
 :root{color-scheme:dark;--bg:#0C0C0C;--panel:#161616;--line:#2e2e2e;--fg:#CCCCCC;--muted:#767676;--accent:#61D6D6}
 *{box-sizing:border-box}
@@ -84,6 +84,15 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.callName{font-weight:700;color:#16C60C}
+.compositeRef{color:#C19C00}
+.subtitle{color:#C19C00}
+.flowName{color:#3A96DD}
+.callId{color:#E74856}
+.unusedRow{color:#C50F1F}
+.defaultNote{color:#767676}
+.droppedName{color:#E74856}
+.nodeRefId{color:#767676}
 .kind{color:#881798}
 .role{color:#3B78FF}
 .count{color:#F2F2F2}
@@ -101,10 +110,11 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <pre class="lines">ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741826</span>' '<span class="graphName">All_Composite</span>' [<span class="fileName">test_All_Composite.gia</span>]
 ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' '<span class="graphName">New Node Graph</span>' [<span class="fileName">test_composite.gia</span>]
 ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' '<span class="graphName">New Node Graph</span>' [<span class="fileName">test_composite.gil</span>]
-ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741841</span>' '<span class="graphName">VAR_TEST</span>' [<span class="fileName">var_change.gia</span>]</pre>
+ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741841</span>' '<span class="graphName">VAR_TEST</span>' [<span class="fileName">var_change.gia</span>]
+Composite node <span class="metaKey">guid</span>='<span class="guid">1610612748</span>' '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Test_Remap</span>' [<span class="fileName">test_remap.gia</span>]</pre>
 <hr>
 <h2><span class="section">limits</span></h2>
-<pre class="lines">composites: <span class="limitOk">40/1000</span> declared
+<pre class="lines">composites: <span class="limitOk">43/1000</span> declared
 signals: <span class="limitOk">2/99</span> declared
 prefabs (OBJECT): <span class="limitOk">2/1000</span>
 dynamic entities (OBJECT_ENTITY): <span class="limitOk">5/3000</span>

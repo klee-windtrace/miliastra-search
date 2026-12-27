@@ -1,3 +1,16 @@
+nested_signals.gia:GRAPH '<composite>Outer' ENTITY_NODE_GRAPH (guid 1610612737, decl 1610612737) role=dependency
+nested_signals.gia:'<composite>Outer'/PORTMAP ext.in.flow#0 -> [4] Print String (1) in.flow#0
+nested_signals.gia:'<composite>Outer'/PORTMAP ext.out.flow#0 -> [21] Monitor Signal (1610612739) out.flow#0
+--
+nested_signals.gia:'<composite>Outer'/[1] Get Local Variable (18/20) out#1 "Value" = 0 : Int
+nested_signals.gia:'<composite>Outer'/[4] Print String (1) @(332.14285,-206.71428)
+nested_signals.gia:'<composite>Outer'/[4] Print String (1) out.flow#0 -> [20] Send Signal (1610612742) in.flow#0
+nested_signals.gia:'<composite>Outer'/[4] Print String (1) in#0 "String" <- [21] Monitor Signal (1610612739) out#4 "Str" : Str
+nested_signals.gia:'<composite>Outer'/[19] Double (1610612747) user=COMPOSITE @(1435,-42.904762)
+--
+nested_signals.gia:'<composite>Outer'/[21] Monitor Signal (1610612739) user=LISTEN_SIGNAL signal='S_Outer' @(-167.85715,-41) sigver=2
+nested_signals.gia:'<composite>Outer'/[21] Monitor Signal (1610612739) out.flow#0 -> [4] Print String (1) in.flow#0
+nested_signals.gia:'<composite>Outer'/[21] Monitor Signal (1610612739) out.flow#0 -> [20] Send Signal (1610612742) in.flow#0
 save_mirror.gil:'New Node Graph'/[9] Set Custom Variable (22) @(1574.9524,469)
 save_mirror.gil:'New Node Graph'/[9] Set Custom Variable (22) out.flow#0 -> [16] Print String (1) in.flow#0
 save_mirror.gil:'New Node Graph'/[9] Set Custom Variable (22) in#0 "Target Entity" <- [10] Get Self Entity (73) out#0 "Self Entity" : Ety

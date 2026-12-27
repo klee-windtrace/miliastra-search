@@ -1,0 +1,12 @@
+# findings
+(no findings)
+
+# unused resources
+ENTITY_NODE_GRAPH guid='1073741825' 'Graph'
+
+# limits
+composites: 4/1000 declared
+signals: 2/99 declared
+
+top graphs by node count:
+'Graph': 30/3000 nodes

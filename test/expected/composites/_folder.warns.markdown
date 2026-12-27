@@ -1,11 +1,12 @@
 ﻿# Warnings and limits
 
-Scanned 5 files:
+Scanned 6 files:
 
 - `composite_order.gia`
 - `test_All_Composite.gia`
 - `test_composite.gia`
 - `test_composite.gil`
+- `test_remap.gia`
 - `var_change.gia`
 
 ## Findings
@@ -25,6 +26,7 @@ Scanned 5 files:
 | ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `test_composite.gia` |
 | ENTITY\_NODE\_GRAPH | '`1073741825`' | '*New Node Graph*' | `test_composite.gil` |
 | ENTITY\_NODE\_GRAPH | '`1073741841`' | '*VAR\_TEST*' | `var_change.gia` |
+| Composite node | '`1610612748`' | '<u>\<composite\></u>*Test\_Remap*' | `test_remap.gia` |
 
 ---
 
@@ -32,7 +34,7 @@ Scanned 5 files:
 
 | Resource | Used / max |
 | --- | ---: |
-| composites (declared) | 40/1000 |
+| composites (declared) | 43/1000 |
 | signals (declared) | 2/99 |
 | prefabs (OBJECT) | 2/1000 |
 | dynamic entities (OBJECT\_ENTITY) | 5/3000 |

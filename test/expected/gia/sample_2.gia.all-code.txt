@@ -40,6 +40,33 @@ signal           "Signal_1"                         2 listen: ['Both'; 'Receive'
 signal           "Signal_2"                         2 listen: ['Both'; 'Receive'], 2 send: ['Both'; 'Send']
 timer            "* (listener for any name)"        1 listen: ['Send']
 
+# CALLS
+# signal calls
+send   Signal_1                                 'Both'                                   $0004
+send   Signal_1                                 UNUSED 'Send'                            $0002
+listen Signal_1                                 'Both'                                   $0002  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+listen Signal_1                                 'Receive'                                $0002  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+send   Signal_2                                 'Both'                                   $0006  Parameter_1 = 0 (default); Parameter_2 = 0.00 (default); Parameter_3 = Vec(0, 0, 0) (default); Parameter_4 = false (default); Parameter_5 = null (default); Parameter_6 = null (default); Parameter_7 = null (default); Parameter_8 = null (default); Parameter_9 <= Monitor_Signal<"Signal_2">$0007.Parameter_9; Parameter_10 = "" (default)
+send   Signal_2                                 'Send'                                   $0004  Parameter_1 <= When_Timer_Is_Triggered$0005.Timer_Sequence_ID; Parameter_2 = 4.00; Parameter_3 = Vec(1, 2, 3); Parameter_4 = true; Parameter_5 <= When_Timer_Is_Triggered$0005.Event_Source_GUID; Parameter_6 <= When_Timer_Is_Triggered$0005.Event_Source_Entity; Parameter_7 = 5; Parameter_8 = 6; Parameter_9 = [] (default); Parameter_10 <= When_Timer_Is_Triggered$0005.Timer_Name
+listen Signal_2                                 'Both'                                   $0007  used: Parameter_9; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Parameter_1, Parameter_2, Parameter_3, Parameter_4, Parameter_5, Parameter_6, Parameter_7, Parameter_8, Parameter_10
+listen Signal_2                                 'Receive'                                $0005  used: Parameter_10; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Parameter_1, Parameter_2, Parameter_3, Parameter_4, Parameter_5, Parameter_6, Parameter_7, Parameter_8, Parameter_9
+# composite calls
+(none)
+# event nodes
+Monitor_Signal<"Signal_1">               'Both'                                   $0002  out(0) => Send_Signal<"Signal_1">$0004; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+Monitor_Signal<"Signal_1">               'Receive'                                $0002  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+Monitor_Signal<"Signal_2">               'Both'                                   $0007  out(0) => Send_Signal<"Signal_2">$0006; used: Parameter_9; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Parameter_1, Parameter_2, Parameter_3, Parameter_4, Parameter_5, Parameter_6, Parameter_7, Parameter_8, Parameter_10
+Monitor_Signal<"Signal_2">               'Receive'                                $0005  out(0) => Print_String$0006; used: Parameter_10; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Parameter_1, Parameter_2, Parameter_3, Parameter_4, Parameter_5, Parameter_6, Parameter_7, Parameter_8, Parameter_9
+When_Timer_Is_Triggered                  'Send'                                   $0005  out(0) => Send_Signal<"Signal_2">$0004; used: Event_Source_Entity, Event_Source_GUID, Timer_Name, Timer_Sequence_ID; dropped: Number_of_Loops, context_GUID
+# execution node calls
+Print_String                             'Receive'                                $0006  in(0) <= Monitor_Signal<"Signal_2">$0005; String <= Monitor_Signal<"Signal_2">$0005.Parameter_10  out(0) => void
+Send_Signal<"Signal_1">                  'Both'                                   $0004  in(0) <= Monitor_Signal<"Signal_1">$0002  out(0) => Send_Signal<"Signal_2">$0006
+Send_Signal<"Signal_1">                  UNUSED 'Send'                            $0002  in(0) <= void  out(0) => void
+Send_Signal<"Signal_2">                  'Both'                                   $0006  in(0) <= Send_Signal<"Signal_1">$0004, Monitor_Signal<"Signal_2">$0007; Parameter_1 = 0 (default); Parameter_2 = 0.00 (default); Parameter_3 = Vec(0, 0, 0) (default); Parameter_4 = false (default); Parameter_5 = null (default); Parameter_6 = null (default); Parameter_7 = null (default); Parameter_8 = null (default); Parameter_9 <= Monitor_Signal<"Signal_2">$0007.Parameter_9; Parameter_10 = "" (default)  out(0) => void
+Send_Signal<"Signal_2">                  'Send'                                   $0004  in(0) <= When_Timer_Is_Triggered$0005; Parameter_1 <= When_Timer_Is_Triggered$0005.Timer_Sequence_ID; Parameter_2 = 4.00; Parameter_3 = Vec(1, 2, 3); Parameter_4 = true; Parameter_5 <= When_Timer_Is_Triggered$0005.Event_Source_GUID; Parameter_6 <= When_Timer_Is_Triggered$0005.Event_Source_Entity; Parameter_7 = 5; Parameter_8 = 6; Parameter_9 = [] (default); Parameter_10 <= When_Timer_Is_Triggered$0005.Timer_Name  out(0) => void
+# data node reads
+(none)
+
 # WARNS
 # findings
 INFO  catch-all-listener: [5] When Timer Is Triggered in graph 'Send' also runs code for every name: [4] Send Signal runs for every name (not a name switch)

@@ -1,16 +1,17 @@
 ﻿# Reference index
 
-Scanned 5 files:
+Scanned 6 files:
 
 - `composite_order.gia`
 - `test_All_Composite.gia`
 - `test_composite.gia`
 - `test_composite.gil`
+- `test_remap.gia`
 - `var_change.gia`
 
 ## References
 
-### `composite` (36)
+### `composite` (39)
 
 | composite | call |
 | --- | --- |
@@ -47,6 +48,9 @@ Scanned 5 files:
 | "**Create Composite Node(7)**" | **1**<br>'*All\_Composite*' |
 | "**Create Composite Node(8)**" | **1**<br>'*All\_Composite*' |
 | "**Create Composite Node(9)**" | **1**<br>'*All\_Composite*' |
+| "**Test\_Double**" | **1**<br>'<u>\<composite\></u>*Test\_Remap*' |
+| "**Test\_Remap**" | **0** |
+| "**Test\_Triple**" | **2**<br>'<u>\<composite\></u>*Test\_Double*' |
 | "**VAR\_TEST\_1**" | **1**<br>'*VAR\_TEST*' |
 | "**VAR\_TEST\_2**" | **1**<br>'*VAR\_TEST*' |
 | "**VAR\_TEST\_3**" | **1**<br>'*VAR\_TEST*' |

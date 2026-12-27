@@ -12,6 +12,7 @@ GRAPH 'Variables' ENTITY_NODE_GRAPH (guid 1073741831)
 'Variables'/[4] Multiple Branches (3/4) out.flow#0 "Default" -> [5] Set Node Graph Variable (323/325) in.flow#0
 'Variables'/[4] Multiple Branches (3/4) in#0 "Control Expression" <- [3] When Node Graph Variable Changes (351/354) out#2 "Variable Name" : Str
 'Variables'/[4] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'Variables'/[4] Multiple Branches (3/4) in#1 "valid_pin_list" = [] : L<Str>
 'Variables'/[5] Set Node Graph Variable (323/325) variant=C<T:Bol> @(658,217)
 'Variables'/[5] Set Node Graph Variable (323/325) in#0 "Variable Name" = 'Variable_1' : Str
 'Variables'/[5] Set Node Graph Variable (323/325) in#1 "Variable Value" <- [3] When Node Graph Variable Changes (351/354) out#4 "Post-Change Value" : Bol

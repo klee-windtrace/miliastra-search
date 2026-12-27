@@ -176,6 +176,18 @@ RESOURCE "Image" UI_CONTROL class=15 guid='1073741869'
 mount            'Graph'                            1 player: PLAYER_TEMPLATE:"Default Template"
 struct           "Structure"                        defined guid=1077936129 fields=
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+
 # WARNS
 # findings
 (no findings)

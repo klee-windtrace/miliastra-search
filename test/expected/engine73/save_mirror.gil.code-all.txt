@@ -38,6 +38,7 @@ GRAPH 'New Node Graph' ENTITY_NODE_GRAPH (guid 1073741825)
 'New Node Graph'/[6] Multiple Branches (3/4) out.flow#1 "req" -> [8] Double Branch (2) in.flow#0
 'New Node Graph'/[6] Multiple Branches (3/4) in#0 "Control Expression" <- [5] When Mirrored Save Is Retrieved (4560) out#0 "Mirrored Save Request Event Name" : Str
 'New Node Graph'/[6] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'New Node Graph'/[6] Multiple Branches (3/4) in#1 "valid_pin_list" = ['req'] : L<Str>
 'New Node Graph'/[7] Enumerations Equal (475/4546) variant=C<T:E<200060>> @(934.7143,166.14285)
 'New Node Graph'/[7] Enumerations Equal (475/4546) in#0 "Enumeration 1" <- [5] When Mirrored Save Is Retrieved (4560) out#1 "Mirrored Save Request Result" : Enum
 'New Node Graph'/[7] Enumerations Equal (475/4546) in#0 "Enumeration 1" = enum:0«No | Default | None» : Enum (also wired)

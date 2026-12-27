@@ -8,6 +8,7 @@
     { "$ref": "#/$defs/dumpReport" },
     { "$ref": "#/$defs/codeReport" },
     { "$ref": "#/$defs/refsReport" },
+    { "$ref": "#/$defs/callsReport" },
     { "$ref": "#/$defs/warnsReport" },
     { "$ref": "#/$defs/checkReport" },
     { "$ref": "#/$defs/rawReport" },
@@ -56,6 +57,12 @@
       "additionalProperties": false,
       "required": ["lang", "node_db", "input", "lenient", "expand"],
       "properties": { "lang": { "$ref": "#/$defs/str" }, "node_db": { "$ref": "#/$defs/strOrNull" }, "input": { "enum": ["gia", "gil", null] }, "lenient": { "type": "boolean" }, "expand": { "description": "The pseudocode writes a composite call as the nodes of the composite's body (--expand) instead of a call of the composite's function.", "type": "boolean" } }
+    },
+    "callsOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lang", "node_db", "input", "lenient", "name"],
+      "properties": { "lang": { "$ref": "#/$defs/str" }, "node_db": { "$ref": "#/$defs/strOrNull" }, "input": { "enum": ["gia", "gil", null] }, "lenient": { "type": "boolean" }, "name": { "$ref": "#/$defs/strOrNull" } }
     },
     "refsOptions": {
       "type": "object",
@@ -866,6 +873,17 @@
         { "type": "object", "additionalProperties": false, "required": ["kind", "set", "pairs"], "properties": { "kind": { "const": "map" }, "set": { "type": "boolean" }, "pairs": { "type": "array", "items": { "$ref": "#/$defs/valueOrNull" } } } }
       ]
     },
+    "callsReport": { "type": "object", "additionalProperties": false, "required": ["header", "calls"], "properties": { "header": { "type": "object", "additionalProperties": false, "required": ["software", "version", "mode", "files", "options"], "properties": { "software": { "const": "miliastra-search" }, "version": { "$ref": "#/$defs/str" }, "mode": { "const": "calls" }, "files": { "$ref": "#/$defs/strings" }, "options": { "$ref": "#/$defs/callsOptions" } } }, "calls": { "$ref": "#/$defs/callsBody" } } },
+    "callsBody": { "description": "One item per decoded file.", "type": "array", "items": { "$ref": "#/$defs/callsItem" } },
+    "callsItem": {"description": "What `calls` says about one file: one row per node instance of every graph, in four listings by what the node is, and the signal listing, which follows the composite calls.", "type": "object", "additionalProperties": false, "required": ["file", "container_warnings", "engine_version", "node_db_version", "signals", "composites", "event_nodes", "exec_nodes", "data_nodes", "unresolved_nodes"], "properties": {"file": {"$ref": "#/$defs/str"}, "container_warnings": {"$ref": "#/$defs/strings"}, "engine_version": {"$ref": "#/$defs/strOrNull"}, "node_db_version": {"$ref": "#/$defs/strOrNull"}, "signals": {"type": "array", "items": {"$ref": "#/$defs/callSignalRow"}}, "composites": {"type": "array", "items": {"$ref": "#/$defs/callRow"}}, "event_nodes": {"type": "array", "items": {"$ref": "#/$defs/callRow"}}, "exec_nodes": {"type": "array", "items": {"$ref": "#/$defs/callRow"}}, "data_nodes": {"type": "array", "items": {"$ref": "#/$defs/callRow"}}, "unresolved_nodes": {"$ref": "#/$defs/unresolvedNodes"}}},
+    "callRow": {"type": "object", "additionalProperties": false, "required": ["name", "subtitle", "graph", "unused", "node", "flow_inputs", "inputs", "flow_outputs", "outputs"], "properties": {"unused": {"type": "boolean"}, "name": {"$ref": "#/$defs/str"}, "subtitle": {"$ref": "#/$defs/strOrNull"}, "graph": {"$ref": "#/$defs/graphRef"}, "node": {"$ref": "#/$defs/int"}, "flow_inputs": {"type": "array", "items": {"$ref": "#/$defs/callFlowInput"}}, "inputs": {"type": "array", "items": {"$ref": "#/$defs/callInput"}}, "flow_outputs": {"type": "array", "items": {"$ref": "#/$defs/callFlowOutput"}}, "outputs": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "used"], "properties": {"name": {"$ref": "#/$defs/str"}, "used": {"type": "boolean"}}}}}},
+    "callSignalRow": {"type": "object", "additionalProperties": false, "required": ["unused", "role", "name", "graph", "via", "node", "inputs", "outputs"], "properties": {"unused": {"type": "boolean"}, "role": {"enum": ["send", "listen"]}, "name": {"$ref": "#/$defs/str"}, "graph": {"$ref": "#/$defs/graphRef"}, "via": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "node"], "properties": {"name": {"$ref": "#/$defs/str"}, "node": {"$ref": "#/$defs/int"}}}}, "node": {"$ref": "#/$defs/int"}, "inputs": {"type": "array", "items": {"$ref": "#/$defs/callInput"}}, "outputs": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "used"], "properties": {"name": {"$ref": "#/$defs/str"}, "used": {"type": "boolean"}}}}}},
+    "callFlowInput": {"type": "object", "additionalProperties": false, "required": ["name", "sources", "entries"], "properties": {"name": {"$ref": "#/$defs/str"}, "sources": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["node", "output"], "properties": {"node": {"$ref": "#/$defs/callNode"}, "output": {"$ref": "#/$defs/strOrNull"}}}}, "entries": {"$ref": "#/$defs/strings"}}},
+    "callNode": {"type": "object", "additionalProperties": false, "required": ["index", "calls", "name", "subtitle", "composite"], "properties": {"index": {"$ref": "#/$defs/int"}, "calls": {"type": "array", "items": {"$ref": "#/$defs/int"}}, "name": {"$ref": "#/$defs/strOrNull"}, "subtitle": {"$ref": "#/$defs/strOrNull"}, "composite": {"type": "boolean"}}},
+    "callInput": { "type": "object", "additionalProperties": false, "required": ["name", "hidden", "source", "value", "enum", "resource"], "properties": { "name": { "$ref": "#/$defs/str" }, "hidden": { "type": "boolean" }, "source": { "oneOf": [{ "$ref": "#/$defs/callNodeSource" }, { "$ref": "#/$defs/callPortSource" }, { "type": "null" }] }, "value": { "$ref": "#/$defs/valueOrNull" }, "enum": { "$ref": "#/$defs/strOrNull" }, "resource": { "$ref": "#/$defs/resourceOrNull" } } },
+    "callNodeSource": { "type": "object", "additionalProperties": false, "required": ["kind", "node", "pin"], "properties": { "kind": { "const": "node" }, "node": { "$ref": "#/$defs/callNode" }, "pin": { "$ref": "#/$defs/strOrNull" } } },
+    "callPortSource": { "type": "object", "additionalProperties": false, "required": ["kind", "name"], "properties": { "kind": { "const": "port" }, "name": { "$ref": "#/$defs/str" } } },
+    "callFlowOutput": { "type": "object", "additionalProperties": false, "required": ["name", "targets", "exits"], "properties": { "name": { "$ref": "#/$defs/str" }, "targets": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["node", "input"], "properties": { "node": { "$ref": "#/$defs/callNode" }, "input": { "$ref": "#/$defs/strOrNull" } } } }, "exits": { "$ref": "#/$defs/strings" } } },
     "codeReport": {
       "type": "object",
       "additionalProperties": false,
@@ -976,13 +994,14 @@
       "description": "The graph as a function: `tag` (Entity, Status, Class, Item, Filter, Skill, Creation, Composite, or Graph for another service domain), `namespace` (ServerGraphs, ClientGraphs or Composite: where a renderer files the function) and `function` (`TAG_GUID`, an identifier), and a case per execution node (a node with flow pins), in the order of the flow: from each entry point (an event, a composite call with events inside, in a composite body the flow inputs) depth first in pin and wire order, then what no entry point reaches. A composite call is a node like any other (a case when the composite has flow pins, a data node otherwise); with the option `expand` it is replaced by the nodes of the composite's body as if they stood where the call is.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["tag", "namespace", "function", "flat", "unreachable", "flow", "interface", "cases", "orphans"],
+      "required": ["tag", "namespace", "function", "flat", "unreachable", "flow", "interface", "locals", "cases", "orphans"],
       "properties": {
         "tag": { "$ref": "#/$defs/str" }, "namespace": { "enum": ["ServerGraphs", "ClientGraphs", "Composite"] }, "function": { "$ref": "#/$defs/str" },
         "flat": { "description": "The graph is one case that ends in the graph's end node (a filter graph): it is one expression, written without a switch between cases.", "type": "boolean" },
         "unreachable": { "description": "A composite body that no reachable code makes use of: no reachable case enters one of its instances or has an event inside it, and no reachable calculation reads one of its data outputs. Always false for a graph that is not a composite body.", "type": "boolean" },
         "flow": { "description": "A composite body: how the flow leaves it, found by following every path of its body. `type`: single (it always leaves through one flow output, once), choice (through exactly one of several, once, or through none: `terminal`), generic (anything else: it leaves any number of times, does something after it left, has events of its own, calls itself, or has no flow input); `pins`: the labels of the flow outputs it may leave through (single, choice; empty for generic); `terminal`: it may end without leaving through any. Null for any other graph.", "oneOf": [{ "$ref": "#/$defs/pseudoBodyFlow" }, { "type": "null" }] },
         "interface": { "description": "A composite body: its data pins. Null for any other graph.", "oneOf": [{ "$ref": "#/$defs/pseudoInterface" }, { "type": "null" }] },
+        "locals": { "description": "The Get Local Variable nodes whose inputs are wired to nothing, each declared once for the whole function, in node order: a renderer writes them in front of the cases, and their reads are expressions of kind `local`. `uses` of an output is the number of those reads. One that only the unread chains of `orphans` need is not here.", "type": "array", "items": { "$ref": "#/$defs/pseudoCall" } },
         "cases": { "type": "array", "items": { "$ref": "#/$defs/pseudoCase" } },
         "orphans": { "description": "The data nodes that no case writes and no output of a composite is made of (nothing reads them), as chains in the order they are written; null when there are none. A renderer writes them in one last case that is never entered (`case 'orphaned'`). Each chain is found by taking, among the nodes not written yet, the node that ends the longest chain of data wires (the first one on a tie): `call` is that node, which nothing reads, so it assigns nothing (its outputs have no name and no uses), and `data` the data nodes it needs that were not written before it (a composite call needs all of its inputs, whatever its body does with them), in the order they are written. The names of the intermediates are numbered over all the chains, as the ones of a case.", "oneOf": [{ "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["data", "call"], "properties": { "data": { "type": "array", "items": { "$ref": "#/$defs/pseudoCall" } }, "call": { "$ref": "#/$defs/pseudoCall" } } } }, { "type": "null" }] }
       }
@@ -1027,10 +1046,10 @@
         "kind": { "enum": ["event", "execution", "composite", "end", "terminal"] },
         "event": { "type": "boolean" },
         "flow": { "$ref": "#/$defs/pseudoFlow" },
-        "callers": { "oneOf": [{ "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "function"], "properties": { "id": { "$ref": "#/$defs/str" }, "function": { "$ref": "#/$defs/str" } } } }, { "type": "null" }] },
+        "callers": { "oneOf": [{ "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "function", "subtitle"], "properties": { "id": { "$ref": "#/$defs/str" }, "function": { "$ref": "#/$defs/str" }, "subtitle": { "$ref": "#/$defs/strOrNull" } } } }, { "type": "null" }] },
         "node": { "$ref": "#/$defs/nodeRef" },
         "via": { "description": "The composite calls this node is expanded from, outermost first (nodes of the graph's own nodes: empty). A call's `node` is a node of the graph the composite body is. Each also has the `graph` the call is in.", "type": "array", "items": { "$ref": "#/$defs/pseudoVia" } },
-        "ports": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["pin", "label"], "properties": { "pin": { "$ref": "#/$defs/pinRef" }, "label": { "$ref": "#/$defs/str" } } } },
+        "ports": { "description": "A composite body: its flow inputs that lead to this node. `targets`: every jump the input makes, also to other nodes. A renderer writes the input as a label of the case when it makes one jump that tells the node nothing (`input` is null, or `sole` with --optimize), else as a case of its own that makes the jumps.", "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["pin", "label", "targets"], "properties": { "pin": { "$ref": "#/$defs/pinRef" }, "label": { "$ref": "#/$defs/str" }, "targets": { "type": "array", "items": { "$ref": "#/$defs/pseudoTarget" } } } } },
         "events": { "description": "A call of a composite that is not expanded: the entry points its events give this case, each `<id of the case>.<event id in the body>` (`node_0007.event_0001`; an event of a composite the body calls has that call in between). Empty for any other case.", "type": "array", "items": { "$ref": "#/$defs/str" } },
         "unreachable": { "description": "No entry point (an event, a composite call with events inside, in a composite body a flow input) reaches the case. Unreachable cases come last.", "type": "boolean" },
         "data": { "type": "array", "items": { "$ref": "#/$defs/pseudoCall" } },
@@ -1053,7 +1072,7 @@
       "description": "A node as a call of the function that stands for it: `function` is an identifier; `args` are the inputs the file stores (an event gets `Event` first); `composite`: the node is a call of a composite that is not expanded, written `Composite['name']($, { inputs }, $.input)`, with every input the composite declares among `args`; `input`: the node has several flow inputs, or is a composite call with a flow input, and takes the name of the one the flow came through as a last argument (`$.input`; a composite call that only reads data pins has none); `outputs` are all outputs the node can have, named by `name` (`global`: a variable of the whole graph, written `$.name`; else an intermediate of the case); `uses`: how many reads of the variable there are (in the case, or for a global in the whole graph).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["node", "graph", "via", "comment", "function", "composite", "id", "input", "args", "extra", "outputs"],
+      "required": ["node", "graph", "via", "comment", "function", "composite", "id", "input", "sole_input", "args", "extra", "outputs"],
       "properties": {
         "node": { "$ref": "#/$defs/nodeRef" },
         "graph": { "description": "The graph `node` is a node of: the graph itself, or the body of a composite when the node is expanded from it.", "$ref": "#/$defs/pseudoGraphKey" },
@@ -1061,8 +1080,9 @@
         "comment": { "$ref": "#/$defs/strOrNull" },
         "function": { "$ref": "#/$defs/str" },
         "composite": { "description": "Set when the node is a call of a composite that is not expanded: `name` is the name the composite's body is filed under (the `name` of its graph, in the namespace `Composite`); `instance` names the instance the call stands for (`Comp_0012`: the index of the call node, 4 digits, behind the names of the instances it is expanded from), which the composite files what it keeps under.", "oneOf": [{ "type": "object", "additionalProperties": false, "required": ["name", "instance"], "properties": { "name": { "$ref": "#/$defs/str" }, "instance": { "$ref": "#/$defs/str" } } }, { "type": "null" }] },
-        "id": { "description": "Which node a call of a data node is: `data` is a data node that is not a composite call (`data_0007`: the node index, 4 digits; behind the ids of the calls an expanded body is inside of, `node_0005.data_0007`), `var` a Get Local Variable (`Var_0005`: one variable per node; in an expanded composite behind the names of its instances, `Comp_0012_Var_0005`; a composite body shown on its own writes it behind the name of its own instance). Null for an execution node (the id of its case names it) and for a composite call (its instance names it).", "oneOf": [{ "type": "object", "additionalProperties": false, "required": ["kind", "name"], "properties": { "kind": { "enum": ["data", "var"] }, "name": { "$ref": "#/$defs/str" } } }, { "type": "null" }] },
+        "id": { "description": "Which node a call of a data node is: `data` is a data node that is not a composite call (`0007`: the node index, 4 digits; behind the indexes of the calls an expanded body is inside of, `0005.0007`), which a renderer writes behind the name of the function (`Name#0007`), `var` a Get Local Variable (`Var_0005`: one variable per node; in an expanded composite behind the names of its instances, `Comp_0012_Var_0005`; a composite body shown on its own writes it behind the name of its own instance). Null for an execution node (the id of its case names it) and for a composite call (its instance names it).", "oneOf": [{ "type": "object", "additionalProperties": false, "required": ["kind", "name"], "properties": { "kind": { "enum": ["data", "var"] }, "name": { "$ref": "#/$defs/str" } } }, { "type": "null" }] },
         "input": { "type": "boolean" },
+        "sole_input": { "description": "For a call of a composite that has exactly one flow input wired (by a flow wire, or by a flow input of the enclosing composite): `input: ` and the name of that input. A renderer may write it as the argument of the call and leave out the assignments before the jumps to it (--optimize). Else null.", "$ref": "#/$defs/strOrNull" },
         "args": { "type": "array", "items": { "$ref": "#/$defs/pseudoArg" } },
         "extra": { "description": "A constant the node is given as an argument after its pins (a literal expression), or null: the evaluation interval of a filter graph for its end node.", "oneOf": [{ "$ref": "#/$defs/pseudoExpr" }, { "type": "null" }] },
         "outputs": { "type": "array", "items": { "$ref": "#/$defs/pseudoOutput" } }
@@ -1082,12 +1102,12 @@
       "properties": { "pin": { "$ref": "#/$defs/pinRef" }, "key": { "$ref": "#/$defs/str" }, "type": { "$ref": "#/$defs/str" }, "dict": { "description": "A dictionary: what it maps, as datatype words (`Ety`, `LInt`; `Any` for a generic type nobody chose), or null when the type is not a dictionary or what it maps is not known. A renderer writes `Dict(k,v,value)`.", "oneOf": [{ "$ref": "#/$defs/pseudoDict" }, { "type": "null" }] }, "name": { "$ref": "#/$defs/strOrNull" }, "global": { "type": "boolean" }, "uses": { "$ref": "#/$defs/int" } }
     },
     "pseudoExpr": {
-      "description": "What an input is fed with. `kind`: var (`name`: an intermediate of the case), global (`name`: the output of an execution node), literal (`type`: the word of its datatype or null, `value`; `value.set` false is the game's default, which a pin the file does not store has too), unset (an input whose type is not known, so it has no default value to give), port (`name`, `pin`: an input of the composite when its body is shown on its own), event (the event being handled), missing (`node`: the wire leads to a node the graph does not have). A literal also has `enum` (the titles of the enum family and of the value, either may be null, when the value is an enum the database knows) and `resource` (what an id points at). For var and global, `node` and `pin` are the node and the output that the variable is read from and `from` is `Function.Key` of them. Keys that do not belong to the kind are null.",
+      "description": "What an input is fed with. `kind`: var (`name`: an intermediate of the case), local (`name`: a variable of `locals`, with `type`, `dict`, `node`, `pin` and `from`), global (`name`: the output of an execution node), literal (`type`: the word of its datatype or null, `value`; `value.set` false is the game's default, which a pin the file does not store has too), unset (an input whose type is not known, so it has no default value to give), port (`name`, `pin`: an input of the composite when its body is shown on its own), event (the event being handled), missing (`node`: the wire leads to a node the graph does not have). A literal also has `enum` (the titles of the enum family and of the value, either may be null, when the value is an enum the database knows) and `resource` (what an id points at). For var, global and local, `node` and `pin` are the node and the output that the variable is read from and `from` is `Function.Key` of them (`Var_0005.Key` for a Get Local Variable, whose name tells it apart). Keys that do not belong to the kind are null.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "name", "type", "dict", "value", "enum", "resource", "node", "pin", "from"],
+      "required": ["kind", "name", "type", "dict", "value", "enum", "resource", "node", "pin", "from", "subtitle"],
       "properties": {
-        "kind": { "enum": ["var", "global", "literal", "unset", "port", "event", "missing"] },
+        "kind": { "enum": ["var", "global", "local", "literal", "unset", "port", "event", "missing"] },
         "name": { "$ref": "#/$defs/strOrNull" },
         "type": { "$ref": "#/$defs/strOrNull" },
         "dict": { "description": "A dictionary: what it maps, as datatype words (`Ety`, `LInt`; `Any` for a generic type nobody chose), or null when the type is not a dictionary or what it maps is not known. A renderer writes `Dict(k,v,value)`.", "oneOf": [{ "$ref": "#/$defs/pseudoDict" }, { "type": "null" }] },
@@ -1096,7 +1116,8 @@
         "resource": { "$ref": "#/$defs/resourceOrNull" },
         "node": { "oneOf": [{ "$ref": "#/$defs/nodeRef" }, { "type": "null" }] },
         "pin": { "oneOf": [{ "$ref": "#/$defs/pinRef" }, { "type": "null" }] },
-        "from": { "$ref": "#/$defs/strOrNull" }
+        "from": { "$ref": "#/$defs/strOrNull" },
+        "subtitle": { "$ref": "#/$defs/strOrNull" }
       }
     },
     "pseudoBranch": {
@@ -1107,11 +1128,11 @@
       "properties": { "pin": { "$ref": "#/$defs/pinRef" }, "label": { "$ref": "#/$defs/str" }, "targets": { "type": "array", "items": { "$ref": "#/$defs/pseudoTarget" } } }
     },
     "pseudoTarget": {
-      "description": "A case id. `function`: the identifier of the node that case is (null for an exit). `input`: for a node with several flow inputs, the name of the one the flow goes through (a renderer sets `$.input` to it before `GoTo`), and for a call of a composite `input: ` and the name of its flow input, which names the case of the body that is entered; else null. `exit` is set when the flow leaves a composite body that is shown on its own (the id is `exit_` and the `label`): the pin of the composite's flow outputs; `label` is then the string the body yields for it, which the caller switches on (null for a case).",
+      "description": "A case id. `function`: the identifier of the node that case is (null for an exit). `input`: for a node with several flow inputs, the name of the one the flow goes through (a renderer sets `$.input` to it before `GoTo`), and for a call of a composite `input: ` and the name of its flow input, which names the case of the body that is entered; else null. `exit` is set when the flow leaves a composite body that is shown on its own (the id is `exit_` and the `label`): the pin of the composite's flow outputs; `label` is then the string the body yields for it, which the caller switches on (null for a case). `sole`: the target is a call of a composite with exactly one wired flow input (its `sole_input`).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "exit", "label", "input", "function"],
-      "properties": { "id": { "$ref": "#/$defs/str" }, "exit": { "oneOf": [{ "$ref": "#/$defs/pinRef" }, { "type": "null" }] }, "label": { "$ref": "#/$defs/strOrNull" }, "input": { "$ref": "#/$defs/strOrNull" }, "function": { "$ref": "#/$defs/strOrNull" } }
+      "required": ["id", "exit", "label", "input", "sole", "function", "subtitle"],
+      "properties": { "sole": { "type": "boolean" }, "id": { "$ref": "#/$defs/str" }, "exit": { "oneOf": [{ "$ref": "#/$defs/pinRef" }, { "type": "null" }] }, "label": { "$ref": "#/$defs/strOrNull" }, "input": { "$ref": "#/$defs/strOrNull" }, "function": { "$ref": "#/$defs/strOrNull" }, "subtitle": { "$ref": "#/$defs/strOrNull" } }
     },
     "codeNode": {
       "description": "A node. `name` and the ids are as the database and the file's own declarations resolve them (`unresolved`: no name is known, `name` is then `<node#ID>`); `kernel_id` equals `shell_id` unless the node is a variant. `variant` = the type combination of a generic node, `user` = what kind of user-defined node it is (composite, signal, struct ...), `signal` / `struct` = the signal or struct it sends, listens to or builds, `status_ext` = the extension of a status node. `comment` is the one attached to the node. `pins` are listed by kind (in_flow, out_flow, in_param, out_param, then the others), then index; only pins the file stores are there.",
@@ -1142,7 +1163,7 @@
       }
     },
     "codePin": {
-      "description": "A pin the file stores (a pin is stored when it has a value or a wire, or when the editor wrote it anyway; any other pin of the node has its definition's default). `type` = the pin's datatype label. `hidden`: the pin is not shown because its content is shown another way (the case list of Multiple Branches is shown as the names of its out-flow pins). `value` = the value on the pin (null when there is none), `default` = the file holds a value that nobody edited. `wires` = the pins this pin is wired to, as the file stores them: a flow wire is stored on its out_flow pin (and lists its targets), a data wire on the in_param pin (and lists its source), so a wire is on one of its two ends only. `binding` = what a pin of a generic or client node is bound to.",
+      "description": "A pin the file stores (a pin is stored when it has a value or a wire, or when the editor wrote it anyway; any other pin of the node has its definition's default). `type` = the pin's datatype label. `hidden`: the pin is printed with --all-pins only: its content is shown another way (the case list of Multiple Branches is shown as the names of its out-flow pins). `value` = the value on the pin (null when there is none), `default` = the file holds a value that nobody edited. `wires` = the pins this pin is wired to, as the file stores them: a flow wire is stored on its out_flow pin (and lists its targets), a data wire on the in_param pin (and lists its source), so a wire is on one of its two ends only. `binding` = what a pin of a generic or client node is bound to.",
       "type": "object",
       "additionalProperties": false,
       "required": ["kind", "index", "name", "type", "hidden", "value", "resource", "default", "wires", "binding"],
@@ -1238,7 +1259,7 @@
       "description": "The reports of several modes in one object: `all` lists the parts that are there, and each has the payload its single-mode report has; the others are null. `code` is null unless the option `with_code` was given.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["header", "all", "info", "dump", "code", "refs", "warns"],
+      "required": ["header", "all", "info", "dump", "code", "refs", "calls", "warns"],
       "properties": {
         "header": {
           "type": "object",
@@ -1252,11 +1273,12 @@
             "options": { "$ref": "#/$defs/allOptions" }
           }
         },
-        "all": { "type": "array", "items": { "enum": ["info", "dump", "code", "refs", "warns"] } },
+        "all": { "type": "array", "items": { "enum": ["info", "dump", "code", "refs", "calls", "warns"] } },
         "info": { "oneOf": [{ "$ref": "#/$defs/infoBody" }, { "type": "null" }] },
         "dump": { "oneOf": [{ "$ref": "#/$defs/dumpBody" }, { "type": "null" }] },
         "code": { "oneOf": [{ "$ref": "#/$defs/codeBody" }, { "type": "null" }] },
         "refs": { "oneOf": [{ "$ref": "#/$defs/refsBody" }, { "type": "null" }] },
+        "calls": { "oneOf": [{ "$ref": "#/$defs/callsBody" }, { "type": "null" }] },
         "warns": { "oneOf": [{ "$ref": "#/$defs/warnsBody" }, { "type": "null" }] }
       }
     }

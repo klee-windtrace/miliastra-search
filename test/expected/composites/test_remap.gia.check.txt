@@ -1,0 +1,2 @@
+== test_remap.gia  gia  engine 7.3.0  mode beyond  resources 6 (0 not interpreted)
+   schema census: OK (every field in the file is known to the schema)

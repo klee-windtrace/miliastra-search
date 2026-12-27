@@ -75,14 +75,14 @@
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[1\] **Node Graph Starts** (200042/2001) `out.flow#0` -\> \[9\] **Double Branch** (200056/2000) `in.flow#0`<br>
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[2\] **Less Than** (200008/13) variant=C\<T:Flt\> @(1589.5615,287.84872)<br>
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[2\] **Less Than** (200008/13) `in#0` "op" = enum:101«Comparison Operators\_Less Than» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[2\] **Less Than** (200008/13) `in#1` \<- \[3\] **3D Vector Modulo Operation** (200069/137) `out#0` "Result" : *Flt*<br>
+'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[2\] **Less Than** (200008/13) `in#1` \<- \[3\] **3D Vector Modulo Operation \_sic\_ Magnitude** (200069/137) `out#0` "Result" : *Flt*<br>
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[2\] **Less Than** (200008/13) `in#1` = 0.00 : *Flt* *(also wired)*<br>
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[2\] **Less Than** (200008/13) `in#2` = 15.00 : *Flt*<br>
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[2\] **Less Than** (200008/13) `out#0` "Result" = false : *Bol* *(default)*<br>
-'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[3\] **3D Vector Modulo Operation** (200069/137) @(1127.9425,288.54352)<br>
-'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[3\] **3D Vector Modulo Operation** (200069/137) `in#0` "3D Vector" \<- \[4\] **Create 3D Vector** (200070/1024) `out#0` "3D Vector" : *Vec*<br>
-'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[3\] **3D Vector Modulo Operation** (200069/137) `in#0` "3D Vector" = (0, 0, 0) : *Vec* *(default)* *(also wired)*<br>
-'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[3\] **3D Vector Modulo Operation** (200069/137) `out#0` "Result" = 0.00 : *Flt* *(default)*<br>
+'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[3\] **3D Vector Modulo Operation \_sic\_ Magnitude** (200069/137) @(1127.9425,288.54352)<br>
+'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[3\] **3D Vector Modulo Operation \_sic\_ Magnitude** (200069/137) `in#0` "3D Vector" \<- \[4\] **Create 3D Vector** (200070/1024) `out#0` "3D Vector" : *Vec*<br>
+'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[3\] **3D Vector Modulo Operation \_sic\_ Magnitude** (200069/137) `in#0` "3D Vector" = (0, 0, 0) : *Vec* *(default)* *(also wired)*<br>
+'<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[3\] **3D Vector Modulo Operation \_sic\_ Magnitude** (200069/137) `out#0` "Result" = 0.00 : *Flt* *(default)*<br>
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[4\] **Create 3D Vector** (200070/1024) @(684.5139,287.54352)<br>
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[4\] **Create 3D Vector** (200070/1024) `in#0` "X-Component" \<- \[5\] **Split 3D Vector** (200065/133) `out#0` "X-Component" : *Flt*<br>
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'/\[4\] **Create 3D Vector** (200070/1024) `in#0` "X-Component" = 0.00 : *Flt* *(default)* *(also wired)*<br>

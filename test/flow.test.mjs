@@ -109,7 +109,7 @@ test('a choice of three ways out is a switch whose `default` is last: the droppe
 });
 test('one way out and a dropped flow is an if / else', () => {
   const text = written((c) => { c.flow = { type: 'choice', form: 'if', terminal: true, default: null }; c.next.pop(); }, { optimize: true });
-  assert.match(text, /if\(\(await Composite\['Two Exclusive Outs'\]\(\$, "Comp_0025", \{\n\s+Condition: Bol\(false\),\n\s+\}, \$\.input\)\)\.Next=="Yes"\)\{\n[^]*?\}else\{ \/\/ terminal\n\s+return;\n\s+\}/);
+  assert.match(text, /if\(\(await Composite\['Two Exclusive Outs'\]\(\$, "Comp_0025", \{\n\s+Condition: Bol\(false\),\n\s+\}, "input: 0"\)\)\.Next=="Yes"\)\{\n[^]*?\}else\{ \/\/ terminal\n\s+return;\n\s+\}/);
 });
 test('Multiple Branches: the first output is the `default`, listed first with its name; Double Branch has no throw', () => {
   const text = run(['code', TWO, '--pseudocode', '--format', 'text']);
@@ -145,7 +145,7 @@ test('the search is made on the listing, not on the pseudocode', () => {
   assert.equal(cases(search('--search', 'Exit')).length, 0);
   // --match is a regular expression over the same lines, and both words are an AND on one line
   assert.deepEqual(statusCases(search('--match', '"Variable Name".*gvar')), ['node_0005']);
-  assert.deepEqual(cases(search('--match', '"Variable Name".*gvar')), ['node_0005', 'input: 0', 'node_0008'], 'the composite Linear Flow sets the same variable');
+  assert.deepEqual(cases(search('--match', '"Variable Name".*gvar')), ['node_0005', 'input: 0'], 'the composite Linear Flow sets the same variable');
   assert.deepEqual(statusCases(search('--search', 'gvar', '--match', 'Simple')), [], 'no line has both words');
 });
 test('a composite body is found by its own nodes, and the data outputs by the nodes they read', () => {

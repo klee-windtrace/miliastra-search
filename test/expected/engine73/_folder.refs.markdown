@@ -1,8 +1,9 @@
 ﻿# Reference index
 
-Scanned 6 files:
+Scanned 7 files:
 
 - `classic_normal.gil`
+- `nested_signals.gia`
 - `save_mirror.gil`
 - `sharedmode_after.gil`
 - `sharedmode_before.gia`
@@ -10,6 +11,15 @@ Scanned 6 files:
 - `status_vfx.gia`
 
 ## References
+
+### `composite` (4)
+
+| composite | call |
+| --- | --- |
+| "**Double**" | **1**<br>'<u>\<composite\></u>*Outer*' |
+| "**Outer**" | **2**<br>'*Graph*' |
+| "**Unused**" | **1**<br>'*Graph*' |
+| "**Wrap**" | **2**<br>'<u>\<composite\></u>*Double*'<br>'<u>\<composite\></u>*Outer*' |
 
 ### `custom_variable` (1)
 
@@ -37,6 +47,13 @@ Scanned 6 files:
 | '<u>\<filter\></u>*1*' | **1**<br>UNIT\_STATUS:"**Ref\_filtered**" |
 | '<u>\<filter\></u>*2*' | **1**<br>UNIT\_STATUS:"**Ref\_filtered**" |
 | '<u>\<filter\></u>*3*' | **1**<br>UNIT\_STATUS:"**Ref\_filtered**" |
+
+### `signal` (2)
+
+| signal | listen | send |
+| --- | --- | --- |
+| "**S\_Inner**" | **1**<br>'*Graph*' | **7**<br>'*Graph*' |
+| "**S\_Outer**" | **2**<br>'*Graph*' | **2**<br>'*Graph*' |
 
 ### `struct` (10)
 

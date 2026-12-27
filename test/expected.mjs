@@ -25,6 +25,7 @@ export const FILE_VARIANTS = {
   'code-all': ['code', '--all-pins'],
   refs: ['refs'],
   'refs-sorted': ['refs', '--sort-desc'],
+  calls: ['calls'],
   warns: ['warns'],
   'warns-top': ['warns', '--top-graphs', '2'],
   check: ['check'],
@@ -46,6 +47,8 @@ export const FOLDER_RUNS = {
   info: ['info'],
   'info-grep': ['info', '--search', 'class=', '--match', '^CLASS'],
   refs: ['refs'],
+  calls: ['calls'],
+  'calls-grep': ['calls', '--search', 'Signal'],
   warns: ['warns'],
   'warns-grep': ['warns', '--match', '^(INFO|WARN)'],
   'warns-kind': ['warns', '--kind', 'signal'],
@@ -58,7 +61,7 @@ export const FOLDER_RUNS = {
 };
 // Unified document outputs, one per format for each category folder.
 export const DOC_FORMATS = ['md', 'markdown', 'htm', 'html'];
-export const DOC_COMMANDS = { info: ['info'], dump: ['dump'], code: ['code'], refs: ['refs'], warns: ['warns'], all: ['all'] };
+export const DOC_COMMANDS = { info: ['info'], dump: ['dump'], code: ['code'], refs: ['refs'], calls: ['calls'], warns: ['warns'], all: ['all'] };
 
 /** Run the CLI in-process (cwd = project root, so file labels are stable relative paths). Returns stdout. */
 export function run(args) {

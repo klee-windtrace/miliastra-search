@@ -161,6 +161,31 @@ FOLDER /(default)/ graphs=3 resources=2
 
 ---
 
+## FILE `test_remap.gia`
+
+format&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gia<br>
+detected\_by&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;header<br>
+file\_size&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1751<br>
+container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gia<br>
+engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
+export\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test\_remap.gia<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br>
+primary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
+dependencies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5<br>
+graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
+nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8<br>
+composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
+declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
+structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
+mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0<br>
+CLASS ENTITY\_NODE\_GRAPH class=9 count=3 size=1.00 kb (58.48%)<br>
+CLASS COMPOSITE\_NODE\_DECL class=12 count=3 size=0.63 kb (36.95%)
+
+---
+
 ## FILE `var_change.gia`
 
 format&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gia<br>
@@ -314,6 +339,12 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 **RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL class=15 guid='`1073741839`' section=root.9<br>
 **GRAPH\_VARIABLE** '*New Node Graph*' '**Var\_1**' : *Int* = 1
 
+## FILE `test_remap.gia`
+
+**GRAPH** '<u>\<composite\></u>*Test\_Double*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612765`' kind=21002 service=20000 nodes=3 role=dependency decl='`1610612761`'<br>
+**GRAPH** '<u>\<composite\></u>*Test\_Remap*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612748`' kind=21002 service=20000 nodes=2 role=dependency decl='`1610612753`'<br>
+**GRAPH** '<u>\<composite\></u>*Test\_Triple*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612756`' kind=21002 service=20000 nodes=3 role=dependency decl='`1610612760`'
+
 ## FILE `var_change.gia`
 
 **GRAPH** '*VAR\_TEST*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741841`' kind=21001 service=20000 nodes=7<br>
@@ -358,6 +389,9 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Create Composite Node(7)**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** call: \['*All\_Composite*'\]<br>
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Create Composite Node(8)**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** call: \['*All\_Composite*'\]<br>
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Create Composite Node(9)**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** call: \['*All\_Composite*'\]<br>
+`composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Test\_Double**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** call: \['<u>\<composite\></u>*Test\_Remap*'\]<br>
+`composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Test\_Remap**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** call: \[\]<br>
+`composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Test\_Triple**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** call: \['<u>\<composite\></u>*Test\_Double*'\]<br>
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**VAR\_TEST\_1**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** call: \['*VAR\_TEST*'\]<br>
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**VAR\_TEST\_2**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** call: \['*VAR\_TEST*'\]<br>
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**VAR\_TEST\_3**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** call: \['*VAR\_TEST*'\]<br>
@@ -379,6 +413,245 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 
 ---
 
+# CALLS
+
+## FILE `composite_order.gia`
+
+## signal calls
+
+(none)
+
+## composite calls
+
+**C1**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Flows*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0021  in(0) \<= When\_Entity\_Is\_Removed\_Destroyed\$0023&nbsp;&nbsp;out(0) =\> '*C2*'\$0010, '*C3*'\$0012<br>
+**C2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Flows*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0010  in(0) \<= '*C1*'\$0021&nbsp;&nbsp;out(0) =\> '*C4*'\$0014<br>
+**C3**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Flows*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0012  in(0) \<= '*C1*'\$0021&nbsp;&nbsp;out(0) =\> '*C4*'\$0014<br>
+**C4**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Flows*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0014  in(0) \<= '*C2*'\$0010, '*C3*'\$0012&nbsp;&nbsp;out(0) =\> '*C5*'\$0026, '*C6*'\$0025<br>
+**C5**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Flows*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0026  in(0) \<= '*C4*'\$0014&nbsp;&nbsp;out(0) =\> '*C7*'\$0022<br>
+**C6**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Flows*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0025  in(0) \<= '*C4*'\$0014&nbsp;&nbsp;out(0) =\> '*C7*'\$0022<br>
+**C7**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Flows*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0022  in(0) \<= '*C6*'\$0025, '*C5*'\$0026&nbsp;&nbsp;out(0) =\> *void*
+
+## event nodes
+
+**When\_Entity\_Is\_Removed\_Destroyed**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Flows*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0023  out(0) =\> '*C1*'\$0021; dropped: Event\_Source\_GUID
+
+## execution node calls
+
+**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*C1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= entry(0); String = "`1`"&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*C2*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= entry(0); String = "`2`"&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*C3*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  in(0) \<= entry(0); String = "`3`"&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*C4*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= entry(0); String = "`4`"&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*C5*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= entry(0); String = "`5`"&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*C6*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  in(0) \<= entry(0); String = "`6`"&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*C7*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  in(0) \<= entry(0); String = "`7`"&nbsp;&nbsp;out(0) =\> exit(0)
+
+## data node reads
+
+(none)
+
+---
+
+## FILE `test_All_Composite.gia`
+
+## signal calls
+
+send&nbsp;&nbsp; **Static\_1**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*' *\[inlined via* '*Create Composite Node(24)*'*\]* \$0027\$0030<br>
+listen **Static\_1**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*' *\[inlined via* '*Create Composite Node(20)*'*\]* \$0023\$0027 dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity<br>
+send&nbsp;&nbsp; **Static\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*' *\[inlined via* '*Create Composite Node(19)*'*\]* \$0022\$0029<br>
+listen **Static\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*' *\[inlined via* '*Create Composite Node(25)*'*\]* \$0028\$0028 dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity
+
+## composite calls
+
+**Create Composite Node**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  &nbsp;&nbsp;out(0) =\> '*Create Composite Node(1)*'\$0002; used: Event\_Source\_Entity, Variable\_Name<br>
+**Create Composite Node(1)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= '*Create Composite Node*'\$0001; Control\_Expression \<= '*Create Composite Node*'\$0001.Variable\_Name&nbsp;&nbsp;out(1) =\> '*Create Composite Node(15)*'\$0018<br>
+**Create Composite Node(10)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0013  &nbsp;&nbsp;used: Value<br>
+**Create Composite Node(11)**\<"Static\_Timer"\> '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0014  in(0) \<= '*Create Composite Node(4)*'\$0006; Timer\_Name \<= '*Create Composite Node(10)*'\$0013; Target\_Entity \<= '*Create Composite Node(2)*'\$0003.Event\_Source\_Entity<br>
+**Create Composite Node(12)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0015  &nbsp;&nbsp;used: Value<br>
+**Create Composite Node(13)**\<"Static\_Var"\>  '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0016  Target\_Entity \<= '*Create Composite Node*'\$0001.Event\_Source\_Entity; Variable\_Name \<= '*Create Composite Node(12)*'\$0015&nbsp;&nbsp;used: Variable\_Value<br>
+**Create Composite Node(14)**\<"Static\_Var"\>  '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0017  in(0) \<= '*Create Composite Node(15)*'\$0018; Variable\_Value \<= '*Create Composite Node(13)*'\<"Static\_Var"\>\$0016; Variable\_Name \<= '*Create Composite Node(12)*'\$0015; Target\_Entity \<= '*Create Composite Node*'\$0001.Event\_Source\_Entity<br>
+**Create Composite Node(15)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0018  in(0) \<= '*Create Composite Node(1)*'\$0002; Target\_Entity \<= '*Create Composite Node*'\$0001.Event\_Source\_Entity&nbsp;&nbsp;out(0) =\> '*Create Composite Node(14)*'\<"Static\_Var"\>\$0017<br>
+**Create Composite Node(16)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0019  &nbsp;&nbsp;out(0) =\> '*Create Composite Node(17)*'\$0020; used: Variable\_Name<br>
+**Create Composite Node(17)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0020  in(0) \<= '*Create Composite Node(16)*'\$0019; Control\_Expression \<= '*Create Composite Node(16)*'\$0019&nbsp;&nbsp;out(1) =\> '*Create Composite Node(18)*'\$0021<br>
+**Create Composite Node(18)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0021  in(0) \<= '*Create Composite Node(17)*'\$0020&nbsp;&nbsp;out(0) =\> '*Create Composite Node(21)*'\<"Static\_Graph"\>\$0024<br>
+**Create Composite Node(19)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0022  in(0) \<= '*Create Composite Node(20)*'\$0023<br>
+**Create Composite Node(2)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  &nbsp;&nbsp;out(0) =\> '*Create Composite Node(3)*'\$0005; used: Event\_Source\_Entity, Timer\_Name<br>
+**Create Composite Node(20)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0023  &nbsp;&nbsp;out(0) =\> '*Create Composite Node(19)*'\$0022<br>
+**Create Composite Node(21)**\<"Static\_Graph"\> '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0024  in(0) \<= '*Create Composite Node(18)*'\$0021; Variable\_Name \<= '*Create Composite Node(23)*'\$0026; Variable\_Value \<= '*Create Composite Node(22)*'\<"Static\_Graph"\>\$0025<br>
+**Create Composite Node(22)**\<"Static\_Graph"\> '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0025  Variable\_Name \<= '*Create Composite Node(23)*'\$0026&nbsp;&nbsp;used: Variable\_Value<br>
+**Create Composite Node(23)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0026  &nbsp;&nbsp;used: Value<br>
+**Create Composite Node(24)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0027  in(0) \<= '*Create Composite Node(25)*'\$0028<br>
+**Create Composite Node(25)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0028  &nbsp;&nbsp;out(0) =\> '*Create Composite Node(24)*'\$0027<br>
+**Create Composite Node(3)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  in(0) \<= '*Create Composite Node(2)*'\$0003; Control\_Expression \<= '*Create Composite Node(2)*'\$0003.Timer\_Name&nbsp;&nbsp;out(1) =\> '*Create Composite Node(4)*'\$0006<br>
+**Create Composite Node(4)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= '*Create Composite Node(3)*'\$0005; Target\_Entity \<= '*Create Composite Node(2)*'\$0003.Event\_Source\_Entity&nbsp;&nbsp;out(0) =\> '*Create Composite Node(11)*'\<"Static\_Timer"\>\$0014<br>
+**Create Composite Node(5)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0008  in(0) \<= '*Create Composite Node(6)*'\$0009; Target\_Entity \<= '*Create Composite Node(7)*'\$0010.Event\_Source\_Entity&nbsp;&nbsp;out(0) =\> '*Create Composite Node(9)*'\<"Static\_Global"\>\$0012<br>
+**Create Composite Node(6)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0009  in(0) \<= '*Create Composite Node(7)*'\$0010; Control\_Expression \<= '*Create Composite Node(7)*'\$0010.Timer\_Name&nbsp;&nbsp;out(1) =\> '*Create Composite Node(5)*'\$0008<br>
+**Create Composite Node(7)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0010  &nbsp;&nbsp;out(0) =\> '*Create Composite Node(6)*'\$0009; used: Event\_Source\_Entity, Timer\_Name<br>
+**Create Composite Node(8)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0011  &nbsp;&nbsp;used: Value<br>
+**Create Composite Node(9)**\<"Static\_Global"\> '*All\_Composite*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0012  in(0) \<= '*Create Composite Node(5)*'\$0008; Timer\_Name \<= '*Create Composite Node(8)*'\$0011; Target\_Entity \<= '*Create Composite Node(7)*'\$0010.Event\_Source\_Entity
+
+## event nodes
+
+**Monitor\_Signal**\<"Static\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(20)*'&nbsp;&nbsp; \$0027  out(0) =\> exit(0); dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity<br>
+**Monitor\_Signal**\<"Static\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(25)*'&nbsp;&nbsp; \$0028  out(0) =\> exit(0); dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity<br>
+**When\_Custom\_Variable\_Changes**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> exit(0); used: Event\_Source\_Entity, Variable\_Name; dropped: Event\_Source\_GUID, Pre\_Change\_Value, Post\_Change\_Value<br>
+**When\_Global\_Timer\_Is\_Triggered**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(7)*'&nbsp;&nbsp;&nbsp; \$0014  out(0) =\> exit(0); used: Event\_Source\_Entity, Timer\_Name; dropped: Event\_Source\_GUID<br>
+**When\_Node\_Graph\_Variable\_Changes**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(16)*'&nbsp;&nbsp; \$0004  out(0) =\> exit(0); used: Variable\_Name; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Pre\_Change\_Value, Post\_Change\_Value<br>
+**When\_Timer\_Is\_Triggered**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(2)*'&nbsp;&nbsp;&nbsp; \$0006  out(0) =\> exit(0); used: Event\_Source\_Entity, Timer\_Name; dropped: Event\_Source\_GUID, Timer\_Sequence\_ID, Number\_of\_Loops, context\_GUID
+
+## execution node calls
+
+**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= entry(0); Control\_Expression \<= In.Control\_Expression&nbsp;&nbsp;out(Default) =\> *void*; out(Static\_Var) =\> exit(1)<br>
+**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(17)*'&nbsp;&nbsp; \$0007  in(0) \<= entry(0); Control\_Expression \<= In.Control\_Expression&nbsp;&nbsp;out(Default) =\> *void*; out(Static\_Graph) =\> exit(1)<br>
+**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(3)*'&nbsp;&nbsp;&nbsp; \$0010  in(0) \<= entry(0); Control\_Expression \<= In.Control\_Expression&nbsp;&nbsp;out(Default) =\> *void*; out(Static\_Timer) =\> exit(1)<br>
+**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(6)*'&nbsp;&nbsp;&nbsp; \$0011  in(0) \<= entry(0); Control\_Expression \<= In.Control\_Expression&nbsp;&nbsp;out(Default) =\> *void*; out(Static\_Global) =\> exit(1)<br>
+**Send\_Signal**\<"Static\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(24)*'&nbsp;&nbsp; \$0030  in(0) \<= entry(0)&nbsp;&nbsp;out(0) =\> *void*<br>
+**Send\_Signal**\<"Static\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(19)*'&nbsp;&nbsp; \$0029  in(0) \<= entry(0)&nbsp;&nbsp;out(0) =\> *void*<br>
+**Set\_Custom\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(14)*'&nbsp;&nbsp; \$0038  in(0) \<= entry(0); Target\_Entity \<= In.Target\_Entity; Variable\_Name \<= In.Variable\_Name; Variable\_Value \<= In.Variable\_Value; Trigger\_Event = false&nbsp;&nbsp;out(0) =\> *void*<br>
+**Set\_Custom\_Variable**\<"Static\_Var"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(15)*'&nbsp;&nbsp; \$0037  in(0) \<= entry(0); Target\_Entity \<= In.Target\_Entity; Variable\_Name = "`Static_Var`"; Variable\_Value = 0.00; Trigger\_Event = true (default)&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Set\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(21)*'&nbsp;&nbsp; \$0042  in(0) \<= entry(0); Variable\_Name \<= In.Variable\_Name; Variable\_Value \<= In.Variable\_Value; Trigger\_Event = false&nbsp;&nbsp;out(0) =\> *void*<br>
+**Set\_Node\_Graph\_Variable**\<"Static\_Graph"\>  '<u>\<composite\></u>*Create Composite Node(18)*'&nbsp;&nbsp; \$0041  in(0) \<= entry(0); Variable\_Name = "`Static_Graph`"; Variable\_Value = undefined (default); Trigger\_Event = true (default)&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Start\_Global\_Timer**\<"Static\_Global"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(5)*'&nbsp;&nbsp;&nbsp; \$0031  in(0) \<= entry(0); Target\_Entity \<= In.Target\_Entity; Timer\_Name = "`Static_Global`"&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Start\_Timer**\<"Static\_Timer"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(4)*'&nbsp;&nbsp;&nbsp; \$0034  in(0) \<= entry(0); Target\_Entity \<= In.Target\_Entity; Timer\_Name = "`Static_Timer`"; Loop = false; Timer\_Sequence = undefined (default)&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Stop\_Global\_Timer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(9)*'&nbsp;&nbsp;&nbsp; \$0032  in(0) \<= entry(0); Target\_Entity \<= In.Target\_Entity; Timer\_Name \<= In.Timer\_Name&nbsp;&nbsp;out(0) =\> *void*<br>
+**Stop\_Timer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(11)*'&nbsp;&nbsp; \$0035  in(0) \<= entry(0); Target\_Entity \<= In.Target\_Entity; Timer\_Name \<= In.Timer\_Name&nbsp;&nbsp;out(0) =\> *void*
+
+## data node reads
+
+**Get\_Custom\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(13)*'&nbsp;&nbsp; \$0040  Target\_Entity \<= In.Target\_Entity; Variable\_Name \<= In.Variable\_Name&nbsp;&nbsp;used: Variable\_Value<br>
+**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(10)*'&nbsp;&nbsp; \$0036  Initial\_Value = "`Static_Timer`"&nbsp;&nbsp;used: Value; dropped: Local\_Variable<br>
+**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(12)*'&nbsp;&nbsp; \$0039  Initial\_Value = "`Static_Var`"&nbsp;&nbsp;used: Value; dropped: Local\_Variable<br>
+**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(23)*'&nbsp;&nbsp; \$0043  Initial\_Value = "`Static_Graph`"&nbsp;&nbsp;used: Value; dropped: Local\_Variable<br>
+**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(8)*'&nbsp;&nbsp;&nbsp; \$0033  Initial\_Value = "`Static_Global`"&nbsp;&nbsp;used: Value; dropped: Local\_Variable<br>
+**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(22)*'&nbsp;&nbsp; \$0044  Variable\_Name \<= In.Variable\_Name&nbsp;&nbsp;used: Variable\_Value
+
+---
+
+## FILE `test_composite.gia`
+
+## signal calls
+
+(none)
+
+## composite calls
+
+**Create Composite Node**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0014  in(0) \<= '*Create Composite Node*'\$0015&nbsp;&nbsp;out(Yes) =\> Switch\_Current\_Interface\_Layout\$0018<br>
+**Create Composite Node**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0015  in(0) \<= When\_Entity\_Is\_Created\$0001&nbsp;&nbsp;out(Yes) =\> '*Create Composite Node*'\$0014<br>
+**Create Composite Node(1)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  in(0) \<= Double\_Branch\$0002 out(No)
+
+## event nodes
+
+**When\_Entity\_Is\_Created**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> '*Create Composite Node*'\$0015; dropped: Event\_Source\_Entity, Event\_Source\_GUID
+
+## execution node calls
+
+**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= entry(0); Condition \<= Equal\$0004&nbsp;&nbsp;out(Yes) =\> exit(Yes); out(No) =\> '*Create Composite Node(1)*'\$0007<br>
+**Set\_Node\_Graph\_Variable**\<"Var\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= entry(0); Variable\_Name = "`Var_1`"; Variable\_Value = 0; Trigger\_Event = false&nbsp;&nbsp;out(0) =\> *void*<br>
+**Switch\_Current\_Interface\_Layout**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0018  in(0) \<= '*Create Composite Node*'\$0014; Target\_Player = null (default); Layout\_Index = 1073741825 {INTERFACE\_LAYOUT:"**Default Layout**"}&nbsp;&nbsp;out(0) =\> *void*
+
+## data node reads
+
+**Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  Input\_1 \<= Get\_Node\_Graph\_Variable\<"Var\_1"\>\$0003; Input\_2 = 0&nbsp;&nbsp;used: Result<br>
+**Get\_Entity\_With\_Specified\_Prefab\_ID\_on\_the\_Field** **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0021  Prefab\_ID = 10005018&nbsp;&nbsp;dropped: Entity\_List<br>
+**Get\_Node\_Graph\_Variable**\<"Var\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  Variable\_Name = "`Var_1`"&nbsp;&nbsp;used: Variable\_Value<br>
+**Query\_All\_Skill\_Instance\_IDs\_by\_Skill\_Config\_ID** **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0017  Character\_Entity = null (default); Skill\_Config\_ID = 1098907649 {SKILL:"**test\_skill**"}&nbsp;&nbsp;dropped: Skill\_Instance\_ID\_List<br>
+**Query\_Entity\_by\_GUID**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0022  GUID = 1077936131 {OBJECT\_ENTITY:"**entity\_test**"}&nbsp;&nbsp;dropped: Entity
+
+---
+
+## FILE `test_composite.gil`
+
+## signal calls
+
+(none)
+
+## composite calls
+
+**Create Composite Node**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0014  in(0) \<= '*Create Composite Node*'\$0015&nbsp;&nbsp;out(Yes) =\> Switch\_Current\_Interface\_Layout\$0018<br>
+**Create Composite Node**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0015  in(0) \<= When\_Entity\_Is\_Created\$0001&nbsp;&nbsp;out(Yes) =\> '*Create Composite Node*'\$0014<br>
+**Create Composite Node(1)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  in(0) \<= Double\_Branch\$0002 out(No)
+
+## event nodes
+
+**When\_Entity\_Is\_Created**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> '*Create Composite Node*'\$0015; dropped: Event\_Source\_Entity, Event\_Source\_GUID
+
+## execution node calls
+
+**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= entry(0); Condition \<= Equal\$0004&nbsp;&nbsp;out(Yes) =\> exit(Yes); out(No) =\> '*Create Composite Node(1)*'\$0007<br>
+**Set\_Node\_Graph\_Variable**\<"Var\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= entry(0); Variable\_Name = "`Var_1`"; Variable\_Value = 0; Trigger\_Event = false&nbsp;&nbsp;out(0) =\> *void*<br>
+**Switch\_Current\_Interface\_Layout**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0018  in(0) \<= '*Create Composite Node*'\$0014; Target\_Player = null (default); Layout\_Index = 1073741825 {INTERFACE\_LAYOUT:"**Default Layout**"}&nbsp;&nbsp;out(0) =\> *void*
+
+## data node reads
+
+**Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  Input\_1 \<= Get\_Node\_Graph\_Variable\<"Var\_1"\>\$0003; Input\_2 = 0&nbsp;&nbsp;used: Result<br>
+**Get\_Entity\_With\_Specified\_Prefab\_ID\_on\_the\_Field** **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0021  Prefab\_ID = 10005018&nbsp;&nbsp;dropped: Entity\_List<br>
+**Get\_Node\_Graph\_Variable**\<"Var\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  Variable\_Name = "`Var_1`"&nbsp;&nbsp;used: Variable\_Value<br>
+**Query\_All\_Skill\_Instance\_IDs\_by\_Skill\_Config\_ID** **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0017  Character\_Entity = null (default); Skill\_Config\_ID = 1098907649 {SKILL:"**test\_skill**"}&nbsp;&nbsp;dropped: Skill\_Instance\_ID\_List<br>
+**Query\_Entity\_by\_GUID**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0022  GUID = 1077936131 {OBJECT\_ENTITY:"**entity\_test**"}&nbsp;&nbsp;dropped: Entity
+
+---
+
+## FILE `test_remap.gia`
+
+## signal calls
+
+(none)
+
+## composite calls
+
+**Test\_Double**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<composite\></u>*Test\_Remap*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0009  in(0) \<= Finite\_Loop\$0001 out(Loop\_Body); in(Break\_Loop) \<= Finite\_Loop\$0001 out(Loop\_Body); in(2) \<= Finite\_Loop\$0001 out(Loop\_Body); in(3) \<= Finite\_Loop\$0001 out(Loop\_Body), entry(2); in(4) \<= Finite\_Loop\$0001 out(Loop\_Body); in(5) \<= Finite\_Loop\$0001 out(Loop\_Body); in(6) \<= Finite\_Loop\$0001 out(Loop\_Body)<br>
+**Test\_Triple**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<composite\></u>*Test\_Double*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= entry(5); in(1) \<= entry(6); in(2) \<= entry(5); Condition = true<br>
+**Test\_Triple**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<composite\></u>*Test\_Double*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= entry(3); in(1) \<= entry(0); in(2) \<= entry(4); Condition = false
+
+## event nodes
+
+(none)
+
+## execution node calls
+
+**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<composite\></u>*Test\_Triple*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= entry(2); Condition \<= In.Condition&nbsp;&nbsp;out(Yes) =\> *void*; out(No) =\> *void*<br>
+**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<composite\></u>*Test\_Triple*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  in(0) \<= entry(0); Condition \<= In.Condition&nbsp;&nbsp;out(Yes) =\> *void*; out(No) =\> *void*<br>
+**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<composite\></u>*Test\_Triple*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= entry(1); Condition \<= In.Condition&nbsp;&nbsp;out(Yes) =\> *void*; out(No) =\> *void*<br>
+**Finite\_Loop**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<composite\></u>*Test\_Double*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= entry(2); in(Break\_Loop) \<= entry(Break\_Loop); Loop\_Start\_Value = 0 (default); Loop\_Termination\_Value = 0 (default)&nbsp;&nbsp;out(Loop\_Body) =\> *void*; out(Loop\_Complete) =\> *void*; dropped: Current\_Loop\_Value<br>
+**Finite\_Loop**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<composite\></u>*Test\_Remap*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= entry(0); in(Break\_Loop) \<= entry(Break\_Loop); Loop\_Start\_Value = 0 (default); Loop\_Termination\_Value = 0 (default)&nbsp;&nbsp;out(Loop\_Body) =\> '*Test\_Double*'\$0009 in(0), '*Test\_Double*'\$0009 in(Break\_Loop), '*Test\_Double*'\$0009 in(2), '*Test\_Double*'\$0009 in(3), '*Test\_Double*'\$0009 in(4), '*Test\_Double*'\$0009 in(5), '*Test\_Double*'\$0009 in(6); out(Loop\_Complete) =\> *void*; dropped: Current\_Loop\_Value
+
+## data node reads
+
+(none)
+
+---
+
+## FILE `var_change.gia`
+
+## signal calls
+
+(none)
+
+## composite calls
+
+**VAR\_TEST\_1**\<"Var1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*VAR\_TEST*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0009  in(0) \<= When\_Entity\_Is\_Created\$0003; Target\_Entity \<= When\_Entity\_Is\_Created\$0003.Event\_Source\_Entity; Variable\_Name = "`Var1`"&nbsp;&nbsp;out(0) =\> '*VAR\_TEST\_2*'\$0015<br>
+**VAR\_TEST\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*VAR\_TEST*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0015  in(0) \<= '*VAR\_TEST\_1*'\<"Var1"\>\$0009; Target\_Entity \<= When\_Entity\_Is\_Created\$0003.Event\_Source\_Entity&nbsp;&nbsp;out(0) =\> Settle\_Stage\$0014<br>
+**VAR\_TEST\_3**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*VAR\_TEST*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0013  &nbsp;&nbsp;out(1) =\> Settle\_Stage\$0014; dropped: Post\_Change\_Value
+
+## event nodes
+
+**When\_Custom\_Variable\_Changes**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*VAR\_TEST*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> Multiple\_Branches\$0002; used: Variable\_Name; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Pre\_Change\_Value, Post\_Change\_Value<br>
+**When\_Custom\_Variable\_Changes**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*VAR\_TEST\_3*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  out(0) =\> Multiple\_Branches\$0007; used: Variable\_Name, Post\_Change\_Value; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Pre\_Change\_Value<br>
+**When\_Entity\_Is\_Created**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*VAR\_TEST*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  out(0) =\> '*VAR\_TEST\_1*'\<"Var1"\>\$0009; used: Event\_Source\_Entity; dropped: Event\_Source\_GUID
+
+## execution node calls
+
+**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*VAR\_TEST*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= When\_Custom\_Variable\_Changes\$0001; Control\_Expression \<= When\_Custom\_Variable\_Changes\$0001.Variable\_Name&nbsp;&nbsp;out(Default) =\> *void*; out(Var1) =\> Settle\_Stage\$0014<br>
+**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*VAR\_TEST\_3*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  in(0) \<= When\_Custom\_Variable\_Changes\$0006; Control\_Expression \<= When\_Custom\_Variable\_Changes\$0006.Variable\_Name&nbsp;&nbsp;out(Default) =\> *void*; out(Var2) =\> exit(1)<br>
+**Set\_Custom\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*VAR\_TEST\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= entry(0); Target\_Entity \<= In.Target\_Entity; Variable\_Name \<= In.Variable\_Name; Variable\_Value = 1; Trigger\_Event = true (default)&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Set\_Custom\_Variable**\<"Var2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*VAR\_TEST\_2*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  in(0) \<= entry(0); Target\_Entity \<= In.Target\_Entity; Variable\_Name = "`Var2`"; Variable\_Value = "`2`"; Trigger\_Event = true (default)&nbsp;&nbsp;out(0) =\> exit(0)<br>
+**Settle\_Stage**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*VAR\_TEST*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0014  in(0) \<= Multiple\_Branches\$0002 out(Var1), '*VAR\_TEST\_3*'\$0013, '*VAR\_TEST\_2*'\$0015; Success = false (default)&nbsp;&nbsp;out(0) =\> *void*
+
+## data node reads
+
+(none)
+
+---
+
 # WARNS
 
 ## findings
@@ -393,13 +666,14 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 ENTITY\_NODE\_GRAPH guid='`1073741826`' '*All\_Composite*' \[`test_All_Composite.gia`\]<br>
 ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`test_composite.gia`\]<br>
 ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`test_composite.gil`\]<br>
-ENTITY\_NODE\_GRAPH guid='`1073741841`' '*VAR\_TEST*' \[`var_change.gia`\]
+ENTITY\_NODE\_GRAPH guid='`1073741841`' '*VAR\_TEST*' \[`var_change.gia`\]<br>
+Composite node guid='`1610612748`' '<u>\<composite\></u>*Test\_Remap*' \[`test_remap.gia`\]
 
 ---
 
 ## limits
 
-composites: 40/1000 declared<br>
+composites: 43/1000 declared<br>
 signals: 2/99 declared<br>
 prefabs (OBJECT): 2/1000<br>
 dynamic entities (OBJECT\_ENTITY): 5/3000<br>

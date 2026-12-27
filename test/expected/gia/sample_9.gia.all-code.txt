@@ -145,6 +145,23 @@ RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839'
 signal           "Signal_1"                         0 listen: [], 0 send: []
 struct           "Structure"                        defined guid=1077936129 fields=
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+Execute_only_by_sequence                 '<creation>New Creation Status Decision Node Graph' $0001
+Execute_only_by_sequence                 '<creation>New Creation Status Node Graph' $0001
+Node_Graph_Starts                        '<skill>New Character Control Skill Node Graph' $0001  out(0) => void
+Node_Graph_Starts                        '<skill>New Character Skill Node Graph'  $0001  out(0) => void
+Node_Graph_Starts                        '<creation>New Creation Skill Node Graph' $0001  out(0) => void
+# execution node calls
+Node_Graph_End_Boolean                   '<filter>New Filter Node Graph'          $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Integer                   '<filter>New Filter Node Graph_1'        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+# data node reads
+(none)
+
 # WARNS
 # findings
 INFO  signal-never-used: signal "Signal_1" is declared but never sent or listened to in the scanned graphs

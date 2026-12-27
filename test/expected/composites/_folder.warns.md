@@ -12,13 +12,14 @@
 ENTITY\_NODE\_GRAPH guid='`1073741826`' '*All\_Composite*' \[`test_All_Composite.gia`\]<br>
 ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`test_composite.gia`\]<br>
 ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*' \[`test_composite.gil`\]<br>
-ENTITY\_NODE\_GRAPH guid='`1073741841`' '*VAR\_TEST*' \[`var_change.gia`\]
+ENTITY\_NODE\_GRAPH guid='`1073741841`' '*VAR\_TEST*' \[`var_change.gia`\]<br>
+Composite node guid='`1610612748`' '<u>\<composite\></u>*Test\_Remap*' \[`test_remap.gia`\]
 
 ---
 
 ## limits
 
-composites: 40/1000 declared<br>
+composites: 43/1000 declared<br>
 signals: 2/99 declared<br>
 prefabs (OBJECT): 2/1000<br>
 dynamic entities (OBJECT\_ENTITY): 5/3000<br>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>warns classic_normal.gil, save_mirror.gil, sharedmode_after.gil, sharedmode_before.gia, sharedmode_before.gil, status_vfx.gia</title>
+<title>warns classic_normal.gil, nested_signals.gia, save_mirror.gil, sharedmode_after.gil, sharedmode_before.gia, sharedmode_before.gil, status_vfx.gia</title>
 <style>
 :root{color-scheme:dark;--bg:#0C0C0C;--panel:#161616;--line:#2e2e2e;--fg:#CCCCCC;--muted:#767676;--accent:#61D6D6}
 *{box-sizing:border-box}
@@ -84,6 +84,15 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.callName{font-weight:700;color:#16C60C}
+.compositeRef{color:#C19C00}
+.subtitle{color:#C19C00}
+.flowName{color:#3A96DD}
+.callId{color:#E74856}
+.unusedRow{color:#C50F1F}
+.defaultNote{color:#767676}
+.droppedName{color:#E74856}
+.nodeRefId{color:#767676}
 .kind{color:#881798}
 .role{color:#3B78FF}
 .count{color:#F2F2F2}
@@ -109,10 +118,13 @@ OBJECT (prefab) <span class="metaKey">guid</span>='<span class="guid">1077936133
 OBJECT (prefab) <span class="metaKey">guid</span>='<span class="guid">1077936130</span>' "<span class="declName">Cuboid</span>" [<span class="fileName">sharedmode_before.gil</span>]
 OBJECT (prefab) <span class="metaKey">guid</span>='<span class="guid">1077936131</span>' "<span class="declName">Teen Male</span>" [<span class="fileName">sharedmode_before.gil</span>]
 OBJECT (prefab) <span class="metaKey">guid</span>='<span class="guid">1077936132</span>' "<span class="declName">Challenge Coin Loot</span>" [<span class="fileName">sharedmode_before.gil</span>]
-OBJECT (prefab) <span class="metaKey">guid</span>='<span class="guid">1077936133</span>' "<span class="declName">Prefab Group</span>" [<span class="fileName">sharedmode_before.gil</span>]</pre>
+OBJECT (prefab) <span class="metaKey">guid</span>='<span class="guid">1077936133</span>' "<span class="declName">Prefab Group</span>" [<span class="fileName">sharedmode_before.gil</span>]
+ENTITY_NODE_GRAPH <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' '<span class="graphName">Graph</span>' [<span class="fileName">nested_signals.gia</span>]</pre>
 <hr>
 <h2><span class="section">limits</span></h2>
-<pre class="lines">prefabs (OBJECT): <span class="limitOk">12/1000</span>
+<pre class="lines">composites: <span class="limitOk">4/1000</span> declared
+signals: <span class="limitOk">2/99</span> declared
+prefabs (OBJECT): <span class="limitOk">12/1000</span>
 dynamic entities (OBJECT_ENTITY): <span class="limitOk">21/3000</span>
 ENTITY_DEPLOYMENT_GROUP: <span class="limitOk">6/500</span>
 PRESET_POINT: <span class="limitOk">8/2000</span>
@@ -125,7 +137,8 @@ GLOBAL_TIMER: <span class="limitOk">4/50</span>
 static entities: <span class="count">9</span></pre>
 <hr>
 <h2><span class="section">top graphs by node count</span>:</h2>
-<pre class="lines">'<span class="graphName">New Node Graph</span>': <span class="limitOk">20/3000</span> nodes [<span class="fileName">save_mirror.gil</span>]
+<pre class="lines">'<span class="graphName">Graph</span>': <span class="limitOk">30/3000</span> nodes [<span class="fileName">nested_signals.gia</span>]
+'<span class="graphName">New Node Graph</span>': <span class="limitOk">20/3000</span> nodes [<span class="fileName">save_mirror.gil</span>]
 '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">0</span>': <span class="limitOk">1/3000</span> nodes [<span class="fileName">status_vfx.gia</span>]
 '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">1</span>': <span class="limitOk">1/3000</span> nodes [<span class="fileName">status_vfx.gia</span>]
 '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">2</span>': <span class="limitOk">1/3000</span> nodes [<span class="fileName">status_vfx.gia</span>]

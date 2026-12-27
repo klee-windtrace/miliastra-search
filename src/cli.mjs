@@ -19,11 +19,13 @@ modes:
   miliastra-search info  <files|dirs...> [options]   the file itself: format, version, mode, names, how many resources of which class, level sections (with their sizes)
   miliastra-search dump  <files|dirs...> [options]   overview: one line per graph, declaration and resource (with the graphs mounted on it)
   miliastra-search refs  <files|dirs...> [options]   reference index: what uses which variable, timer, signal, composite, struct, mounted graph, ...
+  miliastra-search calls <files|dirs...> [options]   every node instance with its wires and values: tables of signal calls, composite calls, event
+                       nodes, execution node calls and data node reads
   miliastra-search warns <files|dirs...> [options]   findings (lint), resource/graph-size limits, the biggest graphs
   miliastra-search code  <files|dirs...> [options]   the code: every graph node by node, declarations, structs; no resource list
   miliastra-search check <files|dirs...> [options]   unknown-field census, unresolved nodes, findings
   miliastra-search raw   <file>          [options]   schema-less protobuf dump (works even if the schema is outdated)
-  miliastra-search all   <files|dirs...> [options]   info, dump (always with --details), refs and warns one after the other (code too with --with-code)
+  miliastra-search all   <files|dirs...> [options]   info, dump (always with --details), refs, calls and warns one after the other (code too with --with-code)
   miliastra-search llm   <files|dirs...>             everything for a language model to read: the all report without warns, in plain text, as short
                        pseudocode. It takes only --lang, --output and --tar (it sets --lenient --format text --short --dedup --tab --pseudocode
                        --optimize --lazy --with-code itself) and no saved report
@@ -34,11 +36,11 @@ the exit code is 1. Files with the same name (case-sensitive) are refused even f
 a saved report as input:
   miliastra-search <mode> <report.json> [options]    renders a report saved with --format json, without the game files. Only one report at a time (a
                        .json file in a directory is not picked up). The mode must be the report's own, or any part of an all report (info, dump,
-                       code, refs, warns, all); check and raw cannot be rendered from a report. A warning line names the options that differ from
+                       code, refs, calls, warns, all); check and raw cannot be rendered from a report. A warning line names the options that differ from
                        the ones the report was made with. --lenient reads a report that does not fit the format as far as possible.
                        The options that only change how something is shown (--details, --all-pins) work on a saved report too.
 
-grep over the output (info, dump, code, refs, warns, check, raw, all):
+grep over the output (info, dump, code, refs, calls, warns, check, raw, all):
   --search <text>    only print the output lines containing this text (case-insensitive; accepts two single quotes
                        as a double quote '' to simplify using on Windows; also for --match)
   --match <regexp>   only print the output lines matching this regular expression (case-insensitive, JavaScript syntax)
@@ -48,13 +50,13 @@ grep over the output (info, dump, code, refs, warns, check, raw, all):
                        The search runs over the lines of the line formats (text, color, md, htm). In the document formats
                        (markdown, html) it keeps the matching table rows, list items and lines, with the headings above them
                        There is nothing to search in --format json: it cannot be combined with --search/--match
-  --no-file-prefix   with --search/--match, --key, info, dump, code and all: with several files, do not prefix lines with "file:"
+  --no-file-prefix   with --search/--match, --key, info, dump, code, calls and all: with several files, do not prefix lines with "file:"
 
-refs, warns, all:
+refs, warns, all (--name: calls too):
   --kind <k>         only this kind of reference (warns: of finding): ${KINDS.join(', ')}
                        refs: without --kind the overview lists every kind but node_type; \`--kind node_type\` is a mode of its own, the
                        list of the node types each graph uses
-  --name <n>         only references (warns: findings) with exactly this key; refs lists them one by one (mounted graphs are keyed by their plain name, without the <tag>); a variable use that nothing runs is marked (UNUSED)
+  --name <n>         only references (warns: findings) with exactly this key, calls: only rows whose first column is exactly this (a node name with or without its <"subtitle">); refs lists them one by one (mounted graphs are keyed by their plain name, without the <tag>); a variable use that nothing runs is marked (UNUSED)
 
 refs, all:
   --sort-desc        overview: sort entries by number of references (descending) instead of by key
@@ -79,8 +81,9 @@ dump:
   --details          also show the numeric values the editor does not show (class=, section=; for graphs kind=, service=, decl=, ...; for signal
                        declarations category=). They are always in the JSON report; the all mode always shows them
 
-code, all:
-  --all-pins         also show pins without value/wire, and with --pseudocode the outputs nothing reads (they are always in the JSON report)
+code, calls, all:
+  --all-pins         code: also show pins without value/wire, and with --pseudocode the outputs nothing reads; calls: also the inputs a node's title
+                       already says or the game hides (they are all always in the JSON report)
 
 code:
   --pseudocode       print every graph as one JavaScript-like function instead of the wire-by-line text: a case per node that has flow pins, the data
@@ -98,7 +101,7 @@ code:
                        (a comment block that explains the conventions of the code opens the document)
 
 llm only:
-  --tar FILE         write FILE, a TAR archive of small text files, instead of the one text: llm.md (what is where), files.log, info/, dump/, refs/, warns/
+  --tar FILE         write FILE, a TAR archive of small text files, instead of the one text: llm.md (what is where), files.log, info/, dump/, refs/, calls/, warns/
                      (which the one text leaves out) and code/ with one file per graph. stdout lists the files with their lines and sizes. Not with --output
 
 all only:
@@ -107,7 +110,7 @@ all only:
 check only:
   --strict           exit 1 if anything is reported
 
-info, dump, code, refs, warns, check, all (modes that decode a file):
+info, dump, code, refs, calls, warns, check, all (modes that decode a file):
   --lang CODE        names language: CHS (or ZH), CHT, DE, EN, ES, FR, ID, IT, JP, KR, PT, RU, TH, TR, VI;
                      any case, those in the database (default EN)
   --db <nodes.json>  alternate node database
@@ -136,7 +139,7 @@ all modes:
 class UsageError extends Error {}
 
 // Modes are listed in this order; `all` is the mode made of the others.
-const MODES = ['info', 'dump', 'code', 'refs', 'warns', 'check', 'raw'];
+const MODES = ['info', 'dump', 'code', 'refs', 'calls', 'warns', 'check', 'raw'];
 const COMMANDS = [...MODES, 'all', 'llm'];
 // `llm` is `all` with these options and without the warns part; the language and the output file are its only options of its own
 const LLM_OPTIONS = { lenient: true, format: 'text', short: true, dedup: true, tab: true, pseudocode: true, optimize: true, lazy: true, 'with-code': true };

@@ -91,6 +91,18 @@ literal_id       "Fct:5"                            2 Variables: CHARACTER_TEMPL
 mount            'New Node Graph'                   1 player: PLAYER_TEMPLATE:"Default Template", 1 character: CHARACTER_TEMPLATE:"Default Template(Edit Character)", 6 entity: OBJECT:"Prefab_no_edits"; OBJECT:"Prefab_edited"; OBJECT_ENTITY:"Entity_no_edits"; OBJECT_ENTITY:"Prefab_no_graph"; OBJECT_ENTITY:"Prefab_edited"; OBJECT_ENTITY:"Entity_edited"
 mount            'Test5'                            1 character: CHARACTER_TEMPLATE:"Default Template(Edit Character)"
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+
 # WARNS
 # findings
 INFO  declared-but-unused: graph variable "String" (Str) in graph 'New Node Graph' is declared but no node references it by literal name

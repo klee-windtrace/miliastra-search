@@ -124,6 +124,12 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 **RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741839`'<br>
 **GRAPH\_VARIABLE** '*New Node Graph*' '**Var\_1**' : *Int* = 1
 
+# FILE `test_remap.gia`
+
+**GRAPH** '<u>\<composite\></u>*Test\_Double*' ENTITY\_NODE\_GRAPH guid='`1610612765`' nodes=3 role=dependency<br>
+**GRAPH** '<u>\<composite\></u>*Test\_Remap*' ENTITY\_NODE\_GRAPH guid='`1610612748`' nodes=2 role=dependency<br>
+**GRAPH** '<u>\<composite\></u>*Test\_Triple*' ENTITY\_NODE\_GRAPH guid='`1610612756`' nodes=3 role=dependency
+
 # FILE `var_change.gia`
 
 **GRAPH** '*VAR\_TEST*' ENTITY\_NODE\_GRAPH guid='`1073741841`' nodes=7<br>

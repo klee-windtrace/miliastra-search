@@ -9,7 +9,7 @@ import { casesDir, renderText } from './helpers.mjs';
 
 // "Multiple Branches" (shell node 3): its branches are named "1", "2", ... by the game while the values they compare
 // with sit in the static input list "valid_pin_list" (in#1). Every printer shows the values instead, and the list pin
-// itself is hidden. Duplicate values in that list break the node at runtime (it always takes Default) -> warning.
+// itself is hidden unless all pins are asked for. Duplicate values in that list break the node at runtime (it always takes Default) -> warning.
 const db = new NodeDb();
 const load = (cat, f) => parseBundle(fs.readFileSync(path.join(casesDir, cat, f)), { file: f });
 const dump = (b, opts = {}) => renderText(b, db, opts).lines;
@@ -30,10 +30,10 @@ test('branches are named after valid_pin_list values, and the list pin is not pr
   }
 });
 
-test('all-pins mode hides the list too; other nodes keep their own pins', () => {
+test('all-pins mode prints the list pin; other nodes keep their own pins', () => {
   const b = load('resolution', 'test_All_Static.gia');
   const lines = dump(b, { allPins: true });
-  assert.ok(!lines.some((l) => l.includes('valid_pin_list')));
+  assert.ok(lines.some((l) => l.includes('valid_pin_list')));
   assert.ok(lines.some((l) => /Control Expression/.test(l)), 'the control expression pin is still shown');
 });
 

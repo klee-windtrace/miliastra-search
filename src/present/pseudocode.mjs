@@ -4,13 +4,16 @@
 // In the line formats (text, color, md, htm) the document is the code; in the document formats (markdown, html) it is a heading and a preformatted
 // block per graph, without colors.
 // Rendering options: `allPins` shows the outputs nothing reads (and an input whose value is unknown, as `undefined`), `optimize` writes a node's only output
-// as a read of the call and a value that is read once where it is read (a typecast around the call), `lazy` writes the values a composite takes and hands out
+// as a read of the call and a value that is read once where it is read (a typecast around the call), and a data node's only value on the line of its call,
+// `lazy` writes the values a composite takes and hands out
 // as lazy ones. Every input a node has is written: a value nobody edited (the game's default) is marked `(default)`.
 // Values are plain: a data node is computed where its case needs it, a composite is given the values of its inputs (`In`) and hands out the values of its outputs.
 // With `lazy` the values that cross a composite's boundary are lazy: a composite looks at a data pin only when one of its executed nodes reads it, and the caller
 // computes an output only when it is read. That is `lazy(() => Node(...))` for a data node whose value goes into a composite (or into such a data node), and
 // `unlz(value)` where a native node reads a lazy value; a case with no composite in it stays plain. The two helpers are written once, as a comment.
-// A case that no event reaches starts with `throw 'unreachable';`, and so does a composite body that no reachable code makes use of.
+// A case that no event reaches starts with `throw 'unreachable';`; a composite body that no reachable code makes use of starts with `// UNUSED COMPOSITE`.
+// A data node is `Name$0007(...)`, the index of the node behind the name of its function (`Name$0005$0007` inside an expanded call).
+// A Get Local Variable of constants is a `const Var_0005` at the top of its function, read as `Type(Var_0005.Value)`.
 // A composite body is a function of its own (`function`, not `async function`): without a node it returns the data pins it hands out, with one it runs
 // from that node. How it leaves depends on its execution type (`flow` of the graph, JSON.md): a generic body is an async generator that yields the name of each
 // flow output it leaves through, any number of times; a body that leaves once (single, choice) is an async function that returns `{ Next: "pin" }`, and nothing
@@ -31,6 +34,10 @@ const kw = (t) => S('jsKeyword', t);
 const sw = (t) => S('jsSwitch', t);
 const err = (t) => S('jsError', t);
 const comment = (t) => S('jsComment', `// ${t}`);
+/** A node in a generated comment: its function, then `<"subtitle">`. */
+const titled = (name, subtitle) => (subtitle == null ? name : `${name}<"${qd(subtitle)}">`);
+/** Where a value comes from, `Function.Output`, with the subtitle of the node behind the function. */
+const sourceName = (e) => (e.subtitle == null ? e.from : e.from.replace('.', () => `<"${qd(e.subtitle)}">.`));
 /** A comment the author wrote on a node: `///`, in its own style (the other comments are generated). */
 const userComment = (t) => S('jsUserComment', `/// ${t}`);
 const str = (t) => S('jsString', qd(t));
@@ -88,6 +95,7 @@ const anchors = (pfx) => ({
   caseId: (id) => `${pfx}-c-${san(id)}`,
   localId: (caseId, name) => `${pfx}-l-${san(caseId)}-${name}`,
   globalId: (name) => `${pfx}-g-${name}`,
+  variableId: (name) => `${pfx}-v-${name}`,
 });
 
 // ---- statements -----------------------------------------------------------------------------------------------------------------------------------
@@ -139,7 +147,9 @@ const inlinable = (def, opts) => opts.optimize && def != null && def.out.uses ==
 /** A variable of the graph or of the instance (the span is its name, a link to where it is declared in the html formats). */
 const store = (opts, name) => [opts.def ? '$$.' : '$.', name];
 const nextVar = (opts) => { opts.used.next = true; return opts.def ? 'next' : '$.next'; };
-const inputVar = (opts) => (opts.def ? 'input' : '$.input');
+const inputVar = (opts) => { opts.used.input = true; return opts.def ? 'input' : '$.input'; };
+/** What a call is given as the flow input it is entered through: with `--optimize` the name itself when a composite call has one wired input. */
+const flowInput = (call, opts) => (opts.optimize && call.sole_input != null ? str(call.sole_input) : inputVar(opts));
 /** The name of an instance as the argument of a call: a composite's own instances are named behind its own (`Comp`). */
 const instanceRef = (opts, name) => (opts.def ? ['Comp + ', str(`_${name}`)] : str(name));
 /** `Composite['Name']`: where the function of a composite is filed (a second file is addressed through `File[...]`). */
@@ -167,9 +177,13 @@ function exprParts(e, level, opts, { ctx = 'native' } = {}) {
         return { lines: typed, notes: [], before };
       }
       const name = anchor('jsVar', e.name, { to: a.localId(caseId, e.name) });
-      return { lines: lazyValue ? real([name]) : [name], notes: [S('jsComment', e.from)] };
+      return { lines: lazyValue ? real([name]) : [name], notes: [S('jsComment', sourceName(e))] };
     }
-    case 'global': return { lines: [store(opts, anchor('jsOut', e.name, { to: a.globalId(e.name) }))], notes: [S('jsComment', e.from)] };
+    case 'local': { // a variable of the function (localLines): its type and the output, which name the variable themselves
+      opts.readLocals.add(e.name);
+      return { lines: [[castOpen(e.type, e.dict), anchor('jsVar', e.name, { to: a.variableId(e.name) }), '.', S('jsKey', e.from.slice(e.name.length + 1)), ')']], notes: [] };
+    }
+    case 'global': return { lines: [store(opts, anchor('jsOut', e.name, { to: a.globalId(e.name) }))], notes: [S('jsComment', sourceName(e))] };
     case 'port': return { lines: real([['In.', S('jsOut', e.name)]]) };
     case 'event': return { lines: ['$.event'] };
     case 'missing': return { lines: ['undefined'], notes: [`wired to a node the graph does not have: [${e.node.index}]`] };
@@ -184,17 +198,34 @@ function exprParts(e, level, opts, { ctx = 'native' } = {}) {
   }
 }
 const noteSpans = (notes) => (notes?.length ? [' ', S('jsComment', '//'), ...notes.flatMap((n) => [' ', typeof n === 'string' ? S('jsComment', n) : n])] : '');
-function argLines(args, level, opts, how = {}) {
-  const lines = [];
+/** The printed arguments of a call: the key, what stands behind it (`exprParts`), for every input that is written. */
+function argParts(args, level, opts, how = {}) {
+  const out = [];
   for (const a of args) {
     if (a.hidden && !opts.allPins) continue;
     const r = a.expr ? exprParts(a.expr, level, opts, how) : null;
     if (!r && !opts.allPins) continue;
-    const { lines: value, notes, before = [] } = r ?? { lines: ['undefined'], notes: ['(no value, no wire)'] };
-    for (const b of before) lines.push([ind(level), b]);
-    lines.push(...place(level, [S('jsKey', a.key), ': '], value, [',', noteSpans(notes)]));
+    const { lines: value, notes = [], before = [] } = r ?? { lines: ['undefined'], notes: ['(no value, no wire)'] };
+    out.push({ key: a.key, value, notes, before });
   }
-  return lines;
+  return out;
+}
+const argLines = (parts, level) => parts.flatMap((p) => [...p.before.map((b) => [ind(level), b]), ...place(level, [S('jsKey', p.key), ': '], p.value, [',', noteSpans(p.notes)])]);
+
+/** The name of a local variable as the node is given it: in a composite body it is behind the name of the instance. */
+const variableName = (name, opts) => (opts.def ? ['Comp + ', str(`_${name}`)] : str(name));
+/** The declarations of the local variables of constants that the lines of a function read, one line each (`locals` of the graph). */
+function localLines(variables, o) {
+  const opts = { ...o, caseId: 'locals', defs: new Map(), lazyCalls: new Set() };
+  return variables.filter((call) => opts.readLocals.has(call.id.name)).flatMap((call) => {
+    const parts = argParts(call.args, 0, opts);
+    const values = join(parts.map((p) => [S('jsKey', p.key), ': ', p.value]), ', ');
+    // a value nobody edited needs no mark in a declaration; the note on what an id points at is kept
+    const notes = parts.flatMap((p) => p.notes).filter((n) => n !== '(default)');
+    const name = anchor('jsVar', call.id.name, { id: opts.a.variableId(call.id.name) });
+    const line = [ind(1), kw('const'), ' ', name, ' = ', S('jsCall', call.function), '(', variableName(call.id.name, opts), ', {', values, '});', noteSpans(notes)];
+    return [...(call.comment != null ? [[ind(1), userComment(oneLine(call.comment))]] : []), line];
+  });
 }
 
 /**
@@ -204,17 +235,22 @@ function argLines(args, level, opts, how = {}) {
  */
 function callBody(call, level, opts, { event = false, select = null, entry = null } = {}) {
   const comp = call.composite;
-  const args = argLines(call.args, level + 1, opts, comp ? { ctx: 'lazy' } : {});
+  const parts = argParts(call.args, level + 1, opts, comp ? { ctx: 'lazy' } : {});
+  // with --optimize a data node that is given one value, on one line that has no comment, stands on the line of the call
+  const [only] = parts;
+  const compact = opts.optimize && call !== opts.exec && parts.length === 1 && only.value.length === 1 && !only.notes.length && !only.before.length;
+  const args = compact ? [] : argLines(parts, level + 1);
   // what follows the pins: the flow input the node was entered through, and the constant a few nodes are given (`extra`)
   const extra = !call.extra ? [] : [literal(call.extra)];
-  const tail = [...(entry ?? (call.input ? [inputVar(opts)] : [])), ...extra].map((t) => [', ', t]);
-  const head = comp ? registry('Composite', comp.name, opts) : S('jsCall', call.function);
-  // what stands in front of the pins: a composite's `$` and instance, the id of a data node, the variable of a Get Local Variable (in a composite body that
-  // name is behind the name of the instance)
-  const id = call.id ? [call.id.kind === 'var' && opts.def ? ['Comp + ', str(`_${call.id.name}`)] : str(call.id.name), ', '] : '';
-  const front = comp ? ['$, ', instanceRef(opts, comp.instance), ', '] : id;
+  const tail = [...(entry ?? (call.input ? [flowInput(call, opts)] : [])), ...extra].map((t) => [', ', t]);
+  // a data node is told by its index behind the name of its function
+  const data = call.id?.kind === 'data' ? call.id.name : null;
+  const head = comp ? registry('Composite', comp.name, opts) : [S('jsCall', call.function), data != null ? S('nodeRefId', `$${data.replaceAll('.', '$')}`) : ''];
+  // what stands in front of the pins: a composite's `$` and instance, the variable of a Get Local Variable
+  const front = comp ? ['$, ', instanceRef(opts, comp.instance), ', '] : call.id?.kind === 'var' ? [variableName(call.id.name, opts), ', '] : '';
   let lines;
-  if (comp || id) lines = args.length ? [[head, '(', front, '{'], ...args, [ind(level), '}', ...tail, ')']] : [[head, '(', front, '{}', ...tail, ')']];
+  if (compact) lines = [[head, '(', front, '{', S('jsKey', only.key), ': ', only.value[0], '}', ...tail, ')']];
+  else if (comp || call.id) lines = args.length ? [[head, '(', front, '{'], ...args, [ind(level), '}', ...tail, ')']] : [[head, '(', front, '{}', ...tail, ')']];
   else if (!args.length) lines = [[head, tail.length ? ['({}', ...tail, ')'] : '()']];
   else lines = [[head, '({'], ...args, [ind(level), '}', ...tail, ')']];
   if (event) lines = wrap(lines, [select != null ? '(' : '', kw('await'), ' '], select != null ? ')' : '');
@@ -269,8 +305,8 @@ function callLines(call, level, opts, { form, event = false, next = false, after
 /** The id of a case as the string of a jump: a link to the case. */
 const caseRef = (t, a) => anchor('jsString', qd(t.id), { to: a.caseId(t.id) });
 /**
- * The statements that send the flow to a target: the flow input it arrives through (if the node has several) is set first, and the jump says in a comment
- * which node it goes to. `ret`: the jump is the last thing the case does, so it returns what the other case returns; `fall`: the target is the very next
+ * The statements that send the flow to a target: the flow input it arrives through (if the node is told it) is set first, unless `--optimize` writes it at the
+ * call itself, and the jump says in a comment which node it goes to. `ret`: the jump is the last thing the case does, so it returns what the other case returns; `fall`: the target is the very next
  * case, so the flow just runs on into it (`void "id";`). A graph awaits the other case; a composite body is a generator, which passes on what the other
  * case yields (`yield*`), and leaves through a flow output of the composite by yielding its name; a body that leaves once awaits the other case like a
  * graph does and returns the output it leaves through (`return { Next: "0" }`).
@@ -282,8 +318,8 @@ const jump = (t, level, ret, opts, fall = false) => {
   if (t.exit) return [[ind(level), once ? [kw('return'), ' { Next: ', str(t.label), ' };'] : [back, kw('yield'), ' ', str(t.label), ';']]];
   const go = fall ? [kw('void'), ' ', caseRef(t, a), ';'] : def && !once ? [back, kw('yield*'), ' GoTo(', caseRef(t, a), ');'] : [ret ? back : [kw('await'), ' '], 'GoTo(', caseRef(t, a), ');'];
   return [
-    ...(t.input != null ? [[ind(level), inputVar(opts), ' = ', str(t.input), ';']] : []),
-    [ind(level), go, t.function != null ? [' ', comment(t.function)] : ''],
+    ...(t.input != null && !(opts.optimize && t.sole) ? [[ind(level), inputVar(opts), ' = ', str(t.input), ';']] : []),
+    [ind(level), go, t.function != null ? [' ', comment(titled(t.function, t.subtitle))] : ''],
   ];
 };
 
@@ -296,7 +332,8 @@ function dataLines(data, level, opts) {
 /** Who sends the flow to a case, as the comment after its `case`: the callers are links to their cases. */
 function callersComment(callers, a) {
   if (callers == null) return '';
-  const link = (k) => [S('jsComment', "'"), anchor('jsComment', k.id, { to: a.caseId(k.id) }), S('jsComment', `: ${k.function}'`)];
+  // `port`: an entry case of a flow input of the composite
+  const link = (k) => (k.port != null ? S('jsComment', `'input: ${k.port}'`) : [S('jsComment', "'"), anchor('jsComment', k.id, { to: a.caseId(k.id) }), S('jsComment', `: ${titled(k.function, k.subtitle)}'`)]);
   if (!callers.length) return [' ', comment('no callers')];
   if (callers.length === 1) return [' ', S('jsComment', '// called from '), link(callers[0])];
   return [' ', S('jsComment', `// ${callers.length} callers: [`), join(callers.map(link), S('jsComment', ', ')), S('jsComment', ']')];
@@ -321,9 +358,21 @@ function yieldedLines(c, L, opts) {
 }
 
 /**
+ * Whether a flow input of a composite is a label of the case it leads to. It is a case of its own, which jumps on, when it has something to say first: the
+ * flow input the node is told (unless `--optimize` writes it at the call), or several jumps.
+ */
+const isLabel = (port, opts) => port.targets.length === 1 && (port.targets[0].input == null || (opts.optimize && port.targets[0].sole));
+/** The case of a flow input of a composite that is no label of a node's case. */
+function entryLines(port, o) {
+  const D = o.def ? 1 : 0;
+  const jumps = port.targets.flatMap((t, i) => jump(t, 3 + D, i === port.targets.length - 1, o));
+  return [[ind(2 + D), kw('case'), ' ', S('string', qi(`input: ${port.label}`)), ':{'], ...jumps, [ind(2 + D), '}']];
+}
+
+/**
  * One case: the data nodes the node needs, the node, and where the flow goes. `flat`: the graph is that one case and nothing else (a filter graph), so its
  * statements stand in the function itself. A composite body's cases stand one level deeper (inside the generator), and are entered by the names of the
- * composite's flow inputs as well as by their own ids. How the node is written follows its execution type (`flow.form`):
+ * composite's flow inputs (as a label, or through an entry case: `isLabel`) as well as by their own ids. How the node is written follows its execution type (`flow.form`):
  *   call    the flow always goes through its one output: the call, then the jumps (a composite says which output in a comment),
  *   if      one of two ways (Double Branch, a composite with two ways out): `if` on `Next`, the second way in the `else`,
  *   switch  one of several: `switch` on `Next`; Multiple Branches has its first output as the `default`, a composite ends with the `default` of its dropped
@@ -334,13 +383,18 @@ function caseLines(c, o, nextId, flat = false) {
   const D = o.def ? 1 : 0, L = flat ? 1 : 3 + D; // inside `function`, `switch`, `case` (and the generator of a composite)
   const lines = [];
   const defs = definitions(c);
-  const opts = { ...o, caseId: c.id, defs, lazyCalls: lazyCallsOf([...c.data, c.call], [], defs, o) }, a = o.a;
+  const opts = { ...o, caseId: c.id, defs, lazyCalls: lazyCallsOf([...c.data, c.call], [], defs, o), exec: c.call }, a = o.a;
   if (!flat) {
-    for (const p of c.ports) lines.push([ind(2 + D), kw('case'), ' ', S('string', qi(`input: ${p.label}`)), ':']);
+    const merged = c.ports.filter((p) => isLabel(p, o)), entered = c.ports.filter((p) => !isLabel(p, o));
+    const labels = [...merged.map((p) => S('string', qi(`input: ${p.label}`))), ...c.events.map((e) => S('string', qi(e)))];
     // a composite that has no flow input is only entered by its events: nothing jumps to the id of the call itself
     const byEvents = c.kind === 'composite' && !c.call.input && c.events.length > 0;
-    c.events.forEach((e, i) => lines.push([ind(2 + D), kw('case'), ' ', byEvents ? anchor('string', e, { id: i === 0 ? a.caseId(c.id) : undefined }) : S('string', qi(e)), byEvents && i === c.events.length - 1 ? [':{', callersComment(c.callers, a)] : ':']));
-    if (!byEvents) lines.push([ind(2 + D), kw('case'), ' ', anchor('string', c.id, { id: a.caseId(c.id) }), ':{', callersComment(c.callers, a)]);
+    // nor to the id of a case that is entered by an input of the composite and by no node: the id is only said, in a comment
+    const byPorts = merged.length > 0 && !entered.length && !c.event && !c.callers?.length;
+    if (byEvents) labels[0] = anchor('string', c.events[0], { id: a.caseId(c.id) });
+    else if (!byPorts) labels.push(anchor('string', c.id, { id: a.caseId(c.id) }));
+    const note = byPorts && !byEvents ? [' ', S('jsComment', '// case '), anchor('jsComment', `'${c.id}'`, { id: a.caseId(c.id) })] : callersComment(c.callers && [...c.callers, ...entered.map((p) => ({ port: p.label }))], a);
+    labels.forEach((label, i) => lines.push([ind(2 + D), kw('case'), ' ', label, i === labels.length - 1 ? [':{', note] : ':']));
   }
   if (c.unreachable) lines.push([ind(L), err('throw'), ' ', S('string', qi('unreachable')), ';']);
   // where an expanded body's node comes from: the calls it is inside of
@@ -382,9 +436,14 @@ function caseLines(c, o, nextId, flat = false) {
       opts.used.next = true;
       if (c.events.length) {
         const own = c.id.includes('.') ? `node.slice(${c.id.length + 1})` : "node.slice(node.indexOf('.')+1)";
-        entry = [c.call.input ? [`node === `, str(c.id), ` ? `, inputVar(opts), ` : ${own}`] : own];
+        entry = [c.call.input ? [`node === `, str(c.id), ` ? `, flowInput(c.call, opts), ` : ${own}`] : own];
       }
       lines.push(...place(L, [sw('for'), ' ', kw('await'), ' (', nextVar(opts), ' ', sw('of'), ' '], callBody(c.call, L, opts, { entry }), ') {'));
+    } else if (!c.next.length) {
+      // a sequence with nothing wired to it: there is nothing to loop over
+      lines.push(...callLines(c.call, L, opts, { form: 'assign', event: c.event }), exit(L));
+      if (!flat) lines.push([ind(2 + D), '}']);
+      return lines;
     } else lines.push(...callLines(c.call, L, opts, { form: 'for', event: c.event, next: true }));
     // after the loop the flow ends; with nothing wired anywhere (or in a body that returns where the flow goes) it ends in an output nothing is wired to
     lines.push(...yieldedLines(c, L + 1, opts), [ind(L), '}'], c.next.length && (noTargets || opts.plain) ? exit(L) : [ind(L), kw('return'), ';']);
@@ -495,22 +554,24 @@ function functionLines(x, file, multi, opts, found) {
   const cases = shownCases(ps, found), orphans = shownOrphans(ps, found);
   const def = x.composite_body;
   // a composite body that leaves once is a function, one that leaves any number of times a generator
-  const o = { ...opts, def, file, multi, plain: def && ps.flow.type !== 'generic' };
+  const o = { ...opts, def, file, multi, plain: def && ps.flow.type !== 'generic', readLocals: new Set() };
   const target = [multi ? ['File[', S('string', qi(file)), '].'] : '', ps.namespace, '[', label, ']'];
   const lines = [];
   const comments = x.comments.filter((c) => c.text !== '').map((c) => [ind(1), userComment(oneLine(c.text))]); // the comments on the canvas, in the order of the report
   if (!def) {
     lines.push([target, ' = ', kw('async'), ' ', kw('function'), ' ', S('jsCall', ps.function), '($,node){']);
+    lines.push(...comments); // above `GoTo`: below it stand the local variables, each with the comment on its node
     if (!flat) lines.push([ind(1), kw('const'), ' GoTo = this.bind(this,$);']);
-    lines.push(...comments);
-    if (flat && cases.length) lines.push(...caseLines(cases[0], o, null, true));
+    const code = [];
+    if (flat && cases.length) code.push(...caseLines(cases[0], o, null, true));
     else {
-      lines.push([ind(1), kw('switch'), '(node){']);
-      cases.forEach((c, i) => lines.push(...caseLines(c, o, cases[i + 1]?.id)));
-      if (orphans.length) lines.push(...orphanLines(orphans, o));
-      lines.push([ind(1), '}']);
+      code.push([ind(1), kw('switch'), '(node){']);
+      cases.forEach((c, i) => code.push(...caseLines(c, o, cases[i + 1]?.id)));
+      if (orphans.length) code.push(...orphanLines(orphans, o));
+      code.push([ind(1), '}']);
     }
-    lines.push('};');
+    // the declarations are written once the code says which of them it reads
+    lines.push(...localLines(ps.locals, o), ...code, '};');
     return lines;
   }
   // `In` says what the callers give (the pins and their types; callers fill every one on each call)
@@ -518,22 +579,25 @@ function functionLines(x, file, multi, opts, found) {
   const head = [target, ' = ', kw('function'), ' ', S('jsCall', ps.function), '($,Comp,In = {'];
   if (inputs.length) lines.push([head], ...inputs.map((p) => [ind(1), S('jsKey', p.key), ': ', typeDecl(p.type, p.dict), ',']), ['},node){']);
   else lines.push([head, '},node){']);
-  if (ps.unreachable) lines.push([ind(1), err('throw'), ' ', S('string', qi('unreachable')), ';']);
+  if (ps.unreachable) lines.push([ind(1), comment('UNUSED COMPOSITE')]);
   lines.push(...comments);
   const body = [];
   if (face?.outputs.length && shownFace(x, found)) body.push(...outputLines(face, o));
   if (cases.length || orphans.length) {
     body.push([ind(1), kw('return'), ' (', kw('async'), ' ', kw('function'), o.plain ? ' ' : '* ', 'GoTo(node){'], [ind(2), kw('switch'), '(node){']);
-    cases.forEach((c, i) => body.push(...caseLines(c, o, cases[i + 1]?.id)));
+    // an entry case stands in front of the first case it jumps to, so the case above it does not run on into that one
+    const written = new Set();
+    const entries = cases.map((c) => c.ports.filter((p) => !isLabel(p, o) && !written.has(p.pin.index) && written.add(p.pin.index)));
+    cases.forEach((c, i) => body.push(...entries[i].flatMap((p) => entryLines(p, o)), ...caseLines(c, o, entries[i + 1]?.length ? undefined : cases[i + 1]?.id)));
     if (orphans.length) body.push(...orphanLines(orphans, o));
     body.push([ind(2), '}'], [ind(1), '})(node);']);
   }
   // the instance's bucket holds what its execution nodes give out; which way the flow goes is a variable of one run
   const globals = cases.some((c) => c.call.outputs.some((q) => q.global && (q.uses > 0 || opts.allPins)));
-  const vars = [...(o.used.next ? ['next'] : []), ...(cases.some((c) => c.call.input || c.next.some((b) => b.targets.some((t) => t.input != null))) ? ['input'] : [])];
+  const vars = [...(o.used.next ? ['next'] : []), ...(o.used.input ? ['input'] : [])];
   if (globals) lines.push([ind(1), kw('const'), ' $$ = $[Comp] ??= {};']);
   if (vars.length) lines.push([ind(1), kw('let'), ' ', join(vars, ', '), ';']);
-  lines.push(...body, '};');
+  lines.push(...localLines(ps.locals, o), ...body, '};');
   return lines;
 }
 
@@ -550,7 +614,7 @@ export function pseudocodeParts(report, { allPins = false, optimize = false, laz
     if (!shown.length) return;
     parts.push({ file: code.file, blocks: openingBlocks(code, { asComment: true }) });
     for (const [x, gi] of shown) {
-      const used = { lazy: false, unlz: false, next: false };
+      const used = { lazy: false, unlz: false, next: false, input: false };
       parts.push({ x, file: code.file, fileIndex: fi, used, lines: functionLines(x, code.file, multi, { allPins, optimize, lazy, used, a: anchors(`p${fi}_${gi}`) }, hits) });
     }
   });

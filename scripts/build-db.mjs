@@ -19,6 +19,8 @@
 //   Beyond/Node/*.mihoyobin       one node each: ids, pins (names, types, defaults, roles), concrete variants
 //   Beyond/BeyondGlobal/*.mihoyobin   enum families and their values
 //   TextMap/<LANG>/*.mihoyobin    the strings the name hashes point to, one folder per language; every folder found is read
+// Besides the comparison, the pins that subtitles depend on (data/ref-rules.json `subtitlePins`, and the variable pins that static resolution follows)
+// are checked against the reference database, and the String pins of nodes the reference does not have are listed as possible subtitle pins.
 // Not in the files, hence not in the database: node descriptions and enum identifiers.
 // Variant constraints are rebuilt from the type lists (`C<T:Int>`, `C<K:Int,V:Str>`, `C<T:D<Ety,Gid>>`); an enum is written `E<family id>`.
 import crypto from 'node:crypto';
@@ -28,9 +30,11 @@ import { fileURLToPath } from 'node:url';
 
 import { loadBin, parseStrict, textMapEntries } from './mihoyobin.mjs';
 import { parseArgs, toInt, UsageError } from './cli-args.mjs';
+import { ident } from '../src/ident.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_DB = path.join(here, '..', 'data', 'nodes.json');
+const RULES_FILE = path.join(here, '..', 'data', 'ref-rules.json');
 
 // Same tables as src/model.mjs (a test keeps them equal; importing model.mjs here would pull in the whole engine).
 export const SERVER_TYPES = {
@@ -469,6 +473,96 @@ export function compareDb(built, ref, { limit = 5 } = {}) {
   return lines;
 }
 
+// ------------------------------------------------------------------------------------------------------------------- subtitle pins
+/** Pins src/staticres.mjs follows to resolve a variable read: [node id, pin key]. */
+export const RESOLVER_PINS = [
+  [18, 'in_param:0'], [18, 'out_param:0'], [18, 'out_param:1'], [19, 'in_param:0'], [19, 'in_param:1'],
+  [323, 'in_param:0'], [323, 'in_param:1'], [337, 'in_param:0'], [337, 'out_param:0'],
+  [200081, 'in_param:0'], [200081, 'in_param:1'], [200082, 'in_param:0'], [200082, 'out_param:0'],
+];
+const loadRules = () => JSON.parse(fs.readFileSync(RULES_FILE, 'utf8').replace(/^\uFEFF/, ''));
+// the database lists the meta pins the rules call `meta_rpc` as `client_exec`
+const pinEntries = (rules) => rules.subtitlePins.nodes.flatMap(({ pin, nodes }) => nodes.map((id) => {
+  const [kind, index] = pin.split(':');
+  return { id, key: `${kind === 'meta_rpc' ? 'client_exec' : kind}:${index}`, want: kind === 'meta_rpc' ? 'signal' : 'Str' };
+}));
+const title = (o, fallback) => o?.names?.EN ?? o?.names?.CHS ?? fallback;
+const isSignalName = (p) => /Signal Name$/.test(p?.names?.EN ?? '');
+const stringInputs = (node) => Object.entries(node.pins).filter(([k, p]) => k.startsWith('in_param:') && p.type === 'Str').map(([k]) => k);
+
+/** `EN "a" -> "b", DE "c" -> "d"` for the languages in which two entries are named differently (English first); '' when they agree. */
+function renames(was, now, languages) {
+  return [...languages].sort((a, b) => (b === 'EN') - (a === 'EN') || a.localeCompare(b))
+    .filter((l) => (was.names?.[l] ?? '') !== (now.names?.[l] ?? ''))
+    .map((l) => `${l} ${JSON.stringify(was.names?.[l] ?? '')} -> ${JSON.stringify(now.names?.[l] ?? '')}`).join(', ');
+}
+
+/** What differs for one pin a subtitle depends on; [] when nothing does. */
+function pinProblems({ id, key, want }, built, ref, languages) {
+  const b = built.nodes[id], r = ref?.nodes[id];
+  if (!b) return [r ? `node removed (was ${JSON.stringify(title(r, ''))})` : 'node is not in the database'];
+  const out = [], bp = b.pins[key], rp = r?.pins[key];
+  if (ref && !r) out.push('node is not in the reference database');
+  const node = r ? renames(r, b, languages) : '';
+  if (node) out.push(`node renamed: ${node}`);
+  const oldName = rp?.names?.EN;
+  const movedTo = () => (oldName ? Object.entries(b.pins).filter(([k, p]) => k !== key && p.names?.EN === oldName).map(([k]) => k) : []);
+  const moved = () => { const to = movedTo(); return to.length ? ` (${JSON.stringify(oldName)} is at ${to.join(', ')})` : ''; };
+  if (!bp) out.push(`pin removed${rp ? ` (was ${JSON.stringify(title(rp, ''))})` : ''}${moved()}`);
+  else {
+    if (rp) {
+      const name = renames(rp, bp, languages);
+      if (name) out.push(`pin renamed: ${name}${moved()}`);
+      if (normType(rp.type) !== normType(bp.type)) out.push(`pin type changed: ${rp.type} -> ${bp.type}`);
+      if (!!rp.hidden !== !!bp.hidden) out.push(bp.hidden ? 'pin became hidden' : 'pin is no longer hidden');
+      if (JSON.stringify(rp.default) !== JSON.stringify(bp.default)) out.push(`default changed: ${JSON.stringify(rp.default) ?? 'none'} -> ${JSON.stringify(bp.default) ?? 'none'}`);
+    } else if (r) out.push('pin is new to the node');
+    if (want === 'Str' && bp.type !== 'Str') out.push(`not a String pin (type ${bp.type})`);
+    if (want === 'signal' && !isSignalName(bp)) out.push(`not the Signal Name pin (named ${JSON.stringify(title(bp, ''))})`);
+  }
+  if (r && want === 'Str') { // a subtitle can move to a String pin that is added, and pins shift when one goes
+    const was = stringInputs(r), now = stringInputs(b);
+    const list = (node2, keys) => keys.map((k) => `${k} ${JSON.stringify(title(node2.pins[k], ''))}`).join(', ');
+    const added = now.filter((k) => !was.includes(k)), gone = was.filter((k) => !now.includes(k));
+    if (added.length) out.push(`String pins added: ${list(b, added)}`);
+    if (gone.length) out.push(`String pins gone: ${list(r, gone)}`);
+  }
+  return out;
+}
+
+/** Lines about the pins subtitles depend on: every one that differs from the reference database `ref` (null: only `built` is checked). */
+export function checkSubtitlePins(built, ref, rules = loadRules()) {
+  const languages = ref ? languagesOf(built).filter((l) => languagesOf(ref).includes(l)) : [];
+  const entries = [...pinEntries(rules), ...RESOLVER_PINS.map(([id, key]) => ({ id, key, want: null }))];
+  const bad = [];
+  for (const e of entries) {
+    const problems = pinProblems(e, built, ref, languages);
+    if (!problems.length) continue;
+    const name = title(built.nodes[e.id] ?? ref?.nodes[e.id], '?');
+    bad.push(`CHANGED  ${e.id} ${JSON.stringify(name)} ${e.key}${e.want ? '' : ' (variable pin, src/staticres.mjs)'}: ${problems.join('; ')}`);
+  }
+  const lines = ['', '== subtitle pins', `${entries.length - bad.length}/${entries.length} ${ref ? 'as in the reference database' : 'valid'}`, ...bad];
+  if (bad.length) lines.push('review data/ref-rules.json "subtitlePins" (and src/staticres.mjs for the variable pins)');
+  return lines;
+}
+
+/**
+ * The nodes `built` has and `ref` has not, which have no subtitle rule and hold a String: an input of a fixed String type, or a Signal Name meta pin.
+ * [{ id, label: 'Node_Name.pin_name' }]
+ */
+export function subtitleCandidates(built, ref, rules = loadRules()) {
+  const known = new Set(pinEntries(rules).map((e) => e.id));
+  const out = [];
+  for (const [id, node] of Object.entries(built.nodes)) {
+    if (ref.nodes[id] || known.has(Number(id))) continue;
+    for (const [key, pin] of Object.entries(node.pins)) {
+      if (!((key.startsWith('in_param:') && pin.type === 'Str') || (key.startsWith('client_exec:') && isSignalName(pin)))) continue;
+      out.push({ id: Number(id), label: `${ident(title(node, '')) || `Node_${id}`}.${ident(title(pin, '')) || `_${key.split(':')[1]}`}` });
+    }
+  }
+  return out;
+}
+
 // ----------------------------------------------------------------------------------------------------------------------------- CLI
 const USAGE = `usage: npm run build-db [-- options]      (node scripts/build-db.mjs [options])
 
@@ -527,6 +621,13 @@ export function run(argv, write = (s) => process.stdout.write(s), warn = (s) => 
     note('kernel ids already taken by another node (first one kept)', notes.collisions);
     note('pin types naming an enum family that BeyondGlobal does not define', notes.unknownEnums);
     if (comparison.length) write(`\ncomparison with ${compare}:${comparison.join('\n')}\n`.replace(':\n\n', ':\n'));
+    const rules = loadRules();
+    write(`${checkSubtitlePins(doc, ref, rules).join('\n')}\n`);
+    if (ref) {
+      const found = subtitleCandidates(doc, ref, rules);
+      write(`Possible subtitles in new nodes: ${found.map((c) => c.label).join(', ') || 'none'}\n`);
+      if (found.length) write(`  node ids: ${[...new Map(found.map((c) => [c.id, `${c.label.split('.')[0]} = ${c.id}`])).values()].join(', ')}\n`);
+    }
     return 0;
   } catch (e) {
     warn(`error: ${e.message}\n`);

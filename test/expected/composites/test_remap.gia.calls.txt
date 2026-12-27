@@ -1,0 +1,16 @@
+# signal calls
+(none)
+# composite calls
+Test_Double                              UNUSED '<composite>Test_Remap'           $0009  in(0) <= Finite_Loop$0001 out(Loop_Body); in(Break_Loop) <= Finite_Loop$0001 out(Loop_Body); in(2) <= Finite_Loop$0001 out(Loop_Body); in(3) <= Finite_Loop$0001 out(Loop_Body), entry(2); in(4) <= Finite_Loop$0001 out(Loop_Body); in(5) <= Finite_Loop$0001 out(Loop_Body); in(6) <= Finite_Loop$0001 out(Loop_Body)
+Test_Triple                              UNUSED '<composite>Test_Double'          $0001  in(0) <= entry(5); in(1) <= entry(6); in(2) <= entry(5); Condition = true
+Test_Triple                              UNUSED '<composite>Test_Double'          $0006  in(0) <= entry(3); in(1) <= entry(0); in(2) <= entry(4); Condition = false
+# event nodes
+(none)
+# execution node calls
+Double_Branch                            UNUSED '<composite>Test_Triple'          $0001  in(0) <= entry(2); Condition <= In.Condition  out(Yes) => void; out(No) => void
+Double_Branch                            UNUSED '<composite>Test_Triple'          $0003  in(0) <= entry(0); Condition <= In.Condition  out(Yes) => void; out(No) => void
+Double_Branch                            UNUSED '<composite>Test_Triple'          $0004  in(0) <= entry(1); Condition <= In.Condition  out(Yes) => void; out(No) => void
+Finite_Loop                              UNUSED '<composite>Test_Double'          $0002  in(0) <= entry(2); in(Break_Loop) <= entry(Break_Loop); Loop_Start_Value = 0 (default); Loop_Termination_Value = 0 (default)  out(Loop_Body) => void; out(Loop_Complete) => void; dropped: Current_Loop_Value
+Finite_Loop                              UNUSED '<composite>Test_Remap'           $0001  in(0) <= entry(0); in(Break_Loop) <= entry(Break_Loop); Loop_Start_Value = 0 (default); Loop_Termination_Value = 0 (default)  out(Loop_Body) => 'Test_Double'$0009 in(0), 'Test_Double'$0009 in(Break_Loop), 'Test_Double'$0009 in(2), 'Test_Double'$0009 in(3), 'Test_Double'$0009 in(4), 'Test_Double'$0009 in(5), 'Test_Double'$0009 in(6); out(Loop_Complete) => void; dropped: Current_Loop_Value
+# data node reads
+(none)

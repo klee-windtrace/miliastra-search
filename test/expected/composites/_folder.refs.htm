@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>refs composite_order.gia, test_All_Composite.gia, test_composite.gia, test_composite.gil, var_change.gia</title>
+<title>refs composite_order.gia, test_All_Composite.gia, test_composite.gia, test_composite.gil, test_remap.gia, var_change.gia</title>
 <style>
 :root{color-scheme:dark;--bg:#0C0C0C;--panel:#161616;--line:#2e2e2e;--fg:#CCCCCC;--muted:#767676;--accent:#61D6D6}
 *{box-sizing:border-box}
@@ -84,6 +84,15 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.callName{font-weight:700;color:#16C60C}
+.compositeRef{color:#C19C00}
+.subtitle{color:#C19C00}
+.flowName{color:#3A96DD}
+.callId{color:#E74856}
+.unusedRow{color:#C50F1F}
+.defaultNote{color:#767676}
+.droppedName{color:#E74856}
+.nodeRefId{color:#767676}
 .kind{color:#881798}
 .role{color:#3B78FF}
 .count{color:#F2F2F2}
@@ -126,6 +135,9 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="kind">composite</span>        "<span class="key">Create Composite Node(7)</span>"         <span class="count">1</span> <span class="role">call</span>: ['<span class="graphName">All_Composite</span>']
 <span class="kind">composite</span>        "<span class="key">Create Composite Node(8)</span>"         <span class="count">1</span> <span class="role">call</span>: ['<span class="graphName">All_Composite</span>']
 <span class="kind">composite</span>        "<span class="key">Create Composite Node(9)</span>"         <span class="count">1</span> <span class="role">call</span>: ['<span class="graphName">All_Composite</span>']
+<span class="kind">composite</span>        "<span class="key">Test_Double</span>"                      <span class="count">1</span> <span class="role">call</span>: ['<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Test_Remap</span>']
+<span class="kind">composite</span>        "<span class="key">Test_Remap</span>"                       <span class="count">0</span> <span class="role">call</span>: []
+<span class="kind">composite</span>        "<span class="key">Test_Triple</span>"                      <span class="count">2</span> <span class="role">call</span>: ['<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Test_Double</span>']
 <span class="kind">composite</span>        "<span class="key">VAR_TEST_1</span>"                       <span class="count">1</span> <span class="role">call</span>: ['<span class="graphName">VAR_TEST</span>']
 <span class="kind">composite</span>        "<span class="key">VAR_TEST_2</span>"                       <span class="count">1</span> <span class="role">call</span>: ['<span class="graphName">VAR_TEST</span>']
 <span class="kind">composite</span>        "<span class="key">VAR_TEST_3</span>"                       <span class="count">1</span> <span class="role">call</span>: ['<span class="graphName">VAR_TEST</span>']

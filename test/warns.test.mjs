@@ -89,7 +89,7 @@ test('warns shows file names per finding when several files are scanned; grep wo
 test('--help documents info and warns first-class and scopes the options', () => {
   const h = cli('--help').stdout;
   const modes = [...h.matchAll(/^  miliastra-search (\w+) /gm)].map((m) => m[1]);
-  assert.deepEqual(modes, ['info', 'dump', 'refs', 'warns', 'code', 'check', 'raw', 'all', 'llm']);
+  assert.deepEqual(modes, ['info', 'dump', 'refs', 'calls', 'warns', 'code', 'check', 'raw', 'all', 'llm']);
   assert.match(h, /^warns, all:\n  --top-graphs/m);
   assert.match(h, /^info, all:\n  --short[^\n]*\n  --show-tag/m);
   assert.match(h, /^refs, all:\n  --sort-desc/m);

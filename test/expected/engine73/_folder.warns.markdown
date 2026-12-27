@@ -1,8 +1,9 @@
 ﻿# Warnings and limits
 
-Scanned 6 files:
+Scanned 7 files:
 
 - `classic_normal.gil`
+- `nested_signals.gia`
 - `save_mirror.gil`
 - `sharedmode_after.gil`
 - `sharedmode_before.gia`
@@ -34,6 +35,7 @@ Scanned 6 files:
 | OBJECT (prefab) | '`1077936131`' | "**Teen Male**" | `sharedmode_before.gil` |
 | OBJECT (prefab) | '`1077936132`' | "**Challenge Coin Loot**" | `sharedmode_before.gil` |
 | OBJECT (prefab) | '`1077936133`' | "**Prefab Group**" | `sharedmode_before.gil` |
+| ENTITY\_NODE\_GRAPH | '`1073741825`' | '*Graph*' | `nested_signals.gia` |
 
 ---
 
@@ -41,6 +43,8 @@ Scanned 6 files:
 
 | Resource | Used / max |
 | --- | ---: |
+| composites (declared) | 4/1000 |
+| signals (declared) | 2/99 |
 | prefabs (OBJECT) | 12/1000 |
 | dynamic entities (OBJECT\_ENTITY) | 21/3000 |
 | ENTITY\_DEPLOYMENT\_GROUP | 6/500 |
@@ -59,6 +63,7 @@ Scanned 6 files:
 
 | Graph | Effective nodes | File |
 | --- | ---: | --- |
+| '*Graph*' | 30/3000 | `nested_signals.gia` |
 | '*New Node Graph*' | 20/3000 | `save_mirror.gil` |
 | '<u>\<filter\></u>*0*' | 1/3000 | `status_vfx.gia` |
 | '<u>\<filter\></u>*1*' | 1/3000 | `status_vfx.gia` |

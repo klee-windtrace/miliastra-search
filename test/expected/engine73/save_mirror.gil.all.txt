@@ -199,6 +199,35 @@ struct           "Structure_1"                      defined guid=1077936132 fiel
                                                     1 mirrored-save-content: Mirrored Save_1: Data Content
 struct           "Structure_2"                      defined guid=1077936133 fields=Add variable 1
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Entity_Is_Created                   'New Node Graph'                         $0001  out(0) => Set_Node_Graph_Variable<"PlayerCred">$0017; used: Event_Source_Entity; dropped: Event_Source_GUID
+When_Mirrored_Save_Is_Retrieved          'New Node Graph'                         $0005  out(0) => Multiple_Branches$0006; used: Mirrored_Save_Request_Event_Name, Mirrored_Save_Request_Result, Mirrored_Save_Dictionary
+# execution node calls
+Double_Branch                            'New Node Graph'                         $0008  in(0) <= Multiple_Branches$0006 out(req); Condition <= Enumerations_Equal$0007  out(Yes) => Set_Custom_Variable<"2_mirror_1">$0009; out(No) => void
+Multiple_Branches                        'New Node Graph'                         $0006  in(0) <= When_Mirrored_Save_Is_Retrieved$0005; Control_Expression <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Request_Event_Name  out(Default) => void; out(req) => Double_Branch$0008
+Print_String                             'New Node Graph'                         $0016  in(0) <= Set_Custom_Variable<"2_mirror_1">$0009; String <= Split_Structure<"Structure">$0015.Add_variable_1  out(0) => void
+Request_Specified_Player_Mirrored_Save   'New Node Graph'                         $0002  in(0) <= Set_Node_Graph_Variable<"PlayerCredList">$0018; Player_Credential_List <= Get_Node_Graph_Variable<"PlayerCredList">$0020; Mirrored_Save_Request_Event_Name = "req"  out(0) => void
+Set_Custom_Variable<"2_mirror_1">        'New Node Graph'                         $0009  in(0) <= Double_Branch$0008 out(Yes); Target_Entity <= Get_Self_Entity$0010; Variable_Name = "2_mirror_1"; Variable_Value <= Get_Corresponding_Value_From_List$0012; Trigger_Event = false  out(0) => Print_String$0016
+Set_Node_Graph_Variable<"PlayerCred">    'New Node Graph'                         $0017  in(0) <= When_Entity_Is_Created$0001; Variable_Name = "PlayerCred"; Variable_Value <= Get_Target_Player_Credential$0004; Trigger_Event = false  out(0) => Set_Node_Graph_Variable<"PlayerCredList">$0018
+Set_Node_Graph_Variable<"PlayerCredList"> 'New Node Graph'                         $0018  in(0) <= Set_Node_Graph_Variable<"PlayerCred">$0017; Variable_Name = "PlayerCredList"; Variable_Value <= Assembly_List$0003; Trigger_Event = false  out(0) => Request_Specified_Player_Mirrored_Save$0002
+# data node reads
+Assembly_List                            'New Node Graph'                         $0003  _0 <= Get_Node_Graph_Variable<"PlayerCred">$0019  used: List
+Enumerations_Equal                       'New Node Graph'                         $0007  Enumeration_1 <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Request_Result; Enumeration_2 = Enum(Success)  used: Result
+Get_Corresponding_Value_From_List        'New Node Graph'                         $0012  List <= Get_List_of_Values_From_Dictionary$0011; ID = 0  used: Value
+Get_Corresponding_Value_From_List        'New Node Graph'                         $0014  List <= Split_Structure<"Mirrored Save">$0013.Data_Content; ID = 0  used: Value
+Get_List_of_Values_From_Dictionary       'New Node Graph'                         $0011  Dictionary <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Dictionary  used: Value_List
+Get_Node_Graph_Variable<"PlayerCred">    'New Node Graph'                         $0019  Variable_Name = "PlayerCred"  used: Variable_Value
+Get_Node_Graph_Variable<"PlayerCredList"> 'New Node Graph'                         $0020  Variable_Name = "PlayerCredList"  used: Variable_Value
+Get_Self_Entity                          'New Node Graph'                         $0010    used: Self_Entity
+Get_Target_Player_Credential             'New Node Graph'                         $0004  Target_Player <= When_Entity_Is_Created$0001.Event_Source_Entity  used: Player_Credential
+Split_Structure<"Mirrored Save">         'New Node Graph'                         $0013  Mirrored_Save <= Get_Corresponding_Value_From_List$0012  used: Data_Content; dropped: Primary_Key
+Split_Structure<"Structure">             'New Node Graph'                         $0015  Structure <= Get_Corresponding_Value_From_List$0014  used: Add_variable_1; dropped: Add_variable_2, Add_variable_3, Add_variable_4
+
 # WARNS
 # findings
 INFO  custom-variable-type-conflict: custom variable "1_chip_1" is declared with 2 different types: L<Struct> struct=Structure on "Default Template"; L<Struct> struct=Structure_1 on "Default Template"

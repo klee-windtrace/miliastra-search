@@ -73,6 +73,28 @@ mount            '<filter>Scan_Bool'                1 filter: SCAN_TAG:"Scan2"
 mount            '<filter>Timed_Bool'               1 filter: VFX_TOOL:"Tool_Timed"
 mount            '<filter>Scan_Int'                 1 filter: SCAN_TAG:"Scan3"
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+Node_Graph_End_Boolean                   '<filter>Attack DMG Adjustment'          $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Character Hidden'               $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Creation Invisible'             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>DMG Taken Adjustment'           $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Enable Outline Effect'          $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Enable Transparency Effect'     $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Looped_Bool'                    $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Object Invisible'               $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Scan_Bool'                      $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Timed_Bool'                     $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Integer                   '<filter>Scan_Int'                       $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+# data node reads
+(none)
+
 # WARNS
 # findings
 (no findings)

@@ -216,7 +216,7 @@ test('CLI: code --search/check/raw work in every format', () => {
 // ---------- UTF-8 BOM for Markdown ----------
 test('md and markdown output start with a UTF-8 BOM (stdout and --output file), other formats and json do not', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ms-bom-'));
-  for (const fmt of ['md', 'markdown']) for (const mode of ['info', 'dump', 'code', 'refs', 'warns']) {
+  for (const fmt of ['md', 'markdown']) for (const mode of ['info', 'dump', 'code', 'refs', 'calls', 'warns']) {
     const out = cliFull([mode, sample, '--format', fmt]).out;
     assert.ok(out.startsWith('\uFEFF#'), `${mode} ${fmt}: stdout`);
     assert.equal(out.indexOf('\uFEFF', 1), -1, 'exactly one BOM');

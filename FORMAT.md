@@ -160,7 +160,8 @@ The resources of a level carry these numbers as their guids. Observed in games 7
 `persistent_pin_uid` (7).
 
 Pin kinds: 1 in-flow, 2 out-flow, 3 in-param (data input), 4 out-param (data output), 5 meta "RPC opcode" (carries the signal name on signal
-nodes), 6 meta "topic name", 13–16 struct operations.
+nodes), 6 meta "topic name", 13–16 struct operations. Some client execution nodes (Double Branch, Set Local Variable, Interrupt Current Skill, …) store
+a meta pin of kind 5 (the slot of an internal RPC id), index 0, that the editor shows nothing for; it holds no value or an unedited int 0.
 
 * **Pins are sparse.** A node lists only pins that carry a value or a wire, and a value is stored only once the user has edited it: an unedited pin has no
   entry at all and means the node's default. For a Boolean pin whose default is true, such as *Trigger Event* on the two Set Variable nodes, the file
@@ -178,7 +179,7 @@ nodes), 6 meta "topic name", 13–16 struct operations.
   defaults. For graph variables the type comes from the declaration, not from the pins.
 * `persistent_pin_uid` exists only on dynamic nodes (composite, signal, struct). When a declaration is edited and its pins reordered, the uid is
   how the editor finds the old wires again, so for user-defined nodes match pins by `(kind, index)` first and by uid second.
-* **Placeholder pins:** a 100-input `Assembly List` node is stored with about 100 type-only pins with no value and no wire. They carry no information. The hidden `in#0` `Count` says how many of them are real; like every value it is stored only once edited, so without it the database's default holds (1 for a list, 2 for a dictionary: a freshly placed node with its first slot or key/value pair wired has no `Count`).
+* **Placeholder pins:** a 100-input `Assembly List` node is stored with about 100 type-only pins with no value and no wire. They carry no information. The hidden `in#0` `Count` says how many of them are real; like every value it is stored only once edited, so without it the database's default holds (1 for a list, 2 for a dictionary: a freshly placed node with its first slot or key/value pair wired has no `Count`). `Get Entity Type List` has ten such slots and the same `Count` (default 1).
 * **Name pins.** The name of a variable, timer or signal is a plain string literal on an input pin: `Get/Set Node Graph Variable` pin 0,
   `Get/Set Custom Variable` pin 1, timers pin 1, and for signals the meta pin (kind 5) of every call site. `When … Variable Changes` and
   `When Timer Is Triggered` carry the name only as an **output**, so they listen to *any* name; to know which names they handle you have to follow
@@ -570,7 +571,7 @@ Families seen, with the type code of their items:
 * `val_struct` / `val_map` literal *pin values* are implemented from the schema but no observed file contains one, so that path is untested; so are
   struct-typed graph variables and client-side composite/struct usage.
 * The projectile-versus-object split rests on one observed base-config id. Class 41 (save data) has no name in the `.gia` enum.
-* `client_inline` (see section 5) and a second layer inside signal declarations appear in 7.1.0 files and are not decoded; `.gil` root 50 (`{2: 1}`) and root 41 (5 in standard stages, 4 in shared ones) are not understood. Files of 7.2.0 have field 103 inside a node's `context_declaration` (3 bytes, `12 01 01`), also not decoded.
+* `client_inline` (see section 5) and a second layer inside signal declarations appear in 7.1.0 files and are not decoded; `.gil` root 50 (`{2: 1}`) and root 41 (5 in standard stages, 4 in shared ones) are not understood. Files of 7.2.0 have field 103 inside a node's `context_declaration` (3 bytes, `12 01 01`), also not decoded. Signal declarations of 7.3.0 carry field 4 in `send_signal` / `listen_signal` (a resource reference) and field 108 in `impl` (`{1: signal name, 2: the same reference}`), not decoded.
 * The dynamic-list rule (section 8) is based on a few files.
 * Struct variable definitions of generated structures carry fields that are kept as raw bytes (`TypeDef3` 15, 17, 22 and field 4 of a variable, 1). Of the newly exportable systems (peripheral system with score groups, achievements and leaderboard; background music; stage settings; mirrored save playtest data; player notifications) a `.gia` holds resources in kinds 32, 33, 34, 37 and 38, not decoded. The three flag values of a section in `.gils` (`flag_3`, `category`, `flag_5`) are shown raw.
 * All observations come from game versions 7.0.0 to 7.3.0 and files saved by them. The editor's UI language affects stored default names and the default-tab name.

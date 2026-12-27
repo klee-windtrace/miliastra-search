@@ -274,6 +274,18 @@ struct           "Structure"                        defined guid=1077936129 fiel
                                                     1 player-notification: Player Notification
 struct           "Structure_1"                      defined guid=1077936130 fields=
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+
 # WARNS
 # findings
 (no findings)

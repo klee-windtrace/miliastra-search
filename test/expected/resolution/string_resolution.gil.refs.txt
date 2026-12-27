@@ -1,0 +1,48 @@
+composite        "Gets"                             1 call: ['Compose']
+composite        "Reads"                            1 call: ['Compose']
+composite        "Sets"                             1 call: ['Compose']
+composite        "Test1"                            1 call: ['Custom']
+composite        "Test2"                            1 call: ['Custom']
+composite        "Test4"                            1 call: ['Custom']
+composite        "Test5"                            1 call: ['Custom']
+custom_variable  "E" (Str)                          0 get: [], 0 set: [], 1 trigger: ['Custom']
+global_timer     "<dynamic>"                        2 stop: ['Badwired']
+global_timer     "Correct_1"                        1 stop: ['Wired']
+global_timer     "Correct_2"                        1 stop: ['Wired']
+graph_variable   "G_Const" (Str)                    ['Source']: 1 get, 0 set
+graph_variable   "G_Diff" (Str)                     ['Source']: 1 get, 2 set
+graph_variable   "G_Disagree" (Str)                 ['Source']: 1 get, 1 set
+graph_variable   "G_Empty" (Str)                    ['Source']: 1 get, 0 set
+graph_variable   "G_Same" (Str)                     ['Source']: 1 get, 2 set
+graph_variable   "G_Set" (Str)                      ['Source']: 1 get, 1 set
+graph_variable   "G_Unknown" (Str)                  ['Source']: 1 get, 0 set
+graph_variable   "G_Const" (Str)                    ['Compose']: 1 get, 0 set
+graph_variable   "G_Diff" (Str)                     ['Compose']: 1 get, 2 set
+graph_variable   "G_Disagree" (Str)                 ['Compose']: 1 get, 1 set
+graph_variable   "G_Empty" (Str)                    ['Compose']: 1 get, 0 set
+graph_variable   "G_Same" (Str)                     ['Compose']: 1 get, 2 set
+graph_variable   "G_Set" (Str)                      ['Compose']: 1 get, 1 set
+graph_variable   "G_Unknown" (Str)                  ['Compose']: 1 get, 0 set
+graph_variable   "G_Over" (Str)                     ['Mount_1']: 1 get, 0 set
+graph_variable   "G_Over" (Str)                     ['Mount_2']: 1 get, 0 set
+graph_variable   "G_Over" (Str)                     ['Mount_3']: 1 get, 0 set
+graph_variable   "Var_1" (Str)                      ['Wired']: 1 get, 0 set
+graph_variable   "Var_2" (Str)                      ['Wired']: 1 get, 1 set
+graph_variable   "Var" (Str)                        ['Custom']: 1 get, 0 set, 1 trigger
+graph_variable   "<dynamic>" (Str)                  ['Badwired']: 1 get, 1 set
+graph_variable   "Var_1" (Str)                      ['Badwired']: 0 get, 0 set
+graph_variable   "Var_2" (Str)                      ['Badwired']: 1 get, 0 set
+mount            'Mount_2'                          1 entity: GIL_LEVEL_ENTITY:"Stage Entity"
+mount            'Mount_3'                          1 player: PLAYER_TEMPLATE:"Default Template", 1 entity: OBJECT:"Empty Model"
+timer            "<dynamic>"                        0 start: [], 4 stop: ['Source'; 'Compose'], 6 pause: ['Compose'; 'Source'], 1 resume: ['Mount_3']
+timer            "<unset>"                          0 start: [], 2 stop: ['Source'; 'Compose'], 2 pause: ['Compose'; 'Source']
+timer            "Agree"                            0 start: [], 2 stop: ['Source'; 'Compose']
+timer            "Change"                           0 start: [], 0 stop: [], 2 pause: ['Compose'; 'Source']
+timer            "Changed"                          0 start: [], 2 stop: ['Source'; 'Compose']
+timer            "Const"                            0 start: [], 2 stop: ['Source'; '<composite>Reads']
+timer            "Correct"                          0 start: [], 0 stop: [], 2 pause: ['Compose'; 'Source']
+timer            "Init"                             0 start: [], 0 stop: [], 2 pause: ['Compose'; 'Source']
+timer            "Initial"                          0 start: [], 2 stop: ['Source'; 'Compose']
+timer            "Name"                             1 start: ['Chain'], 0 stop: []
+timer            "Newer"                            0 start: [], 0 stop: [], 1 resume: ['Mount_2']
+timer            "Older"                            0 start: [], 0 stop: [], 1 resume: ['Mount_1']

@@ -1,0 +1,123 @@
+# FILE codetest_1.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+Execute_only_by_sequence                 '<creation>New Creation Status Decision Node Graph' $0001  out(1) => Switch_to_self_execution_status$0002; out(2) => Double_Branch$0003; out(3) => Double_Branch$0003
+When_Entity_Is_Created                   'New Node Graph'                         $0001  out(0) => Set_Custom_Variable<"Var1">$0002; used: Event_Source_Entity, Event_Source_GUID
+# execution node calls
+Create_Prefab                            'New Node Graph'                         $0024  in(0) <= Finite_Loop$0015 out(Loop_Complete); Prefab_ID = 1077936129 {OBJECT:"Empty Model"}; Location <= Get_Entity_Location_and_Rotation$0025.Location; Rotate <= Get_Entity_Location_and_Rotation$0025.Rotate; Owner_Entity <= Get_Local_Variable$0026.Value; Follow_Target = null (default); Overwrite_Level = true; Level <= Get_List_Length$0027; Unit_Tag_Index_List <= Assembly_List$0028  out(0) => Set_Custom_Variable<"Test">$0029; used: Created_Entity
+Destroy_Entity                           'New Node Graph'                         $0033  in(0) <= Double_Branch$0031 out(Yes), Print_String$0032; Target_Entity <= Query_Entity_by_GUID$0034  out(0) => void
+Double_Branch                            '<creation>New Creation Status Decision Node Graph' $0003  in(0) <= Execute_only_by_sequence$0001 out(2), Execute_only_by_sequence$0001 out(3); Condition <= Get_Custom_Variable<"test">$0004  out(Yes) => void; out(No) => void
+Double_Branch                            'New Node Graph'                         $0009  in(0) <= Set_Preset_Status$0005; Condition <= Enumerations_Equal$0008  out(Yes) => Set_Local_Variable$0010; out(No) => Set_Local_Variable$0012
+Double_Branch                            'New Node Graph'                         $0031  in(0) <= Set_Custom_Variable<"Test">$0029; Condition = true  out(Yes) => Destroy_Entity$0033; out(No) => Print_String$0032
+Finite_Loop                              'New Node Graph'                         $0015  in(0) <= Print_String$0013; in(Break_Loop) <= void; Loop_Start_Value = 1; Loop_Termination_Value = 8  out(Loop_Body) => Set_List_Value$0016; out(Loop_Complete) => Create_Prefab$0024; used: Current_Loop_Value
+Node_Graph_End_Integer                   '<filter>New Filter Node Graph'          $0001  Output_Result_Integer <= Get_Maximum_Value_From_List$0002; Filter_Return_Type = Enum(Return Integer) (default)
+Print_String                             'New Node Graph'                         $0013  in(0) <= Set_Local_Variable$0010, Set_Local_Variable$0012; String <= Data_Type_Conversion$0014  out(0) => Finite_Loop$0015 in(0)
+Print_String                             'New Node Graph'                         $0032  in(0) <= Set_Custom_Variable<"Test">$0029, Double_Branch$0031 out(No); String = "!"  out(0) => Destroy_Entity$0033
+Set_Custom_Variable<"Test">              'New Node Graph'                         $0029  in(0) <= Create_Prefab$0024; Target_Entity <= Create_Prefab$0024; Variable_Name = "Test"; Variable_Value <= Assembly_Dictionary$0030; Trigger_Event = false  out(0) => Double_Branch$0031, Print_String$0032
+Set_Custom_Variable<"Var1">              'New Node Graph'                         $0002  in(0) <= When_Entity_Is_Created$0001; Target_Entity <= When_Entity_Is_Created$0001.Event_Source_Entity; Variable_Name = "Var1"; Variable_Value <= Get_Owner_Entity$0003; Trigger_Event = false  out(0) => Set_Preset_Status$0005
+Set_List_Value                           'New Node Graph'                         $0016  in(0) <= Finite_Loop$0015 out(Loop_Body); List <= Get_Custom_Variable<"MyList">$0021; ID <= Finite_Loop$0015; Value <= Multiplication$0017  out(0) => void
+Set_Local_Variable                       'New Node Graph'                         $0010  in(0) <= Double_Branch$0009 out(Yes); Local_Variable <= Get_Local_Variable$0011.Local_Variable; Value = 1  out(0) => Print_String$0013
+Set_Local_Variable                       'New Node Graph'                         $0012  in(0) <= Double_Branch$0009 out(No); Local_Variable <= Get_Local_Variable$0011.Local_Variable; Value = 2  out(0) => Print_String$0013
+Set_Preset_Status                        'New Node Graph'                         $0005  in(0) <= Set_Custom_Variable<"Var1">$0002; Target_Entity <= Get_Self_Entity$0006; Preset_Status_Index = 1; Preset_Status_Value = 2  out(0) => Double_Branch$0009
+Switch_to_self_execution_status          '<creation>New Creation Status Decision Node Graph' $0002  in(0) <= Execute_only_by_sequence$0001 out(1); Execute = true (default); Status_Node_Graph_Configuration_ID = null (default); Autonomous_Logic_Parameter_ID = 0 (default)  out(Failed_Execution) => void
+# data node reads
+Assembly_Dictionary                      'New Node Graph'                         $0030  Key_0 <= Create_Prefab$0024; Value_0 <= Get_Local_Variable$0026.Value  used: Dictionary
+Assembly_List                            'New Node Graph'                         $0028  _0 = 0 (default)  used: List
+Data_Type_Conversion                     'New Node Graph'                         $0014  Input <= Get_Local_Variable$0011.Value  used: Output
+Enumerations_Equal                       'New Node Graph'                         $0008  Enumeration_1 <= Get_Entity_Type$0007; Enumeration_2 = Enum(Entity Type_Object)  used: Result
+Get_Custom_Variable<"list">              '<filter>New Filter Node Graph'          $0004  Target_Entity <= Get_Self_Entity$0005; Variable_Name = "list"  used: Variable_Value
+Get_Custom_Variable<"MyList">            'New Node Graph'                         $0021  Target_Entity <= When_Entity_Is_Created$0001.Event_Source_Entity; Variable_Name = "MyList"  used: Variable_Value
+Get_Custom_Variable<"test">              '<creation>New Creation Status Decision Node Graph' $0004  Target_Entity = Enum(Self); Variable_Name = "test"  used: Variable_Value
+Get_Entity_Location_and_Rotation         'New Node Graph'                         $0025  Target_Entity <= Get_Local_Variable$0026.Value  used: Location, Rotate
+Get_Entity_Type                          'New Node Graph'                         $0007  Target_Entity <= Get_Self_Entity$0006  used: Entity_Type
+Get_List_Length                          'New Node Graph'                         $0027  List <= Get_Custom_Variable<"MyList">$0021  used: Length
+Get_List_of_Values_From_Dictionary       '<filter>New Filter Node Graph'          $0003  Dictionary <= Get_Custom_Variable<"list">$0004  used: Value_List
+Get_Local_Variable                       'New Node Graph'                         $0011  Initial_Value = false (default)  used: Local_Variable, Value
+Get_Local_Variable                       'New Node Graph'                         $0026  Initial_Value <= When_Entity_Is_Created$0001.Event_Source_Entity  used: Value; dropped: Local_Variable
+Get_Maximum_Value_From_List              '<filter>New Filter Node Graph'          $0002  List <= Get_List_of_Values_From_Dictionary$0003  used: Maximum_Value
+Get_Owner_Entity                         'New Node Graph'                         $0003  Target_Entity <= Get_Self_Entity$0004  used: Owner_Entity
+Get_Random_Integer                       'New Node Graph'                         $0020  Lower_Limit <= Finite_Loop$0015; Upper_Limit <= Finite_Loop$0015  used: Result
+Get_Self_Entity                          '<filter>New Filter Node Graph'          $0005    used: Self_Entity
+Get_Self_Entity                          'New Node Graph'                         $0004    used: Self_Entity
+Get_Self_Entity                          'New Node Graph'                         $0006    used: Self_Entity
+Multiplication                           'New Node Graph'                         $0017  _0 <= Finite_Loop$0015; _1 <= Get_Random_Integer$0020  used: Result
+Query_Entity_by_GUID                     'New Node Graph'                         $0034  GUID <= When_Entity_Is_Created$0001.Event_Source_GUID  used: Entity
+# FILE codetest_2.gia
+# signal calls
+(none)
+# composite calls
+Calling Twice                            '<status>Status'                         $0029  in(0) <= 'Two In One Out'$0021  out(0) => 'With Event'$0036
+Exposed Computed                         '<status>Status'                         $0054  in(0) <= 'Exposed Native'$0046  out(0) => void; used: Result
+Exposed Local                            '<status>Status'                         $0042  in(0) <= void; Target_Entity = null (default)  out(0) => 'Exposed Native'$0046; used: Value
+Exposed Native                           '<status>Status'                         $0046  in(0) <= 'Exposed Local'$0042; Player_Entity = null (default)  out(0) => 'Exposed Computed'$0054; used: Consume
+Linear Flow                              '<status>Status'                         $0012  in(0) <= Set_Node_Graph_Variable<"gvar">$0005  out(0) => 'Two In One Out'$0021 in(1), 'Two Exclusive Outs'$0025
+Simple Data                              '<status>Status'                         $0007    used: Value
+Terminal                                 '<status>Status'                         $0015  in(0) <= 'Two Exclusive Outs'$0025 out(Yes)
+Two Exclusive Outs                       '<status>Status'                         $0025  in(0) <= 'Linear Flow'$0012; Condition = false  out(Yes) => 'Terminal'$0015; out(No) => 'Two In One Out'$0021 in(0)
+Two In One Out                           '<status>Status'                         $0021  in(0) <= 'Two Exclusive Outs'$0025 out(No); in(1) <= 'Linear Flow'$0012  out(0) => 'Calling Twice'$0029
+With Event                               '<status>Status'                         $0036  in(0) <= 'Calling Twice'$0029  out(0) => Set_Custom_Variable<"x">$0034
+# event nodes
+When_Timer_Is_Triggered                  '<composite>With Event'                  $0030  out(0) => Multiple_Branches$0031; used: Timer_Name; dropped: Event_Source_Entity, Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
+When_Unit_Status_Changes                 '<status>Status'                         $0001  out(0) => Multiple_Branches$0002; used: Event_Source_Entity, Unit_Status_Config_ID, Applier_Entity, Original_Status_Stacks; dropped: Event_Source_GUID, Infinite_Duration, Remaining_Status_Duration, Remaining_Status_Stacks, Slot_ID
+# execution node calls
+Add_Unit_Status                          UNUSED '<composite>Exposed Computed'     $0048  in(0) <= entry(0); Applier_Entity = null (default); Application_Target_Entity = null (default); Unit_Status_Config_ID = null (default); Applied_Stacks = 0 (default); Unit_Status_Parameter_Dictionary = {} (default)  out(0) => exit(0); used: Slot_ID; dropped: Application_Result
+Break_Loop                               '<composite>Terminal'                    $0013  in(0) <= entry(0)  out(0) => void
+Consume_Gift_Box                         UNUSED '<composite>Exposed Native'       $0044  in(0) <= entry(0); Player_Entity <= In.Player_Entity; Gift_Box_Index = 1; Consumption_Quantity = 1  out(0) => exit(0); used: Consume
+Double_Branch                            '<composite>Calling Twice'               $0001  in(0) <= Double_Branch$0019 out(No), Double_Branch$0022 out(Yes); Condition = false  out(Yes) => void; out(No) => exit(0)
+Double_Branch                            '<composite>Calling Twice'               $0019  in(0) <= entry(0); Condition = false  out(Yes) => void; out(No) => Double_Branch$0022, Double_Branch$0001
+Double_Branch                            '<composite>Calling Twice'               $0022  in(0) <= Double_Branch$0019 out(No); Condition = true  out(Yes) => Double_Branch$0001; out(No) => void
+Double_Branch                            '<composite>Two Exclusive Outs'          $0010  in(0) <= entry(0); Condition <= In.Condition  out(Yes) => exit(Yes); out(No) => exit(No)
+Forwarding_Event                         UNUSED '<composite>Exposed Local'        $0038  in(0) <= entry(0); Target_Entity <= In.Target_Entity  out(0) => exit(0)
+Multiple_Branches                        '<status>Status'                         $0002  in(0) <= When_Unit_Status_Changes$0001; Control_Expression <= When_Unit_Status_Changes$0001.Original_Status_Stacks  out(Default) => void; out(0) => Remove_Unit_Status$0003
+Multiple_Branches                        '<composite>With Event'                  $0031  in(0) <= When_Timer_Is_Triggered$0030; Control_Expression <= When_Timer_Is_Triggered$0030.Timer_Name  out(Default) => void; out(timer) => exit(0)
+Print_String                             '<composite>Two In One Out'              $0017  in(0) <= entry(0); String = "First"  out(0) => exit(0)
+Print_String                             '<composite>Two In One Out'              $0018  in(0) <= entry(1); String = "Second"  out(0) => exit(0)
+Remove_Unit_Status                       '<status>Status'                         $0003  in(0) <= Multiple_Branches$0002 out(0); Remove_Target_Entity <= When_Unit_Status_Changes$0001.Event_Source_Entity; Unit_Status_Config_ID <= When_Unit_Status_Changes$0001.Unit_Status_Config_ID; Removal_Method = Enum(All Coexisting Statuses With the Same Name); Removal_Reason = Enum(Dispelled) (default); Remover_Entity <= When_Unit_Status_Changes$0001.Applier_Entity  out(0) => Set_Node_Graph_Variable<"gvar">$0005
+Set_Custom_Variable<"none">              '<composite>With Event'                  $0032  in(0) <= entry(0); Target_Entity <= Get_Self_Entity$0033; Variable_Name = "none"; Variable_Value = undefined (default); Trigger_Event = true (default)  out(0) => void
+Set_Custom_Variable<"x">                 '<status>Status'                         $0034  in(0) <= 'With Event'$0036; Target_Entity = null (default); Variable_Name = "x"; Variable_Value <= 'Exposed Local'$0042; Trigger_Event <= 'Exposed Local'$0042  out(0) => Set_Custom_Variable<"y">$0039
+Set_Custom_Variable<"y">                 '<status>Status'                         $0039  in(0) <= Set_Custom_Variable<"x">$0034; Target_Entity = null (default); Variable_Name = "y"; Variable_Value <= 'Exposed Native'$0046; Trigger_Event <= 'Exposed Native'$0046  out(0) => Set_Custom_Variable<"z">$0040
+Set_Custom_Variable<"z">                 '<status>Status'                         $0040  in(0) <= Set_Custom_Variable<"y">$0039; Target_Entity = null (default); Variable_Name = "z"; Variable_Value <= 'Exposed Computed'$0054; Trigger_Event <= 'Exposed Computed'$0054  out(0) => void
+Set_Node_Graph_Variable<"gvar">          '<composite>Linear Flow'                 $0008  in(0) <= entry(0); Variable_Name = "gvar"; Variable_Value = 0; Trigger_Event = true  out(0) => exit(0)
+Set_Node_Graph_Variable<"gvar">          '<status>Status'                         $0005  in(0) <= Remove_Unit_Status$0003; Variable_Name = "gvar"; Variable_Value <= 'Simple Data'$0007; Trigger_Event = false  out(0) => 'Linear Flow'$0012
+# data node reads
+Get_Local_Variable                       '<composite>Exposed Local'               $0037  Initial_Value = true  used: Value; dropped: Local_Variable
+Get_Local_Variable                       '<composite>Simple Data'                 $0004  Initial_Value = 42  used: Value; dropped: Local_Variable
+Get_Self_Entity                          '<composite>With Event'                  $0033    used: Self_Entity
+Greater_Than                             '<composite>Exposed Computed'            $0047  Left_Value <= Add_Unit_Status$0048.Slot_ID; Right_Value <= Add_Unit_Status$0048.Slot_ID  used: Result
+# FILE data_order.gia
+# signal calls
+(none)
+# composite calls
+Composite_data                           UNUSED 'Graph'                           $0025  Player_Entity <= Get_Self_Entity$0021; Target_Entity <= Get_Self_Entity$0024
+Composite_exec                           UNUSED 'Graph'                           $0032  in(0) <= void; Player_Entity <= Get_Self_Entity$0027; Target_Entity <= Get_Self_Entity$0026
+# event nodes
+Monitor_Signal                           'Graph'                                  $0003  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
+When_Custom_Variable_Changes             'Graph'                                  $0002  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Variable_Name, Pre_Change_Value, Post_Change_Value
+# execution node calls
+Set_Local_Variable                       UNUSED 'Graph'                           $0012  in(0) <= void; Local_Variable <= Get_Local_Variable$0011.Local_Variable; Value = undefined (default)  out(0) => void
+Set_Player_Revive_Time                   UNUSED '<composite>Composite_data'       $0020  in(0) <= void; Player_Entity <= In.Player_Entity; Duration = 0 (default)  out(0) => void
+Set_Player_Revive_Time                   UNUSED '<composite>Composite_exec'       $0029  in(0) <= entry(0); Player_Entity <= In.Player_Entity; Duration = 0 (default)  out(0) => void
+Start_Timer                              UNUSED 'Graph'                           $0019  in(0) <= void; Target_Entity = null (default); Timer_Name = "" (default); Loop = false (default); Timer_Sequence = undefined (default)  out(0) => void
+# data node reads
+_3D_Vector_Normalization                 UNUSED 'Graph'                           $0018  _3D_Vector = Vec(0, 0, 0) (default)  used: Result
+Assembly_Dictionary                      UNUSED 'Graph'                           $0005  Key_0 = undefined (default); Value_0 = undefined (default)  dropped: Dictionary
+Assembly_List                            UNUSED 'Graph'                           $0004  _0 = undefined (default)  dropped: List
+Enumerations_Equal                       UNUSED 'Graph'                           $0014  Enumeration_1 = undefined (default); Enumeration_2 = undefined (default)  dropped: Result
+Get_Custom_Variable                      UNUSED 'Graph'                           $0006  Target_Entity = null (default); Variable_Name <= Query_Dictionary_Value_by_Key$0007  used: Variable_Value
+Get_Entity_Forward_Vector                UNUSED '<composite>Composite_data'       $0001  Target_Entity <= In.Target_Entity  dropped: Forward_Vector
+Get_Entity_Forward_Vector                UNUSED '<composite>Composite_exec'       $0030  Target_Entity <= In.Target_Entity  dropped: Forward_Vector
+Get_Local_Variable                       UNUSED 'Graph'                           $0001  Initial_Value = undefined (default)  dropped: Local_Variable, Value
+Get_Local_Variable                       UNUSED 'Graph'                           $0011  Initial_Value = undefined (default)  used: Local_Variable; dropped: Value
+Get_Self_Entity                          UNUSED 'Graph'                           $0021    used: Self_Entity
+Get_Self_Entity                          UNUSED 'Graph'                           $0024    used: Self_Entity
+Get_Self_Entity                          UNUSED 'Graph'                           $0026    used: Self_Entity
+Get_Self_Entity                          UNUSED 'Graph'                           $0027    used: Self_Entity
+Greater_Than                             UNUSED 'Graph'                           $0013  Left_Value = undefined (default); Right_Value = undefined (default)  dropped: Result
+Query_Dictionary_Value_by_Key            UNUSED 'Graph'                           $0007  Dictionary = {} (default); Key = undefined (default)  used: Value
+Query_If_Dictionary_Contains_Specific_Key UNUSED 'Graph'                           $0009  Dictionary = {} (default); Key <= Get_Custom_Variable$0006  dropped: Include
+Sign_Operation                           UNUSED 'Graph'                           $0017  Input <= Split_3D_Vector$0016.Z_Component  used: Result
+Split_3D_Vector                          UNUSED 'Graph'                           $0016  _3D_Vector <= _3D_Vector_Normalization$0018  used: X_Component, Z_Component; dropped: Y_Component
+Take_Larger_Value                        UNUSED 'Graph'                           $0015  Input_1 <= Sign_Operation$0017; Input_2 <= Split_3D_Vector$0016.X_Component  dropped: Larger_Value

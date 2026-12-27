@@ -192,15 +192,6 @@
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) @(1490,132.85715)<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#0` "Count" = 1 : *Int* *(default)*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#1` "0" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#2` "1" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#3` "2" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#4` "3" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#5` "4" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#6` "5" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#7` "6" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#8` "7" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#9` "8" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[11\] **Get Entity Type List** (200050/1031) `in#10` "9" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[12\] **Get Ray Filter Type List** (200110/1031) @(1740,355.7143)<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[12\] **Get Ray Filter Type List** (200110/1031) `in#0` "Count" = 0 : *Int* *(default)*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[12\] **Get Ray Filter Type List** (200110/1031) `in#1` "0" = enum:0«No \| Default \| None» : *Enum* *(default)*<br>

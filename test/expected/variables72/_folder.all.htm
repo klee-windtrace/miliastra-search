@@ -84,6 +84,15 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.callName{font-weight:700;color:#16C60C}
+.compositeRef{color:#C19C00}
+.subtitle{color:#C19C00}
+.flowName{color:#3A96DD}
+.callId{color:#E74856}
+.unusedRow{color:#C50F1F}
+.defaultNote{color:#767676}
+.droppedName{color:#E74856}
+.nodeRefId{color:#767676}
 .kind{color:#881798}
 .role{color:#3B78FF}
 .count{color:#F2F2F2}
@@ -812,6 +821,84 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
                                                     <span class="count">4</span> <span class="role">pin-value</span>: ['<span class="graphName">Player</span>']
 <span class="kind">struct</span>           "<span class="key">Structure_Save_2</span>"                 defined guid=1077936131 fields=Add variable 1|Add variable 2
                                                     <span class="count">2</span> <span class="role">save-slot</span>: In-game Save: 1_chip_2; In-game Save_1: 1_chip_2</pre>
+<hr>
+<h1><span class="heading">CALLS</span></h1>
+<h2><span class="heading">FILE</span> <span class="fileName">refs_variable.gil</span></h2>
+<h2><span class="section">signal calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">composite calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">event nodes</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">execution node calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">data node reads</span></h2>
+<pre class="lines">(none)</pre>
+<hr>
+<h2><span class="heading">FILE</span> <span class="fileName">variables_beyond.gia</span></h2>
+<h2><span class="section">signal calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">composite calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">event nodes</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">execution node calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">data node reads</span></h2>
+<pre class="lines">(none)</pre>
+<hr>
+<h2><span class="heading">FILE</span> <span class="fileName">variables_classic.gil</span></h2>
+<h2><span class="section">signal calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">composite calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">event nodes</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">execution node calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">data node reads</span></h2>
+<pre class="lines">(none)</pre>
+<hr>
+<h2><span class="heading">FILE</span> <span class="fileName">variables_graph.gia</span></h2>
+<h2><span class="section">signal calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">composite calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">event nodes</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">execution node calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">data node reads</span></h2>
+<pre class="lines">(none)</pre>
+<hr>
+<h2><span class="heading">FILE</span> <span class="fileName">variables_ref.gil</span></h2>
+<h2><span class="section">signal calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">composite calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">event nodes</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">execution node calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">data node reads</span></h2>
+<pre class="lines">(none)</pre>
+<hr>
+<h2><span class="heading">FILE</span> <span class="fileName">variables_save.gil</span></h2>
+<h2><span class="section">signal calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">composite calls</span></h2>
+<pre class="lines">(none)</pre>
+<h2><span class="section">event nodes</span></h2>
+<pre class="lines"><span class="callName">When_Entity_Is_Created</span>                   '<span class="graphName">Player</span>'                                 <span class="callId">$0005</span>  <span class="keyword">out</span>(<span class="flowName">0</span>) <span class="arrow">=&gt;</span> <span class="jsCall">Multiple_Branches</span><span class="callId">$0004</span>; <span class="metaKey">dropped:</span> <span class="droppedName">Event_Source_Entity</span>, <span class="droppedName">Event_Source_GUID</span></pre>
+<h2><span class="section">execution node calls</span></h2>
+<pre class="lines"><span class="callName">Multiple_Branches</span>                        '<span class="graphName">Player</span>'                                 <span class="callId">$0004</span>  <span class="keyword">in</span>(<span class="flowName">0</span>) <span class="arrow">&lt;=</span> <span class="jsCall">When_Entity_Is_Created</span><span class="callId">$0005</span>; <span class="jsKey">Control_Expression</span> <span class="arrow">&lt;=</span> <span class="jsCall">Addition</span><span class="callId">$0006</span>  <span class="keyword">out</span>(<span class="flowName">Default</span>) <span class="arrow">=&gt;</span> <span class="flag">void</span></pre>
+<h2><span class="section">data node reads</span></h2>
+<pre class="lines"><span class="callName">Addition</span>                                 '<span class="graphName">Player</span>'                                 <span class="callId">$0006</span>  <span class="jsKey">_0</span> <span class="arrow">&lt;=</span> <span class="jsCall">Get_List_Length</span><span class="callId">$0003</span>; <span class="jsKey">_1</span> <span class="arrow">&lt;=</span> <span class="jsCall">Get_List_Length</span><span class="callId">$0007</span>  <span class="metaKey">used:</span> <span class="jsOut">Result</span>
+<span class="callName">Get_Custom_Variable</span>&lt;"<span class="subtitle">1_chip_1</span>"&gt;          '<span class="graphName">Player</span>'                                 <span class="callId">$0001</span>  <span class="jsKey">Target_Entity</span> <span class="arrow">&lt;=</span> <span class="jsCall">Get_Self_Entity</span><span class="callId">$0002</span>; <span class="jsKey">Variable_Name</span> <span class="arrow">=</span> "<span class="jsString">1_chip_1</span>"  <span class="metaKey">used:</span> <span class="jsOut">Variable_Value</span>
+<span class="callName">Get_Custom_Variable</span>&lt;"<span class="subtitle">Norm1</span>"&gt;             '<span class="graphName">Player</span>'                                 <span class="callId">$0008</span>  <span class="jsKey">Target_Entity</span> <span class="arrow">&lt;=</span> <span class="jsCall">Get_Self_Entity</span><span class="callId">$0002</span>; <span class="jsKey">Variable_Name</span> <span class="arrow">=</span> "<span class="jsString">Norm1</span>"  <span class="metaKey">used:</span> <span class="jsOut">Variable_Value</span>
+<span class="callName">Get_List_Length</span>                          '<span class="graphName">Player</span>'                                 <span class="callId">$0003</span>  <span class="jsKey">List</span> <span class="arrow">&lt;=</span> <span class="jsCall">Get_Custom_Variable</span>&lt;"<span class="subtitle">1_chip_1</span>"&gt;<span class="callId">$0001</span>  <span class="metaKey">used:</span> <span class="jsOut">Length</span>
+<span class="callName">Get_List_Length</span>                          '<span class="graphName">Player</span>'                                 <span class="callId">$0007</span>  <span class="jsKey">List</span> <span class="arrow">&lt;=</span> <span class="jsCall">Get_Custom_Variable</span>&lt;"<span class="subtitle">Norm1</span>"&gt;<span class="callId">$0008</span>  <span class="metaKey">used:</span> <span class="jsOut">Length</span>
+<span class="callName">Get_Self_Entity</span>                          '<span class="graphName">Player</span>'                                 <span class="callId">$0002</span>    <span class="metaKey">used:</span> <span class="jsOut">Self_Entity</span></pre>
 <hr>
 <h1><span class="heading">WARNS</span></h1>
 <h2><span class="section">findings</span></h2>

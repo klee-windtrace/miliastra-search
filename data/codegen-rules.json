@@ -1,5 +1,5 @@
 {
-  "description": "Nodes that the pseudocode treats in a way their pins do not say, by the node id of the node database (the shell id; a variant keeps it). choice: the flow leaves through exactly one flow output and never through none; `form` is how the call is written ('if' for two outputs, 'switch' for any number), `default` 'first' writes the first output as the `default:` of the switch. A native node with a single flow output always leaves through it, and every other native node with several flow outputs (the loops, Execute only by sequence) runs them in turn. graphEnd: the node that ends a filter graph, which has no flow pins and no execution at all. localVariable: a node that creates a variable of its own each time it is placed in a graph. hiddenInputs: input pins (by index) that only matter when they hold something other than the game's default; a renderer leaves them out unless every pin is asked for. redundantInputs: input pins (by index) that say nothing the node does not say already, whatever they hold (the timer's context GUID, the Count of an assembly, which the listed items give), left out the same way. redundantEnums: the enum families (database ids) whose value a node's title already says (the operator of a math, comparison, logic or type conversion node).",
+  "description": "Nodes that the pseudocode treats in a way their pins do not say, by the node id of the node database (the shell id; a variant keeps it). choice: the flow leaves through exactly one flow output and never through none; `form` is how the call is written ('if' for two outputs, 'switch' for any number), `default` 'first' writes the first output as the `default:` of the switch. A native node with a single flow output always leaves through it, and every other native node with several flow outputs (the loops, Execute only by sequence) runs them in turn. graphEnd: the node that ends a filter graph, which has no flow pins and no execution at all. localVariable: a node that creates a variable of its own each time it is placed in a graph. hiddenInputs: input pins (by index) that only matter when they hold something other than the game's default; a renderer leaves them out unless every pin is asked for. redundantInputs: input pins (by index) that say nothing the node does not say already, whatever they hold (the timer's context GUID, the Count of an assembly, which the listed items give), left out the same way. dummyMetaPins: meta pins (kind meta_rpc, by index) that a client node stores though the node database gives them no name and the editor has no such input, left out the same way. redundantEnums: the enum families (database ids) whose value a node's title already says (the operator of a math, comparison, logic or type conversion node).",
   "choice": [
     { "nodes": [2, 200056, 200125], "form": "if" },
     { "nodes": [3, 200127, 200264], "form": "switch", "default": "first" }
@@ -11,8 +11,12 @@
     { "nodes": [50], "pins": [2] }
   ],
   "redundantInputs": [
+    { "nodes": [191, 192, 193, 194, 195, 196, 197, 198], "pins": [0] },
     { "nodes": [79], "pins": [4] },
     { "nodes": [169, 200049, 200191, 1788, 200152, 200228], "pins": [0] }
+  ],
+  "dummyMetaPins": [
+    { "nodes": [200038, 200039, 200040, 200041, 200051, 200052, 200053, 200055, 200056, 200057, 200058, 200059, 200060, 200061, 200062, 200075, 200079, 200080, 200081, 200083, 200084, 200085, 200086, 200087, 200088, 200089, 200105, 200106, 200108, 200111, 200112, 200113, 200114, 200115, 200116, 200117, 200124, 200215, 200216, 200217, 200218, 200219, 200220, 200245, 200247, 200248, 200249, 200256, 200257, 200258, 200261, 200262, 200263, 200264, 200265, 200266, 200288, 200289, 200304, 200305, 200306], "pins": [0] }
   ],
   "redundantEnums": [2, 3, 4, 9, 200002, 200003, 200004, 200009, 200036]
 }

@@ -1207,6 +1207,101 @@
 | `in#1` | "Variable Value" | = | 0 | *Int* |   |
 | `in#2` | "Trigger Event" | = | false | *Bol* |   |
 
+# File `test_remap.gia`
+
+## Graph '<u>\<composite\></u>*Test\_Double*'
+
+- **type**: ENTITY\_NODE\_GRAPH
+- **guid**: '`1610612765`'
+- **declaration guid**: '`1610612761`'
+- **role**: dependency
+
+### Port mappings
+
+| External pin | Name | Internal node | Internal pin | Name |
+| --- | --- | --- | --- | --- |
+| `ext.in.flow#0` |   | \[6\] **Test\_Triple** (1610612760) | `in.flow#1` |   |
+| `ext.in.flow#1` | "Break Loop" | \[2\] **Finite Loop** (5) | `in.flow#1` | "Break Loop" |
+| `ext.in.flow#2` |   | \[2\] **Finite Loop** (5) | `in.flow#0` |   |
+| `ext.in.flow#3` |   | \[6\] **Test\_Triple** (1610612760) | `in.flow#0` |   |
+| `ext.in.flow#4` |   | \[6\] **Test\_Triple** (1610612760) | `in.flow#2` |   |
+| `ext.in.flow#5` |   | \[1\] **Test\_Triple** (1610612760) | `in.flow#0` |   |
+| `ext.in.flow#5` |   | \[1\] **Test\_Triple** (1610612760) | `in.flow#2` |   |
+| `ext.in.flow#6` |   | \[1\] **Test\_Triple** (1610612760) | `in.flow#1` |   |
+
+### Nodes
+
+\[1\] **Test\_Triple** (1610612760) user=COMPOSITE @(5,468)
+
+| Pin | Name | Dir | Target / value | Type | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `in#0` | "Condition" | = | true | *Bol* |   |
+
+\[2\] **Finite Loop** (5) @(-4.142857,-240.03572)
+
+\[6\] **Test\_Triple** (1610612760) user=COMPOSITE @(7.142857,155.03572)
+
+| Pin | Name | Dir | Target / value | Type | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `in#0` | "Condition" | = | false | *Bol* |   |
+
+## Graph '<u>\<composite\></u>*Test\_Remap*'
+
+- **type**: ENTITY\_NODE\_GRAPH
+- **guid**: '`1610612748`'
+- **declaration guid**: '`1610612753`'
+- **role**: dependency
+
+### Port mappings
+
+| External pin | Name | Internal node | Internal pin | Name |
+| --- | --- | --- | --- | --- |
+| `ext.in.flow#0` |   | \[1\] **Finite Loop** (5) | `in.flow#0` |   |
+| `ext.in.flow#1` | "Break Loop" | \[1\] **Finite Loop** (5) | `in.flow#1` | "Break Loop" |
+| `ext.in.flow#2` |   | \[9\] **Test\_Double** (1610612761) | `in.flow#3` |   |
+
+### Nodes
+
+\[1\] **Finite Loop** (5) @(-277,-221)
+
+| Pin | Name | Dir | Target / value | Type | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `out.flow#0` | "Loop Body" | -\> | \[9\] **Test\_Double** (1610612761) `in.flow#0` |   |   |
+| `out.flow#0` | "Loop Body" | -\> | \[9\] **Test\_Double** (1610612761) `in.flow#1` "Break Loop" |   |   |
+| `out.flow#0` | "Loop Body" | -\> | \[9\] **Test\_Double** (1610612761) `in.flow#2` |   |   |
+| `out.flow#0` | "Loop Body" | -\> | \[9\] **Test\_Double** (1610612761) `in.flow#3` |   |   |
+| `out.flow#0` | "Loop Body" | -\> | \[9\] **Test\_Double** (1610612761) `in.flow#4` |   |   |
+| `out.flow#0` | "Loop Body" | -\> | \[9\] **Test\_Double** (1610612761) `in.flow#5` |   |   |
+| `out.flow#0` | "Loop Body" | -\> | \[9\] **Test\_Double** (1610612761) `in.flow#6` |   |   |
+
+\[9\] **Test\_Double** (1610612761) user=COMPOSITE @(351.14285,-209.10715)
+
+## Graph '<u>\<composite\></u>*Test\_Triple*'
+
+- **type**: ENTITY\_NODE\_GRAPH
+- **guid**: '`1610612756`'
+- **declaration guid**: '`1610612760`'
+- **role**: dependency
+
+### Port mappings
+
+| External pin | Name | Internal node | Internal pin | Name |
+| --- | --- | --- | --- | --- |
+| `ext.in.flow#0` |   | \[3\] **Double Branch** (2) | `in.flow#0` |   |
+| `ext.in.flow#1` |   | \[4\] **Double Branch** (2) | `in.flow#0` |   |
+| `ext.in.flow#2` |   | \[1\] **Double Branch** (2) | `in.flow#0` |   |
+| `ext.in#0` | "Condition" | \[3\] **Double Branch** (2) | `in#0` | "Condition" |
+| `ext.in#0` | "Condition" | \[4\] **Double Branch** (2) | `in#0` | "Condition" |
+| `ext.in#0` | "Condition" | \[1\] **Double Branch** (2) | `in#0` | "Condition" |
+
+### Nodes
+
+\[1\] **Double Branch** (2) @(-7,368)
+
+\[3\] **Double Branch** (2) @(0,-117.5)
+
+\[4\] **Double Branch** (2) @(0,117.5)
+
 # File `var_change.gia`
 
 ## Graph '*VAR\_TEST*'

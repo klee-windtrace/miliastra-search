@@ -294,7 +294,7 @@ STRUCT/**Structure\_1** FIELD#4 "**Add variable 4**" : *L\<Struct\>* struct=Stru
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[1\] **Node Graph Starts** (200042/2001) `out.flow#0` -\> \[3\] **Play Timed Effects** (200038/2000) `in.flow#0`<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) @(375,1)<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) `in#0` "Special Effects Asset Configuration ID" = id:2 : *Cfg*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) `in#1` "Location" \<- \[4\] **3D Vector Zoom** (200066/134) `out#0` "Result" : *Vec*<br>
+'<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) `in#1` "Location" \<- \[4\] **3D Vector Zoom \_sic\_ Scaling** (200066/134) `out#0` "Result" : *Vec*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) `in#1` "Location" = (0, 0, 0) : *Vec* *(default)* *(also wired)*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) `in#2` "Rotate" \<- \[5\] **Get Ray Detection Result** (200109/1047) `out#0` "On-Hit Location" : *Vec*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) `in#2` "Rotate" = (0, 0, 0) : *Vec* *(default)* *(also wired)*<br>
@@ -302,10 +302,10 @@ STRUCT/**Structure\_1** FIELD#4 "**Add variable 4**" : *L\<Struct\>* struct=Stru
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) `in#4` "Special Effects Asset" = 0 : *Int* *(default)*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) `in#5` "Play Default Sound Effect" = true : *Bol* *(default)*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[3\] **Play Timed Effects** (200038/2000) `meta.rpc#0` = 0 : *Int* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[4\] **3D Vector Zoom** (200066/134) @(-42,195)<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[4\] **3D Vector Zoom** (200066/134) `in#0` "Zoom Multiplier" = 0.00 : *Flt* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[4\] **3D Vector Zoom** (200066/134) `in#1` "3D Vector" = (0, 0, 0) : *Vec* *(default)*<br>
-'<u>\<skill\></u>*New Character Skill Node Graph*'/\[4\] **3D Vector Zoom** (200066/134) `out#0` "Result" = (0, 0, 0) : *Vec* *(default)*<br>
+'<u>\<skill\></u>*New Character Skill Node Graph*'/\[4\] **3D Vector Zoom \_sic\_ Scaling** (200066/134) @(-42,195)<br>
+'<u>\<skill\></u>*New Character Skill Node Graph*'/\[4\] **3D Vector Zoom \_sic\_ Scaling** (200066/134) `in#0` "Zoom Multiplier" = 0.00 : *Flt* *(default)*<br>
+'<u>\<skill\></u>*New Character Skill Node Graph*'/\[4\] **3D Vector Zoom \_sic\_ Scaling** (200066/134) `in#1` "3D Vector" = (0, 0, 0) : *Vec* *(default)*<br>
+'<u>\<skill\></u>*New Character Skill Node Graph*'/\[4\] **3D Vector Zoom \_sic\_ Scaling** (200066/134) `out#0` "Result" = (0, 0, 0) : *Vec* *(default)*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[5\] **Get Ray Detection Result** (200109/1047) @(-113.25,499.25)<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[5\] **Get Ray Detection Result** (200109/1047) `in#0` "Detect Initiator Entity" \<- \[6\] **Get Self Entity** (200033/1013) `out#0` "Self Entity" : *Ety*<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*'/\[5\] **Get Ray Detection Result** (200109/1047) `in#1` "Launch Location" = (0, 0, 0) : *Vec* *(default)*<br>

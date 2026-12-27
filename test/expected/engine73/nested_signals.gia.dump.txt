@@ -1,0 +1,7 @@
+DECL "S_Outer" SIGNAL_NODE_DECL guid='1610612738' role=dependency
+DECL "S_Inner" SIGNAL_NODE_DECL guid='1610612742' role=dependency
+GRAPH 'Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=4
+GRAPH '<composite>Double' ENTITY_NODE_GRAPH guid='1610612739' nodes=2 role=dependency
+GRAPH '<composite>Outer' ENTITY_NODE_GRAPH guid='1610612737' nodes=6 role=dependency
+GRAPH '<composite>Unused' ENTITY_NODE_GRAPH guid='1610612740' nodes=2 role=dependency
+GRAPH '<composite>Wrap' ENTITY_NODE_GRAPH guid='1610612738' nodes=2 role=dependency

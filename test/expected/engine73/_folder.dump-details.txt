@@ -51,6 +51,14 @@ RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741841' section=root.
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741842' section=root.9
 RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741843' section=root.9
 VARIABLE Player 1086324737:"Default Template" 'Creds' : L<Cred> = [null]
+# FILE nested_signals.gia
+DECL "S_Outer" SIGNAL_NODE_DECL class=14 guid='1610612738' category=SEND_SIGNAL role=dependency
+DECL "S_Inner" SIGNAL_NODE_DECL class=14 guid='1610612742' category=SEND_SIGNAL role=dependency
+GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=4
+GRAPH '<composite>Double' ENTITY_NODE_GRAPH class=9 guid='1610612739' kind=21002 service=20000 nodes=2 role=dependency decl='1610612747'
+GRAPH '<composite>Outer' ENTITY_NODE_GRAPH class=9 guid='1610612737' kind=21002 service=20000 nodes=6 role=dependency decl='1610612737'
+GRAPH '<composite>Unused' ENTITY_NODE_GRAPH class=9 guid='1610612740' kind=21002 service=20000 nodes=2 role=dependency decl='1610612748'
+GRAPH '<composite>Wrap' ENTITY_NODE_GRAPH class=9 guid='1610612738' kind=21002 service=20000 nodes=2 role=dependency decl='1610612746'
 # FILE save_mirror.gil
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=20
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5

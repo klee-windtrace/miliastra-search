@@ -225,6 +225,45 @@
 
 ---
 
+# File `test_remap.gia`
+
+## File
+
+| Property | Value |
+| --- | --- |
+| format | gia |
+| detected\_by | header |
+| file\_size | 1751 |
+| container\_file\_type | gia |
+| engine\_version | 7.3.0 |
+| mode | beyond |
+| export\_name | test\_remap.gia |
+| node\_db\_version | 7.3.0 |
+
+## Contents
+
+| Property | Value |
+| --- | --- |
+| resources | 6 |
+| primary | 1 |
+| dependencies | 5 |
+| graphs | 3 |
+| nodes | 8 |
+| composite\_bodies | 3 |
+| declarations | 3 |
+| structs | 0 |
+| mounts | 0 |
+| unresolved\_node\_types | 0 |
+
+### Resources by class
+
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **3** | 1.00 kb (58.48%) |
+| COMPOSITE\_NODE\_DECL | 12 | **3** | 0.63 kb (36.95%) |
+
+---
+
 # File `var_change.gia`
 
 ## File

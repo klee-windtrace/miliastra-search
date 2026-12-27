@@ -44,6 +44,36 @@ custom_variable  "test" (Int)                       1 get: ['<filter>New Filter 
 literal_id       "Cfg:1082130435"                   1 Ref: ['<creation>New Creation Status Decision Node Graph']
 literal_id       "Cfg:2"                            1 Ref: ['<skill>New Character Skill Node Graph']
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+Execute_only_by_sequence                 '<creation>New Creation Status Decision Node Graph' $0001  out(1) => void; out(2) => Multiple_Branches$0002
+Execute_only_by_sequence                 '<creation>New Creation Status Node Graph' $0001  out(1) => Tactic_Ground_Escape$0002
+Node_Graph_Starts                        '<skill>New Character Control Skill Node Graph' $0001  out(0) => Complete_Current_Pre_Aim$0002
+Node_Graph_Starts                        '<skill>New Character Skill Node Graph'  $0001  out(0) => Play_Timed_Effects$0003
+Node_Graph_Starts                        '<creation>New Creation Skill Node Graph' $0001  out(0) => Taunt_Target$0002
+# execution node calls
+Complete_Current_Pre_Aim                 '<skill>New Character Control Skill Node Graph' $0002  in(0) <= Node_Graph_Starts$0001  out(0) => void
+Multiple_Branches                        '<creation>New Creation Status Decision Node Graph' $0002  in(0) <= Execute_only_by_sequence$0001 out(2); Control_Expression = undefined (default); valid_pin_list = undefined (default)  out(Default) => Switch_to_self_execution_status$0003; out(1) => void; out(2) => void; out(3) => void; out(4) => void; out(5) => void; out(6) => void; out(7) => void; out(8) => void; out(9) => void; out(10) => void
+Node_Graph_End_Boolean                   '<filter>New Filter Node Graph'          $0001  Output_Result_Boolean <= Less_Than$0002; Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Integer                   '<filter>New Filter Node Graph_1'        $0001  Output_Result_Integer <= Get_Custom_Variable<"test">$0002; Filter_Return_Type = Enum(Return Integer) (default)
+Play_Timed_Effects                       '<skill>New Character Skill Node Graph'  $0003  in(0) <= Node_Graph_Starts$0001; Special_Effects_Asset_Configuration_ID = 2; Location <= _3D_Vector_Zoom__sic__Scaling$0004; Rotate <= Get_Ray_Detection_Result$0005.On_Hit_Location; Zoom_Multiplier = 0.00 (default); Special_Effects_Asset = 0 (default); Play_Default_Sound_Effect = true (default)  out(0) => void
+Switch_to_self_execution_status          '<creation>New Creation Status Decision Node Graph' $0003  in(0) <= Multiple_Branches$0002 out(Default); Execute = true (default); Status_Node_Graph_Configuration_ID = 1082130435; Autonomous_Logic_Parameter_ID = 0  out(Failed_Execution) => void
+Tactic_Ground_Escape                     '<creation>New Creation Status Node Graph' $0002  in(0) <= Execute_only_by_sequence$0001 out(1); Execute = true (default); Escape_Trigger_Distance = 0.00 (default); Movement_Speed = Enum(Walk) (default); Maximum_Escape_Angle = 0.00 (default); Minimum_Escape_Segments = 0 (default); Maximum_Escape_Segments = 0 (default); Minimum_Escape_Distance = 0.00 (default); Maximum_Escape_Distance = 0.00 (default); Escape_Trigger_CD = 1.00 (default); Clear_aggro_and_cancel_tactic_after_countdown = 0.00 (default); Whether_restricted_by_territory = true (default); Tactical_Context = "" (default); Can_skill_be_interrupted = false (default)  out(Failed_Execution) => void
+Taunt_Target                             '<creation>New Creation Skill Node Graph' $0002  in(0) <= Node_Graph_Starts$0001; Taunter_Entity <= Traverse_Entity_List$0004; Target_Entity = null (default)  out(0) => void
+Traverse_Entity_List                     UNUSED '<creation>New Creation Skill Node Graph' $0004  in(0) <= void; Entity_List = [] (default)  out(0) => void; out(Execute) => void; used: Current_Entity
+# data node reads
+_3D_Vector_Zoom__sic__Scaling            '<skill>New Character Skill Node Graph'  $0004  Zoom_Multiplier = 0.00 (default); _3D_Vector = Vec(0, 0, 0) (default)  used: Result
+Get_Custom_Variable<"test">              '<filter>New Filter Node Graph_1'        $0002  Target_Entity <= Get_Self_Entity$0003; Variable_Name = "test"  used: Variable_Value
+Get_List_Length                          '<filter>New Filter Node Graph'          $0003  Input_List = undefined (default)  used: Length
+Get_Ray_Detection_Result                 '<skill>New Character Skill Node Graph'  $0005  Detect_Initiator_Entity <= Get_Self_Entity$0006; Launch_Location = Vec(0, 0, 0) (default); Launch_Direction = Vec(0, 0, 0) (default); Max_Ray_Length = 0.00 (default); Faction_Filter = Enum(No | Default | None) (default); Entity_Type_Filter = [] (default); Hit_Layer_Filter = [] (default)  used: On_Hit_Location; dropped: On_Hit_Entity
+Get_Self_Entity                          '<skill>New Character Skill Node Graph'  $0006    used: Self_Entity
+Get_Self_Entity                          '<filter>New Filter Node Graph_1'        $0003    used: Self_Entity
+Less_Than                                '<filter>New Filter Node Graph'          $0002  _1 <= Get_List_Length$0003; _2 = 0  used: Result
+
 # WARNS
 # findings
 (no findings)
@@ -72,7 +102,7 @@ GRAPH '<skill>New Character Skill Node Graph' SKILL_NODE_GRAPH (guid 1082130433)
 '<skill>New Character Skill Node Graph'/[1] Node Graph Starts (200042/2001) out.flow#0 -> [3] Play Timed Effects (200038/2000) in.flow#0
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) @(375,1)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#0 "Special Effects Asset Configuration ID" = id:2 : Cfg
-'<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#1 "Location" <- [4] 3D Vector Zoom (200066/134) out#0 "Result" : Vec
+'<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#1 "Location" <- [4] 3D Vector Zoom _sic_ Scaling (200066/134) out#0 "Result" : Vec
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#1 "Location" = (0, 0, 0) : Vec (default) (also wired)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#2 "Rotate" <- [5] Get Ray Detection Result (200109/1047) out#0 "On-Hit Location" : Vec
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#2 "Rotate" = (0, 0, 0) : Vec (default) (also wired)
@@ -80,10 +110,10 @@ GRAPH '<skill>New Character Skill Node Graph' SKILL_NODE_GRAPH (guid 1082130433)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#4 "Special Effects Asset" = 0 : Int (default)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#5 "Play Default Sound Effect" = true : Bol (default)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) meta.rpc#0 = 0 : Int (default)
-'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom (200066/134) @(-42,195)
-'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom (200066/134) in#0 "Zoom Multiplier" = 0.00 : Flt (default)
-'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom (200066/134) in#1 "3D Vector" = (0, 0, 0) : Vec (default)
-'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom (200066/134) out#0 "Result" = (0, 0, 0) : Vec (default)
+'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom _sic_ Scaling (200066/134) @(-42,195)
+'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom _sic_ Scaling (200066/134) in#0 "Zoom Multiplier" = 0.00 : Flt (default)
+'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom _sic_ Scaling (200066/134) in#1 "3D Vector" = (0, 0, 0) : Vec (default)
+'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom _sic_ Scaling (200066/134) out#0 "Result" = (0, 0, 0) : Vec (default)
 '<skill>New Character Skill Node Graph'/[5] Get Ray Detection Result (200109/1047) @(-113.25,499.25)
 '<skill>New Character Skill Node Graph'/[5] Get Ray Detection Result (200109/1047) in#0 "Detect Initiator Entity" <- [6] Get Self Entity (200033/1013) out#0 "Self Entity" : Ety
 '<skill>New Character Skill Node Graph'/[5] Get Ray Detection Result (200109/1047) in#1 "Launch Location" = (0, 0, 0) : Vec (default)

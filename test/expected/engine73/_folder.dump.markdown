@@ -62,6 +62,25 @@
 | --- | --- | --- | --- |
 | Player 1086324737:"**Default Template**" | '**Creds**' | *L\<Cred\>* | \[null\] |
 
+# File `nested_signals.gia`
+
+## Declarations (2)
+
+| Name | Class | Guid | Role |
+| --- | --- | --- | --- |
+| "**S\_Outer**" | SIGNAL\_NODE\_DECL | '`1610612738`' | dependency |
+| "**S\_Inner**" | SIGNAL\_NODE\_DECL | '`1610612742`' | dependency |
+
+## Graphs (5)
+
+| Name | Class | Guid | Nodes | Role |
+| --- | --- | --- | ---: | --- |
+| '*Graph*' | ENTITY\_NODE\_GRAPH | '`1073741825`' | **4** |   |
+| '<u>\<composite\></u>*Double*' | ENTITY\_NODE\_GRAPH | '`1610612739`' | **2** | dependency |
+| '<u>\<composite\></u>*Outer*' | ENTITY\_NODE\_GRAPH | '`1610612737`' | **6** | dependency |
+| '<u>\<composite\></u>*Unused*' | ENTITY\_NODE\_GRAPH | '`1610612740`' | **2** | dependency |
+| '<u>\<composite\></u>*Wrap*' | ENTITY\_NODE\_GRAPH | '`1610612738`' | **2** | dependency |
+
 # File `save_mirror.gil`
 
 ## Graphs (1)

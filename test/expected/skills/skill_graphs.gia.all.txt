@@ -122,6 +122,29 @@ mount            '<skill>Control1'                  3 skill: CONTROL_SKILL:"Cont
 mount            '<skill>Control2'                  3 skill: CONTROL_SKILL:"Control_Hold"; CONTROL_SKILL:"Control_Instant"; CONTROL_SKILL:"Control_Normal"
 mount            '<skill>Control3'                  3 skill: CONTROL_SKILL:"Control_Hold"; CONTROL_SKILL:"Control_Instant"; CONTROL_SKILL:"Control_Normal"
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+Node_Graph_Starts                        '<skill>1'                               $0001  out(0) => void
+Node_Graph_Starts                        '<skill>2'                               $0001  out(0) => void
+Node_Graph_Starts                        '<skill>3'                               $0001  out(0) => void
+Node_Graph_Starts                        '<skill>4'                               $0001  out(0) => void
+Node_Graph_Starts                        '<skill>5'                               $0001  out(0) => void
+Node_Graph_Starts                        '<skill>6'                               $0001  out(0) => void
+Node_Graph_Starts                        '<skill>Control1'                        $0001  out(0) => void
+Node_Graph_Starts                        '<skill>Control2'                        $0001  out(0) => void
+Node_Graph_Starts                        '<skill>Control3'                        $0001  out(0) => void
+Node_Graph_Starts                        '<creation>Creation1'                    $0001  out(0) => void
+Node_Graph_Starts                        '<creation>Creation2'                    $0001  out(0) => void
+Node_Graph_Starts                        '<creation>Creation3'                    $0001  out(0) => void
+# execution node calls
+(none)
+# data node reads
+(none)
+
 # WARNS
 # findings
 (no findings)

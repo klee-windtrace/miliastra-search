@@ -29,6 +29,22 @@ GRAPH_VARIABLE 'Graph' 'Graph_Var' : Ety = null
 # REFS
 graph_variable   "Graph_Var" (Ety)                  ['Graph']: 1 get, 0 set
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Entity_Is_Created                   'Graph'                                  $0001  out(0) => Double_Branch$0004; used: Event_Source_Entity; dropped: Event_Source_GUID
+# execution node calls
+Destroy_Entity                           'Graph'                                  $0006  in(0) <= Double_Branch$0004 out(No); Target_Entity <= Get_Node_Graph_Variable<"Graph_Var">$0008  out(0) => void
+Double_Branch                            'Graph'                                  $0004  in(0) <= When_Entity_Is_Created$0001; Condition <= Equal$0003  out(Yes) => Print_String$0005; out(No) => Destroy_Entity$0006
+Print_String                             'Graph'                                  $0005  in(0) <= Double_Branch$0004 out(Yes); String = "Created"  out(0) => void
+# data node reads
+Equal                                    'Graph'                                  $0003  Input_1 <= Get_Self_Entity$0002; Input_2 <= When_Entity_Is_Created$0001.Event_Source_Entity  used: Result
+Get_Node_Graph_Variable<"Graph_Var">     'Graph'                                  $0008  Variable_Name = "Graph_Var"  used: Variable_Value
+Get_Self_Entity                          'Graph'                                  $0002    used: Self_Entity
+
 # WARNS
 # findings
 (no findings)

@@ -202,6 +202,18 @@ literal_id       "Gid:1"                            18 Variables: PLAYER_TEMPLAT
 literal_id       "Pfb:1"                            18 Variables: PLAYER_TEMPLATE:"Default Template" "Prefab_Dict"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Prefab"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Prefab_2" (x2); CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Prefab_Dict"; GIL_PLAYER_ENTITY:"Default Template" "Prefab_Dict" (x9); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Prefab"; GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Prefab_2" (x2); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Prefab_Dict"
 struct           "Struct"                           defined guid=1077936129 fields=Add variable 1|Add variable 2|Add variable 3|Add variable 4
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+
 # WARNS
 # findings
 INFO  custom-variable-type-conflict: custom variable "String" is declared with 2 different types: Dict<Str,Str> on "Stage Entity"; Str on "Default Template", "Default Template(Edit Character)"

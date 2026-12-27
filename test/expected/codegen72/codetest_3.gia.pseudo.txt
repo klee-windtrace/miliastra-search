@@ -10,7 +10,7 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
         switch($.next){
           case "0":
             $.input = "input: 0";
-            await GoTo("node_0018"); // Wrapped_Custom_Variable
+            await GoTo("node_0018"); // Wrapped_Custom_Variable<"X">
             break;
           default:
             return;
@@ -18,7 +18,7 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
       }
       return;
     }
-    case 'node_0018':{ // called from 'node_0007: Naive_execution_delay'
+    case 'node_0018':{ // called from 'node_0007: Naive_execution_delay<"1">'
       await Composite['Wrapped (Custom Variable)']($, "Comp_0018", {
         Target_Entity: Ety(null), // (default)
         Variable_Name: "X",
@@ -32,10 +32,10 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
         Event: $.event,
       });
       $.input = "input: 0";
-      return GoTo("node_0007"); // Naive_execution_delay
+      return GoTo("node_0007"); // Naive_execution_delay<"1">
     }
     case 'node_0010.event_0001':
-    case 'node_0010':{ // called from 'node_0019: Wrapped_Custom_Variable'
+    case 'node_0010':{ // called from 'node_0019: Wrapped_Custom_Variable<"Y">'
       for await ($.next of Composite['Naive execution delay']($, "Comp_0010", {
         Delay: Flt(2.00),
         Timer_Name: "2",
@@ -58,7 +58,7 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
         switch($.next){
           case "0":
             $.input = "input: 0";
-            await GoTo("node_0020"); // Wrapped_Custom_Variable
+            await GoTo("node_0020"); // Wrapped_Custom_Variable<"Z">
             break;
           default:
             return;
@@ -66,7 +66,7 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
       }
       return;
     }
-    case 'node_0020':{ // 2 callers: ['node_0012: Naive_execution_delay', 'node_0013: Double_Branch']
+    case 'node_0020':{ // 2 callers: ['node_0012: Naive_execution_delay<"3">', 'node_0013: Double_Branch']
       await Composite['Wrapped (Custom Variable)']($, "Comp_0020", {
         Target_Entity: Ety(null), // (default)
         Variable_Name: "Z",
@@ -99,10 +99,10 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
       }));
       if($.next=="Yes"){
         $.input = "input: 0";
-        return GoTo("node_0012"); // Naive_execution_delay
+        return GoTo("node_0012"); // Naive_execution_delay<"3">
       }else{ // =="No"
         $.input = "input: 0";
-        return GoTo("node_0020"); // Wrapped_Custom_Variable
+        return GoTo("node_0020"); // Wrapped_Custom_Variable<"Z">
       }
     }
     case 'node_0019':{ // no callers
@@ -114,7 +114,7 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
         Trigger_Event: Bol(true),
       }, $.input); // .Next=="0"
       $.input = "input: 0";
-      return GoTo("node_0010"); // Naive_execution_delay
+      return GoTo("node_0010"); // Naive_execution_delay<"2">
     }
   }
 };
@@ -140,7 +140,7 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
         switch($.next){
           case "Loop_Body":
             $.input = "input: 0";
-            await GoTo("node_0002"); // Wrapped_Custom_Variable
+            await GoTo("node_0002"); // Wrapped_Custom_Variable<"A">
             break;
           case "Loop_Complete":
             await GoTo("node_0006"); // Settle_Stage
@@ -158,7 +158,7 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
       }, $.input); // .Next=="0"
       void "node_0004"; // Multiple_Branches
     }
-    case 'node_0004':{ // called from 'node_0002: Wrapped_Custom_Variable'
+    case 'node_0004':{ // called from 'node_0002: Wrapped_Custom_Variable<"A">'
       const {
         Variable_Value: Int_01,
       } = Composite['Wrapped (Custom Variable)']($, "Comp_0002", {
@@ -171,7 +171,7 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
       ({
         Next: $.next,
       } = Multiple_Branches({
-        Control_Expression: Int_01, // Wrapped_Custom_Variable.Variable_Value
+        Control_Expression: Int_01, // Wrapped_Custom_Variable<"A">.Variable_Value
       }));
       switch($.next){
         default: // "Default"
@@ -211,7 +211,7 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
         switch($.next){
           case "Loop_Body":
             $.input = "input: 0";
-            await GoTo("node_0017"); // Wrapped_Custom_Variable
+            await GoTo("node_0017"); // Wrapped_Custom_Variable<"B">
             break;
           case "Loop_Complete":
             await GoTo("node_0013"); // Settle_Stage
@@ -230,7 +230,7 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
       }, $.input); // .Next=="0"
       void "node_0015"; // Multiple_Branches
     }
-    case 'node_0015':{ // called from 'node_0017: Wrapped_Custom_Variable'
+    case 'node_0015':{ // called from 'node_0017: Wrapped_Custom_Variable<"B">'
       throw 'unreachable';
       const {
         Variable_Value: Int_01,
@@ -244,7 +244,7 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
       ({
         Next: $.next,
       } = Multiple_Branches({
-        Control_Expression: Int_01, // Wrapped_Custom_Variable.Variable_Value
+        Control_Expression: Int_01, // Wrapped_Custom_Variable<"B">.Variable_Value
       }));
       switch($.next){
         default: // "Default"
@@ -279,7 +279,7 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
         Event: $.event,
       }));
       $.input = "input: 0";
-      void "node_0003"; // Wrapped_Custom_Variable
+      void "node_0003"; // Wrapped_Custom_Variable<"1">
     }
     case 'node_0003':{ // called from 'event_0004: When_Entity_Is_Created'
       await Composite['Wrapped (Custom Variable)']($, "Comp_0003", {
@@ -290,7 +290,7 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
       }, $.input); // .Next=="0"
       void "node_0006"; // Print_String
     }
-    case 'node_0006':{ // called from 'node_0003: Wrapped_Custom_Variable'
+    case 'node_0006':{ // called from 'node_0003: Wrapped_Custom_Variable<"1">'
       const {
         Variable_Value: Int_01,
       } = Composite['Wrapped (Custom Variable)']($, "Comp_0008", {
@@ -301,8 +301,8 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
       });
       const {
         Output: Str_02,
-      } = Data_Type_Conversion("data_0007", {
-        Input: Int_01, // Wrapped_Custom_Variable.Variable_Value
+      } = Data_Type_Conversion$0007({
+        Input: Int_01, // Wrapped_Custom_Variable<"2">.Variable_Value
       });
 
       Print_String({
@@ -332,8 +332,8 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
       });
       const {
         Output: Str_02,
-      } = Data_Type_Conversion("data_0007", {
-        Input: Int_01, // Wrapped_Custom_Variable.Variable_Value
+      } = Data_Type_Conversion$0007({
+        Input: Int_01, // Wrapped_Custom_Variable<"2">.Variable_Value
       });
 
       await Composite['Wrapped (Custom Variable)']($, "Comp_0009", {
@@ -360,7 +360,7 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
         String: "", // (default)
       });
       $.input = "input: 0";
-      void "node_0013"; // Wrapped_Custom_Variable
+      void "node_0013"; // Wrapped_Custom_Variable<"5">
     }
     case 'node_0013':{ // called from 'node_0011: Print_String'
       throw 'unreachable';
@@ -372,7 +372,7 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
       }, $.input); // .Next=="0"
       void "node_0014"; // Print_String
     }
-    case 'node_0014':{ // called from 'node_0013: Wrapped_Custom_Variable'
+    case 'node_0014':{ // called from 'node_0013: Wrapped_Custom_Variable<"5">'
       throw 'unreachable';
       Print_String({
         String: "", // (default)
@@ -458,7 +458,7 @@ Composite['Naive execution delay'] = function Composite_1610612738($,Comp,In = {
       case 'node_0002':{ // called from 'event_0001: When_Timer_Is_Triggered'
         const {
           Result: Bol_01,
-        } = Equal("data_0003", {
+        } = Equal$0003({
           Input_1: $$.Str_003, // When_Timer_Is_Triggered.Timer_Name
           Input_2: In.Timer_Name,
         });
@@ -474,14 +474,13 @@ Composite['Naive execution delay'] = function Composite_1610612738($,Comp,In = {
           return Exit();
         }
       }
-      case 'input: 0':
-      case 'node_0004':{ // no callers
+      case 'input: 0':{ // case 'node_0004'
         const {
           Self_Entity: Ety_01,
-        } = Get_Self_Entity("data_0006", {});
+        } = Get_Self_Entity$0006({});
         const {
           List: LFlt_02,
-        } = Assembly_List("data_0005", {
+        } = Assembly_List$0005({
           _0: In.Delay,
         });
 
@@ -519,19 +518,18 @@ Composite['Test Delay Print'] = function Composite_1610612739($,Comp,In = {
         }
         return;
       }
-      case 'node_0003':{ // called from 'node_0002: Naive_execution_delay'
+      case 'node_0003':{ // called from 'node_0002: Naive_execution_delay<"Delay">'
         Print_String({
           String: "Two",
         });
         return yield "0";
       }
-      case 'input: 0':
-      case 'node_0004':{ // no callers
+      case 'input: 0':{ // case 'node_0004'
         Print_String({
           String: "One",
         });
         input = "input: 0";
-        return yield* GoTo("node_0002"); // Naive_execution_delay
+        return yield* GoTo("node_0002"); // Naive_execution_delay<"Delay">
       }
     }
   })(node);
@@ -546,7 +544,7 @@ Composite['Wrapped (Custom Variable)'] = function Composite_1610612737($,Comp,In
   if (!node){
     const {
       Variable_Value: Int_01,
-    } = Get_Custom_Variable("data_0002", {
+    } = Get_Custom_Variable$0002({
       Target_Entity: In.Target_Entity,
       Variable_Name: In.Variable_Name,
     });
@@ -557,8 +555,7 @@ Composite['Wrapped (Custom Variable)'] = function Composite_1610612737($,Comp,In
   }
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0001':{ // no callers
+      case 'input: 0':{ // case 'node_0001'
         Set_Custom_Variable({
           Target_Entity: In.Target_Entity,
           Variable_Name: In.Variable_Name,

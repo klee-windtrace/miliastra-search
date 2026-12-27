@@ -1,7 +1,7 @@
 ﻿// The code report as a document (see doc.mjs). Input: the `code` list of a code report (JSON.md), one item per file.
 // This is the wire-by-line style: every node, every pin and every wire is a line of its own, and each line names its graph and node, so it
 // can be found with a search. The document formats group the same facts into tables.
-// Rendering options: `allPins` shows the pins that have neither a value nor a wire.
+// Rendering options: `allPins` shows the pins that have neither a value nor a wire, and the `hidden` ones.
 import { S, graph, graphLabelOf, plain, textLines, sep } from './doc.mjs';
 import { f32, qi, qs, valueSpans } from './values.mjs';
 import { printFileDocs } from './files.mjs';
@@ -88,7 +88,7 @@ function graphBlocks(blocks, x, { allPins }) {
 
     const rows = [], text = [];
     for (const p of n.pins) {
-      if (p.hidden) continue;
+      if (p.hidden && !allPins) continue;
       const nameS = p.name ? [sep(), S('pinName', p.name)] : '';
       const tlS = p.type ? S('typeName', p.type) : '';
       const val = valueSpans(p.value);

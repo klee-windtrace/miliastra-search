@@ -530,7 +530,7 @@
 | Pin | Name | Dir | Target / value | Type | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `in#0` | "Special Effects Asset Configuration ID" | = | id:2 | *Cfg* |   |
-| `in#1` | "Location" | \<- | \[4\] **3D Vector Zoom** (200066/134) `out#0` "Result" | *Vec* |   |
+| `in#1` | "Location" | \<- | \[4\] **3D Vector Zoom \_sic\_ Scaling** (200066/134) `out#0` "Result" | *Vec* |   |
 | `in#1` | "Location" | = | (0, 0, 0) | *Vec* | default, also wired |
 | `in#2` | "Rotate" | \<- | \[5\] **Get Ray Detection Result** (200109/1047) `out#0` "On-Hit Location" | *Vec* |   |
 | `in#2` | "Rotate" | = | (0, 0, 0) | *Vec* | default, also wired |
@@ -539,7 +539,7 @@
 | `in#5` | "Play Default Sound Effect" | = | true | *Bol* | default |
 | `meta.rpc#0` |   | = | 0 | *Int* | default |
 
-\[4\] **3D Vector Zoom** (200066/134) @(-42,195)
+\[4\] **3D Vector Zoom \_sic\_ Scaling** (200066/134) @(-42,195)
 
 | Pin | Name | Dir | Target / value | Type | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -1212,7 +1212,7 @@
 | Pin | Name | Dir | Target / value | Type | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `in#0` | "Special Effects Asset Configuration ID" | = | id:2 | *Cfg* |   |
-| `in#1` | "Location" | \<- | \[4\] **3D Vector Zoom** (200066/134) `out#0` "Result" | *Vec* |   |
+| `in#1` | "Location" | \<- | \[4\] **3D Vector Zoom \_sic\_ Scaling** (200066/134) `out#0` "Result" | *Vec* |   |
 | `in#1` | "Location" | = | (0, 0, 0) | *Vec* | default, also wired |
 | `in#2` | "Rotate" | \<- | \[5\] **Get Ray Detection Result** (200109/1047) `out#0` "On-Hit Location" | *Vec* |   |
 | `in#2` | "Rotate" | = | (0, 0, 0) | *Vec* | default, also wired |
@@ -1221,7 +1221,7 @@
 | `in#5` | "Play Default Sound Effect" | = | true | *Bol* | default |
 | `meta.rpc#0` |   | = | 0 | *Int* | default |
 
-\[4\] **3D Vector Zoom** (200066/134) @(-42,195)
+\[4\] **3D Vector Zoom \_sic\_ Scaling** (200066/134) @(-42,195)
 
 | Pin | Name | Dir | Target / value | Type | Notes |
 | --- | --- | --- | --- | --- | --- |

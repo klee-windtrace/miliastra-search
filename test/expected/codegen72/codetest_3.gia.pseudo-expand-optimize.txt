@@ -11,12 +11,12 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
     case 'node_0007.node_0002':{ // called from 'node_0007.event_0001: When_Timer_Is_Triggered'
       // in composite Naive execution delay (node_0007)
       if(Double_Branch({
-        Condition: Bol(Equal("node_0007.data_0003", {
+        Condition: Bol(Equal$0007$0003({
           Input_1: $.Str_003, // When_Timer_Is_Triggered.Timer_Name
           Input_2: "1",
         }).Result),
       }).Next=="Yes"){
-        return GoTo("node_0018.node_0001"); // Set_Custom_Variable
+        return GoTo("node_0018.node_0001"); // Set_Custom_Variable<"X">
       }else{ // =="No"
         return Exit();
       }
@@ -35,17 +35,15 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
       await When_Entity_Is_Created({
         Event: $.event,
       });
-      void "node_0007.node_0004"; // Start_Timer
+      void "node_0007.node_0004"; // Start_Timer<"1">
     }
     case 'node_0007.node_0004':{ // called from 'event_0008: When_Entity_Is_Created'
       // in composite Naive execution delay (node_0007)
       Start_Timer({
-        Target_Entity: Ety(Get_Self_Entity("node_0007.data_0006", {}).Self_Entity),
+        Target_Entity: Ety(Get_Self_Entity$0007$0006({}).Self_Entity),
         Timer_Name: "1",
         Loop: Bol(false),
-        Timer_Sequence: LFlt(Assembly_List("node_0007.data_0005", {
-          _0: Flt(1.00),
-        }).List),
+        Timer_Sequence: LFlt(Assembly_List$0007$0005({_0: Flt(1.00)}).List),
       });
       return Exit();
     }
@@ -59,7 +57,7 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
     case 'node_0010.node_0002':{ // called from 'node_0010.event_0001: When_Timer_Is_Triggered'
       // in composite Naive execution delay (node_0010)
       if(Double_Branch({
-        Condition: Bol(Equal("node_0010.data_0003", {
+        Condition: Bol(Equal$0010$0003({
           Input_1: $.Str_011, // When_Timer_Is_Triggered.Timer_Name
           Input_2: "2",
         }).Result),
@@ -79,12 +77,12 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
     case 'node_0012.node_0002':{ // called from 'node_0012.event_0001: When_Timer_Is_Triggered'
       // in composite Naive execution delay (node_0012)
       if(Double_Branch({
-        Condition: Bol(Equal("node_0012.data_0003", {
+        Condition: Bol(Equal$0012$0003({
           Input_1: $.Str_017, // When_Timer_Is_Triggered.Timer_Name
           Input_2: "3",
         }).Result),
       }).Next=="Yes"){
-        return GoTo("node_0020.node_0001"); // Set_Custom_Variable
+        return GoTo("node_0020.node_0001"); // Set_Custom_Variable<"Z">
       }else{ // =="No"
         return Exit();
       }
@@ -109,7 +107,7 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
     case 'node_0021.node_0002':{ // called from 'node_0021.event_0001: When_Timer_Is_Triggered'
       // in composite Naive execution delay (node_0021)
       if(Double_Branch({
-        Condition: Bol(Equal("node_0021.data_0003", {
+        Condition: Bol(Equal$0021$0003({
           Input_1: $.Str_023, // When_Timer_Is_Triggered.Timer_Name
           Input_2: "4",
         }).Result),
@@ -124,21 +122,19 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
       if(Double_Branch({
         Condition: Bol(true),
       }).Next=="Yes"){
-        return GoTo("node_0012.node_0004"); // Start_Timer
+        return GoTo("node_0012.node_0004"); // Start_Timer<"3">
       }else{ // =="No"
-        return GoTo("node_0020.node_0001"); // Set_Custom_Variable
+        return GoTo("node_0020.node_0001"); // Set_Custom_Variable<"Z">
       }
     }
     case 'node_0012.node_0004':{ // called from 'node_0013: Double_Branch'
       throw 'unreachable';
       // in composite Naive execution delay (node_0012)
       Start_Timer({
-        Target_Entity: Ety(Get_Self_Entity("node_0012.data_0006", {}).Self_Entity),
+        Target_Entity: Ety(Get_Self_Entity$0012$0006({}).Self_Entity),
         Timer_Name: "3",
         Loop: Bol(false),
-        Timer_Sequence: LFlt(Assembly_List("node_0012.data_0005", {
-          _0: Flt(3.00),
-        }).List),
+        Timer_Sequence: LFlt(Assembly_List$0012$0005({_0: Flt(3.00)}).List),
       });
       return Exit();
     }
@@ -151,18 +147,16 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
         Variable_Value: Int(0),
         Trigger_Event: Bol(true),
       });
-      void "node_0010.node_0004"; // Start_Timer
+      void "node_0010.node_0004"; // Start_Timer<"2">
     }
-    case 'node_0010.node_0004':{ // called from 'node_0019.node_0001: Set_Custom_Variable'
+    case 'node_0010.node_0004':{ // called from 'node_0019.node_0001: Set_Custom_Variable<"Y">'
       throw 'unreachable';
       // in composite Naive execution delay (node_0010)
       Start_Timer({
-        Target_Entity: Ety(Get_Self_Entity("node_0010.data_0006", {}).Self_Entity),
+        Target_Entity: Ety(Get_Self_Entity$0010$0006({}).Self_Entity),
         Timer_Name: "2",
         Loop: Bol(false),
-        Timer_Sequence: LFlt(Assembly_List("node_0010.data_0005", {
-          _0: Flt(2.00),
-        }).List),
+        Timer_Sequence: LFlt(Assembly_List$0010$0005({_0: Flt(2.00)}).List),
       });
       return Exit();
     }
@@ -170,29 +164,27 @@ ServerGraphs['Composite with event'] = async function Entity_1073741827($,node){
       throw 'unreachable';
       // in composite Naive execution delay (node_0021)
       Start_Timer({
-        Target_Entity: Ety(Get_Self_Entity("node_0021.data_0006", {}).Self_Entity),
+        Target_Entity: Ety(Get_Self_Entity$0021$0006({}).Self_Entity),
         Timer_Name: "4",
         Loop: Bol(false),
-        Timer_Sequence: LFlt(Assembly_List("node_0021.data_0005", {
-          _0: Flt(4.00),
-        }).List),
+        Timer_Sequence: LFlt(Assembly_List$0021$0005({_0: Flt(4.00)}).List),
       });
       return Exit();
     }
     case 'orphaned':{
       throw 'unreachable';
 
-      Get_Custom_Variable("node_0018.data_0002", {
+      Get_Custom_Variable$0018$0002({
         Target_Entity: Ety(null), // (default)
         Variable_Name: "X",
       });
 
-      Get_Custom_Variable("node_0019.data_0002", {
+      Get_Custom_Variable$0019$0002({
         Target_Entity: Ety(null), // (default)
         Variable_Name: "Y",
       });
 
-      Get_Custom_Variable("node_0020.data_0002", {
+      Get_Custom_Variable$0020$0002({
         Target_Entity: Ety(null), // (default)
         Variable_Name: "Z",
       });
@@ -220,7 +212,7 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
       }, $.input)) {
         switch($.next){
           case "Loop_Body":
-            await GoTo("node_0002.node_0001"); // Set_Custom_Variable
+            await GoTo("node_0002.node_0001"); // Set_Custom_Variable<"A">
             break;
           case "Loop_Complete":
             await GoTo("node_0006"); // Settle_Stage
@@ -239,9 +231,9 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
       });
       void "node_0004"; // Multiple_Branches
     }
-    case 'node_0004':{ // called from 'node_0002.node_0001: Set_Custom_Variable'
+    case 'node_0004':{ // called from 'node_0002.node_0001: Set_Custom_Variable<"A">'
       switch(Multiple_Branches({
-        Control_Expression: Int(Get_Custom_Variable("node_0002.data_0002", {
+        Control_Expression: Int(Get_Custom_Variable$0002$0002({
           Target_Entity: Ety(null), // (default)
           Variable_Name: "A",
         }).Variable_Value),
@@ -282,7 +274,7 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
       }, $.input)) {
         switch($.next){
           case "Loop_Body":
-            await GoTo("node_0017.node_0001"); // Set_Custom_Variable
+            await GoTo("node_0017.node_0001"); // Set_Custom_Variable<"B">
             break;
           case "Loop_Complete":
             await GoTo("node_0013"); // Settle_Stage
@@ -302,10 +294,10 @@ ServerGraphs['Cycle with no entry'] = async function Entity_1073741826($,node){
       });
       void "node_0015"; // Multiple_Branches
     }
-    case 'node_0015':{ // called from 'node_0017.node_0001: Set_Custom_Variable'
+    case 'node_0015':{ // called from 'node_0017.node_0001: Set_Custom_Variable<"B">'
       throw 'unreachable';
       switch(Multiple_Branches({
-        Control_Expression: Int(Get_Custom_Variable("node_0017.data_0002", {
+        Control_Expression: Int(Get_Custom_Variable$0017$0002({
           Target_Entity: Ety(null), // (default)
           Variable_Name: "B",
         }).Variable_Value),
@@ -339,7 +331,7 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
       $.Ety_001 = (await When_Entity_Is_Created({
         Event: $.event,
       })).Event_Source_Entity;
-      void "node_0003.node_0001"; // Set_Custom_Variable
+      void "node_0003.node_0001"; // Set_Custom_Variable<"1">
     }
     case 'node_0003.node_0001':{ // called from 'event_0004: When_Entity_Is_Created'
       // in composite Wrapped (Custom Variable) (node_0003)
@@ -351,10 +343,10 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
       });
       void "node_0006"; // Print_String
     }
-    case 'node_0006':{ // called from 'node_0003.node_0001: Set_Custom_Variable'
+    case 'node_0006':{ // called from 'node_0003.node_0001: Set_Custom_Variable<"1">'
       Print_String({
-        String: Str(Data_Type_Conversion("data_0007", {
-          Input: Int(Get_Custom_Variable("node_0008.data_0002", {
+        String: Str(Data_Type_Conversion$0007({
+          Input: Int(Get_Custom_Variable$0008$0002({
             Target_Entity: Ety(null), // (default)
             Variable_Name: "2",
           }).Variable_Value),
@@ -378,8 +370,8 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
       // in composite Wrapped (Custom Variable) (node_0009)
       Set_Custom_Variable({
         Target_Entity: $.Ety_001, // When_Entity_Is_Created.Event_Source_Entity
-        Variable_Name: Str(Data_Type_Conversion("data_0007", {
-          Input: Int(Get_Custom_Variable("node_0008.data_0002", {
+        Variable_Name: Str(Data_Type_Conversion$0007({
+          Input: Int(Get_Custom_Variable$0008$0002({
             Target_Entity: Ety(null), // (default)
             Variable_Name: "2",
           }).Variable_Value),
@@ -405,7 +397,7 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
       Print_String({
         String: "", // (default)
       });
-      void "node_0013.node_0001"; // Set_Custom_Variable
+      void "node_0013.node_0001"; // Set_Custom_Variable<"5">
     }
     case 'node_0013.node_0001':{ // called from 'node_0011: Print_String'
       throw 'unreachable';
@@ -418,7 +410,7 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
       });
       void "node_0014"; // Print_String
     }
-    case 'node_0014':{ // called from 'node_0013.node_0001: Set_Custom_Variable'
+    case 'node_0014':{ // called from 'node_0013.node_0001: Set_Custom_Variable<"5">'
       throw 'unreachable';
       Print_String({
         String: "", // (default)
@@ -428,27 +420,27 @@ ServerGraphs['Dead composite'] = async function Entity_1073741825($,node){
     case 'orphaned':{
       throw 'unreachable';
 
-      Get_Custom_Variable("node_0003.data_0002", {
+      Get_Custom_Variable$0003$0002({
         Target_Entity: Ety(null), // (default)
         Variable_Name: "1",
       });
 
-      Get_Custom_Variable("node_0009.data_0002", {
+      Get_Custom_Variable$0009$0002({
         Target_Entity: $.Ety_001, // When_Entity_Is_Created.Event_Source_Entity
-        Variable_Name: Str(Data_Type_Conversion("data_0007", {
-          Input: Int(Get_Custom_Variable("node_0008.data_0002", {
+        Variable_Name: Str(Data_Type_Conversion$0007({
+          Input: Int(Get_Custom_Variable$0008$0002({
             Target_Entity: Ety(null), // (default)
             Variable_Name: "2",
           }).Variable_Value),
         }).Output),
       });
 
-      Get_Custom_Variable("node_0010.data_0002", {
+      Get_Custom_Variable$0010$0002({
         Target_Entity: Ety(null), // (default)
         Variable_Name: "4",
       });
 
-      Get_Custom_Variable("node_0013.data_0002", {
+      Get_Custom_Variable$0013$0002({
         Target_Entity: Ety(null), // (default)
         Variable_Name: "5",
       });
@@ -469,7 +461,7 @@ ServerGraphs['Nested event'] = async function Entity_1073741828($,node){
     case 'node_0006.node_0002.node_0002':{ // called from 'node_0006.node_0002.event_0001: When_Timer_Is_Triggered'
       // in composite Test Delay Print (node_0006) > Naive execution delay (node_0002)
       if(Double_Branch({
-        Condition: Bol(Equal("node_0006.node_0002.data_0003", {
+        Condition: Bol(Equal$0006$0002$0003({
           Input_1: $.Str_003, // When_Timer_Is_Triggered.Timer_Name
           Input_2: "Delay",
         }).Result),
@@ -497,17 +489,15 @@ ServerGraphs['Nested event'] = async function Entity_1073741828($,node){
       Print_String({
         String: "One",
       });
-      void "node_0008.node_0002.node_0004"; // Start_Timer
+      void "node_0008.node_0002.node_0004"; // Start_Timer<"Delay">
     }
     case 'node_0008.node_0002.node_0004':{ // called from 'node_0008.node_0004: Print_String'
       // in composite Test Delay Print (node_0008) > Naive execution delay (node_0002)
       Start_Timer({
-        Target_Entity: Ety(Get_Self_Entity("node_0008.node_0002.data_0006", {}).Self_Entity),
+        Target_Entity: Ety(Get_Self_Entity$0008$0002$0006({}).Self_Entity),
         Timer_Name: "Delay",
         Loop: Bol(false),
-        Timer_Sequence: LFlt(Assembly_List("node_0008.node_0002.data_0005", {
-          _0: Flt(2.00),
-        }).List),
+        Timer_Sequence: LFlt(Assembly_List$0008$0002$0005({_0: Flt(2.00)}).List),
       });
       return Exit();
     }
@@ -521,7 +511,7 @@ ServerGraphs['Nested event'] = async function Entity_1073741828($,node){
     case 'node_0008.node_0002.node_0002':{ // called from 'node_0008.node_0002.event_0001: When_Timer_Is_Triggered'
       // in composite Test Delay Print (node_0008) > Naive execution delay (node_0002)
       if(Double_Branch({
-        Condition: Bol(Equal("node_0008.node_0002.data_0003", {
+        Condition: Bol(Equal$0008$0002$0003({
           Input_1: $.Str_011, // When_Timer_Is_Triggered.Timer_Name
           Input_2: "Delay",
         }).Result),
@@ -543,17 +533,15 @@ ServerGraphs['Nested event'] = async function Entity_1073741828($,node){
       Print_String({
         String: "One",
       });
-      void "node_0009.node_0002.node_0004"; // Start_Timer
+      void "node_0009.node_0002.node_0004"; // Start_Timer<"Delay">
     }
     case 'node_0009.node_0002.node_0004':{ // called from 'node_0009.node_0004: Print_String'
       // in composite Test Delay Print (node_0009) > Naive execution delay (node_0002)
       Start_Timer({
-        Target_Entity: Ety(Get_Self_Entity("node_0009.node_0002.data_0006", {}).Self_Entity),
+        Target_Entity: Ety(Get_Self_Entity$0009$0002$0006({}).Self_Entity),
         Timer_Name: "Delay",
         Loop: Bol(false),
-        Timer_Sequence: LFlt(Assembly_List("node_0009.node_0002.data_0005", {
-          _0: Flt(3.00),
-        }).List),
+        Timer_Sequence: LFlt(Assembly_List$0009$0002$0005({_0: Flt(3.00)}).List),
       });
       return Exit();
     }
@@ -567,7 +555,7 @@ ServerGraphs['Nested event'] = async function Entity_1073741828($,node){
     case 'node_0009.node_0002.node_0002':{ // called from 'node_0009.node_0002.event_0001: When_Timer_Is_Triggered'
       // in composite Test Delay Print (node_0009) > Naive execution delay (node_0002)
       if(Double_Branch({
-        Condition: Bol(Equal("node_0009.node_0002.data_0003", {
+        Condition: Bol(Equal$0009$0002$0003({
           Input_1: $.Str_017, // When_Timer_Is_Triggered.Timer_Name
           Input_2: "Delay",
         }).Result),
@@ -590,18 +578,16 @@ ServerGraphs['Nested event'] = async function Entity_1073741828($,node){
       Print_String({
         String: "One",
       });
-      void "node_0006.node_0002.node_0004"; // Start_Timer
+      void "node_0006.node_0002.node_0004"; // Start_Timer<"Delay">
     }
     case 'node_0006.node_0002.node_0004':{ // called from 'node_0006.node_0004: Print_String'
       throw 'unreachable';
       // in composite Test Delay Print (node_0006) > Naive execution delay (node_0002)
       Start_Timer({
-        Target_Entity: Ety(Get_Self_Entity("node_0006.node_0002.data_0006", {}).Self_Entity),
+        Target_Entity: Ety(Get_Self_Entity$0006$0002$0006({}).Self_Entity),
         Timer_Name: "Delay",
         Loop: Bol(false),
-        Timer_Sequence: LFlt(Assembly_List("node_0006.node_0002.data_0005", {
-          _0: Flt(1.00),
-        }).List),
+        Timer_Sequence: LFlt(Assembly_List$0006$0002$0005({_0: Flt(1.00)}).List),
       });
       return Exit();
     }
@@ -623,7 +609,7 @@ Composite['Naive execution delay'] = function Composite_1610612738($,Comp,In = {
       }
       case 'node_0002':{ // called from 'event_0001: When_Timer_Is_Triggered'
         if(Double_Branch({
-          Condition: Bol(Equal("data_0003", {
+          Condition: Bol(Equal$0003({
             Input_1: $$.Str_003, // When_Timer_Is_Triggered.Timer_Name
             Input_2: In.Timer_Name,
           }).Result),
@@ -633,15 +619,12 @@ Composite['Naive execution delay'] = function Composite_1610612738($,Comp,In = {
           return Exit();
         }
       }
-      case 'input: 0':
-      case 'node_0004':{ // no callers
+      case 'input: 0':{ // case 'node_0004'
         Start_Timer({
-          Target_Entity: Ety(Get_Self_Entity("data_0006", {}).Self_Entity),
+          Target_Entity: Ety(Get_Self_Entity$0006({}).Self_Entity),
           Timer_Name: In.Timer_Name,
           Loop: Bol(false),
-          Timer_Sequence: LFlt(Assembly_List("data_0005", {
-            _0: In.Delay,
-          }).List),
+          Timer_Sequence: LFlt(Assembly_List$0005({_0: In.Delay}).List),
         });
         return Exit();
       }
@@ -665,7 +648,7 @@ Composite['Test Delay Print'] = function Composite_1610612739($,Comp,In = {
       case 'node_0002.node_0002':{ // called from 'node_0002.event_0001: When_Timer_Is_Triggered'
         // in composite Naive execution delay (node_0002)
         if(Double_Branch({
-          Condition: Bol(Equal("node_0002.data_0003", {
+          Condition: Bol(Equal$0002$0003({
             Input_1: $$.Str_003, // When_Timer_Is_Triggered.Timer_Name
             Input_2: "Delay",
           }).Result),
@@ -681,22 +664,19 @@ Composite['Test Delay Print'] = function Composite_1610612739($,Comp,In = {
         });
         return yield "0";
       }
-      case 'input: 0':
-      case 'node_0004':{ // no callers
+      case 'input: 0':{ // case 'node_0004'
         Print_String({
           String: "One",
         });
-        void "node_0002.node_0004"; // Start_Timer
+        void "node_0002.node_0004"; // Start_Timer<"Delay">
       }
       case 'node_0002.node_0004':{ // called from 'node_0004: Print_String'
         // in composite Naive execution delay (node_0002)
         Start_Timer({
-          Target_Entity: Ety(Get_Self_Entity("node_0002.data_0006", {}).Self_Entity),
+          Target_Entity: Ety(Get_Self_Entity$0002$0006({}).Self_Entity),
           Timer_Name: "Delay",
           Loop: Bol(false),
-          Timer_Sequence: LFlt(Assembly_List("node_0002.data_0005", {
-            _0: In.Delay,
-          }).List),
+          Timer_Sequence: LFlt(Assembly_List$0002$0005({_0: In.Delay}).List),
         });
         return Exit();
       }
@@ -712,7 +692,7 @@ Composite['Wrapped (Custom Variable)'] = function Composite_1610612737($,Comp,In
 },node){
   if (!node){
     return {
-      Variable_Value: Int(Get_Custom_Variable("data_0002", {
+      Variable_Value: Int(Get_Custom_Variable$0002({
         Target_Entity: In.Target_Entity,
         Variable_Name: In.Variable_Name,
       }).Variable_Value),
@@ -720,8 +700,7 @@ Composite['Wrapped (Custom Variable)'] = function Composite_1610612737($,Comp,In
   }
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0001':{ // no callers
+      case 'input: 0':{ // case 'node_0001'
         Set_Custom_Variable({
           Target_Entity: In.Target_Entity,
           Variable_Name: In.Variable_Name,

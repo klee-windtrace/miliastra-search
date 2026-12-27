@@ -134,6 +134,26 @@ literal_id       "Gid:1077936131" (OBJECT_ENTITY:"entity_test") 1 Ref: ['New Nod
 literal_id       "Int: 1073741825" (INTERFACE_LAYOUT:"Default Layout") 1 Ref: ['New Node Graph']
 literal_id       "Pfb:10005018"                     1 Ref: ['New Node Graph']
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+Create Composite Node                    'New Node Graph'                         $0014  in(0) <= 'Create Composite Node'$0015  out(Yes) => Switch_Current_Interface_Layout$0018
+Create Composite Node                    'New Node Graph'                         $0015  in(0) <= When_Entity_Is_Created$0001  out(Yes) => 'Create Composite Node'$0014
+Create Composite Node(1)                 '<composite>Create Composite Node'       $0007  in(0) <= Double_Branch$0002 out(No)
+# event nodes
+When_Entity_Is_Created                   'New Node Graph'                         $0001  out(0) => 'Create Composite Node'$0015; dropped: Event_Source_Entity, Event_Source_GUID
+# execution node calls
+Double_Branch                            '<composite>Create Composite Node'       $0002  in(0) <= entry(0); Condition <= Equal$0004  out(Yes) => exit(Yes); out(No) => 'Create Composite Node(1)'$0007
+Set_Node_Graph_Variable<"Var_1">         '<composite>Create Composite Node(1)'    $0001  in(0) <= entry(0); Variable_Name = "Var_1"; Variable_Value = 0; Trigger_Event = false  out(0) => void
+Switch_Current_Interface_Layout          'New Node Graph'                         $0018  in(0) <= 'Create Composite Node'$0014; Target_Player = null (default); Layout_Index = 1073741825 {INTERFACE_LAYOUT:"Default Layout"}  out(0) => void
+# data node reads
+Equal                                    '<composite>Create Composite Node'       $0004  Input_1 <= Get_Node_Graph_Variable<"Var_1">$0003; Input_2 = 0  used: Result
+Get_Entity_With_Specified_Prefab_ID_on_the_Field UNUSED 'New Node Graph'                  $0021  Prefab_ID = 10005018  dropped: Entity_List
+Get_Node_Graph_Variable<"Var_1">         '<composite>Create Composite Node'       $0003  Variable_Name = "Var_1"  used: Variable_Value
+Query_All_Skill_Instance_IDs_by_Skill_Config_ID UNUSED 'New Node Graph'                  $0017  Character_Entity = null (default); Skill_Config_ID = 1098907649 {SKILL:"test_skill"}  dropped: Skill_Instance_ID_List
+Query_Entity_by_GUID                     UNUSED 'New Node Graph'                  $0022  GUID = 1077936131 {OBJECT_ENTITY:"entity_test"}  dropped: Entity
+
 # WARNS
 # findings
 (no findings)

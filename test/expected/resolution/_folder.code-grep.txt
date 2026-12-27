@@ -1,0 +1,21 @@
+string_resolution.gil:'Chain'/[3] Start Timer (79) @(355.09525,-880.7381)
+string_resolution.gil:'Chain'/[3] Start Timer (79) out.flow#0 -> [5] Print String (1) in.flow#0
+string_resolution.gil:'Chain'/[3] Start Timer (79) in#1 "Timer Name" <- [17] Get Local Variable (18/2656) out#1 "Value" : Str
+string_resolution.gil:'Chain'/[5] Print String (1) @(924.381,-816.9286)
+string_resolution.gil:'Chain'/[9] Get Local Variable (18/2656) variant=C<T:Str> @(-374.61353,-195.34283)
+--
+string_resolution.gil:GRAPH '<composite>Test2' ENTITY_NODE_GRAPH (guid 1610612741, decl 1610612741)
+string_resolution.gil:'<composite>Test2'/PORTMAP ext.in.flow#0 -> [6] Print String (1) in.flow#0
+string_resolution.gil:'<composite>Test2'/PORTMAP ext.out.flow#0 "Yes" -> [9] Double Branch (2) out.flow#0 "Yes"
+--
+string_resolution.gil:'<composite>Test2'/PORTMAP ext.in#0 "Condition" -> [9] Double Branch (2) in#0 "Condition"
+string_resolution.gil:'<composite>Test2'/PORTMAP ext.in#1 "String" -> [6] Print String (1) in#0 "String"
+string_resolution.gil:'<composite>Test2'/[6] Print String (1) @(-178.57143,-5)
+string_resolution.gil:'<composite>Test2'/[6] Print String (1) out.flow#0 -> [9] Double Branch (2) in.flow#0
+string_resolution.gil:'<composite>Test2'/[9] Double Branch (2) @(178.57143,5)
+string_resolution.gil:GRAPH '<composite>Test4' ENTITY_NODE_GRAPH (guid 1610612742, decl 1610612742)
+string_resolution.gil:'<composite>Test4'/PORTMAP ext.in.flow#0 -> [14] Print String (1) in.flow#0
+string_resolution.gil:'<composite>Test4'/PORTMAP ext.out.flow#0 -> [14] Print String (1) out.flow#0
+string_resolution.gil:'<composite>Test4'/PORTMAP ext.in#0 "String" -> [14] Print String (1) in#0 "String"
+string_resolution.gil:'<composite>Test4'/[14] Print String (1) @(0,0)
+string_resolution.gil:GRAPH '<composite>Test5' ENTITY_NODE_GRAPH (guid 1610612743, decl 1610612743)

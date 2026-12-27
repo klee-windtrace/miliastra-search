@@ -114,6 +114,30 @@ composite        "Composite in default"             0 call: []
 mount            'Saved to folder (My)'             4 entity: OBJECT_ENTITY:"Wireframe Cuboid" (x3); OBJECT_ENTITY:"Wireframe Cube"
 signal           "Signal_Name"                      0 listen: [], 0 send: []
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+Execute_only_by_sequence                 '<creation>Creation decision, custom'    $0001
+Execute_only_by_sequence                 '<creation>Creation decision, default'   $0001
+Execute_only_by_sequence                 '<creation>Creation status, custom'      $0001
+Execute_only_by_sequence                 '<creation>Creation status, default'     $0001
+Node_Graph_Starts                        '<skill>Character control, custom'       $0001  out(0) => void
+Node_Graph_Starts                        '<skill>Character control, default'      $0001  out(0) => void
+Node_Graph_Starts                        '<skill>Character skill, custom'         $0001  out(0) => void
+Node_Graph_Starts                        '<skill>Character skill, default'        $0001  out(0) => void
+Node_Graph_Starts                        '<creation>Creation skill, custom'       $0001  out(0) => void
+Node_Graph_Starts                        '<creation>Creation skill, default'      $0001  out(0) => void
+# execution node calls
+Node_Graph_End_Boolean                   '<filter>Boolean filter, custom'         $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>Boolean filter, default'        $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Integer                   '<filter>Integer filter, custom'         $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+Node_Graph_End_Integer                   '<filter>Integer filter, default'        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
+# data node reads
+(none)
+
 # WARNS
 # findings
 INFO  signal-never-used: signal "Signal_Name" is declared but never sent or listened to in the scanned graphs

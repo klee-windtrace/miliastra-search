@@ -19,6 +19,18 @@
     { "kind": "global_timer", "node": 313, "pin": "in_param:1", "role": "stop" },
     { "kind": "global_timer", "node": 314, "pin": "in_param:1", "role": "modify" }
   ],
+  "subtitlePins": {
+    "_doc": "The pin that holds the name that tells apart the nodes of one kind (their subtitle): a variable, timer, motion device, camera, ability unit or signal. Keyed by shell ID, pin = '<kind>:<shellIndex>' (in_param, or meta_rpc for the Signal Name of a signal node). Notify Server Node Graph takes its first string. signalDeclarationPin is the pin for a node bound to a signal declaration, whose shell ID is the declaration's own. The calls mode and the generated comments of the pseudocode write it behind the node's name.",
+    "nodes": [
+      { "pin": "in_param:0", "nodes": [323, 337, 200039, 200081, 200082] },
+      { "pin": "in_param:1", "nodes": [22, 50, 79, 80, 81, 82, 84, 85, 86, 87, 88, 261, 267, 309, 310, 311, 312, 313, 314, 520, 775, 3360, 200016, 200173] },
+      { "pin": "in_param:2", "nodes": [583, 818] },
+      { "pin": "in_param:5", "nodes": [303] },
+      { "pin": "meta_rpc:0", "nodes": [300000, 300001, 300005] },
+      { "pin": "meta_rpc:1", "nodes": [200124] }
+    ],
+    "signalDeclarationPin": "meta_rpc:0"
+  },
   "eventNodesWithNameOutput": {
     "_doc": "These trigger nodes fire for ANY variable/timer; the name only appears as an OUTPUT pin, so they are reported as a listener for any name.",
     "36": "custom_variable", "351": "graph_variable", "83": "timer", "315": "global_timer"

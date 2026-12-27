@@ -1,6 +1,6 @@
 {
   "name": "miliastra-search",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "Text dump, search and reference index for Miliastra Wonderland node graphs",
   "type": "module",
   "bin": {
@@ -14,6 +14,7 @@
     "test:tar": "node --test \"test/system/*.test.mjs\"",
     "update-expected": "node test/update-expected.mjs",
     "build-db": "node scripts/build-db.mjs",
+    "list-pins": "node scripts/list-pin-names.mjs",
     "build-web": "node scripts/build-web.mjs",
     "mihoyobin": "node scripts/mihoyobin.mjs",
     "add-bom": "node scripts/add-bom.mjs . \"md;mjs\""

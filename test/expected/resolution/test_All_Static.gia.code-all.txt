@@ -18,6 +18,7 @@ GRAPH 'All_Static' ENTITY_NODE_GRAPH (guid 1073741825)
 'All_Static'/[2] Multiple Branches (3/4) out.flow#1 "Static_Var" -> [37] Set Custom Variable (22/26) in.flow#0
 'All_Static'/[2] Multiple Branches (3/4) in#0 "Control Expression" <- [1] When Custom Variable Changes (36/40) out#2 "Variable Name" : Str
 'All_Static'/[2] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'All_Static'/[2] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Static_Var'] : L<Str>
 'All_Static'/[4] When Node Graph Variable Changes (351/357) variant=C<T:L<Gid>> @(-361.8095,352.38095)
 'All_Static'/[4] When Node Graph Variable Changes (351/357) out.flow#0 -> [7] Multiple Branches (3/4) in.flow#0
 'All_Static'/[4] When Node Graph Variable Changes (351/357) out#3 "Pre-Change Value" = [] : L<Gid>
@@ -28,14 +29,17 @@ GRAPH 'All_Static' ENTITY_NODE_GRAPH (guid 1073741825)
 'All_Static'/[7] Multiple Branches (3/4) out.flow#1 "Static_Graph" -> [41] Set Node Graph Variable (323) in.flow#0
 'All_Static'/[7] Multiple Branches (3/4) in#0 "Control Expression" <- [4] When Node Graph Variable Changes (351/357) out#2 "Variable Name" : Str
 'All_Static'/[7] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'All_Static'/[7] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Static_Graph'] : L<Str>
 'All_Static'/[10] Multiple Branches (3/4) variant=C<T:Str> @(131.0238,-663.1667)
 'All_Static'/[10] Multiple Branches (3/4) out.flow#1 "Static_Timer" -> [34] Start Timer (79) in.flow#0
 'All_Static'/[10] Multiple Branches (3/4) in#0 "Control Expression" <- [6] When Timer Is Triggered (83) out#2 "Timer Name" : Str
 'All_Static'/[10] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'All_Static'/[10] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Static_Timer'] : L<Str>
 'All_Static'/[11] Multiple Branches (3/4) variant=C<T:Str> @(145.46825,-1135.3889)
 'All_Static'/[11] Multiple Branches (3/4) out.flow#1 "Static_Global" -> [31] Start Global Timer (311) in.flow#0
 'All_Static'/[11] Multiple Branches (3/4) in#0 "Control Expression" <- [14] When Global Timer Is Triggered (315) out#2 "Timer Name" : Str
 'All_Static'/[11] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'All_Static'/[11] Multiple Branches (3/4) in#1 "valid_pin_list" = ['Static_Global'] : L<Str>
 'All_Static'/[14] When Global Timer Is Triggered (315) @(-349.57144,-1134.2858)
 'All_Static'/[14] When Global Timer Is Triggered (315) out.flow#0 -> [11] Multiple Branches (3/4) in.flow#0
 'All_Static'/[27] Monitor Signal (1610612738) user=LISTEN_SIGNAL signal='Static_1' @(-331.2381,827.381) sigver=2

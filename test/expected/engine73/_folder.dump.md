@@ -53,6 +53,16 @@
 **RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741843`'<br>
 **VARIABLE** Player 1086324737:"**Default Template**" '**Creds**' : *L\<Cred\>* = \[null\]
 
+# FILE `nested_signals.gia`
+
+**DECL** "**S\_Outer**" SIGNAL\_NODE\_DECL guid='`1610612738`' role=dependency<br>
+**DECL** "**S\_Inner**" SIGNAL\_NODE\_DECL guid='`1610612742`' role=dependency<br>
+**GRAPH** '*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=4<br>
+**GRAPH** '<u>\<composite\></u>*Double*' ENTITY\_NODE\_GRAPH guid='`1610612739`' nodes=2 role=dependency<br>
+**GRAPH** '<u>\<composite\></u>*Outer*' ENTITY\_NODE\_GRAPH guid='`1610612737`' nodes=6 role=dependency<br>
+**GRAPH** '<u>\<composite\></u>*Unused*' ENTITY\_NODE\_GRAPH guid='`1610612740`' nodes=2 role=dependency<br>
+**GRAPH** '<u>\<composite\></u>*Wrap*' ENTITY\_NODE\_GRAPH guid='`1610612738`' nodes=2 role=dependency
+
 # FILE `save_mirror.gil`
 
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=20<br>

@@ -1,0 +1,37 @@
+GRAPH '<composite>Test_Double' ENTITY_NODE_GRAPH (guid 1610612765, decl 1610612761) role=dependency
+'<composite>Test_Double'/PORTMAP ext.in.flow#0 -> [6] Test_Triple (1610612760) in.flow#1
+'<composite>Test_Double'/PORTMAP ext.in.flow#1 "Break Loop" -> [2] Finite Loop (5) in.flow#1 "Break Loop"
+'<composite>Test_Double'/PORTMAP ext.in.flow#2 -> [2] Finite Loop (5) in.flow#0
+'<composite>Test_Double'/PORTMAP ext.in.flow#3 -> [6] Test_Triple (1610612760) in.flow#0
+'<composite>Test_Double'/PORTMAP ext.in.flow#4 -> [6] Test_Triple (1610612760) in.flow#2
+'<composite>Test_Double'/PORTMAP ext.in.flow#5 -> [1] Test_Triple (1610612760) in.flow#0
+'<composite>Test_Double'/PORTMAP ext.in.flow#5 -> [1] Test_Triple (1610612760) in.flow#2
+'<composite>Test_Double'/PORTMAP ext.in.flow#6 -> [1] Test_Triple (1610612760) in.flow#1
+'<composite>Test_Double'/[1] Test_Triple (1610612760) user=COMPOSITE @(5,468)
+'<composite>Test_Double'/[1] Test_Triple (1610612760) in#0 "Condition" = true : Bol
+'<composite>Test_Double'/[2] Finite Loop (5) @(-4.142857,-240.03572)
+'<composite>Test_Double'/[6] Test_Triple (1610612760) user=COMPOSITE @(7.142857,155.03572)
+'<composite>Test_Double'/[6] Test_Triple (1610612760) in#0 "Condition" = false : Bol
+GRAPH '<composite>Test_Remap' ENTITY_NODE_GRAPH (guid 1610612748, decl 1610612753) role=dependency
+'<composite>Test_Remap'/PORTMAP ext.in.flow#0 -> [1] Finite Loop (5) in.flow#0
+'<composite>Test_Remap'/PORTMAP ext.in.flow#1 "Break Loop" -> [1] Finite Loop (5) in.flow#1 "Break Loop"
+'<composite>Test_Remap'/PORTMAP ext.in.flow#2 -> [9] Test_Double (1610612761) in.flow#3
+'<composite>Test_Remap'/[1] Finite Loop (5) @(-277,-221)
+'<composite>Test_Remap'/[1] Finite Loop (5) out.flow#0 "Loop Body" -> [9] Test_Double (1610612761) in.flow#0
+'<composite>Test_Remap'/[1] Finite Loop (5) out.flow#0 "Loop Body" -> [9] Test_Double (1610612761) in.flow#1 "Break Loop"
+'<composite>Test_Remap'/[1] Finite Loop (5) out.flow#0 "Loop Body" -> [9] Test_Double (1610612761) in.flow#2
+'<composite>Test_Remap'/[1] Finite Loop (5) out.flow#0 "Loop Body" -> [9] Test_Double (1610612761) in.flow#3
+'<composite>Test_Remap'/[1] Finite Loop (5) out.flow#0 "Loop Body" -> [9] Test_Double (1610612761) in.flow#4
+'<composite>Test_Remap'/[1] Finite Loop (5) out.flow#0 "Loop Body" -> [9] Test_Double (1610612761) in.flow#5
+'<composite>Test_Remap'/[1] Finite Loop (5) out.flow#0 "Loop Body" -> [9] Test_Double (1610612761) in.flow#6
+'<composite>Test_Remap'/[9] Test_Double (1610612761) user=COMPOSITE @(351.14285,-209.10715)
+GRAPH '<composite>Test_Triple' ENTITY_NODE_GRAPH (guid 1610612756, decl 1610612760) role=dependency
+'<composite>Test_Triple'/PORTMAP ext.in.flow#0 -> [3] Double Branch (2) in.flow#0
+'<composite>Test_Triple'/PORTMAP ext.in.flow#1 -> [4] Double Branch (2) in.flow#0
+'<composite>Test_Triple'/PORTMAP ext.in.flow#2 -> [1] Double Branch (2) in.flow#0
+'<composite>Test_Triple'/PORTMAP ext.in#0 "Condition" -> [3] Double Branch (2) in#0 "Condition"
+'<composite>Test_Triple'/PORTMAP ext.in#0 "Condition" -> [4] Double Branch (2) in#0 "Condition"
+'<composite>Test_Triple'/PORTMAP ext.in#0 "Condition" -> [1] Double Branch (2) in#0 "Condition"
+'<composite>Test_Triple'/[1] Double Branch (2) @(-7,368)
+'<composite>Test_Triple'/[3] Double Branch (2) @(0,-117.5)
+'<composite>Test_Triple'/[4] Double Branch (2) @(0,117.5)

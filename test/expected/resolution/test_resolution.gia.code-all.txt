@@ -17,11 +17,13 @@ GRAPH 'Dynamic' ENTITY_NODE_GRAPH (guid 1073741826)
 'Dynamic'/[5] Multiple Branches (3/4) out.flow#2 "var2" -> [6] Settle Stage (77) in.flow#0
 'Dynamic'/[5] Multiple Branches (3/4) in#0 "Control Expression" <- [1] When Custom Variable Changes (36) out#2 "Variable Name" : Str
 'Dynamic'/[5] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'Dynamic'/[5] Multiple Branches (3/4) in#1 "valid_pin_list" = ['var1', 'var2'] : L<Str>
 'Dynamic'/[6] Settle Stage (77) @(508,-198)
 'Dynamic'/[7] Multiple Branches (3/4) variant=C<T:Str> @(756,-530)
 'Dynamic'/[7] Multiple Branches (3/4) out.flow#0 "Default" -> [21] Settle Stage (77) in.flow#0
 'Dynamic'/[7] Multiple Branches (3/4) in#0 "Control Expression" <- [1] When Custom Variable Changes (36) out#2 "Variable Name" : Str
 'Dynamic'/[7] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'Dynamic'/[7] Multiple Branches (3/4) in#1 "valid_pin_list" = ['var3'] : L<Str>
 'Dynamic'/[8] Double Branch (2) @(0,112)
 'Dynamic'/[8] Double Branch (2) out.flow#0 "Yes" -> [10] Settle Stage (77) in.flow#0
 'Dynamic'/[8] Double Branch (2) out.flow#1 "No" -> [11] Double Branch (2) in.flow#0
@@ -46,6 +48,7 @@ GRAPH 'Dynamic' ENTITY_NODE_GRAPH (guid 1073741826)
 'Dynamic'/[14] Multiple Branches (3/4) out.flow#0 "Default" -> [15] Double Branch (2) in.flow#0
 'Dynamic'/[14] Multiple Branches (3/4) in#0 "Control Expression" <- [2] When Node Graph Variable Changes (351/356) out#2 "Variable Name" : Str
 'Dynamic'/[14] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'Dynamic'/[14] Multiple Branches (3/4) in#1 "valid_pin_list" = [] : L<Str>
 'Dynamic'/[15] Double Branch (2) @(2096,540)
 'Dynamic'/[15] Double Branch (2) out.flow#0 "Yes" -> [28] Settle Stage (77) in.flow#0
 'Dynamic'/[15] Double Branch (2) out.flow#1 "No" -> [29] Double Branch (2) in.flow#0
@@ -136,10 +139,12 @@ GRAPH 'Static' ENTITY_NODE_GRAPH (guid 1073741825)
 'Static'/[5] Multiple Branches (3/4) out.flow#2 "var2" -> [6] Settle Stage (77) in.flow#0
 'Static'/[5] Multiple Branches (3/4) in#0 "Control Expression" <- [1] When Custom Variable Changes (36) out#2 "Variable Name" : Str
 'Static'/[5] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'Static'/[5] Multiple Branches (3/4) in#1 "valid_pin_list" = ['var1', 'var2'] : L<Str>
 'Static'/[6] Settle Stage (77) @(508,-198)
 'Static'/[7] Multiple Branches (3/4) variant=C<T:Str> @(756,-530)
 'Static'/[7] Multiple Branches (3/4) in#0 "Control Expression" <- [1] When Custom Variable Changes (36) out#2 "Variable Name" : Str
 'Static'/[7] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'Static'/[7] Multiple Branches (3/4) in#1 "valid_pin_list" = ['var3'] : L<Str>
 'Static'/[8] Double Branch (2) @(0,112)
 'Static'/[8] Double Branch (2) out.flow#0 "Yes" -> [10] Settle Stage (77) in.flow#0
 'Static'/[8] Double Branch (2) out.flow#1 "No" -> [11] Double Branch (2) in.flow#0
@@ -164,6 +169,7 @@ GRAPH 'Static' ENTITY_NODE_GRAPH (guid 1073741825)
 'Static'/[14] Multiple Branches (3/4) out.flow#0 "Default" -> [15] Double Branch (2) in.flow#0
 'Static'/[14] Multiple Branches (3/4) in#0 "Control Expression" <- [2] When Node Graph Variable Changes (351/356) out#2 "Variable Name" : Str
 'Static'/[14] Multiple Branches (3/4) in#0 "Control Expression" = '' : Str (also wired)
+'Static'/[14] Multiple Branches (3/4) in#1 "valid_pin_list" = [] : L<Str>
 'Static'/[15] Double Branch (2) @(2096,540)
 'Static'/[15] Double Branch (2) out.flow#0 "Yes" -> [28] Settle Stage (77) in.flow#0
 'Static'/[15] Double Branch (2) out.flow#1 "No" -> [29] Double Branch (2) in.flow#0

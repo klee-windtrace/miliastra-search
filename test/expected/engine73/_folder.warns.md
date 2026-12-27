@@ -20,12 +20,15 @@ OBJECT (prefab) guid='`1077936133`' "**Prefab Group**" \[`sharedmode_before.gia`
 OBJECT (prefab) guid='`1077936130`' "**Cuboid**" \[`sharedmode_before.gil`\]<br>
 OBJECT (prefab) guid='`1077936131`' "**Teen Male**" \[`sharedmode_before.gil`\]<br>
 OBJECT (prefab) guid='`1077936132`' "**Challenge Coin Loot**" \[`sharedmode_before.gil`\]<br>
-OBJECT (prefab) guid='`1077936133`' "**Prefab Group**" \[`sharedmode_before.gil`\]
+OBJECT (prefab) guid='`1077936133`' "**Prefab Group**" \[`sharedmode_before.gil`\]<br>
+ENTITY\_NODE\_GRAPH guid='`1073741825`' '*Graph*' \[`nested_signals.gia`\]
 
 ---
 
 ## limits
 
+composites: 4/1000 declared<br>
+signals: 2/99 declared<br>
 prefabs (OBJECT): 12/1000<br>
 dynamic entities (OBJECT\_ENTITY): 21/3000<br>
 ENTITY\_DEPLOYMENT\_GROUP: 6/500<br>
@@ -42,6 +45,7 @@ static entities: **9**
 
 ## top graphs by node count:
 
+'*Graph*': 30/3000 nodes \[`nested_signals.gia`\]<br>
 '*New Node Graph*': 20/3000 nodes \[`save_mirror.gil`\]<br>
 '<u>\<filter\></u>*0*': 1/3000 nodes \[`status_vfx.gia`\]<br>
 '<u>\<filter\></u>*1*': 1/3000 nodes \[`status_vfx.gia`\]<br>

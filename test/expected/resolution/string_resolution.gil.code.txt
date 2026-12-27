@@ -1,0 +1,595 @@
+GRAPH 'Badwired' ENTITY_NODE_GRAPH (guid 1073741835)
+'Badwired'/VAR Var_1 : Str public=false = 'Correct_1'
+'Badwired'/VAR Var_2 : Str public=false = ''
+'Badwired'/[1] Stop Global Timer (313) @(322,-302)
+'Badwired'/[1] Stop Global Timer (313) COMMENT '1'
+'Badwired'/[1] Stop Global Timer (313) out.flow#0 -> [7] Multiple Branches (3) in.flow#0
+'Badwired'/[1] Stop Global Timer (313) in#1 "Timer Name" <- [2] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Badwired'/[2] Get Node Graph Variable (337/342) variant=C<T:Str> @(-245,-251)
+'Badwired'/[2] Get Node Graph Variable (337/342) in#0 "Variable Name" <- [8] Get Local Variable (18/2656) out#1 "Value" : Str
+'Badwired'/[2] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Badwired'/[3] Stop Global Timer (313) @(331,27.666666)
+'Badwired'/[3] Stop Global Timer (313) COMMENT '2'
+'Badwired'/[3] Stop Global Timer (313) out.flow#0 -> [7] Multiple Branches (3) in.flow#0
+'Badwired'/[3] Stop Global Timer (313) in#1 "Timer Name" <- [4] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Badwired'/[4] Get Node Graph Variable (337/342) variant=C<T:Str> @(-215,19)
+'Badwired'/[4] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'Var_2' : Str
+'Badwired'/[4] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Badwired'/[7] Multiple Branches (3) @(824,-34)
+'Badwired'/[8] Get Local Variable (18/2656) variant=C<T:Str> @(-786.8571,-299.85715)
+'Badwired'/[8] Get Local Variable (18/2656) in#0 "Initial Value" <- [9] Get Local Variable (18/2656) out#1 "Value" : Str
+'Badwired'/[8] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str (also wired)
+'Badwired'/[8] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Badwired'/[9] Get Local Variable (18/2656) variant=C<T:Str> @(-1275.1904,-353.90475)
+'Badwired'/[9] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Badwired'/[9] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Badwired'/[10] Set Local Variable (19/2674) variant=C<T:Str> @(-769.7143,-654.1429)
+'Badwired'/[10] Set Local Variable (19/2674) in#0 "Local Variable" <- [9] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Badwired'/[10] Set Local Variable (19/2674) in#1 "Value" <- [16] Get Corresponding Value From List (128/129) out#0 "Value" : Str
+'Badwired'/[10] Set Local Variable (19/2674) in#1 "Value" = 'Var_1' : Str (also wired)
+'Badwired'/[11] Set Node Graph Variable (323/326) variant=C<T:Str> @(-607.3333,173.2381)
+'Badwired'/[11] Set Node Graph Variable (323/326) in#0 "Variable Name" <- [12] Get Local Variable (18/2656) out#1 "Value" : Str
+'Badwired'/[11] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Correct_2' : Str
+'Badwired'/[11] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'Badwired'/[12] Get Local Variable (18/2656) variant=C<T:Str> @(-1126.381,451.57144)
+'Badwired'/[12] Get Local Variable (18/2656) in#0 "Initial Value" <- [13] Get Local Variable (18/2656) out#1 "Value" : Str
+'Badwired'/[12] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str (also wired)
+'Badwired'/[12] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Badwired'/[13] Get Local Variable (18/2656) variant=C<T:Str> @(-1108.0476,242.5238)
+'Badwired'/[13] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Badwired'/[13] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Badwired'/[14] Set Local Variable (19/2674) variant=C<T:Str> @(-1129.238,-79.38095)
+'Badwired'/[14] Set Local Variable (19/2674) in#0 "Local Variable" <- [13] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Badwired'/[14] Set Local Variable (19/2674) in#1 "Value" <- [17] Get Corresponding Value From List (128/129) out#0 "Value" : Str
+'Badwired'/[14] Set Local Variable (19/2674) in#1 "Value" = '1' : Str (also wired)
+'Badwired'/[15] Assembly List (169/170) variant=C<T:Str> @(-1029.4286,-962.8571)
+'Badwired'/[15] Assembly List (169/170) in#0 "Count" = 2 : Int
+'Badwired'/[15] Assembly List (169/170) in#1 "0" = 'Var_1' : Str
+'Badwired'/[15] Assembly List (169/170) in#2 "1" = 'Var_2' : Str
+'Badwired'/[15] Assembly List (169/170) out#0 "List" = [] : L<Str>
+'Badwired'/[16] Get Corresponding Value From List (128/129) variant=C<T:Str> @(-518,-935.7143)
+'Badwired'/[16] Get Corresponding Value From List (128/129) in#0 "List" <- [15] Assembly List (169/170) out#0 "List" : L<Str>
+'Badwired'/[16] Get Corresponding Value From List (128/129) in#0 "List" = [] : L<Str> (also wired)
+'Badwired'/[16] Get Corresponding Value From List (128/129) in#1 "ID" = 0 : Int
+'Badwired'/[16] Get Corresponding Value From List (128/129) out#0 "Value" = '' : Str
+'Badwired'/[17] Get Corresponding Value From List (128/129) variant=C<T:Str> @(-1522.2858,-28.571428)
+'Badwired'/[17] Get Corresponding Value From List (128/129) in#0 "List" <- [15] Assembly List (169/170) out#0 "List" : L<Str>
+'Badwired'/[17] Get Corresponding Value From List (128/129) in#0 "List" = [] : L<Str> (also wired)
+'Badwired'/[17] Get Corresponding Value From List (128/129) in#1 "ID" = 1 : Int
+'Badwired'/[17] Get Corresponding Value From List (128/129) out#0 "Value" = '' : Str
+GRAPH 'Chain' ENTITY_NODE_GRAPH (guid 1073741828)
+'Chain'/[1] Set Local Variable (19/2674) variant=C<T:Str> @(-357.0833,9.666667)
+'Chain'/[1] Set Local Variable (19/2674) in#0 "Local Variable" <- [9] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Chain'/[1] Set Local Variable (19/2674) in#1 "Value" <- [2] Get Local Variable (18/2656) out#1 "Value" : Str
+'Chain'/[1] Set Local Variable (19/2674) in#1 "Value" = 'Changed' : Str (also wired)
+'Chain'/[2] Get Local Variable (18/2656) variant=C<T:Str> @(-370.5,-443.83334)
+'Chain'/[2] Get Local Variable (18/2656) in#0 "Initial Value" = 'Name' : Str
+'Chain'/[2] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Chain'/[3] Start Timer (79) @(355.09525,-880.7381)
+'Chain'/[3] Start Timer (79) out.flow#0 -> [5] Print String (1) in.flow#0
+'Chain'/[3] Start Timer (79) in#1 "Timer Name" <- [17] Get Local Variable (18/2656) out#1 "Value" : Str
+'Chain'/[5] Print String (1) @(924.381,-816.9286)
+'Chain'/[9] Get Local Variable (18/2656) variant=C<T:Str> @(-374.61353,-195.34283)
+'Chain'/[9] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Chain'/[9] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Chain'/[17] Get Local Variable (18/2656) variant=C<T:Str> @(-460.6007,486.67343)
+'Chain'/[17] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Chain'/[17] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Chain'/[18] Set Local Variable (19/2674) variant=C<T:Str> @(-431.0705,755.683)
+'Chain'/[18] Set Local Variable (19/2674) in#0 "Local Variable" <- [17] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Chain'/[18] Set Local Variable (19/2674) in#1 "Value" <- [9] Get Local Variable (18/2656) out#1 "Value" : Str
+'Chain'/[18] Set Local Variable (19/2674) in#1 "Value" = 'Agree' : Str (also wired)
+'Chain'/[19] Set Local Variable (19/2674) variant=C<T:Str> @(-14.282959,749.62024)
+'Chain'/[19] Set Local Variable (19/2674) in#0 "Local Variable" <- [17] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Chain'/[19] Set Local Variable (19/2674) in#1 "Value" = 'Name' : Str
+GRAPH 'Compose' ENTITY_NODE_GRAPH (guid 1073741826)
+'Compose'/VAR G_Const : Str public=false = 'Init'
+'Compose'/VAR G_Empty : Str public=false = ''
+'Compose'/VAR G_Set : Str public=false = ''
+'Compose'/VAR G_Disagree : Str public=false = 'One'
+'Compose'/VAR G_Same : Str public=false = ''
+'Compose'/VAR G_Diff : Str public=false = ''
+'Compose'/[2] Get Local Variable (18/2656) variant=C<T:Str> @(-528,-428)
+'Compose'/[2] Get Local Variable (18/2656) in#0 "Initial Value" = 'Initial' : Str
+'Compose'/[2] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Compose'/[4] When Entity Is Created (71) @(-943.03015,-723.7595)
+'Compose'/[4] When Entity Is Created (71) out.flow#0 -> [11] Reads (1610612737) in.flow#0
+'Compose'/[4] When Entity Is Created (71) out.flow#0 -> [11] Reads (1610612737) in.flow#1
+'Compose'/[4] When Entity Is Created (71) out.flow#0 -> [11] Reads (1610612737) in.flow#2
+'Compose'/[4] When Entity Is Created (71) out.flow#0 -> [11] Reads (1610612737) in.flow#3
+'Compose'/[4] When Entity Is Created (71) out.flow#0 -> [11] Reads (1610612737) in.flow#4
+'Compose'/[4] When Entity Is Created (71) out.flow#0 -> [11] Reads (1610612737) in.flow#5
+'Compose'/[4] When Entity Is Created (71) out.flow#0 -> [11] Reads (1610612737) in.flow#6
+'Compose'/[6] Get Local Variable (18/2656) variant=C<T:Str> @(-522.03015,-173.7595)
+'Compose'/[6] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Compose'/[6] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Compose'/[7] Settle Stage (77) @(643.96985,-436.75952)
+'Compose'/[8] Sets (1610612739) user=COMPOSITE @(643.51544,511.17487)
+'Compose'/[8] Sets (1610612739) in#0 "Local Variable" <- [12] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Compose'/[8] Sets (1610612739) in#1 "Local Variable" <- [9] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Compose'/[8] Sets (1610612739) in#2 "Local Variable" <- [17] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Compose'/[8] Sets (1610612739) in#3 "Local Variable" <- [17] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Compose'/[8] Sets (1610612739) in#4 "Local Variable" <- [44] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Compose'/[8] Sets (1610612739) in#5 "Local Variable" <- [44] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Compose'/[9] Get Local Variable (18/2656) variant=C<T:Str> @(-934.6135,-22.009506)
+'Compose'/[9] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Compose'/[9] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Compose'/[10] Gets (1610612738) user=COMPOSITE @(1547.919,113.86646)
+'Compose'/[11] Reads (1610612737) user=COMPOSITE @(65.62181,-500.12265)
+'Compose'/[11] Reads (1610612737) out.flow#0 -> [7] Settle Stage (77) in.flow#0
+'Compose'/[11] Reads (1610612737) out.flow#1 -> [7] Settle Stage (77) in.flow#0
+'Compose'/[11] Reads (1610612737) out.flow#2 -> [7] Settle Stage (77) in.flow#0
+'Compose'/[11] Reads (1610612737) out.flow#3 -> [7] Settle Stage (77) in.flow#0
+'Compose'/[11] Reads (1610612737) out.flow#4 -> [7] Settle Stage (77) in.flow#0
+'Compose'/[11] Reads (1610612737) out.flow#5 -> [7] Settle Stage (77) in.flow#0
+'Compose'/[11] Reads (1610612737) out.flow#6 -> [7] Settle Stage (77) in.flow#0
+'Compose'/[11] Reads (1610612737) in#0 "Timer Name" <- [2] Get Local Variable (18/2656) out#1 "Value" : Str
+'Compose'/[11] Reads (1610612737) in#1 "Timer Name" <- [6] Get Local Variable (18/2656) out#1 "Value" : Str
+'Compose'/[11] Reads (1610612737) in#2 "Timer Name" <- [9] Get Local Variable (18/2656) out#1 "Value" : Str
+'Compose'/[11] Reads (1610612737) in#3 "Timer Name" <- [17] Get Local Variable (18/2656) out#1 "Value" : Str
+'Compose'/[11] Reads (1610612737) in#4 "Timer Name" <- [12] Get Local Variable (18/2656) out#1 "Value" : Str
+'Compose'/[11] Reads (1610612737) in#5 "Timer Name" <- [44] Get Local Variable (18/2656) out#1 "Value" : Str
+'Compose'/[12] Get Local Variable (18/2656) variant=C<T:Str> @(-496.63547,343.83255)
+'Compose'/[12] Get Local Variable (18/2656) in#0 "Initial Value" = 'Src' : Str
+'Compose'/[12] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Compose'/[17] Get Local Variable (18/2656) variant=C<T:Str> @(-1178.6007,657.3401)
+'Compose'/[17] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Compose'/[17] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Compose'/[21] When Entity Is Destroyed (373) @(1069.7429,-548.54266)
+'Compose'/[21] When Entity Is Destroyed (373) out.flow#0 -> [22] Pause Timer (80) in.flow#0
+'Compose'/[21] When Entity Is Destroyed (373) out.flow#0 -> [26] Pause Timer (80) in.flow#0
+'Compose'/[21] When Entity Is Destroyed (373) out.flow#0 -> [27] Pause Timer (80) in.flow#0
+'Compose'/[21] When Entity Is Destroyed (373) out.flow#0 -> [29] Pause Timer (80) in.flow#0
+'Compose'/[21] When Entity Is Destroyed (373) out.flow#0 -> [33] Pause Timer (80) in.flow#0
+'Compose'/[21] When Entity Is Destroyed (373) out.flow#0 -> [35] Pause Timer (80) in.flow#0
+'Compose'/[21] When Entity Is Destroyed (373) out.flow#0 -> [38] Pause Timer (80) in.flow#0
+'Compose'/[22] Pause Timer (80) @(2108.3142,-852.82837)
+'Compose'/[22] Pause Timer (80) COMMENT '"Init"'
+'Compose'/[22] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Compose'/[22] Pause Timer (80) in#1 "Timer Name" <- [10] Gets (1610612738) out#2 "Variable Value" : Str
+'Compose'/[24] Break Loop (6) @(2804.2666,-536.876)
+'Compose'/[26] Pause Timer (80) @(2130.8738,-544.79266)
+'Compose'/[26] Pause Timer (80) COMMENT 'no value'
+'Compose'/[26] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Compose'/[26] Pause Timer (80) in#1 "Timer Name" <- [10] Gets (1610612738) out#0 "Variable Value" : Str
+'Compose'/[27] Pause Timer (80) @(2159.3857,-229.01884)
+'Compose'/[27] Pause Timer (80) COMMENT 'no var'
+'Compose'/[27] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Compose'/[27] Pause Timer (80) in#1 "Timer Name" <- [10] Gets (1610612738) out#1 "Variable Value" : Str
+'Compose'/[29] Pause Timer (80) @(2159.0525,96.98116)
+'Compose'/[29] Pause Timer (80) COMMENT '"Change"'
+'Compose'/[29] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Compose'/[29] Pause Timer (80) in#1 "Timer Name" <- [10] Gets (1610612738) out#6 "Variable Value" : Str
+'Compose'/[33] Pause Timer (80) @(2158.5525,421.31448)
+'Compose'/[33] Pause Timer (80) COMMENT 'disagree'
+'Compose'/[33] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Compose'/[33] Pause Timer (80) in#1 "Timer Name" <- [10] Gets (1610612738) out#5 "Variable Value" : Str
+'Compose'/[35] Pause Timer (80) @(2204.8857,732.98114)
+'Compose'/[35] Pause Timer (80) COMMENT '"Correct"'
+'Compose'/[35] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Compose'/[35] Pause Timer (80) in#1 "Timer Name" <- [10] Gets (1610612738) out#4 "Variable Value" : Str
+'Compose'/[38] Pause Timer (80) @(2231.5242,1075.5337)
+'Compose'/[38] Pause Timer (80) COMMENT 'different'
+'Compose'/[38] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Compose'/[38] Pause Timer (80) in#1 "Timer Name" <- [10] Gets (1610612738) out#3 "Variable Value" : Str
+'Compose'/[44] Get Local Variable (18/2656) variant=C<T:Str> @(-1499.7849,1182.7832)
+'Compose'/[44] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Compose'/[44] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+GRAPH 'Custom' ENTITY_NODE_GRAPH (guid 1073741834)
+'Custom'/VAR Var : Str public=false = ''
+'Custom'/[11] Test2 (1610612741) user=COMPOSITE @(-82.85714,-96.42857)
+'Custom'/[11] Test2 (1610612741) out.flow#0 "Yes" -> [13] Send Signal (300000) in.flow#0
+'Custom'/[11] Test2 (1610612741) in#0 "Condition" = true : Bol
+'Custom'/[11] Test2 (1610612741) in#1 "String" = 'C' : Str
+'Custom'/[12] Test1 (1610612740) user=COMPOSITE @(-75.90476,-537.7381)
+'Custom'/[12] Test1 (1610612740) out.flow#0 -> [13] Send Signal (300000) in.flow#0
+'Custom'/[12] Test1 (1610612740) in#0 "Str1" = 'A' : Str
+'Custom'/[12] Test1 (1610612740) in#1 "Str2" = 'B' : Str
+'Custom'/[12] Test1 (1610612740) in#2 "Int3" = 0 : Int
+'Custom'/[13] Send Signal (300000) @(351.42856,-361.7857)
+'Custom'/[15] Set Node Graph Variable (323/326) variant=C<T:Str> @(-464.2857,299.64285)
+'Custom'/[15] Set Node Graph Variable (323/326) out.flow#0 -> [19] Test4 (1610612742) in.flow#0
+'Custom'/[15] Set Node Graph Variable (323/326) in#0 "Variable Name" <- [17] Get Local Variable (18/2656) out#1 "Value" : Str
+'Custom'/[15] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'D' : Str
+'Custom'/[16] Get Node Graph Variable (337/342) variant=C<T:Str> @(-485.7143,719.6429)
+'Custom'/[16] Get Node Graph Variable (337/342) in#0 "Variable Name" <- [17] Get Local Variable (18/2656) out#1 "Value" : Str
+'Custom'/[16] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Custom'/[17] Get Local Variable (18/2656) variant=C<T:Str> @(-968.5714,548.2143)
+'Custom'/[17] Get Local Variable (18/2656) in#0 "Initial Value" = 'Var' : Str
+'Custom'/[17] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Custom'/[19] Test4 (1610612742) user=COMPOSITE @(-48.57143,303.92856)
+'Custom'/[19] Test4 (1610612742) out.flow#0 -> [13] Send Signal (300000) in.flow#0
+'Custom'/[19] Test4 (1610612742) in#0 "String" <- [16] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Custom'/[25] Test5 (1610612743) user=COMPOSITE @(354.1905,519.24603)
+'Custom'/[25] Test5 (1610612743) out.flow#0 -> [13] Send Signal (300000) in.flow#0
+'Custom'/[25] Test5 (1610612743) in#1 "Variable Name" = 'E' : Str
+'Custom'/[25] Test5 (1610612743) in#2 "Variable Value" = 'F' : Str
+GRAPH 'Mount_1' ENTITY_NODE_GRAPH (guid 1073741829)
+'Mount_1'/VAR G_Over : Str public=true = 'Older'
+'Mount_1'/[1] Get Node Graph Variable (337/342) variant=C<T:Str> @(-17,-206)
+'Mount_1'/[1] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Over' : Str
+'Mount_1'/[1] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Mount_1'/[2] Resume Timer (81) @(488.5,-273.75)
+'Mount_1'/[2] Resume Timer (81) COMMENT 'not mounted'
+'Mount_1'/[2] Resume Timer (81) out.flow#0 -> [3] Forwarding Event (190) in.flow#0
+'Mount_1'/[2] Resume Timer (81) in#1 "Timer Name" <- [1] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Mount_1'/[3] Forwarding Event (190) @(971,-245)
+GRAPH 'Mount_2' ENTITY_NODE_GRAPH (guid 1073741831)
+'Mount_2'/VAR G_Over : Str public=true = 'Older'
+'Mount_2'/[1] Get Node Graph Variable (337/342) variant=C<T:Str> @(-17,-206)
+'Mount_2'/[1] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Over' : Str
+'Mount_2'/[1] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Mount_2'/[2] Resume Timer (81) @(488.5,-273.75)
+'Mount_2'/[2] Resume Timer (81) COMMENT 'one edited mount'
+'Mount_2'/[2] Resume Timer (81) out.flow#0 -> [3] Forwarding Event (190) in.flow#0
+'Mount_2'/[2] Resume Timer (81) in#1 "Timer Name" <- [1] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Mount_2'/[3] Forwarding Event (190) @(1012.8571,-277.14285)
+GRAPH 'Mount_3' ENTITY_NODE_GRAPH (guid 1073741832)
+'Mount_3'/VAR G_Over : Str public=true = 'Older'
+'Mount_3'/[1] Get Node Graph Variable (337/342) variant=C<T:Str> @(-17,-206)
+'Mount_3'/[1] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Over' : Str
+'Mount_3'/[1] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Mount_3'/[2] Resume Timer (81) @(488.5,-273.75)
+'Mount_3'/[2] Resume Timer (81) COMMENT 'two different edits'
+'Mount_3'/[2] Resume Timer (81) out.flow#0 -> [3] Forwarding Event (190) in.flow#0
+'Mount_3'/[2] Resume Timer (81) in#1 "Timer Name" <- [1] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Mount_3'/[3] Forwarding Event (190) @(983,-262)
+GRAPH 'Source' ENTITY_NODE_GRAPH (guid 1073741825)
+'Source'/VAR G_Const : Str public=false = 'Init'
+'Source'/VAR G_Empty : Str public=false = ''
+'Source'/VAR G_Set : Str public=false = ''
+'Source'/VAR G_Disagree : Str public=false = 'One'
+'Source'/VAR G_Same : Str public=false = ''
+'Source'/VAR G_Diff : Str public=false = ''
+'Source'/[1] Set Local Variable (19/2674) variant=C<T:Str> @(-917.0833,183)
+'Source'/[1] Set Local Variable (19/2674) in#0 "Local Variable" <- [9] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Source'/[1] Set Local Variable (19/2674) in#1 "Value" = 'Changed' : Str
+'Source'/[2] Get Local Variable (18/2656) variant=C<T:Str> @(-528,-428)
+'Source'/[2] Get Local Variable (18/2656) in#0 "Initial Value" = 'Initial' : Str
+'Source'/[2] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Source'/[3] Stop Timer (82) @(37,-534)
+'Source'/[3] Stop Timer (82) COMMENT '"Initial"'
+'Source'/[3] Stop Timer (82) out.flow#0 -> [7] Settle Stage (77) in.flow#0
+'Source'/[3] Stop Timer (82) in#1 "Timer Name" <- [2] Get Local Variable (18/2656) out#1 "Value" : Str
+'Source'/[4] When Entity Is Created (71) @(-943.03015,-723.7595)
+'Source'/[4] When Entity Is Created (71) out.flow#0 -> [3] Stop Timer (82) in.flow#0
+'Source'/[4] When Entity Is Created (71) out.flow#0 -> [5] Stop Timer (82) in.flow#0
+'Source'/[4] When Entity Is Created (71) out.flow#0 -> [8] Stop Timer (82) in.flow#0
+'Source'/[4] When Entity Is Created (71) out.flow#0 -> [11] Stop Timer (82) in.flow#0
+'Source'/[4] When Entity Is Created (71) out.flow#0 -> [14] Stop Timer (82) in.flow#0
+'Source'/[4] When Entity Is Created (71) out.flow#0 -> [16] Stop Timer (82) in.flow#0
+'Source'/[4] When Entity Is Created (71) out.flow#0 -> [45] Stop Timer (82) in.flow#0
+'Source'/[5] Stop Timer (82) @(35.96982,-215.7595)
+'Source'/[5] Stop Timer (82) COMMENT 'no set value'
+'Source'/[5] Stop Timer (82) out.flow#0 -> [7] Settle Stage (77) in.flow#0
+'Source'/[5] Stop Timer (82) in#1 "Timer Name" <- [6] Get Local Variable (18/2656) out#1 "Value" : Str
+'Source'/[6] Get Local Variable (18/2656) variant=C<T:Str> @(-522.03015,-173.7595)
+'Source'/[6] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Source'/[6] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Source'/[7] Settle Stage (77) @(643.96985,-436.75952)
+'Source'/[8] Stop Timer (82) @(64.96982,-845.7595)
+'Source'/[8] Stop Timer (82) COMMENT '"Const"'
+'Source'/[8] Stop Timer (82) out.flow#0 -> [7] Settle Stage (77) in.flow#0
+'Source'/[8] Stop Timer (82) in#1 "Timer Name" = 'Const' : Str
+'Source'/[9] Get Local Variable (18/2656) variant=C<T:Str> @(-934.6135,-22.009506)
+'Source'/[9] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Source'/[9] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Source'/[10] Get Node Graph Variable (337/342) variant=C<T:Str> @(1640.6666,-475.66666)
+'Source'/[10] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Empty' : Str
+'Source'/[10] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Source'/[11] Stop Timer (82) @(27.96982,79.74049)
+'Source'/[11] Stop Timer (82) COMMENT '"Changed"'
+'Source'/[11] Stop Timer (82) out.flow#0 -> [7] Settle Stage (77) in.flow#0
+'Source'/[11] Stop Timer (82) in#1 "Timer Name" <- [9] Get Local Variable (18/2656) out#1 "Value" : Str
+'Source'/[12] Get Local Variable (18/2656) variant=C<T:Str> @(-496.63547,343.83255)
+'Source'/[12] Get Local Variable (18/2656) in#0 "Initial Value" = 'Src' : Str
+'Source'/[12] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Source'/[13] Set Local Variable (19/2674) variant=C<T:Str> @(-494.81958,557.4135)
+'Source'/[13] Set Local Variable (19/2674) in#0 "Local Variable" <- [12] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Source'/[13] Set Local Variable (19/2674) in#1 "Value" = 'Dst' : Str
+'Source'/[14] Stop Timer (82) @(36.18595,382.24924)
+'Source'/[14] Stop Timer (82) COMMENT 'contradicting'
+'Source'/[14] Stop Timer (82) out.flow#0 -> [7] Settle Stage (77) in.flow#0
+'Source'/[14] Stop Timer (82) in#1 "Timer Name" <- [12] Get Local Variable (18/2656) out#1 "Value" : Str
+'Source'/[16] Stop Timer (82) @(54.22074,748.6139)
+'Source'/[16] Stop Timer (82) COMMENT '"Agree"'
+'Source'/[16] Stop Timer (82) out.flow#0 -> [7] Settle Stage (77) in.flow#0
+'Source'/[16] Stop Timer (82) in#1 "Timer Name" <- [17] Get Local Variable (18/2656) out#1 "Value" : Str
+'Source'/[17] Get Local Variable (18/2656) variant=C<T:Str> @(-1008.6007,724.0068)
+'Source'/[17] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Source'/[17] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Source'/[18] Set Local Variable (19/2674) variant=C<T:Str> @(-991.0705,929.0163)
+'Source'/[18] Set Local Variable (19/2674) in#0 "Local Variable" <- [17] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Source'/[18] Set Local Variable (19/2674) in#1 "Value" = 'Agree' : Str
+'Source'/[19] Set Local Variable (19/2674) variant=C<T:Str> @(-574.28296,922.95355)
+'Source'/[19] Set Local Variable (19/2674) in#0 "Local Variable" <- [17] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Source'/[19] Set Local Variable (19/2674) in#1 "Value" = 'Agree' : Str
+'Source'/[21] When Entity Is Destroyed (373) @(1069.7429,-548.54266)
+'Source'/[21] When Entity Is Destroyed (373) out.flow#0 -> [22] Pause Timer (80) in.flow#0
+'Source'/[21] When Entity Is Destroyed (373) out.flow#0 -> [26] Pause Timer (80) in.flow#0
+'Source'/[21] When Entity Is Destroyed (373) out.flow#0 -> [27] Pause Timer (80) in.flow#0
+'Source'/[21] When Entity Is Destroyed (373) out.flow#0 -> [29] Pause Timer (80) in.flow#0
+'Source'/[21] When Entity Is Destroyed (373) out.flow#0 -> [33] Pause Timer (80) in.flow#0
+'Source'/[21] When Entity Is Destroyed (373) out.flow#0 -> [35] Pause Timer (80) in.flow#0
+'Source'/[21] When Entity Is Destroyed (373) out.flow#0 -> [38] Pause Timer (80) in.flow#0
+'Source'/[22] Pause Timer (80) @(2108.3142,-852.82837)
+'Source'/[22] Pause Timer (80) COMMENT '"Init"'
+'Source'/[22] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Source'/[22] Pause Timer (80) in#1 "Timer Name" <- [23] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Source'/[23] Get Node Graph Variable (337/342) variant=C<T:Str> @(1570.3381,-1011.28076)
+'Source'/[23] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Const' : Str
+'Source'/[23] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Source'/[24] Break Loop (6) @(2804.2666,-536.876)
+'Source'/[25] Get Node Graph Variable (337/342) variant=C<T:Str> @(1599.5643,-233.24504)
+'Source'/[25] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Unknown' : Str
+'Source'/[25] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Source'/[26] Pause Timer (80) @(2130.8738,-544.79266)
+'Source'/[26] Pause Timer (80) COMMENT 'no value'
+'Source'/[26] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Source'/[26] Pause Timer (80) in#1 "Timer Name" <- [10] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Source'/[27] Pause Timer (80) @(2159.3857,-229.01884)
+'Source'/[27] Pause Timer (80) COMMENT 'no var'
+'Source'/[27] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Source'/[27] Pause Timer (80) in#1 "Timer Name" <- [25] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Source'/[28] Set Node Graph Variable (323/326) variant=C<T:Str> @(1137.7191,34.31449)
+'Source'/[28] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Set' : Str
+'Source'/[28] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Change' : Str
+'Source'/[28] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'Source'/[29] Pause Timer (80) @(2159.0525,96.98116)
+'Source'/[29] Pause Timer (80) COMMENT '"Change"'
+'Source'/[29] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Source'/[29] Pause Timer (80) in#1 "Timer Name" <- [30] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Source'/[30] Get Node Graph Variable (337/342) variant=C<T:Str> @(1657.7191,137.64783)
+'Source'/[30] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Set' : Str
+'Source'/[30] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Source'/[31] Set Node Graph Variable (323/326) variant=C<T:Str> @(1142.5524,439.31448)
+'Source'/[31] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Disagree' : Str
+'Source'/[31] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Two' : Str
+'Source'/[31] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'Source'/[32] Get Node Graph Variable (337/342) variant=C<T:Str> @(1636.5524,385.31448)
+'Source'/[32] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Disagree' : Str
+'Source'/[32] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Source'/[33] Pause Timer (80) @(2158.5525,421.31448)
+'Source'/[33] Pause Timer (80) COMMENT 'disagree'
+'Source'/[33] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Source'/[33] Pause Timer (80) in#1 "Timer Name" <- [32] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Source'/[34] Get Node Graph Variable (337/342) variant=C<T:Str> @(1660.8857,616.98114)
+'Source'/[34] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Same' : Str
+'Source'/[34] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Source'/[35] Pause Timer (80) @(2204.8857,732.98114)
+'Source'/[35] Pause Timer (80) COMMENT '"Correct"'
+'Source'/[35] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Source'/[35] Pause Timer (80) in#1 "Timer Name" <- [34] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Source'/[36] Set Node Graph Variable (323/326) variant=C<T:Str> @(1103.1715,884.98114)
+'Source'/[36] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Same' : Str
+'Source'/[36] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Correct' : Str
+'Source'/[36] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'Source'/[37] Set Node Graph Variable (323/326) variant=C<T:Str> @(1540.0286,913.26685)
+'Source'/[37] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Same' : Str
+'Source'/[37] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Correct' : Str
+'Source'/[37] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'Source'/[38] Pause Timer (80) @(2231.5242,1075.5337)
+'Source'/[38] Pause Timer (80) COMMENT 'different'
+'Source'/[38] Pause Timer (80) out.flow#0 -> [24] Break Loop (6) in.flow#0
+'Source'/[38] Pause Timer (80) in#1 "Timer Name" <- [41] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Source'/[39] Set Node Graph Variable (323/326) variant=C<T:Str> @(1559.9529,1331.6765)
+'Source'/[39] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Diff' : Str
+'Source'/[39] Set Node Graph Variable (323/326) in#1 "Variable Value" = '2' : Str
+'Source'/[39] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'Source'/[40] Set Node Graph Variable (323/326) variant=C<T:Str> @(1157.0957,1349.3907)
+'Source'/[40] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Diff' : Str
+'Source'/[40] Set Node Graph Variable (323/326) in#1 "Variable Value" = '1' : Str
+'Source'/[40] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'Source'/[41] Get Node Graph Variable (337/342) variant=C<T:Str> @(2025.7872,1392.7811)
+'Source'/[41] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Diff' : Str
+'Source'/[41] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Source'/[42] Set Local Variable (19/2674) variant=C<T:Str> @(-565.46716,1421.73)
+'Source'/[42] Set Local Variable (19/2674) in#0 "Local Variable" <- [44] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Source'/[42] Set Local Variable (19/2674) in#1 "Value" = 'New' : Str
+'Source'/[43] Set Local Variable (19/2674) variant=C<T:Str> @(-982.2547,1427.7926)
+'Source'/[43] Set Local Variable (19/2674) in#0 "Local Variable" <- [44] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Source'/[43] Set Local Variable (19/2674) in#1 "Value" = 'Old' : Str
+'Source'/[44] Get Local Variable (18/2656) variant=C<T:Str> @(-999.7849,1222.7832)
+'Source'/[44] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Source'/[44] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Source'/[45] Stop Timer (82) @(63.036533,1247.3903)
+'Source'/[45] Stop Timer (82) COMMENT 'replaced'
+'Source'/[45] Stop Timer (82) out.flow#0 -> [7] Settle Stage (77) in.flow#0
+'Source'/[45] Stop Timer (82) in#1 "Timer Name" <- [44] Get Local Variable (18/2656) out#1 "Value" : Str
+GRAPH 'Wired' ENTITY_NODE_GRAPH (guid 1073741833)
+'Wired'/VAR Var_1 : Str public=false = 'Correct_1'
+'Wired'/VAR Var_2 : Str public=false = ''
+'Wired'/[1] Stop Global Timer (313) @(322,-302)
+'Wired'/[1] Stop Global Timer (313) COMMENT '1'
+'Wired'/[1] Stop Global Timer (313) out.flow#0 -> [7] Multiple Branches (3) in.flow#0
+'Wired'/[1] Stop Global Timer (313) in#1 "Timer Name" <- [2] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Wired'/[2] Get Node Graph Variable (337/342) variant=C<T:Str> @(-245,-251)
+'Wired'/[2] Get Node Graph Variable (337/342) in#0 "Variable Name" <- [8] Get Local Variable (18/2656) out#1 "Value" : Str
+'Wired'/[2] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Wired'/[3] Stop Global Timer (313) @(331,27.666666)
+'Wired'/[3] Stop Global Timer (313) COMMENT '2'
+'Wired'/[3] Stop Global Timer (313) out.flow#0 -> [7] Multiple Branches (3) in.flow#0
+'Wired'/[3] Stop Global Timer (313) in#1 "Timer Name" <- [4] Get Node Graph Variable (337/342) out#0 "Variable Value" : Str
+'Wired'/[4] Get Node Graph Variable (337/342) variant=C<T:Str> @(-215,19)
+'Wired'/[4] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'Var_2' : Str
+'Wired'/[4] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'Wired'/[7] Multiple Branches (3) @(824,-34)
+'Wired'/[8] Get Local Variable (18/2656) variant=C<T:Str> @(-786.8571,-299.85715)
+'Wired'/[8] Get Local Variable (18/2656) in#0 "Initial Value" <- [9] Get Local Variable (18/2656) out#1 "Value" : Str
+'Wired'/[8] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str (also wired)
+'Wired'/[8] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Wired'/[9] Get Local Variable (18/2656) variant=C<T:Str> @(-1275.1904,-353.90475)
+'Wired'/[9] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Wired'/[9] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Wired'/[10] Set Local Variable (19/2674) variant=C<T:Str> @(-769.7143,-654.1429)
+'Wired'/[10] Set Local Variable (19/2674) in#0 "Local Variable" <- [9] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Wired'/[10] Set Local Variable (19/2674) in#1 "Value" = 'Var_1' : Str
+'Wired'/[11] Set Node Graph Variable (323/326) variant=C<T:Str> @(-607.3333,173.2381)
+'Wired'/[11] Set Node Graph Variable (323/326) in#0 "Variable Name" <- [12] Get Local Variable (18/2656) out#1 "Value" : Str
+'Wired'/[11] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Correct_2' : Str
+'Wired'/[11] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'Wired'/[12] Get Local Variable (18/2656) variant=C<T:Str> @(-1126.381,451.57144)
+'Wired'/[12] Get Local Variable (18/2656) in#0 "Initial Value" <- [13] Get Local Variable (18/2656) out#1 "Value" : Str
+'Wired'/[12] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str (also wired)
+'Wired'/[12] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Wired'/[13] Get Local Variable (18/2656) variant=C<T:Str> @(-1108.0476,242.5238)
+'Wired'/[13] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'Wired'/[13] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'Wired'/[14] Set Local Variable (19/2674) variant=C<T:Str> @(-1129.238,-79.38095)
+'Wired'/[14] Set Local Variable (19/2674) in#0 "Local Variable" <- [13] Get Local Variable (18/2656) out#0 "Local Variable" : Loc
+'Wired'/[14] Set Local Variable (19/2674) in#1 "Value" = 'Var_2' : Str
+GRAPH '<composite>Gets' ENTITY_NODE_GRAPH (guid 1610612738, decl 1610612738)
+'<composite>Gets'/PORTMAP ext.out#0 "Variable Value" -> [1] Get Node Graph Variable (337/342) out#0 "Variable Value"
+'<composite>Gets'/PORTMAP ext.out#1 "Variable Value" -> [25] Get Node Graph Variable (337/342) out#0 "Variable Value"
+'<composite>Gets'/PORTMAP ext.out#2 "Variable Value" -> [23] Get Node Graph Variable (337/342) out#0 "Variable Value"
+'<composite>Gets'/PORTMAP ext.out#3 "Variable Value" -> [41] Get Node Graph Variable (337/342) out#0 "Variable Value"
+'<composite>Gets'/PORTMAP ext.out#4 "Variable Value" -> [34] Get Node Graph Variable (337/342) out#0 "Variable Value"
+'<composite>Gets'/PORTMAP ext.out#5 "Variable Value" -> [32] Get Node Graph Variable (337/342) out#0 "Variable Value"
+'<composite>Gets'/PORTMAP ext.out#6 "Variable Value" -> [30] Get Node Graph Variable (337/342) out#0 "Variable Value"
+'<composite>Gets'/[1] Get Node Graph Variable (337/342) variant=C<T:Str> @(0,-828)
+'<composite>Gets'/[1] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Empty' : Str
+'<composite>Gets'/[1] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'<composite>Gets'/[23] Get Node Graph Variable (337/342) variant=C<T:Str> @(-50.91413,-1135.1472)
+'<composite>Gets'/[23] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Const' : Str
+'<composite>Gets'/[23] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'<composite>Gets'/[25] Get Node Graph Variable (337/342) variant=C<T:Str> @(-41.687935,-535.4448)
+'<composite>Gets'/[25] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Unknown' : Str
+'<composite>Gets'/[25] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'<composite>Gets'/[30] Get Node Graph Variable (337/342) variant=C<T:Str> @(36.46685,13.7813635)
+'<composite>Gets'/[30] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Set' : Str
+'<composite>Gets'/[30] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'<composite>Gets'/[32] Get Node Graph Variable (337/342) variant=C<T:Str> @(15.300103,261.44803)
+'<composite>Gets'/[32] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Disagree' : Str
+'<composite>Gets'/[32] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'<composite>Gets'/[34] Get Node Graph Variable (337/342) variant=C<T:Str> @(39.633476,493.1147)
+'<composite>Gets'/[34] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Same' : Str
+'<composite>Gets'/[34] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+'<composite>Gets'/[41] Get Node Graph Variable (337/342) variant=C<T:Str> @(1.201633,902.248)
+'<composite>Gets'/[41] Get Node Graph Variable (337/342) in#0 "Variable Name" = 'G_Diff' : Str
+'<composite>Gets'/[41] Get Node Graph Variable (337/342) out#0 "Variable Value" = '' : Str
+GRAPH '<composite>Reads' ENTITY_NODE_GRAPH (guid 1610612737, decl 1610612737)
+'<composite>Reads'/PORTMAP ext.in.flow#0 -> [45] Stop Timer (82) in.flow#0
+'<composite>Reads'/PORTMAP ext.in.flow#1 -> [16] Stop Timer (82) in.flow#0
+'<composite>Reads'/PORTMAP ext.in.flow#2 -> [14] Stop Timer (82) in.flow#0
+'<composite>Reads'/PORTMAP ext.in.flow#3 -> [3] Stop Timer (82) in.flow#0
+'<composite>Reads'/PORTMAP ext.in.flow#4 -> [11] Stop Timer (82) in.flow#0
+'<composite>Reads'/PORTMAP ext.in.flow#5 -> [8] Stop Timer (82) in.flow#0
+'<composite>Reads'/PORTMAP ext.in.flow#6 -> [5] Stop Timer (82) in.flow#0
+'<composite>Reads'/PORTMAP ext.out.flow#0 -> [11] Stop Timer (82) out.flow#0
+'<composite>Reads'/PORTMAP ext.out.flow#1 -> [3] Stop Timer (82) out.flow#0
+'<composite>Reads'/PORTMAP ext.out.flow#2 -> [16] Stop Timer (82) out.flow#0
+'<composite>Reads'/PORTMAP ext.out.flow#3 -> [5] Stop Timer (82) out.flow#0
+'<composite>Reads'/PORTMAP ext.out.flow#4 -> [14] Stop Timer (82) out.flow#0
+'<composite>Reads'/PORTMAP ext.out.flow#5 -> [8] Stop Timer (82) out.flow#0
+'<composite>Reads'/PORTMAP ext.out.flow#6 -> [45] Stop Timer (82) out.flow#0
+'<composite>Reads'/PORTMAP ext.in#0 "Timer Name" -> [3] Stop Timer (82) in#1 "Timer Name"
+'<composite>Reads'/PORTMAP ext.in#1 "Timer Name" -> [5] Stop Timer (82) in#1 "Timer Name"
+'<composite>Reads'/PORTMAP ext.in#2 "Timer Name" -> [11] Stop Timer (82) in#1 "Timer Name"
+'<composite>Reads'/PORTMAP ext.in#3 "Timer Name" -> [16] Stop Timer (82) in#1 "Timer Name"
+'<composite>Reads'/PORTMAP ext.in#4 "Timer Name" -> [14] Stop Timer (82) in#1 "Timer Name"
+'<composite>Reads'/PORTMAP ext.in#5 "Timer Name" -> [45] Stop Timer (82) in#1 "Timer Name"
+'<composite>Reads'/[3] Stop Timer (82) @(-8.621812,-657.2107)
+'<composite>Reads'/[3] Stop Timer (82) COMMENT '"Initial"'
+'<composite>Reads'/[5] Stop Timer (82) @(-9.651994,-338.9702)
+'<composite>Reads'/[5] Stop Timer (82) COMMENT 'no set value'
+'<composite>Reads'/[8] Stop Timer (82) @(19.348007,-968.9702)
+'<composite>Reads'/[8] Stop Timer (82) COMMENT '"Const"'
+'<composite>Reads'/[8] Stop Timer (82) in#1 "Timer Name" = 'Const' : Str
+'<composite>Reads'/[11] Stop Timer (82) @(-17.65199,-43.4702)
+'<composite>Reads'/[11] Stop Timer (82) COMMENT '"Changed"'
+'<composite>Reads'/[14] Stop Timer (82) @(-9.435861,259.03854)
+'<composite>Reads'/[14] Stop Timer (82) COMMENT 'contradicting'
+'<composite>Reads'/[16] Stop Timer (82) @(8.598929,625.4032)
+'<composite>Reads'/[16] Stop Timer (82) COMMENT '"Agree"'
+'<composite>Reads'/[45] Stop Timer (82) @(17.414722,1124.1796)
+'<composite>Reads'/[45] Stop Timer (82) COMMENT 'replaced'
+GRAPH '<composite>Sets' ENTITY_NODE_GRAPH (guid 1610612739, decl 1610612739)
+'<composite>Sets'/PORTMAP ext.in#0 "Local Variable" -> [13] Set Local Variable (19/2674) in#0 "Local Variable"
+'<composite>Sets'/PORTMAP ext.in#1 "Local Variable" -> [1] Set Local Variable (19/2674) in#0 "Local Variable"
+'<composite>Sets'/PORTMAP ext.in#2 "Local Variable" -> [19] Set Local Variable (19/2674) in#0 "Local Variable"
+'<composite>Sets'/PORTMAP ext.in#3 "Local Variable" -> [18] Set Local Variable (19/2674) in#0 "Local Variable"
+'<composite>Sets'/PORTMAP ext.in#4 "Local Variable" -> [42] Set Local Variable (19/2674) in#0 "Local Variable"
+'<composite>Sets'/PORTMAP ext.in#5 "Local Variable" -> [43] Set Local Variable (19/2674) in#0 "Local Variable"
+'<composite>Sets'/[1] Set Local Variable (19/2674) variant=C<T:Str> @(-337.82483,253.92206)
+'<composite>Sets'/[1] Set Local Variable (19/2674) in#1 "Value" = 'Changed' : Str
+'<composite>Sets'/[13] Set Local Variable (19/2674) variant=C<T:Str> @(244.43889,428.33557)
+'<composite>Sets'/[13] Set Local Variable (19/2674) in#1 "Value" = 'Dst' : Str
+'<composite>Sets'/[18] Set Local Variable (19/2674) variant=C<T:Str> @(-628.4787,633.27167)
+'<composite>Sets'/[18] Set Local Variable (19/2674) in#1 "Value" = 'Agree' : Str
+'<composite>Sets'/[19] Set Local Variable (19/2674) variant=C<T:Str> @(-258.35782,603.8756)
+'<composite>Sets'/[19] Set Local Variable (19/2674) in#1 "Value" = 'Agree' : Str
+'<composite>Sets'/[28] Set Node Graph Variable (323/326) variant=C<T:Str> @(234.20366,-1491.8604)
+'<composite>Sets'/[28] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Set' : Str
+'<composite>Sets'/[28] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Change' : Str
+'<composite>Sets'/[28] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'<composite>Sets'/[31] Set Node Graph Variable (323/326) variant=C<T:Str> @(239.03691,-1086.8604)
+'<composite>Sets'/[31] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Disagree' : Str
+'<composite>Sets'/[31] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Two' : Str
+'<composite>Sets'/[31] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'<composite>Sets'/[36] Set Node Graph Variable (323/326) variant=C<T:Str> @(-100.343956,-634.52704)
+'<composite>Sets'/[36] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Same' : Str
+'<composite>Sets'/[36] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Correct' : Str
+'<composite>Sets'/[36] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'<composite>Sets'/[37] Set Node Graph Variable (323/326) variant=C<T:Str> @(336.5131,-606.24133)
+'<composite>Sets'/[37] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Same' : Str
+'<composite>Sets'/[37] Set Node Graph Variable (323/326) in#1 "Variable Value" = 'Correct' : Str
+'<composite>Sets'/[37] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'<composite>Sets'/[39] Set Node Graph Variable (323/326) variant=C<T:Str> @(356.4374,-187.8317)
+'<composite>Sets'/[39] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Diff' : Str
+'<composite>Sets'/[39] Set Node Graph Variable (323/326) in#1 "Variable Value" = '2' : Str
+'<composite>Sets'/[39] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'<composite>Sets'/[40] Set Node Graph Variable (323/326) variant=C<T:Str> @(-46.41976,-170.11746)
+'<composite>Sets'/[40] Set Node Graph Variable (323/326) in#0 "Variable Name" = 'G_Diff' : Str
+'<composite>Sets'/[40] Set Node Graph Variable (323/326) in#1 "Variable Value" = '1' : Str
+'<composite>Sets'/[40] Set Node Graph Variable (323/326) in#2 "Trigger Event" = false : Bol
+'<composite>Sets'/[42] Set Local Variable (19/2674) variant=C<T:Str> @(240.45798,1172.6521)
+'<composite>Sets'/[42] Set Local Variable (19/2674) in#1 "Value" = 'New' : Str
+'<composite>Sets'/[43] Set Local Variable (19/2674) variant=C<T:Str> @(-279.6629,1085.3813)
+'<composite>Sets'/[43] Set Local Variable (19/2674) in#1 "Value" = 'Old' : Str
+GRAPH '<composite>Test1' ENTITY_NODE_GRAPH (guid 1610612740, decl 1610612740)
+'<composite>Test1'/PORTMAP ext.out.flow#0 -> [4] Monitor Signal (300001) out.flow#0
+'<composite>Test1'/PORTMAP ext.in#0 "Str1" -> [1] Get Local Variable (18/2656) in#0 "Initial Value"
+'<composite>Test1'/PORTMAP ext.in#1 "Str2" -> [2] Get Local Variable (18/2656) in#0 "Initial Value"
+'<composite>Test1'/PORTMAP ext.in#2 "Int3" -> [3] Get Local Variable (18/20) in#0 "Initial Value"
+'<composite>Test1'/[1] Get Local Variable (18/2656) variant=C<T:Str> @(-8.761905,-199.5238)
+'<composite>Test1'/[1] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'<composite>Test1'/[1] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'<composite>Test1'/[2] Get Local Variable (18/2656) variant=C<T:Str> @(-2.7619047,0.47619048)
+'<composite>Test1'/[2] Get Local Variable (18/2656) in#0 "Initial Value" = '' : Str
+'<composite>Test1'/[2] Get Local Variable (18/2656) out#1 "Value" = '' : Str
+'<composite>Test1'/[3] Get Local Variable (18/20) variant=C<T:Int> @(11.523809,199.04762)
+'<composite>Test1'/[3] Get Local Variable (18/20) in#0 "Initial Value" = 0 : Int
+'<composite>Test1'/[3] Get Local Variable (18/20) out#1 "Value" = 0 : Int
+'<composite>Test1'/[4] Monitor Signal (300001) @(461,-23)
+GRAPH '<composite>Test2' ENTITY_NODE_GRAPH (guid 1610612741, decl 1610612741)
+'<composite>Test2'/PORTMAP ext.in.flow#0 -> [6] Print String (1) in.flow#0
+'<composite>Test2'/PORTMAP ext.out.flow#0 "Yes" -> [9] Double Branch (2) out.flow#0 "Yes"
+'<composite>Test2'/PORTMAP ext.out.flow#1 "No" -> [9] Double Branch (2) out.flow#1 "No"
+'<composite>Test2'/PORTMAP ext.in#0 "Condition" -> [9] Double Branch (2) in#0 "Condition"
+'<composite>Test2'/PORTMAP ext.in#1 "String" -> [6] Print String (1) in#0 "String"
+'<composite>Test2'/[6] Print String (1) @(-178.57143,-5)
+'<composite>Test2'/[6] Print String (1) out.flow#0 -> [9] Double Branch (2) in.flow#0
+'<composite>Test2'/[9] Double Branch (2) @(178.57143,5)
+GRAPH '<composite>Test4' ENTITY_NODE_GRAPH (guid 1610612742, decl 1610612742)
+'<composite>Test4'/PORTMAP ext.in.flow#0 -> [14] Print String (1) in.flow#0
+'<composite>Test4'/PORTMAP ext.out.flow#0 -> [14] Print String (1) out.flow#0
+'<composite>Test4'/PORTMAP ext.in#0 "String" -> [14] Print String (1) in#0 "String"
+'<composite>Test4'/[14] Print String (1) @(0,0)
+GRAPH '<composite>Test5' ENTITY_NODE_GRAPH (guid 1610612743, decl 1610612743)
+'<composite>Test5'/PORTMAP ext.in.flow#0 -> [23] Set Custom Variable (22/23) in.flow#0
+'<composite>Test5'/PORTMAP ext.out.flow#0 -> [23] Set Custom Variable (22/23) out.flow#0
+'<composite>Test5'/PORTMAP ext.in#0 "Target Entity" -> [23] Set Custom Variable (22/23) in#0 "Target Entity"
+'<composite>Test5'/PORTMAP ext.in#1 "Variable Name" -> [23] Set Custom Variable (22/23) in#1 "Variable Name"
+'<composite>Test5'/PORTMAP ext.in#2 "Variable Value" -> [23] Set Custom Variable (22/23) in#2 "Variable Value"
+'<composite>Test5'/[1] 3D Vector Modulo Operation _sic_ Magnitude (220) @(61,136)
+'<composite>Test5'/[1] 3D Vector Modulo Operation _sic_ Magnitude (220) in#0 "3D Vector" <- [20] 3D Vector Zoom _sic_ Scaling (12) out#0 "Result" : Vec
+'<composite>Test5'/[2] Equal (14/371) variant=C<T:Flt> @(-1,316)
+'<composite>Test5'/[2] Equal (14/371) in#0 "Input 1" <- [1] 3D Vector Modulo Operation _sic_ Magnitude (220) out#0 "Result" : Flt
+'<composite>Test5'/[2] Equal (14/371) in#0 "Input 1" = 0.00 : Flt (also wired)
+'<composite>Test5'/[2] Equal (14/371) in#1 "Input 2" = 0.00 : Flt
+'<composite>Test5'/[20] 3D Vector Zoom _sic_ Scaling (12) @(-10.333333,-137.22223)
+'<composite>Test5'/[20] 3D Vector Zoom _sic_ Scaling (12) in#0 "3D Vector" = (1, 1, 1) : Vec
+'<composite>Test5'/[20] 3D Vector Zoom _sic_ Scaling (12) in#1 "Zoom Multiplier" = 2.00 : Flt
+'<composite>Test5'/[23] Set Custom Variable (22/23) variant=C<T:Str> @(110.333336,614.2222)
+'<composite>Test5'/[23] Set Custom Variable (22/23) in#2 "Variable Value" = '' : Str
+'<composite>Test5'/[23] Set Custom Variable (22/23) in#4 "Trigger Event" <- [2] Equal (14/371) out#0 "Result" : Bol

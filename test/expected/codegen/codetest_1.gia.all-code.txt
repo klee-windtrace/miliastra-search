@@ -41,6 +41,54 @@ custom_variable  "Test" (Dict)                      0 get: [], 1 set: ['New Node
 custom_variable  "Var1" (Ety)                       0 get: [], 1 set: ['New Node Graph']
 literal_id       "Pfb:1077936129" (OBJECT:"Empty Model") 1 Ref: ['New Node Graph']
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+Execute_only_by_sequence                 '<creation>New Creation Status Decision Node Graph' $0001  out(1) => Switch_to_self_execution_status$0002; out(2) => Double_Branch$0003; out(3) => Double_Branch$0003
+When_Entity_Is_Created                   'New Node Graph'                         $0001  out(0) => Set_Custom_Variable<"Var1">$0002; used: Event_Source_Entity, Event_Source_GUID
+# execution node calls
+Create_Prefab                            'New Node Graph'                         $0024  in(0) <= Finite_Loop$0015 out(Loop_Complete); Prefab_ID = 1077936129 {OBJECT:"Empty Model"}; Location <= Get_Entity_Location_and_Rotation$0025.Location; Rotate <= Get_Entity_Location_and_Rotation$0025.Rotate; Owner_Entity <= Get_Local_Variable$0026.Value; Follow_Target = null (default); Overwrite_Level = true; Level <= Get_List_Length$0027; Unit_Tag_Index_List <= Assembly_List$0028  out(0) => Set_Custom_Variable<"Test">$0029; used: Created_Entity
+Destroy_Entity                           'New Node Graph'                         $0033  in(0) <= Double_Branch$0031 out(Yes), Print_String$0032; Target_Entity <= Query_Entity_by_GUID$0034  out(0) => void
+Double_Branch                            '<creation>New Creation Status Decision Node Graph' $0003  in(0) <= Execute_only_by_sequence$0001 out(2), Execute_only_by_sequence$0001 out(3); Condition <= Get_Custom_Variable<"test">$0004  out(Yes) => void; out(No) => void
+Double_Branch                            'New Node Graph'                         $0009  in(0) <= Set_Preset_Status$0005; Condition <= Enumerations_Equal$0008  out(Yes) => Set_Local_Variable$0010; out(No) => Set_Local_Variable$0012
+Double_Branch                            'New Node Graph'                         $0031  in(0) <= Set_Custom_Variable<"Test">$0029; Condition = true  out(Yes) => Destroy_Entity$0033; out(No) => Print_String$0032
+Finite_Loop                              'New Node Graph'                         $0015  in(0) <= Print_String$0013; in(Break_Loop) <= void; Loop_Start_Value = 1; Loop_Termination_Value = 8  out(Loop_Body) => Set_List_Value$0016; out(Loop_Complete) => Create_Prefab$0024; used: Current_Loop_Value
+Node_Graph_End_Integer                   '<filter>New Filter Node Graph'          $0001  Output_Result_Integer <= Get_Maximum_Value_From_List$0002; Filter_Return_Type = Enum(Return Integer) (default)
+Print_String                             'New Node Graph'                         $0013  in(0) <= Set_Local_Variable$0010, Set_Local_Variable$0012; String <= Data_Type_Conversion$0014  out(0) => Finite_Loop$0015 in(0)
+Print_String                             'New Node Graph'                         $0032  in(0) <= Set_Custom_Variable<"Test">$0029, Double_Branch$0031 out(No); String = "!"  out(0) => Destroy_Entity$0033
+Set_Custom_Variable<"Test">              'New Node Graph'                         $0029  in(0) <= Create_Prefab$0024; Target_Entity <= Create_Prefab$0024; Variable_Name = "Test"; Variable_Value <= Assembly_Dictionary$0030; Trigger_Event = false  out(0) => Double_Branch$0031, Print_String$0032
+Set_Custom_Variable<"Var1">              'New Node Graph'                         $0002  in(0) <= When_Entity_Is_Created$0001; Target_Entity <= When_Entity_Is_Created$0001.Event_Source_Entity; Variable_Name = "Var1"; Variable_Value <= Get_Owner_Entity$0003; Trigger_Event = false  out(0) => Set_Preset_Status$0005
+Set_List_Value                           'New Node Graph'                         $0016  in(0) <= Finite_Loop$0015 out(Loop_Body); List <= Get_Custom_Variable<"MyList">$0021; ID <= Finite_Loop$0015; Value <= Multiplication$0017  out(0) => void
+Set_Local_Variable                       'New Node Graph'                         $0010  in(0) <= Double_Branch$0009 out(Yes); Local_Variable <= Get_Local_Variable$0011.Local_Variable; Value = 1  out(0) => Print_String$0013
+Set_Local_Variable                       'New Node Graph'                         $0012  in(0) <= Double_Branch$0009 out(No); Local_Variable <= Get_Local_Variable$0011.Local_Variable; Value = 2  out(0) => Print_String$0013
+Set_Preset_Status                        'New Node Graph'                         $0005  in(0) <= Set_Custom_Variable<"Var1">$0002; Target_Entity <= Get_Self_Entity$0006; Preset_Status_Index = 1; Preset_Status_Value = 2  out(0) => Double_Branch$0009
+Switch_to_self_execution_status          '<creation>New Creation Status Decision Node Graph' $0002  in(0) <= Execute_only_by_sequence$0001 out(1); Execute = true (default); Status_Node_Graph_Configuration_ID = null (default); Autonomous_Logic_Parameter_ID = 0 (default)  out(Failed_Execution) => void
+# data node reads
+Assembly_Dictionary                      'New Node Graph'                         $0030  Key_0 <= Create_Prefab$0024; Value_0 <= Get_Local_Variable$0026.Value  used: Dictionary
+Assembly_List                            'New Node Graph'                         $0028  _0 = 0 (default)  used: List
+Data_Type_Conversion                     'New Node Graph'                         $0014  Input <= Get_Local_Variable$0011.Value  used: Output
+Enumerations_Equal                       'New Node Graph'                         $0008  Enumeration_1 <= Get_Entity_Type$0007; Enumeration_2 = Enum(Entity Type_Object)  used: Result
+Get_Custom_Variable<"list">              '<filter>New Filter Node Graph'          $0004  Target_Entity <= Get_Self_Entity$0005; Variable_Name = "list"  used: Variable_Value
+Get_Custom_Variable<"MyList">            'New Node Graph'                         $0021  Target_Entity <= When_Entity_Is_Created$0001.Event_Source_Entity; Variable_Name = "MyList"  used: Variable_Value
+Get_Custom_Variable<"test">              '<creation>New Creation Status Decision Node Graph' $0004  Target_Entity = Enum(Self); Variable_Name = "test"  used: Variable_Value
+Get_Entity_Location_and_Rotation         'New Node Graph'                         $0025  Target_Entity <= Get_Local_Variable$0026.Value  used: Location, Rotate
+Get_Entity_Type                          'New Node Graph'                         $0007  Target_Entity <= Get_Self_Entity$0006  used: Entity_Type
+Get_List_Length                          'New Node Graph'                         $0027  List <= Get_Custom_Variable<"MyList">$0021  used: Length
+Get_List_of_Values_From_Dictionary       '<filter>New Filter Node Graph'          $0003  Dictionary <= Get_Custom_Variable<"list">$0004  used: Value_List
+Get_Local_Variable                       'New Node Graph'                         $0011  Initial_Value = false (default)  used: Local_Variable, Value
+Get_Local_Variable                       'New Node Graph'                         $0026  Initial_Value <= When_Entity_Is_Created$0001.Event_Source_Entity  used: Value; dropped: Local_Variable
+Get_Maximum_Value_From_List              '<filter>New Filter Node Graph'          $0002  List <= Get_List_of_Values_From_Dictionary$0003  used: Maximum_Value
+Get_Owner_Entity                         'New Node Graph'                         $0003  Target_Entity <= Get_Self_Entity$0004  used: Owner_Entity
+Get_Random_Integer                       'New Node Graph'                         $0020  Lower_Limit <= Finite_Loop$0015; Upper_Limit <= Finite_Loop$0015  used: Result
+Get_Self_Entity                          '<filter>New Filter Node Graph'          $0005    used: Self_Entity
+Get_Self_Entity                          'New Node Graph'                         $0004    used: Self_Entity
+Get_Self_Entity                          'New Node Graph'                         $0006    used: Self_Entity
+Multiplication                           'New Node Graph'                         $0017  _0 <= Finite_Loop$0015; _1 <= Get_Random_Integer$0020  used: Result
+Query_Entity_by_GUID                     'New Node Graph'                         $0034  GUID <= When_Entity_Is_Created$0001.Event_Source_GUID  used: Entity
+
 # WARNS
 # findings
 INFO  custom-variable-undeclared: custom variable "Var1" (Ety) is used in ['New Node Graph'] but no entity, prefab or template declares it

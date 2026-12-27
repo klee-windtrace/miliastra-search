@@ -47,6 +47,39 @@ custom_variable  "var_str_list" (L<Str>)            1 get: ['<skill>client_var_t
 custom_variable  "var_vector" (Vec)                 1 get: ['<skill>client_var_types'], 0 set: []
 custom_variable  "var_vector_list" (L<Vec>)         1 get: ['<skill>client_var_types'], 0 set: []
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+Node_Graph_Starts                        '<skill>client_var_types'                $0001  out(0) => void
+# execution node calls
+(none)
+# data node reads
+Get_Custom_Variable<"var_bool">          UNUSED '<skill>client_var_types'         $0002  Target_Entity = null (default); Variable_Name = "var_bool"  dropped: Variable_Value
+Get_Custom_Variable<"var_bool_list">     UNUSED '<skill>client_var_types'         $0015  Target_Entity = null (default); Variable_Name = "var_bool_list"  dropped: Variable_Value
+Get_Custom_Variable<"var_config">        UNUSED '<skill>client_var_types'         $0016  Target_Entity = null (default); Variable_Name = "var_config"  dropped: Variable_Value
+Get_Custom_Variable<"var_config_list">   UNUSED '<skill>client_var_types'         $0018  Target_Entity = null (default); Variable_Name = "var_config_list"  dropped: Variable_Value
+Get_Custom_Variable<"var_dict_generic">  UNUSED '<skill>client_var_types'         $0023  Target_Entity = null (default); Variable_Name = "var_dict_generic"  dropped: Variable_Value
+Get_Custom_Variable<"var_dict_prefab_to_factionlist"> UNUSED '<skill>client_var_types'         $0022  Target_Entity = null (default); Variable_Name = "var_dict_prefab_to_factionlist"  dropped: Variable_Value
+Get_Custom_Variable<"var_entity">        UNUSED '<skill>client_var_types'         $0007  Target_Entity = null (default); Variable_Name = "var_entity"  dropped: Variable_Value
+Get_Custom_Variable<"var_entity_list">   UNUSED '<skill>client_var_types'         $0011  Target_Entity = null (default); Variable_Name = "var_entity_list"  dropped: Variable_Value
+Get_Custom_Variable<"var_faction">       UNUSED '<skill>client_var_types'         $0020  Target_Entity = null (default); Variable_Name = "var_faction"  dropped: Variable_Value
+Get_Custom_Variable<"var_faction_list">  UNUSED '<skill>client_var_types'         $0021  Target_Entity = null (default); Variable_Name = "var_faction_list"  dropped: Variable_Value
+Get_Custom_Variable<"var_float">         UNUSED '<skill>client_var_types'         $0004  Target_Entity = null (default); Variable_Name = "var_float"  dropped: Variable_Value
+Get_Custom_Variable<"var_float_list">    UNUSED '<skill>client_var_types'         $0013  Target_Entity = null (default); Variable_Name = "var_float_list"  dropped: Variable_Value
+Get_Custom_Variable<"var_guid">          UNUSED '<skill>client_var_types'         $0006  Target_Entity = null (default); Variable_Name = "var_guid"  dropped: Variable_Value
+Get_Custom_Variable<"var_guid_list">     UNUSED '<skill>client_var_types'         $0012  Target_Entity = null (default); Variable_Name = "var_guid_list"  dropped: Variable_Value
+Get_Custom_Variable<"var_int">           UNUSED '<skill>client_var_types'         $0003  Target_Entity = null (default); Variable_Name = "var_int"  dropped: Variable_Value
+Get_Custom_Variable<"var_int_list">      UNUSED '<skill>client_var_types'         $0009  Target_Entity = null (default); Variable_Name = "var_int_list"  dropped: Variable_Value
+Get_Custom_Variable<"var_prefab">        UNUSED '<skill>client_var_types'         $0017  Target_Entity = null (default); Variable_Name = "var_prefab"  dropped: Variable_Value
+Get_Custom_Variable<"var_prefab_list">   UNUSED '<skill>client_var_types'         $0019  Target_Entity = null (default); Variable_Name = "var_prefab_list"  dropped: Variable_Value
+Get_Custom_Variable<"var_str">           UNUSED '<skill>client_var_types'         $0005  Target_Entity = null (default); Variable_Name = "var_str"  dropped: Variable_Value
+Get_Custom_Variable<"var_str_list">      UNUSED '<skill>client_var_types'         $0010  Target_Entity = null (default); Variable_Name = "var_str_list"  dropped: Variable_Value
+Get_Custom_Variable<"var_vector">        UNUSED '<skill>client_var_types'         $0008  Target_Entity = null (default); Variable_Name = "var_vector"  dropped: Variable_Value
+Get_Custom_Variable<"var_vector_list">   UNUSED '<skill>client_var_types'         $0014  Target_Entity = null (default); Variable_Name = "var_vector_list"  dropped: Variable_Value
+
 # WARNS
 # findings
 (no findings)

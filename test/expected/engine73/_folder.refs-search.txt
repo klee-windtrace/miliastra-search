@@ -1,3 +1,4 @@
+composite        "Wrap"                             2 call: ['<composite>Double'; '<composite>Outer']
 custom_variable  "2_mirror_1" (Struct)              0 get: [], 1 set: ['New Node Graph']
 graph_variable   "PlayerCred" (Cred)                ['New Node Graph']: 1 get, 1 set
 graph_variable   "PlayerCredList" (L<Cred>)         ['New Node Graph']: 1 get, 1 set

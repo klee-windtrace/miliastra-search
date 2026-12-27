@@ -1,0 +1,11 @@
+# findings
+(no findings)
+
+# unused resources
+Composite node guid='1610612748' '<composite>Test_Remap'
+
+# limits
+composites: 3/1000 declared
+
+top graphs by node count:
+(no graphs in the scanned files)

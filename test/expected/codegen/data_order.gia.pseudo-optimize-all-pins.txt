@@ -1,5 +1,6 @@
 ServerGraphs['Graph'] = async function Entity_1073741825($,node){
   const GoTo = this.bind(this,$);
+  const Var_0011 = Get_Local_Variable("Var_0011", {Initial_Value: undefined});
   switch(node){
     case 'event_0002':{
       ({
@@ -25,15 +26,8 @@ ServerGraphs['Graph'] = async function Entity_1073741825($,node){
     }
     case 'node_0012':{ // no callers
       throw 'unreachable';
-      const {
-        Local_Variable: Loc_01,
-        Value: Any_02,
-      } = Get_Local_Variable("Var_0011", {
-        Initial_Value: undefined, // (default)
-      });
-
       Set_Local_Variable({
-        Local_Variable: Loc_01, // Get_Local_Variable.Local_Variable
+        Local_Variable: Loc(Var_0011.Local_Variable),
         Value: undefined, // (default)
       });
       return Exit();
@@ -52,38 +46,34 @@ ServerGraphs['Graph'] = async function Entity_1073741825($,node){
     case 'node_0032':{ // no callers
       throw 'unreachable';
       await Composite['Composite_exec']($, "Comp_0032", {
-        Player_Entity: Ety(Get_Self_Entity("data_0027", {}).Self_Entity),
-        Target_Entity: Ety(Get_Self_Entity("data_0026", {}).Self_Entity),
+        Player_Entity: Ety(Get_Self_Entity$0027({}).Self_Entity),
+        Target_Entity: Ety(Get_Self_Entity$0026({}).Self_Entity),
       }, $.input); // terminal
       return;
     }
     case 'orphaned':{
       throw 'unreachable';
 
-      const {
-        X_Component: Flt_02,
-        Y_Component: Flt_03,
-        Z_Component: Flt_04,
-      } = Split_3D_Vector("data_0016", {
-        _3D_Vector: Vec(_3D_Vector_Normalization("data_0018", {
-          _3D_Vector: Vec(0, 0, 0), // (default)
-        }).Result),
+      Get_Local_Variable("Var_0001", {
+        Initial_Value: undefined, // (default)
       });
 
-      Take_Larger_Value("data_0015", {
-        Input_1: Flt(Sign_Operation("data_0017", {
-          Input: Flt_04, // Split_3D_Vector.Z_Component
-          op: Enum("Mathematical Operators", 310), // (default)
-        }).Result),
-        Input_2: Flt_02, // Split_3D_Vector.X_Component
-        op: Enum("Mathematical Operators", "Mathematical Operators_Get Maximum Value"), // (default)
+      Assembly_List$0004({
+        Count: Int(1), // (default)
+        _0: undefined, // (default)
       });
 
-      Query_If_Dictionary_Contains_Specific_Key("data_0009", {
+      Assembly_Dictionary$0005({
+        Count: Int(2), // (default)
+        Key_0: undefined, // (default)
+        Value_0: undefined, // (default)
+      });
+
+      Query_If_Dictionary_Contains_Specific_Key$0009({
         Dictionary: Dict(Int,Any,[]), // (default)
-        Key: Int(Get_Custom_Variable("data_0006", {
+        Key: Int(Get_Custom_Variable$0006({
           Target_Entity: Ety(null), // (default)
-          Variable_Name: Str(Query_Dictionary_Value_by_Key("data_0007", {
+          Variable_Name: Str(Query_Dictionary_Value_by_Key$0007({
             Dictionary: Dict(Any,Str,[]), // (default)
             Key: undefined, // (default)
           }).Value),
@@ -91,35 +81,39 @@ ServerGraphs['Graph'] = async function Entity_1073741825($,node){
         }).Variable_Value),
       });
 
-      Composite['Composite_data']($, "Comp_0025", {
-        Player_Entity: Ety(Get_Self_Entity("data_0021", {}).Self_Entity),
-        Target_Entity: Ety(Get_Self_Entity("data_0024", {}).Self_Entity),
-      });
-
-      Get_Local_Variable("Var_0001", {
-        Initial_Value: undefined, // (default)
-      });
-
-      Assembly_List("data_0004", {
-        Count: Int(1), // (default)
-        _0: undefined, // (default)
-      });
-
-      Assembly_Dictionary("data_0005", {
-        Count: Int(2), // (default)
-        Key_0: undefined, // (default)
-        Value_0: undefined, // (default)
-      });
-
-      Greater_Than("data_0013", {
+      Greater_Than$0013({
         Left_Value: undefined, // (default)
         Right_Value: undefined, // (default)
         op: Enum("Comparison Operators", "Comparison Operators_Greater Than"), // (default)
       });
 
-      Enumerations_Equal("data_0014", {
+      Enumerations_Equal$0014({
         Enumeration_1: undefined, // (default)
         Enumeration_2: undefined, // (default)
+      });
+
+      const {
+        X_Component: Flt_04,
+        Y_Component: Flt_05,
+        Z_Component: Flt_06,
+      } = Split_3D_Vector$0016({
+        _3D_Vector: Vec(_3D_Vector_Normalization$0018({
+          _3D_Vector: Vec(0, 0, 0), // (default)
+        }).Result),
+      });
+
+      Take_Larger_Value$0015({
+        Input_1: Flt(Sign_Operation$0017({
+          Input: Flt_06, // Split_3D_Vector.Z_Component
+          op: Enum("Mathematical Operators", 310), // (default)
+        }).Result),
+        Input_2: Flt_04, // Split_3D_Vector.X_Component
+        op: Enum("Mathematical Operators", "Mathematical Operators_Get Maximum Value"), // (default)
+      });
+
+      Composite['Composite_data']($, "Comp_0025", {
+        Player_Entity: Ety(Get_Self_Entity$0021({}).Self_Entity),
+        Target_Entity: Ety(Get_Self_Entity$0024({}).Self_Entity),
       });
     }
   }
@@ -129,7 +123,7 @@ Composite['Composite_data'] = function Composite_1610612737($,Comp,In = {
   Player_Entity: Ety,
   Target_Entity: Ety,
 },node){
-  throw 'unreachable';
+  // UNUSED COMPOSITE
   return (async function* GoTo(node){
     switch(node){
       case 'node_0020':{ // no callers
@@ -143,9 +137,7 @@ Composite['Composite_data'] = function Composite_1610612737($,Comp,In = {
       case 'orphaned':{
         throw 'unreachable';
 
-        Get_Entity_Forward_Vector("data_0001", {
-          Target_Entity: In.Target_Entity,
-        });
+        Get_Entity_Forward_Vector$0001({Target_Entity: In.Target_Entity});
       }
     }
   })(node);
@@ -155,11 +147,10 @@ Composite['Composite_exec'] = function Composite_1610612738($,Comp,In = {
   Player_Entity: Ety,
   Target_Entity: Ety,
 },node){
-  throw 'unreachable';
+  // UNUSED COMPOSITE
   return (async function GoTo(node){
     switch(node){
-      case 'input: 0':
-      case 'node_0029':{ // no callers
+      case 'input: 0':{ // case 'node_0029'
         Set_Player_Revive_Time({
           Player_Entity: In.Player_Entity,
           Duration: Int(0), // (default)
@@ -169,9 +160,7 @@ Composite['Composite_exec'] = function Composite_1610612738($,Comp,In = {
       case 'orphaned':{
         throw 'unreachable';
 
-        Get_Entity_Forward_Vector("data_0030", {
-          Target_Entity: In.Target_Entity,
-        });
+        Get_Entity_Forward_Vector$0030({Target_Entity: In.Target_Entity});
       }
     }
   })(node);

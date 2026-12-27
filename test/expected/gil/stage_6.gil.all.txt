@@ -106,6 +106,20 @@ RESOURCE "Очередь подсказок голосового чата" UI_CO
 
 # REFS
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_All_Player_s_Characters_Are_Revived 'New Node Graph'                         $0001  out(0) => Revive_the_active_character$0002; used: Player_Entity
+When_Floating_Interaction_Page_is_Triggered 'New Node Graph_1'                       $0001  out(0) => Teleport_Player_Classic_Mode$0002; used: Player_Entity; dropped: Player_GUID, Floating_Interaction_Page_Index, Interactive_Item_Index, List_Index, Selected_List_Item
+# execution node calls
+Revive_the_active_character              'New Node Graph'                         $0002  in(0) <= When_All_Player_s_Characters_Are_Revived$0001; Player_Entity <= When_All_Player_s_Characters_Are_Revived$0001  out(0) => void
+Teleport_Player_Classic_Mode             'New Node Graph_1'                       $0002  in(0) <= When_Floating_Interaction_Page_is_Triggered$0001; Player_Entity <= When_Floating_Interaction_Page_is_Triggered$0001.Player_Entity; Target_Location = Vec(1, 1, 1); Target_Rotation = Vec(2, 2, 2)  out(0) => void
+# data node reads
+(none)
+
 # WARNS
 # findings
 (no findings)

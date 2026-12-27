@@ -31,5 +31,7 @@ test_composite.gil:CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.
 test_composite.gil:CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.72%)
 test_composite.gil:CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (7.60%)
 test_composite.gil:CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.12%)
+test_remap.gia:CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.00 kb (58.48%)
+test_remap.gia:CLASS COMPOSITE_NODE_DECL class=12 count=3 size=0.63 kb (36.95%)
 var_change.gia:CLASS ENTITY_NODE_GRAPH class=9 count=4 size=1.66 kb (71.84%)
 var_change.gia:CLASS COMPOSITE_NODE_DECL class=12 count=3 size=0.57 kb (24.78%)

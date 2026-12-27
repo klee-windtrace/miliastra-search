@@ -199,12 +199,12 @@
 | Pin | Name | Dir | Target / value | Type | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `in#0` | "op" | = | enum:101«Comparison Operators\_Less Than» | *Enum* | default |
-| `in#1` |   | \<- | \[3\] **3D Vector Modulo Operation** (200069/137) `out#0` "Result" | *Flt* |   |
+| `in#1` |   | \<- | \[3\] **3D Vector Modulo Operation \_sic\_ Magnitude** (200069/137) `out#0` "Result" | *Flt* |   |
 | `in#1` |   | = | 0.00 | *Flt* | also wired |
 | `in#2` |   | = | 15.00 | *Flt* |   |
 | `out#0` | "Result" | = | false | *Bol* | default |
 
-\[3\] **3D Vector Modulo Operation** (200069/137) @(1127.9425,288.54352)
+\[3\] **3D Vector Modulo Operation \_sic\_ Magnitude** (200069/137) @(1127.9425,288.54352)
 
 | Pin | Name | Dir | Target / value | Type | Notes |
 | --- | --- | --- | --- | --- | --- |

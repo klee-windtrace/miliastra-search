@@ -1,0 +1,120 @@
+# FILE classic_normal.gil
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+# FILE nested_signals.gia
+# signal calls
+send   S_Inner                                  'Graph' [inlined via 'Outer' -> 'Double' -> 'Wrap'] $0004$0019$0002$0002 Int2 = 0 (default); Str2 = "" (default); Cred2 = undefined (default); Bool = true
+send   S_Inner                                  'Graph' [inlined via 'Outer']            $0004$0020 Int2 <= Get_Local_Variable$0004$0001.Value; Str2 = "" (default); Cred2 = undefined (default); Bool = false
+send   S_Inner                                  'Graph' [inlined via 'Outer' -> 'Wrap']  $0004$0022$0002 Int2 = 0 (default); Str2 <= Monitor_Signal<"S_Outer">$0004$0021.Str; Cred2 = undefined (default); Bool = true
+send   S_Inner                                  'Graph' [inlined via 'Outer' -> 'Double' -> 'Wrap'] $0005$0019$0002$0002 Int2 = 0 (default); Str2 = "" (default); Cred2 = undefined (default); Bool = true
+send   S_Inner                                  'Graph' [inlined via 'Outer']            $0005$0020 Int2 <= Get_Local_Variable$0005$0001.Value; Str2 <= 'Outer'$0004.Str; Cred2 <= 'Outer'$0004.Value; Bool = false
+send   S_Inner                                  'Graph' [inlined via 'Outer' -> 'Wrap']  $0005$0022$0002 Int2 <= 'Outer'$0004.Int; Str2 <= Monitor_Signal<"S_Outer">$0005$0021.Str; Cred2 = undefined (default); Bool = true
+send   S_Inner                                  UNUSED 'Graph' [inlined via 'Unused']    $0013$0010 Int2 = 0 (default); Str2 = "" (default); Cred2 = undefined (default); Bool = false (default)
+listen S_Inner                                  'Graph' [inlined via 'Unused']           $0013$0007 dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Int2, Str2, Cred2, Bool
+send   S_Outer                                  'Graph' [inlined via 'Outer' -> 'Double'] $0004$0019$0001 Int <= Get_Local_Variable$0004$0001.Value; Str = "" (default); Cred <= 'Wrap'$0004$0022; Bool = false (default)
+send   S_Outer                                  'Graph' [inlined via 'Outer' -> 'Double'] $0005$0019$0001 Int <= Get_Local_Variable$0005$0001.Value; Str = "" (default); Cred <= 'Wrap'$0005$0022; Bool = false (default)
+listen S_Outer                                  'Graph' [inlined via 'Outer']            $0004$0021 used: Int, Str; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Cred, Bool
+listen S_Outer                                  'Graph' [inlined via 'Outer']            $0005$0021 used: Int, Str; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Cred, Bool
+# composite calls
+Double                                   '<composite>Outer'                       $0019  in(0) <= Send_Signal<"S_Inner">$0020, 'Wrap'$0022; Cred <= 'Wrap'$0022; Str = "" (default); Str2 = "" (default); Int <= Get_Local_Variable$0001.Value  used: Value
+Outer                                    'Graph'                                  $0004  in(0) <= When_Entity_Is_Created$0003; Str2 = "" (default); Cred2 = undefined (default); Int2 = 0 (default)  out(0) => void; out(1) => void; used: Int, Str, Value; dropped: Cred
+Outer                                    'Graph'                                  $0005  in(0) <= void; Str2 <= 'Outer'$0004.Str; Cred2 <= 'Outer'$0004.Value; Int2 <= 'Outer'$0004.Int  out(0) => void; out(1) => void; dropped: Int, Cred, Str, Value
+Unused                                   'Graph'                                  $0013
+Wrap                                     '<composite>Double'                      $0002  in(0) <= Send_Signal<"S_Outer">$0001; Int2 = 0 (default); Str2 <= In.Str2; Cred2 = undefined (default)  out(0) => void; used: Value
+Wrap                                     '<composite>Outer'                       $0022  in(0) <= Send_Signal<"S_Inner">$0020; Int2 <= In.Int2; Str2 <= Monitor_Signal<"S_Outer">$0021.Str; Cred2 = undefined (default)  out(0) => 'Double'$0019, exit(1); used: Value
+# event nodes
+Monitor_Signal<"S_Inner">                '<composite>Unused'                      $0007  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Int2, Str2, Cred2, Bool
+Monitor_Signal<"S_Outer">                '<composite>Outer'                       $0021  out(0) => Print_String$0004, Send_Signal<"S_Inner">$0020, exit(0); used: Int, Str, Cred; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Bool
+When_Entity_Is_Created                   'Graph'                                  $0003  out(0) => 'Outer'$0004; dropped: Event_Source_Entity, Event_Source_GUID
+# execution node calls
+Print_String                             '<composite>Outer'                       $0004  in(0) <= Monitor_Signal<"S_Outer">$0021, entry(0); String <= Monitor_Signal<"S_Outer">$0021.Str  out(0) => Send_Signal<"S_Inner">$0020
+Send_Signal<"S_Inner">                   '<composite>Outer'                       $0020  in(0) <= Print_String$0004, Monitor_Signal<"S_Outer">$0021; Int2 <= Get_Local_Variable$0001.Value; Str2 <= In.Str2; Cred2 <= In.Cred2; Bool = false  out(0) => 'Wrap'$0022, 'Double'$0019
+Send_Signal<"S_Inner">                   UNUSED '<composite>Unused'               $0010  in(0) <= void; Int2 = 0 (default); Str2 = "" (default); Cred2 = undefined (default); Bool = false (default)  out(0) => void
+Send_Signal<"S_Inner">                   '<composite>Wrap'                        $0002  in(0) <= entry(0); Int2 <= In.Int2; Str2 <= In.Str2; Cred2 <= In.Cred2; Bool = true  out(0) => exit(0)
+Send_Signal<"S_Outer">                   '<composite>Double'                      $0001  in(0) <= entry(0); Int <= In.Int; Str <= In.Str; Cred <= In.Cred; Bool = false (default)  out(0) => 'Wrap'$0002
+# data node reads
+Get_Local_Variable                       '<composite>Outer'                       $0001  Initial_Value <= Monitor_Signal<"S_Outer">$0021.Int  used: Value; dropped: Local_Variable
+Get_Local_Variable                       '<composite>Wrap'                        $0001  Initial_Value <= In.Cred2  used: Value; dropped: Local_Variable
+# FILE save_mirror.gil
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Entity_Is_Created                   'New Node Graph'                         $0001  out(0) => Set_Node_Graph_Variable<"PlayerCred">$0017; used: Event_Source_Entity; dropped: Event_Source_GUID
+When_Mirrored_Save_Is_Retrieved          'New Node Graph'                         $0005  out(0) => Multiple_Branches$0006; used: Mirrored_Save_Request_Event_Name, Mirrored_Save_Request_Result, Mirrored_Save_Dictionary
+# execution node calls
+Double_Branch                            'New Node Graph'                         $0008  in(0) <= Multiple_Branches$0006 out(req); Condition <= Enumerations_Equal$0007  out(Yes) => Set_Custom_Variable<"2_mirror_1">$0009; out(No) => void
+Multiple_Branches                        'New Node Graph'                         $0006  in(0) <= When_Mirrored_Save_Is_Retrieved$0005; Control_Expression <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Request_Event_Name  out(Default) => void; out(req) => Double_Branch$0008
+Print_String                             'New Node Graph'                         $0016  in(0) <= Set_Custom_Variable<"2_mirror_1">$0009; String <= Split_Structure<"Structure">$0015.Add_variable_1  out(0) => void
+Request_Specified_Player_Mirrored_Save   'New Node Graph'                         $0002  in(0) <= Set_Node_Graph_Variable<"PlayerCredList">$0018; Player_Credential_List <= Get_Node_Graph_Variable<"PlayerCredList">$0020; Mirrored_Save_Request_Event_Name = "req"  out(0) => void
+Set_Custom_Variable<"2_mirror_1">        'New Node Graph'                         $0009  in(0) <= Double_Branch$0008 out(Yes); Target_Entity <= Get_Self_Entity$0010; Variable_Name = "2_mirror_1"; Variable_Value <= Get_Corresponding_Value_From_List$0012; Trigger_Event = false  out(0) => Print_String$0016
+Set_Node_Graph_Variable<"PlayerCred">    'New Node Graph'                         $0017  in(0) <= When_Entity_Is_Created$0001; Variable_Name = "PlayerCred"; Variable_Value <= Get_Target_Player_Credential$0004; Trigger_Event = false  out(0) => Set_Node_Graph_Variable<"PlayerCredList">$0018
+Set_Node_Graph_Variable<"PlayerCredList"> 'New Node Graph'                         $0018  in(0) <= Set_Node_Graph_Variable<"PlayerCred">$0017; Variable_Name = "PlayerCredList"; Variable_Value <= Assembly_List$0003; Trigger_Event = false  out(0) => Request_Specified_Player_Mirrored_Save$0002
+# data node reads
+Assembly_List                            'New Node Graph'                         $0003  _0 <= Get_Node_Graph_Variable<"PlayerCred">$0019  used: List
+Enumerations_Equal                       'New Node Graph'                         $0007  Enumeration_1 <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Request_Result; Enumeration_2 = Enum(Success)  used: Result
+Get_Corresponding_Value_From_List        'New Node Graph'                         $0012  List <= Get_List_of_Values_From_Dictionary$0011; ID = 0  used: Value
+Get_Corresponding_Value_From_List        'New Node Graph'                         $0014  List <= Split_Structure<"Mirrored Save">$0013.Data_Content; ID = 0  used: Value
+Get_List_of_Values_From_Dictionary       'New Node Graph'                         $0011  Dictionary <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Dictionary  used: Value_List
+Get_Node_Graph_Variable<"PlayerCred">    'New Node Graph'                         $0019  Variable_Name = "PlayerCred"  used: Variable_Value
+Get_Node_Graph_Variable<"PlayerCredList"> 'New Node Graph'                         $0020  Variable_Name = "PlayerCredList"  used: Variable_Value
+Get_Self_Entity                          'New Node Graph'                         $0010    used: Self_Entity
+Get_Target_Player_Credential             'New Node Graph'                         $0004  Target_Player <= When_Entity_Is_Created$0001.Event_Source_Entity  used: Player_Credential
+Split_Structure<"Mirrored Save">         'New Node Graph'                         $0013  Mirrored_Save <= Get_Corresponding_Value_From_List$0012  used: Data_Content; dropped: Primary_Key
+Split_Structure<"Structure">             'New Node Graph'                         $0015  Structure <= Get_Corresponding_Value_From_List$0014  used: Add_variable_1; dropped: Add_variable_2, Add_variable_3, Add_variable_4
+# FILE sharedmode_after.gil
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+# FILE sharedmode_before.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+# FILE sharedmode_before.gil
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+# FILE status_vfx.gia
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+Node_Graph_End_Boolean                   '<filter>0'                              $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>1'                              $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>2'                              $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>3'                              $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+# data node reads
+(none)

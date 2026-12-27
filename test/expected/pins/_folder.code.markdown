@@ -327,15 +327,6 @@
 | --- | --- | --- | --- | --- | --- |
 | `in#0` | "Count" | = | 1 | *Int* | default |
 | `in#1` | "0" | = | enum:0«No \| Default \| None» | *Enum* | default |
-| `in#2` | "1" | = | enum:0«No \| Default \| None» | *Enum* | default |
-| `in#3` | "2" | = | enum:0«No \| Default \| None» | *Enum* | default |
-| `in#4` | "3" | = | enum:0«No \| Default \| None» | *Enum* | default |
-| `in#5` | "4" | = | enum:0«No \| Default \| None» | *Enum* | default |
-| `in#6` | "5" | = | enum:0«No \| Default \| None» | *Enum* | default |
-| `in#7` | "6" | = | enum:0«No \| Default \| None» | *Enum* | default |
-| `in#8` | "7" | = | enum:0«No \| Default \| None» | *Enum* | default |
-| `in#9` | "8" | = | enum:0«No \| Default \| None» | *Enum* | default |
-| `in#10` | "9" | = | enum:0«No \| Default \| None» | *Enum* | default |
 
 \[12\] **Get Ray Filter Type List** (200110/1031) @(1740,355.7143)
 

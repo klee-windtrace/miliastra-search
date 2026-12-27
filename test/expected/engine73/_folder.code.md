@@ -1,5 +1,97 @@
 ﻿# FILE `classic_normal.gil`
 
+# FILE `nested_signals.gia`
+
+**DECL** "**S\_Outer**" SIGNAL\_NODE\_DECL guid='`1610612738`' role=dependency<br>
+DECL/**S\_Outer** SEND\_SIGNAL name='`S_Outer`' server\_node=1610612739 client\_node=1610612740<br>
+DECL/**S\_Outer** `in.flow#0` uid=1<br>
+DECL/**S\_Outer** `out.flow#0` uid=2<br>
+DECL/**S\_Outer** `in#0` "Int" : *Int* uid=4<br>
+DECL/**S\_Outer** `in#1` "Str" : *Str* uid=5<br>
+DECL/**S\_Outer** `in#2` "Cred" : *Cred* uid=6<br>
+DECL/**S\_Outer** `in#3` "Bool" : *Bol* enum\_family=1 uid=85<br>
+DECL/**S\_Outer** `meta#0` "Signal Name" uid=3<br>
+**DECL** "**S\_Inner**" SIGNAL\_NODE\_DECL guid='`1610612742`' role=dependency<br>
+DECL/**S\_Inner** SEND\_SIGNAL name='`S_Inner`' server\_node=1610612743 client\_node=1610612744<br>
+DECL/**S\_Inner** `in.flow#0` uid=33<br>
+DECL/**S\_Inner** `out.flow#0` uid=34<br>
+DECL/**S\_Inner** `in#0` "Int2" : *Int* uid=36<br>
+DECL/**S\_Inner** `in#1` "Str2" : *Str* uid=37<br>
+DECL/**S\_Inner** `in#2` "Cred2" : *Cred* uid=38<br>
+DECL/**S\_Inner** `in#3` "Bool" : *Bol* enum\_family=1 uid=81<br>
+DECL/**S\_Inner** `meta#0` "Signal Name" uid=35<br>
+**GRAPH** '*Graph*' ENTITY\_NODE\_GRAPH (guid 1073741825)<br>
+'*Graph*'/\[3\] **When Entity Is Created** (71) @(-673,-325)<br>
+'*Graph*'/\[3\] **When Entity Is Created** (71) `out.flow#0` -\> \[4\] **Outer** (1610612737) `in.flow#0`<br>
+'*Graph*'/\[4\] **Outer** (1610612737) user=COMPOSITE @(-276,-321)<br>
+'*Graph*'/\[5\] **Outer** (1610612737) user=COMPOSITE @(141,-278)<br>
+'*Graph*'/\[5\] **Outer** (1610612737) `in#0` "Str2" \<- \[4\] **Outer** (1610612737) `out#2` "Str" : *Str*<br>
+'*Graph*'/\[5\] **Outer** (1610612737) `in#1` "Cred2" \<- \[4\] **Outer** (1610612737) `out#3` "Value" : *Cred*<br>
+'*Graph*'/\[5\] **Outer** (1610612737) `in#2` "Int2" \<- \[4\] **Outer** (1610612737) `out#0` "Int" : *Int*<br>
+'*Graph*'/\[13\] **Unused** (1610612748) user=COMPOSITE @(-605.8571,37.714287)<br>
+**GRAPH** '<u>\<composite\></u>*Double*' ENTITY\_NODE\_GRAPH (guid 1610612739, decl 1610612747) role=dependency<br>
+'<u>\<composite\></u>*Double*'/PORTMAP `ext.in.flow#0` -\> \[1\] **Send Signal** (1610612738) `in.flow#0`<br>
+'<u>\<composite\></u>*Double*'/PORTMAP `ext.in#0` "Cred" -\> \[1\] **Send Signal** (1610612738) `in#2` "Cred"<br>
+'<u>\<composite\></u>*Double*'/PORTMAP `ext.in#1` "Str" -\> \[1\] **Send Signal** (1610612738) `in#1` "Str"<br>
+'<u>\<composite\></u>*Double*'/PORTMAP `ext.in#2` "Str2" -\> \[2\] **Wrap** (1610612746) `in#1` "Str2"<br>
+'<u>\<composite\></u>*Double*'/PORTMAP `ext.in#3` "Int" -\> \[1\] **Send Signal** (1610612738) `in#0` "Int"<br>
+'<u>\<composite\></u>*Double*'/PORTMAP `ext.out#0` "Value" -\> \[2\] **Wrap** (1610612746) `out#0` "Value"<br>
+'<u>\<composite\></u>*Double*'/\[1\] **Send Signal** (1610612738) user=SEND\_SIGNAL signal='`S_Outer`' @(-164.28572,0.71428573) sigver=2<br>
+'<u>\<composite\></u>*Double*'/\[1\] **Send Signal** (1610612738) `out.flow#0` -\> \[2\] **Wrap** (1610612746) `in.flow#0`<br>
+'<u>\<composite\></u>*Double*'/\[1\] **Send Signal** (1610612738) `meta.rpc#0` "Signal Name" = '`S_Outer`'<br>
+'<u>\<composite\></u>*Double*'/\[2\] **Wrap** (1610612746) user=COMPOSITE @(164.28572,-0.71428573)<br>
+**GRAPH** '<u>\<composite\></u>*Outer*' ENTITY\_NODE\_GRAPH (guid 1610612737, decl 1610612737) role=dependency<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.in.flow#0` -\> \[4\] **Print String** (1) `in.flow#0`<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.out.flow#0` -\> \[21\] **Monitor Signal** (1610612739) `out.flow#0`<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.out.flow#1` -\> \[22\] **Wrap** (1610612746) `out.flow#0`<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.in#0` "Str2" -\> \[20\] **Send Signal** (1610612742) `in#1` "Str2"<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.in#1` "Cred2" -\> \[20\] **Send Signal** (1610612742) `in#2` "Cred2"<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.in#2` "Int2" -\> \[22\] **Wrap** (1610612746) `in#0` "Int2"<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.out#0` "Int" -\> \[21\] **Monitor Signal** (1610612739) `out#3` "Int"<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.out#1` "Cred" -\> \[21\] **Monitor Signal** (1610612739) `out#5` "Cred"<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.out#2` "Str" -\> \[21\] **Monitor Signal** (1610612739) `out#4` "Str"<br>
+'<u>\<composite\></u>*Outer*'/PORTMAP `ext.out#3` "Value" -\> \[19\] **Double** (1610612747) `out#0` "Value"<br>
+'<u>\<composite\></u>*Outer*'/\[1\] **Get Local Variable** (18/20) variant=C\<T:Int\> @(293.07144,-469.14285)<br>
+'<u>\<composite\></u>*Outer*'/\[1\] **Get Local Variable** (18/20) `in#0` "Initial Value" \<- \[21\] **Monitor Signal** (1610612739) `out#3` "Int" : *Int*<br>
+'<u>\<composite\></u>*Outer*'/\[1\] **Get Local Variable** (18/20) `in#0` "Initial Value" = 0 : *Int* *(also wired)*<br>
+'<u>\<composite\></u>*Outer*'/\[1\] **Get Local Variable** (18/20) `out#1` "Value" = 0 : *Int*<br>
+'<u>\<composite\></u>*Outer*'/\[4\] **Print String** (1) @(332.14285,-206.71428)<br>
+'<u>\<composite\></u>*Outer*'/\[4\] **Print String** (1) `out.flow#0` -\> \[20\] **Send Signal** (1610612742) `in.flow#0`<br>
+'<u>\<composite\></u>*Outer*'/\[4\] **Print String** (1) `in#0` "String" \<- \[21\] **Monitor Signal** (1610612739) `out#4` "Str" : *Str*<br>
+'<u>\<composite\></u>*Outer*'/\[19\] **Double** (1610612747) user=COMPOSITE @(1435,-42.904762)<br>
+'<u>\<composite\></u>*Outer*'/\[19\] **Double** (1610612747) `in#0` "Cred" \<- \[22\] **Wrap** (1610612746) `out#0` "Value" : *Cred*<br>
+'<u>\<composite\></u>*Outer*'/\[19\] **Double** (1610612747) `in#3` "Int" \<- \[1\] **Get Local Variable** (18/20) `out#1` "Value" : *Int*<br>
+'<u>\<composite\></u>*Outer*'/\[20\] **Send Signal** (1610612742) user=SEND\_SIGNAL signal='`S_Inner`' @(651.4286,-39.57143) sigver=2<br>
+'<u>\<composite\></u>*Outer*'/\[20\] **Send Signal** (1610612742) `out.flow#0` -\> \[22\] **Wrap** (1610612746) `in.flow#0`<br>
+'<u>\<composite\></u>*Outer*'/\[20\] **Send Signal** (1610612742) `out.flow#0` -\> \[19\] **Double** (1610612747) `in.flow#0`<br>
+'<u>\<composite\></u>*Outer*'/\[20\] **Send Signal** (1610612742) `in#0` "Int2" \<- \[1\] **Get Local Variable** (18/20) `out#1` "Value" : *Int*<br>
+'<u>\<composite\></u>*Outer*'/\[20\] **Send Signal** (1610612742) `in#3` "Bool" = false : *Bol*<br>
+'<u>\<composite\></u>*Outer*'/\[20\] **Send Signal** (1610612742) `meta.rpc#0` "Signal Name" = '`S_Inner`'<br>
+'<u>\<composite\></u>*Outer*'/\[21\] **Monitor Signal** (1610612739) user=LISTEN\_SIGNAL signal='`S_Outer`' @(-167.85715,-41) sigver=2<br>
+'<u>\<composite\></u>*Outer*'/\[21\] **Monitor Signal** (1610612739) `out.flow#0` -\> \[4\] **Print String** (1) `in.flow#0`<br>
+'<u>\<composite\></u>*Outer*'/\[21\] **Monitor Signal** (1610612739) `out.flow#0` -\> \[20\] **Send Signal** (1610612742) `in.flow#0`<br>
+'<u>\<composite\></u>*Outer*'/\[21\] **Monitor Signal** (1610612739) `meta.rpc#0` "Signal Name" = '`S_Outer`'<br>
+'<u>\<composite\></u>*Outer*'/\[22\] **Wrap** (1610612746) user=COMPOSITE @(1036.6666,-401.9524)<br>
+'<u>\<composite\></u>*Outer*'/\[22\] **Wrap** (1610612746) `out.flow#0` -\> \[19\] **Double** (1610612747) `in.flow#0`<br>
+'<u>\<composite\></u>*Outer*'/\[22\] **Wrap** (1610612746) `in#1` "Str2" \<- \[21\] **Monitor Signal** (1610612739) `out#4` "Str" : *Str*<br>
+**GRAPH** '<u>\<composite\></u>*Unused*' ENTITY\_NODE\_GRAPH (guid 1610612740, decl 1610612748) role=dependency<br>
+'<u>\<composite\></u>*Unused*'/\[7\] **Monitor Signal** (1610612743) user=LISTEN\_SIGNAL signal='`S_Inner`' @(-231.5,-0.5) sigver=2<br>
+'<u>\<composite\></u>*Unused*'/\[7\] **Monitor Signal** (1610612743) `meta.rpc#0` "Signal Name" = '`S_Inner`'<br>
+'<u>\<composite\></u>*Unused*'/\[10\] **Send Signal** (1610612742) user=SEND\_SIGNAL signal='`S_Inner`' @(231.5,0.5) sigver=2<br>
+'<u>\<composite\></u>*Unused*'/\[10\] **Send Signal** (1610612742) `meta.rpc#0` "Signal Name" = '`S_Inner`'<br>
+**GRAPH** '<u>\<composite\></u>*Wrap*' ENTITY\_NODE\_GRAPH (guid 1610612738, decl 1610612746) role=dependency<br>
+'<u>\<composite\></u>*Wrap*'/PORTMAP `ext.in.flow#0` -\> \[2\] **Send Signal** (1610612742) `in.flow#0`<br>
+'<u>\<composite\></u>*Wrap*'/PORTMAP `ext.out.flow#0` -\> \[2\] **Send Signal** (1610612742) `out.flow#0`<br>
+'<u>\<composite\></u>*Wrap*'/PORTMAP `ext.in#0` "Int2" -\> \[2\] **Send Signal** (1610612742) `in#0` "Int2"<br>
+'<u>\<composite\></u>*Wrap*'/PORTMAP `ext.in#1` "Str2" -\> \[2\] **Send Signal** (1610612742) `in#1` "Str2"<br>
+'<u>\<composite\></u>*Wrap*'/PORTMAP `ext.in#2` "Cred2" -\> \[1\] **Get Local Variable** (18/3802) `in#0` "Initial Value"<br>
+'<u>\<composite\></u>*Wrap*'/PORTMAP `ext.in#2` "Cred2" -\> \[2\] **Send Signal** (1610612742) `in#2` "Cred2"<br>
+'<u>\<composite\></u>*Wrap*'/PORTMAP `ext.out#0` "Value" -\> \[1\] **Get Local Variable** (18/3802) `out#1` "Value"<br>
+'<u>\<composite\></u>*Wrap*'/\[1\] **Get Local Variable** (18/3802) variant=C\<T:Cred\> @(-25,-235)<br>
+'<u>\<composite\></u>*Wrap*'/\[2\] **Send Signal** (1610612742) user=SEND\_SIGNAL signal='`S_Inner`' @(0,0) sigver=2<br>
+'<u>\<composite\></u>*Wrap*'/\[2\] **Send Signal** (1610612742) `in#3` "Bool" = true : *Bol*<br>
+'<u>\<composite\></u>*Wrap*'/\[2\] **Send Signal** (1610612742) `meta.rpc#0` "Signal Name" = '`S_Inner`'
+
 # FILE `save_mirror.gil`
 
 **STRUCT** "**Structure**" guid='`1077936129`' id=1077936129 version=3<br>

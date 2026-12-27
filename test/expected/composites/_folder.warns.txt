@@ -7,9 +7,10 @@ ENTITY_NODE_GRAPH guid='1073741826' 'All_Composite' [test_All_Composite.gia]
 ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph' [test_composite.gia]
 ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph' [test_composite.gil]
 ENTITY_NODE_GRAPH guid='1073741841' 'VAR_TEST' [var_change.gia]
+Composite node guid='1610612748' '<composite>Test_Remap' [test_remap.gia]
 
 # limits
-composites: 40/1000 declared
+composites: 43/1000 declared
 signals: 2/99 declared
 prefabs (OBJECT): 2/1000
 dynamic entities (OBJECT_ENTITY): 5/3000

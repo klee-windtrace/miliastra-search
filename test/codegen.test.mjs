@@ -1,5 +1,6 @@
 ﻿// The pseudocode style (`code --pseudocode`, with `--optimize`, `--all-pins`, `--expand`) on the fixtures made for it: codetest_1.gia (server graph, creation graph,
 // filter graph) and codetest_2.gia (a status graph and the composites it calls). The complete outputs are in test/expected; these tests state the rules.
+import { renderReport } from '../src/present/index.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { run } from './expected.mjs';
@@ -36,10 +37,10 @@ test('flow pins are plain strings: a numeric pin is not prefixed, a data pin is 
 
 // ---- 2. outputs nobody reads ---------------------------------------------------------------------------------------------------------------------------
 test('an output that is not wired is not printed, unless --all-pins', () => {
-  const plain = caseOf(pseudo(ONE), 'node_0010'), all = caseOf(pseudo(ONE, '--all-pins'), 'node_0010');
-  assert.match(plain, /const \{\n\s+Local_Variable: Loc_01,\n\s+\} = Get_Local_Variable\("Var_0011", \{\n\s+Initial_Value: Bol\(false\), \/\/ \(default\)\n\s+\}\);/);
-  assert.doesNotMatch(plain, /Bol_02/);
-  assert.match(all, /Value: Bol_02,/);
+  const plain = caseOf(pseudo(ONE), 'node_0024'), all = caseOf(pseudo(ONE, '--all-pins'), 'node_0024');
+  assert.match(plain, /const \{\n\s+Value: Ety_02,\n\s+\} = Get_Local_Variable\("Var_0026", \{/);
+  assert.doesNotMatch(plain, /Local_Variable: Loc_/);
+  assert.match(all, /Local_Variable: Loc_01,\n\s+Value: Ety_02,/);
 });
 test('`uses` of every output is the number of reads in the report', () => {
   for (const file of [ONE, TWO]) for (const g of graphs(file)) {
@@ -58,19 +59,19 @@ test('`uses` of every output is the number of reads in the report', () => {
 // ---- 3. --optimize: a single output is read from the call ------------------------------------------------------------------------------------------
 test('--optimize: one output is read directly, also for an event and an assignment to `$.`', () => {
   const plain = pseudo(ONE), opt = pseudo(ONE, '--optimize');
-  assert.match(plain, /const \{\n\s+Self_Entity: Ety_01,\n\s+\} = Get_Self_Entity\("data_0004", \{\}\);/);
-  assert.match(opt, /Ety\(Get_Self_Entity\("data_0004", \{\}\)\.Self_Entity\)/);
+  assert.match(plain, /const \{\n\s+Self_Entity: Ety_01,\n\s+\} = Get_Self_Entity\$0004\(\{\}\);/);
+  assert.match(opt, /Ety\(Get_Self_Entity\$0004\(\{\}\)\.Self_Entity\)/);
   assert.match(caseOf(opt, 'node_0024'), /const Ety_02 = Get_Local_Variable\("Var_0026", \{\n\s+Initial_Value: \$\.Ety_001, \/\/ When_Entity_Is_Created\.Event_Source_Entity\n\s+\}\)\.Value;/);
   assert.match(caseOf(opt, 'node_0024'), /\$\.Ety_004 = Create_Prefab\(\{[^]*\}\)\.Created_Entity;/);
   // an event is awaited: the read needs parentheses, or it would be `await (call.Key)`
   assert.match(pseudo(TWO, '--optimize', '--expand'), /\$\.Str_012 = \(await When_Timer_Is_Triggered\(\{\n\s+Event: \$\.event,\n\s+\}\)\)\.Timer_Name;/);
   // a node with several printed outputs keeps its destructuring
-  assert.match(caseOf(opt, 'node_0024'), /const \{\n\s+Location: Vec_03,\n\s+Rotate: Vec_04,\n\s+\} = Get_Entity_Location_and_Rotation\(/);
+  assert.match(caseOf(opt, 'node_0024'), /const \{\n\s+Location: Vec_03,\n\s+Rotate: Vec_04,\n\s+\} = Get_Entity_Location_and_Rotation\$0025\(/);
   assert.match(opt, /\$\.Ety_001,\n\s+Event_Source_GUID: \$\.Gid_002,/, 'the event has two outputs that are read');
 });
 test('--optimize --all-pins: every output is printed, so a node with several outputs is destructured', () => {
   const text = pseudo(ONE, '--optimize', '--all-pins');
-  assert.match(caseOf(text, 'node_0010'), /const \{\n\s+Local_Variable: Loc_01,\n\s+Value: Bol_02,\n\s+\} = Get_Local_Variable\("Var_0011", \{\n\s+Initial_Value: Bol\(false\), \/\/ \(default\)/);
+  assert.match(caseOf(text, 'node_0024'), /const \{\n\s+Local_Variable: Loc_\d+,\n\s+Value: Ety_\d+,\n\s+\} = Get_Local_Variable\("Var_0026", \{/);
 });
 
 // ---- 4. --optimize: a value read once is written where it is read ---------------------------------------------------------------------------------
@@ -78,9 +79,7 @@ test('--optimize: an intermediate that is read once is not declared; its call st
   const opt = pseudo(ONE, '--optimize');
   assert.equal(caseOf(opt, 'node_0010'), `case 'node_0010':{ // called from 'node_0009: Double_Branch'
       Set_Local_Variable({
-        Local_Variable: Loc(Get_Local_Variable("Var_0011", {
-          Initial_Value: Bol(false), // (default)
-        }).Local_Variable),
+        Local_Variable: Loc(Var_0011.Local_Variable),
         Value: Int(1),
       });
       void "node_0013"; // Print_String`);
@@ -88,23 +87,19 @@ test('--optimize: an intermediate that is read once is not declared; its call st
       Set_Custom_Variable({
         Target_Entity: $.Ety_001, // When_Entity_Is_Created.Event_Source_Entity
         Variable_Name: "Var1",
-        Variable_Value: Ety(Get_Owner_Entity("data_0003", {
-          Target_Entity: Ety(Get_Self_Entity("data_0004", {}).Self_Entity),
-        }).Owner_Entity),
+        Variable_Value: Ety(Get_Owner_Entity\$0003({Target_Entity: Ety(Get_Self_Entity\$0004({}).Self_Entity)}).Owner_Entity),
         Trigger_Event: Bol(false),
       });
       void "node_0005"; // Set_Preset_Status`);
   // nested through three levels, and an argument of a generator
-  assert.match(caseOf(opt, 'node_0009'), /Condition: Bol\(Enumerations_Equal\("data_0008", \{\n\s+Enumeration_1: Enum\(Get_Entity_Type\("data_0007", \{\n\s+Target_Entity: Ety\(Get_Self_Entity\("data_0006", \{\}\)\.Self_Entity\),\n\s+\}\)\.Entity_Type\),/);
+  assert.match(caseOf(opt, 'node_0009'), /Condition: Bol\(Enumerations_Equal\$0008\(\{\n\s+Enumeration_1: Enum\(Get_Entity_Type\$0007\(\{Target_Entity: Ety\(Get_Self_Entity\$0006\(\{\}\)\.Self_Entity\)\}\)\.Entity_Type\),/);
   assert.doesNotMatch(opt, /\bconst (Bol_03|Enum_02)\b/);
 });
 test('--optimize: a value read twice is declared, and so is one whose node has two printed outputs', () => {
   const two = pseudo(TWO, '--optimize', '--expand');
-  assert.match(caseOf(two, 'node_0034'), /const Bol_02 = Get_Local_Variable\("(Comp_\d+_)?Var_\d{4}", \{\n\s+Initial_Value: Bol\(true\),\n\s+\}\)\.Value;/);
-  assert.match(caseOf(two, 'node_0034'), /Variable_Value: Bol_02, \/\/ Get_Local_Variable\.Value\n\s+Trigger_Event: Bol_02, \/\/ Get_Local_Variable\.Value/);
   const one = pseudo(ONE, '--optimize');
-  assert.match(caseOf(one, 'node_0024'), /Target_Entity: Ety_02, \/\/ Get_Local_Variable\.Value/);
-  assert.match(caseOf(one, 'node_0024'), /Owner_Entity: Ety_02, \/\/ Get_Local_Variable\.Value/);
+  assert.match(caseOf(one, 'node_0024'), /Target_Entity: Ety_02, \/\/ Var_0026\.Value/);
+  assert.match(caseOf(one, 'node_0024'), /Owner_Entity: Ety_02, \/\/ Var_0026\.Value/);
 });
 test('--optimize does not inline a `$.` variable and does not change the report', () => {
   const opt = pseudo(ONE, '--optimize');
@@ -195,6 +190,7 @@ test('a Gid names the stage and the players as well as the entities, a Pfb or a 
   for (const ty of ['Pfb', 'Cfg']) for (const v of [5, 6]) assert.equal(literalResource(index, id(ty, v)), null);
 });
 
+
 // ---- the output is code ----------------------------------------------------------------------------------------------------------------------------------
 test('every option set prints text that parses as JavaScript', () => {
   for (const file of [ONE, TWO]) for (const opts of [[], ['--optimize'], ['--all-pins'], ['--optimize', '--all-pins']]) {
@@ -205,7 +201,7 @@ test('--optimize prints less, and the same cases and jumps', () => {
   for (const file of [ONE, TWO]) {
     const plain = pseudo(file), opt = pseudo(file, '--optimize');
     assert.ok(opt.length < plain.length);
-    const skeleton = (t) => t.split('\n').filter((l) => /^\s+(case '|void |await GoTo|return GoTo|\$\.input)/.test(l));
+    const skeleton = (t) => t.split('\n').filter((l) => /^\s+(case '|void |await GoTo|return GoTo)/.test(l)); // `$.input` lines differ: see the test of the wired flow inputs
     assert.deepEqual(skeleton(opt), skeleton(plain));
   }
 });
@@ -230,7 +226,7 @@ test('Multiple Branches is a switch whose `default` is its first output; Double 
 });
 test('a branch nothing is wired to ends the case with Exit(); --optimize tests the call itself', () => {
   const opt = pseudo(ONE, '--optimize');
-  assert.equal(caseOf(opt, 'node_0031'), `case 'node_0031':{ // called from 'node_0029: Set_Custom_Variable'
+  assert.equal(caseOf(opt, 'node_0031'), `case 'node_0031':{ // called from 'node_0029: Set_Custom_Variable<"Test">'
       if(Double_Branch({
         Condition: Bol(true),
       }).Next=="Yes"){
@@ -254,7 +250,7 @@ test('a filter graph is one expression: no switch, a const per data node, and th
   const filter = text.slice(text.indexOf("ClientGraphs['New Filter Node Graph']"));
   assert.doesNotMatch(filter, /switch|case |GoTo/);
   assert.match(filter, /Node_Graph_End_Integer\(\{\n\s+Output_Result_Integer: Int_04, \/\/ Get_Maximum_Value_From_List\.Maximum_Value\n\s+Filter_Return_Type: Enum\("Filter Return Type", "Return Integer"\), \/\/ \(default\)\n\s+\}, Flt\(0\.30\)\);\n\};/);
-  assert.match(filter, /const \{\n\s+Self_Entity: Ety_01,\n\s+\} = Get_Self_Entity\("data_0005", \{\}\);/);
+  assert.match(filter, /const \{\n\s+Self_Entity: Ety_01,\n\s+\} = Get_Self_Entity\$0005\(\{\}\);/);
   const g = graphs(ONE).find((x) => x.name.name === 'New Filter Node Graph');
   assert.equal(g.pseudocode.flat, true);
   assert.equal(g.pseudocode.cases.length, 1);
@@ -265,17 +261,30 @@ test('a filter graph is one expression: no switch, a const per data node, and th
 });
 test('the filter graph written with --optimize is one call', () => {
   const text = pseudo(ONE, '--optimize');
-  assert.match(text.slice(text.indexOf("ClientGraphs['New Filter Node Graph']")), /^ClientGraphs\['New Filter Node Graph'\] = async function Filter_\d+\(\$,node\)\{\n  Node_Graph_End_Integer\(\{\n    Output_Result_Integer: Int\(Get_Maximum_Value_From_List\("data_0002", \{/);
+  assert.match(text.slice(text.indexOf("ClientGraphs['New Filter Node Graph']")), /^ClientGraphs\['New Filter Node Graph'\] = async function Filter_\d+\(\$,node\)\{\n  Node_Graph_End_Integer\(\{\n    Output_Result_Integer: Int\(Get_Maximum_Value_From_List\$0002\(\{/);
 });
 
 // ---- Get Local Variable ----------------------------------------------------------------------------------------------------------------------------------
 test('each Get Local Variable node has a name of its own: the same node reads as the same variable everywhere', () => {
   const one = pseudo(ONE);
-  assert.equal([...one.matchAll(/Get_Local_Variable\("Var_0011", /g)].length, 3, 'node 11 in three cases');
-  assert.match(one, /Get_Local_Variable\("Var_0026", /, 'node 26 is another variable');
+  assert.ok([...one.matchAll(/Get_Local_Variable\("Var_0026", /g)].length > 1, 'a wired one is written where it is read');
+  assert.equal([...one.matchAll(/Get_Local_Variable\("Var_0011", /g)].length, 1, 'one of a constant is declared once');
   const expanded = JSON.parse(run(['code', TWO, '--expand', '--format', 'json'])).code[0].items.filter((x) => x.type === 'graph');
-  const names = new Set(expanded.flatMap((g) => g.pseudocode.cases.flatMap((c) => [...c.data, c.call].filter((x) => x.function === 'Get_Local_Variable').map((x) => x.id))));
+  const names = new Set(expanded.flatMap((g) => g.pseudocode.locals.map((x) => x.id)));
   assert.ok(names.size >= 2 && [...names].every((n) => n.kind === 'var' && /^(Comp_\d{4}_)*Var_\d{4}$/.test(n.name)), 'behind the instance of an expanded composite');
+});
+
+test('a Get Local Variable of a constant is a `const` in front of the cases, read by its type and output; a wired one stays a data node', () => {
+  for (const opts of [[], ['--optimize'], ['--all-pins']]) {
+    const one = pseudo(ONE, ...opts);
+    assert.match(one, /\n  const Var_0011 = Get_Local_Variable\("Var_0011", \{Initial_Value: Bol\(false\)\}\);\n  switch\(node\)\{\n/);
+    assert.match(one, /Local_Variable: Loc\(Var_0011\.Local_Variable\),\n/);
+    assert.match(one, /Input: Bol\(Var_0011\.Value\)/);
+    assert.doesNotMatch(one, /const Var_0026|\/\/ Get_Local_Variable\./);
+    assert.match(one, /\/\/ Var_0026\.Value$/m, 'the notes of a wired one name it');
+  }
+  const g = graphs(ONE)[0].pseudocode;
+  assert.deepEqual(g.locals.map((c) => [c.id.name, c.outputs.map((o) => o.uses)]), [['Var_0011', [2, 1]]]);
 });
 
 // ---- composites ------------------------------------------------------------------------------------------------------------------------------------------
@@ -285,12 +294,12 @@ const RESOLUTION = 'test/cases/resolution/test_resolution.gia', NESTED = 'test/c
 
 test('a composite body is a function of its own: `In` lists its inputs, no node returns its data pins, a node runs the generator from there', () => {
   const two = pseudo(TWO);
-  assert.match(definition(two, 'Exposed Local'), /^Composite\['Exposed Local'\] = function Composite_\d+\(\$,Comp,In = \{\n  Target_Entity: Ety,\n\},node\)\{\n  if \(!node\)\{\n    const \{\n      Value: Bol_02,\n    \} = Get_Local_Variable\(Comp \+ "_Var_0037", \{\n      Initial_Value: Bol\(true\),\n    \}\);\n\n    return \{\n      Value: Bol_02, \/\/ Get_Local_Variable\.Value\n    \};\n  \}\n  return \(async function GoTo\(node\)\{\n    switch\(node\)\{\n/);
+  assert.match(definition(two, 'Exposed Local'), /^Composite\['Exposed Local'\] = function Composite_\d+\(\$,Comp,In = \{\n  Target_Entity: Ety,\n\},node\)\{\n  const Var_0037 = Get_Local_Variable\(Comp \+ "_Var_0037", \{Initial_Value: Bol\(true\)\}\);\n  if \(!node\)\{\n    return \{\n      Value: Bol\(Var_0037\.Value\),\n    \};\n  \}\n  return \(async function GoTo\(node\)\{\n    switch\(node\)\{\n/);
   assert.match(definition(two, 'Exposed Local'), /\n  \}\)\(node\);$/);
   // a body that only hands out data has no generator, one that only runs flow has no `if (!node)`
   assert.doesNotMatch(definition(two, 'Simple Data'), /async function/);
   assert.doesNotMatch(definition(two, 'Linear Flow'), /if \(!node\)/);
-  assert.match(definition(pseudo(TWO, '--optimize'), 'Simple Data'), /return \{\n      Value: Int\(Get_Local_Variable\(Comp \+ "_Var_0004", \{\n        Initial_Value: Int\(42\),\n      \}\)\.Value\),\n    \};/);
+  assert.match(definition(pseudo(TWO, '--optimize'), 'Simple Data'), /const Var_0004 = Get_Local_Variable\(Comp \+ "_Var_0004", \{Initial_Value: Int\(42\)\}\);\n  if \(!node\)\{\n    return \{\n      Value: Int\(Var_0004\.Value\),\n    \};/);
   // an input pin that stands for a pin of the composite is an argument of the node inside, read through `In` and forced for a native node
   assert.match(definition(two, 'Two Exclusive Outs'), /Double_Branch\(\{\n\s+Condition: In\.Condition,/);
   assert.doesNotMatch(two, /\$\.in\./);
@@ -302,8 +311,8 @@ test('a composite body is a function of its own: `In` lists its inputs, no node 
 test('a composite body is entered by the names of its flow inputs; one that leaves once returns the output, a generic one yields it', () => {
   const two = pseudo(TWO);
   const both = definition(two, 'Two In One Out');
-  assert.match(both, /case 'input: 0':\n\s+case 'node_0017':\{/);
-  assert.match(both, /case 'input: 1':\n\s+case 'node_0018':\{/);
+  assert.match(both, /case 'input: 0':\{ \/\/ case 'node_0017'\n/);
+  assert.match(both, /case 'input: 1':\{ \/\/ case 'node_0018'\n/);
   assert.match(both, /return \{ Next: "0" \};/);
   assert.doesNotMatch(both, /yield/);
   assert.match(definition(two, 'Two Exclusive Outs'), /if\(next=="Yes"\)\{\n\s+return \{ Next: "Yes" \};\n\s+\}else\{ \/\/ =="No"\n\s+return \{ Next: "No" \};/);
@@ -384,6 +393,14 @@ test('a composite call is written after its execution type: a call, an if / swit
   assert.deepEqual(c.find((x) => x.id === 'node_0042').callers, [], 'nothing is wired to it');
   assert.equal(c.every((x) => x.via.length === 0), true, 'nothing is expanded');
 });
+test('--optimize: a composite call with one wired flow input is given its name, and the jumps to it set none', () => {
+  const two = pseudo(TWO, '--optimize');
+  assert.match(caseOf(two, 'node_0012'), /await Composite\['Linear Flow'\]\(\$, "Comp_0012", \{\}, "input: 0"\);/);
+  assert.match(caseOf(two, 'node_0021'), /await Composite\['Two In One Out'\]\(\$, "Comp_0021", \{\}, \$\.input\);/, 'two wired inputs');
+  assert.match(caseOf(two, 'node_0042'), /\}, \$\.input\);/, 'nothing is wired to it');
+  assert.match(two, /\$\.input = "input: 1";\n\s+await GoTo\("node_0021"\); \/\/ Two_In_One_Out\n\s+return GoTo\("node_0025"\);/);
+  assert.match(two, /node === "node_0036" \? "input: 0" : node\.slice/);
+});
 test('a call node is one instance: its flow and its data pins name the same one, another call node names another', () => {
   const two = pseudo(TWO);
   const instances = (fn) => [...two.matchAll(new RegExp(`Composite\\['${fn}'\\]\\(\\$, "(Comp_\\d+)"`, 'g'))].map((m) => m[1]);
@@ -436,12 +453,12 @@ test('values are plain without --lazy: no lazy value anywhere, with or without -
     assert.doesNotMatch(text, /\blazy\b|\bunlz\b|Lazy values/, `${file} ${opts.join(' ')}`);
   }
   const plain = pseudo(RESOLUTION);
-  assert.match(plain, /Composite\['Create Composite Node'\]\(\$, "Comp_\d+", \{\n\s+x: Str_\d+, \/\/ Get_Custom_Variable\.Variable_Value\n\s+\}\)/);
+  assert.match(plain, /Composite\['Create Composite Node'\]\(\$, "Comp_\d+", \{\n\s+x: Str_\d+, \/\/ Get_Custom_Variable(<"\w+">)?\.Variable_Value\n\s+\}\)/);
   assert.match(plain, /Input_1: Str_\d+, \/\/ Create_Composite_Node\.y/);
   // --optimize writes a value that is read once where it is read
-  assert.match(pseudo(RESOLUTION, '--optimize'), /Input_1: Composite\['Create Composite Node'\]\(\$, "Comp_\d+", \{\n\s+x: Str\(Get_Custom_Variable\("data_\d{4}", \{[^]*?\}\)\.Variable_Value\),\n\s+\}\)\.y,/);
+  assert.match(pseudo(RESOLUTION, '--optimize'), /Input_1: Composite\['Create Composite Node'\]\(\$, "Comp_\d+", \{\n\s+x: Str\(Get_Custom_Variable\$\d{4}\(\{[^]*?\}\)\.Variable_Value\),\n\s+\}\)\.y,/);
   // a body returns what its outputs are, and a port is read as it was given
-  assert.match(definition(pseudo(TWO, '--optimize'), 'Exposed Computed'), /return \{\n\s+Result: Bol\(Greater_Than\("data_0047", \{/);
+  assert.match(definition(pseudo(TWO, '--optimize'), 'Exposed Computed'), /return \{\n\s+Result: Bol\(Greater_Than\$0047\(\{/);
   assert.match(definition(pseudo(TWO), 'Two Exclusive Outs'), /Double_Branch\(\{\n\s+Condition: In\.Condition,/);
   // no document has a block comment any more
   assert.equal([...pseudo(TWO).matchAll(/^\/\*$/gm)].length, 0);
@@ -452,12 +469,12 @@ test('--lazy: lazy values only where composites are involved, with or without --
   assert.equal([...lazy.matchAll(/^function lazy\(x\) \{$/gm)].length, 1);
   assert.ok(lazy.indexOf('function lazy(x)') < lazy.indexOf("Composite['Calling Twice'] ="));
   // a composite hands out lazy outputs, a native node reads a port forced, a caller forces what a composite handed out
-  assert.match(definition(lazy, 'Exposed Computed'), /Result: lazy\(\(\)=> Bol\(Greater_Than\("data_0047", \{/);
+  assert.match(definition(lazy, 'Exposed Computed'), /Result: lazy\(\(\)=> Bol\(Greater_Than\$0047\(\{/);
   assert.match(definition(lazy, 'Exposed Native'), /Player_Entity: unlz\(In\.Player_Entity\)/);
   assert.match(lazy, /Variable_Value: unlz\(Composite\['Simple Data'\]\(\$, "Comp_\d+", \{\}\)\.Value\)/);
   // a data node whose value goes into a composite is lazy, and so is whatever it is computed from; a native node forces what it reads
-  assert.match(pseudo(RESOLUTION, '--lazy'), /const \{[^}]*\} = lazy\(\(\)=> Get_Custom_Variable\(/);
-  assert.match(pseudo(RESOLUTION, '--lazy'), /x: Str_\d+, \/\/ Get_Custom_Variable\.Variable_Value/);
+  assert.match(pseudo(RESOLUTION, '--lazy'), /const \{[^}]*\} = lazy\(\(\)=> Get_Custom_Variable\$\d{4}\(/);
+  assert.match(pseudo(RESOLUTION, '--lazy'), /x: Str_\d+, \/\/ Get_Custom_Variable(<"\w+">)?\.Variable_Value/);
   // a graph with no composite in it has none of it, and nothing else is wrapped
   for (const file of [ONE]) {
     const text = pseudo(file, '--lazy');
@@ -499,22 +516,23 @@ test('every call agrees with the definition it calls: the name, the inputs, the 
 // ---- --expand ---------------------------------------------------------------------------------------------------------------------------------------------
 test('--expand writes a composite call as the nodes of its body; the definitions are the same', () => {
   const flat = pseudo(TWO, '--expand'), calls = pseudo(TWO);
-  assert.match(flat, /case 'node_0012\.node_0008':\{ \/\/ called from 'node_0005: Set_Node_Graph_Variable'/);
+  assert.match(flat, /case 'node_0012\.node_0008':\{ \/\/ called from 'node_0005: Set_Node_Graph_Variable<"gvar">'/);
   assert.match(flat, /case 'node_0025\.node_0010':[^]*?Double_Branch\(\{\n\s+Condition: Bol\(false\),/);
   assert.doesNotMatch(flat.slice(0, flat.indexOf("Composite['Calling Twice'] = ")), /Composite\[/, 'no call is left in the graph');
   assert.doesNotMatch(calls, /case 'node_0012\.node_0008'/);
   const defs = (t) => t.slice(t.indexOf("Composite['Calling Twice'] = "));
   assert.equal(defs(flat), defs(calls));
   // what a composite hands out is read where the body was put
-  assert.match(caseOf(flat, 'node_0005'), /\} = Get_Local_Variable\("Comp_0007_Var_0004", \{\n\s+Initial_Value: Int\(42\),\n\s+\}\);/);
+  assert.match(flat, /const Comp_0007_Var_0004 = Get_Local_Variable\("Comp_0007_Var_0004", \{Initial_Value: Int\(42\)\}\);/);
+  assert.match(caseOf(flat, 'node_0005'), /Variable_Value: Int\(Comp_0007_Var_0004\.Value\),/);
   // the variables of an expanded body are the instance's: the final name is written out, where a body shown on its own puts it behind its own instance
-  assert.match(caseOf(flat, 'node_0034'), /Get_Local_Variable\("Comp_0042_Var_0037", \{/);
+  assert.match(flat, /Get_Local_Variable\("Comp_0042_Var_0037", \{/);
   assert.match(definition(calls, 'Exposed Local'), /Get_Local_Variable\(Comp \+ "_Var_0037", \{/);
   // every case of an expanded body says which call it is in
-  assert.match(caseOf(flat, 'node_0012.node_0008'), /\{ \/\/ called from 'node_0005: Set_Node_Graph_Variable'\n\s+\/\/ in composite Linear Flow \(node_0012\)\n/);
+  assert.match(caseOf(flat, 'node_0012.node_0008'), /\{ \/\/ called from 'node_0005: Set_Node_Graph_Variable<"gvar">'\n\s+\/\/ in composite Linear Flow \(node_0012\)\n/);
   assert.doesNotMatch(calls, /\/\/ in composite/);
   assert.match(pseudo(NESTED, '--expand'), /\/\/ in composite Create Composite Node \(node_0014\) > Create Composite Node\(1\) \(node_0007\)/);
-  assert.match(caseOf(flat, 'node_0034'), /Variable_Value: Bol_02, \/\/ Get_Local_Variable\.Value/);
+  assert.match(caseOf(flat, 'node_0034'), /Variable_Value: Bol\(Comp_0042_Var_0037\.Value\),/);
   // it decides what the report holds: the pseudocode of the JSON report, and the option the report records
   const plain = JSON.parse(run(['code', TWO, '--format', 'json'])), expanded = JSON.parse(run(['code', TWO, '--expand', '--format', 'json']));
   assert.equal(plain.header.options.expand, false);
@@ -532,12 +550,14 @@ test('--expand writes a composite call as the nodes of its body; the definitions
 // ---- who calls a case ------------------------------------------------------------------------------------------------------------------------------------
 test('a case names the cases that send it the flow: none, one or several', () => {
   const text = pseudo(ONE);
-  assert.match(text, /case 'node_0005':\{ \/\/ called from 'node_0002: Set_Custom_Variable'$/m);
+  assert.match(text, /case 'node_0005':\{ \/\/ called from 'node_0002: Set_Custom_Variable<"Var1">'$/m);
   assert.match(text, /case 'node_0013':\{ \/\/ 2 callers: \['node_0010: Set_Local_Variable', 'node_0012: Set_Local_Variable'\]$/m);
-  assert.match(pseudo(TWO), /case 'node_0048':\{ \/\/ no callers$/m);
+  // a case that an input of the composite enters and no node does: its own id is no label, only said
+  assert.match(definition(pseudo(TWO), 'Exposed Computed'), /\n      case 'input: 0':\{ \/\/ case 'node_0048'\n/);
+  assert.doesNotMatch(pseudo(TWO), /case 'node_0048':|'node_0048':\{ \/\/ no callers/);
   assert.doesNotMatch(text, /case 'event_0001':\{ \/\//, 'an event is not called');
   const c = graphs(ONE)[0].pseudocode.cases.find((x) => x.id === 'node_0013');
-  assert.deepEqual(c.callers, [{ id: 'node_0010', function: 'Set_Local_Variable' }, { id: 'node_0012', function: 'Set_Local_Variable' }]);
+  assert.deepEqual(c.callers, [{ id: 'node_0010', function: 'Set_Local_Variable', subtitle: null }, { id: 'node_0012', function: 'Set_Local_Variable', subtitle: null }]);
 });
 test('in the rich page the callers are links to their cases, the plain page has no links', () => {
   const rich = run(['code', ONE, '--pseudocode', '--format', 'html']), plain = run(['code', ONE, '--pseudocode', '--format', 'htm']);
@@ -624,13 +644,14 @@ test('an unreachable case starts with `throw \'unreachable\';`, and no other cas
 test('a composite body that no reachable code enters or reads is unreachable as a whole; one a reachable case only reads is not', () => {
   // the 30 composites of the folder fixture are not called from anywhere
   const folders = pseudo('test/cases/mounts/composite_folders.gil');
-  assert.equal([...folders.matchAll(/^  throw 'unreachable';$/gm)].length, 30);
-  assert.match(folders, /^Composite\['01'\] = function Composite_\d+\(\$,Comp,In = \{\},node\)\{\n  throw 'unreachable';\n/m);
+  assert.equal([...folders.matchAll(/^  \/\/ UNUSED COMPOSITE$/gm)].length, 30);
+  assert.match(folders, /^Composite\['01'\] = function Composite_\d+\(\$,Comp,In = \{\},node\)\{\n  \/\/ UNUSED COMPOSITE\n/m);
+  assert.doesNotMatch(folders, /^  throw 'unreachable';$/m);
   assert.ok(graphs('test/cases/mounts/composite_folders.gil').filter((g) => g.composite_body).every((g) => g.pseudocode.unreachable));
   // codetest_2: its cases that call composites are partly unreachable, but every composite is used by reachable code: the flow, a data read, an event
   assert.deepEqual(graphs(TWO).filter((g) => g.pseudocode.unreachable), []);
-  assert.doesNotMatch(definition(pseudo(TWO), 'Exposed Native'), /unreachable/);
-  assert.doesNotMatch(definition(pseudo(TWO, '--expand'), 'Exposed Native'), /unreachable/, 'the same when the body is expanded and its output read');
+  assert.doesNotMatch(definition(pseudo(TWO), 'Exposed Native'), /UNUSED/);
+  assert.doesNotMatch(definition(pseudo(TWO, '--expand'), 'Exposed Native'), /UNUSED/, 'the same when the body is expanded and its output read');
   assert.equal(graphs(ONE).every((g) => g.pseudocode.unreachable === false), true);
 });
 
@@ -722,10 +743,10 @@ test('all: the code part comes last, and takes --pseudocode and --optimize', () 
   const text = run(['all', ONE, '--with-code', '--format', 'text']);
   const at = (h) => text.search(new RegExp(`^# ${h}$`, 'm'));
   assert.ok(at('INFO') >= 0 && at('INFO') < at('DUMP') && at('DUMP') < at('REFS') && at('REFS') < at('WARNS') && at('WARNS') < at('CODE'));
-  assert.deepEqual(JSON.parse(run(['all', ONE, '--with-code', '--format', 'json'])).all, ['info', 'dump', 'refs', 'warns', 'code']);
+  assert.deepEqual(JSON.parse(run(['all', ONE, '--with-code', '--format', 'json'])).all, ['info', 'dump', 'refs', 'calls', 'warns', 'code']);
   const pseudo_ = run(['all', ONE, '--with-code', '--pseudocode', '--optimize', '--format', 'text']);
   assert.match(pseudo_, /ServerGraphs\['New Node Graph'\] = async function/);
-  assert.match(pseudo_, /Ety\(Get_Self_Entity\("data_0004", \{\}\)\.Self_Entity\)/);
+  assert.match(pseudo_, /Ety\(Get_Self_Entity\$0004\(\{\}\)\.Self_Entity\)/);
   assert.ok(pseudo_.search(/^# WARNS$/m) < pseudo_.indexOf('ServerGraphs['));
 });
 
@@ -740,14 +761,15 @@ test('the page: Rich is the first format (the default), and the All tab has --ps
 });
 
 // ---- the id of a node in a call ------------------------------------------------------------------------------------------------------------------------
-test('a call names its node as the editor does: `Comp_NNNN`, `Var_NNNN` and `data_NNNN` in front of the pin object, an execution node by its case', () => {
+test('a call names its node as the editor does: `Comp_NNNN` and `Var_NNNN` in front of the pin object, `$NNNN` behind the name of a data node, an execution node by its case', () => {
   const text = pseudo(ONE);
-  assert.match(text, /Get_Self_Entity\("data_0004", \{\}\)/, 'a data node without inputs');
-  assert.match(text, /Get_Owner_Entity\("data_0003", \{\n\s+Target_Entity: Ety_01,/, 'a data node with inputs');
+  assert.match(text, /Get_Self_Entity\$0004\(\{\}\)/, 'a data node without inputs');
+  assert.match(text, /Get_Owner_Entity\$0003\(\{\n\s+Target_Entity: Ety_01,/, 'a data node with inputs');
+  assert.doesNotMatch(text, /"data_\d+"/);
   assert.match(text, /Get_Local_Variable\("Var_0011", \{/, 'a local variable');
   assert.doesNotMatch(text, /\}, "Var_\d+"\)/, 'the name is not behind the pins any more');
   assert.match(caseOf(text, 'node_0002'), /^\s+Set_Custom_Variable\(\{$/m, 'an execution node takes the pin object alone');
-  assert.doesNotMatch(text, /(?:Set_Custom_Variable|Create_Prefab|Finite_Loop)\("(?:data|node)_/);
+  assert.doesNotMatch(text, /(?:Set_Custom_Variable|Create_Prefab|Finite_Loop)\("(?:data|node)_|(?:Set_Custom_Variable|Create_Prefab|Finite_Loop)#/);
   const order = pseudo('test/cases/composites/composite_order.gia');
   assert.match(order, /Composite\['C1'\]\(\$, "Comp_0021", \{\}, \$\.input\)/, 'the instance is the id of the call node (node 21)');
   assert.match(order, /Composite\['C5'\]\(\$, "Comp_0026", /);
@@ -756,17 +778,18 @@ test('a call names its node as the editor does: `Comp_NNNN`, `Var_NNNN` and `dat
   assert.ok(cases.every((c) => c.call.id == null), 'the call of a case is an execution node or a composite call');
   assert.ok(calls.filter((x) => !cases.some((c) => c.call === x)).every((x) => x.id != null || x.composite), 'every other call has an id');
   assert.deepEqual(calls.find((x) => x.function === 'Get_Self_Entity').id.kind, 'data');
-  assert.deepEqual(calls.find((x) => x.function === 'Get_Local_Variable').id, { kind: 'var', name: 'Var_0011' });
+  assert.deepEqual(calls.find((x) => x.function === 'Get_Local_Variable').id, { kind: 'var', name: 'Var_0026' });
+  assert.deepEqual(graphs(ONE)[0].pseudocode.locals[0].id, { kind: 'var', name: 'Var_0011' });
   assert.equal(calls.find((x) => x.function === 'Set_Custom_Variable').id, null);
   // expanded: behind the ids of the calls
   const expanded = pseudo(TWO, '--expand');
   assert.match(expanded, /Get_Local_Variable\("Comp_0007_Var_0004", /);
-  assert.match(expanded, /Greater_Than\("node_\d{4}\.data_0047", /);
+  assert.match(expanded, /Greater_Than\$\d{4}\$0047\(/);
 });
 
 // ---- orphaned data nodes, constants, the explanation block --------------------------------------------------------------------------------------------------
 const ORDER = 'test/cases/codegen/data_order.gia';
-test('data nodes nothing reads end up in a final unreachable case: the longest chain\'s sink alone, its providers above it', () => {
+test('data nodes nothing reads end up in a final unreachable case: chains in the order of their sinks\' ids, each sink behind its providers', () => {
   const text = pseudo(ORDER);
   const i = text.indexOf("case 'orphaned':{");
   assert.ok(i > 0);
@@ -774,8 +797,13 @@ test('data nodes nothing reads end up in a final unreachable case: the longest c
   assert.match(body, /^case 'orphaned':\{\n\s+throw 'unreachable';/);
   assert.equal(text.slice(0, i).includes("case 'orphaned'"), false);
   // the sink of the first chain is a bare call, the nodes it needs are declared above it
-  assert.match(body, /\} = _3D_Vector_Normalization\("data_0018"[^]*?\} = Split_3D_Vector\("data_0016"[^]*?\} = Sign_Operation\("data_0017"[^]*?\n\s+Take_Larger_Value\("data_0015"/);
+  assert.match(body, /\} = _3D_Vector_Normalization\$0018\([^]*?\} = Split_3D_Vector\$0016\([^]*?\} = Sign_Operation\$0017\([^]*?\n\s+Take_Larger_Value\$0015\(/);
   assert.doesNotMatch(body, /const \{[^}]*\} = Take_Larger_Value/);
+  // the sinks stand in the order of their node ids, whatever the length of their chains
+  for (const g of graphs(ORDER)) {
+    const sinks = (g.pseudocode.orphans ?? []).map((c) => c.call.node.index);
+    assert.deepEqual(sinks, [...sinks].sort((a, b) => a - b), g.name.name);
+  }
   // a graph that has orphans is not flat, and the report carries them
   const orphans = graphs(ORDER).flatMap((g) => g.pseudocode.orphans || []);
   assert.ok(orphans.length >= 2 && orphans.every((c) => Array.isArray(c.data) && c.call));
@@ -812,10 +840,30 @@ test('the operator enums of math, comparison, logic and type conversion nodes ar
 });
 test('a dictionary learns what it maps from the pins it is wired to; a pin the database types just Dict says nothing about its types', () => {
   const one = pseudo('test/cases/codegen/codetest_1.gia', '--optimize');
-  assert.match(one, /Dict\(Ety,Ety,Assembly_Dictionary\(/); // from what feeds Key_0 / Value_0
-  assert.match(one, /Dict\(Any,Int,Get_Custom_Variable\(/); // the value from the list the next node makes of it, the key is not told
+  assert.match(one, /Dict\(Ety,Ety,Assembly_Dictionary\$\d{4}\(/); // from what feeds Key_0 / Value_0
+  assert.match(one, /Dict\(Any,Int,Get_Custom_Variable\$\d{4}\(/); // the value from the list the next node makes of it, the key is not told
   // Add Unit Status's parameter dictionary: the database names what it maps (string to float)
   assert.match(pseudo('test/cases/codegen/codetest_2.gia'), /Dict\(Str,Flt,\[\]\), \/\/ \(default\)/);
+});
+
+test('--optimize: a data node given one value without a comment has it on the line of its call', () => {
+  const opt = pseudo(ONE, '--optimize'), plain = pseudo(ONE);
+  assert.match(opt, /Get_Owner_Entity\$0003\(\{Target_Entity: Ety\(Get_Self_Entity\$0004\(\{\}\)\.Self_Entity\)\}\)/);
+  assert.doesNotMatch(plain, /\$\d{4}\(\{[A-Za-z_]/, 'only with --optimize');
+  // a comment on the line, or a second value, keeps the lines
+  assert.match(opt, /Assembly_List\$0028\(\{\n\s+_0: Int\(0\), \/\/ \(default\)\n/);
+  assert.match(opt, /Get_Random_Integer\$0020\(\{\n\s+Lower_Limit: /);
+  // an execution node keeps its lines
+  assert.doesNotMatch(opt, /(?:Print_String|Destroy_Entity|Double_Branch)\(\{[A-Za-z_]/);
+});
+test('the nameless meta pin a client node stores is no input: left out unless --all-pins', () => {
+  const file = 'test/cases/skills/skill_bow.gia';
+  const calls = graphs(file).flatMap((g) => g.pseudocode.cases.map((c) => c.call));
+  const turning = calls.filter((c) => c.function === 'Player_Turning');
+  assert.ok(turning.length && turning.every((c) => c.args.some((a) => a.pin.kind === 'meta_rpc' && a.hidden)));
+  const text = pseudo(file), all = pseudo(file, '--all-pins');
+  assert.doesNotMatch(text, /Player_Turning\(\{[^}]*_0:/);
+  assert.match(all, /Player_Turning\(\{[^}]*_0: Int\(0\), \/\/ \(default\)/);
 });
 
 test('flowLabel keeps the underscores of a name and drops only the characters it cannot hold', async () => {
@@ -833,4 +881,25 @@ test('a comment the author wrote on a node is a `///` line in its own style; gen
   assert.match(text, /^\s*\/\/\/ Comment$/m);
   assert.doesNotMatch(text, /^\s*\/\/\/ (in composite|called from)/m);
   assert.match(run(['code', file, '--pseudocode', '--format', 'html']), /<span class="jsUserComment">\/\/\/ Comment<\/span>/);
+});
+
+// ---- the flow inputs of a composite ----------------------------------------------------------------------------------------------------------------------
+const REMAP = 'test/cases/composites/test_remap.gia';
+test('a flow input that leads to a node which is told its flow input is a case of its own, which sets it and jumps', () => {
+  const plain = pseudo(REMAP);
+  const remap = definition(plain, 'Test_Remap');
+  assert.match(remap, /case 'input: 0':\{\n\s+input = "0";\n\s+return GoTo\("node_0001"\); \/\/ Finite_Loop\n\s+\}\n\s+case 'input: Break_Loop':\{\n\s+input = "Break_Loop";\n\s+return GoTo\("node_0001"\);/);
+  assert.match(remap, /case 'input: 2':\{\n\s+input = "input: 3";\n\s+return GoTo\("node_0009"\); \/\/ Test_Double\n\s+\}\n\s+case 'node_0009':\{ \/\/ 2 callers: \['node_0001: Finite_Loop', 'input: 2'\]/);
+  // one flow input that leads to two pins of a node makes two jumps
+  assert.match(definition(plain, 'Test_Double'), /case 'input: 5':\{\n\s+input = "input: 0";\n\s+await GoTo\("node_0001"\); \/\/ Test_Triple\n\s+input = "input: 2";\n\s+return GoTo\("node_0001"\);/);
+});
+test('--optimize: a flow input that leads to a composite call with one wired flow input is a label of its case', () => {
+  // the report is edited so that the call of Test_Double in Test_Remap has one wired flow input, the one its composite's input 2 leads to
+  const report = JSON.parse(run(['code', REMAP, '--pseudocode', '--format', 'json']));
+  const ps = report.code[0].items.find((x) => x.type === 'graph' && x.name.name === 'Test_Remap').pseudocode;
+  const c = ps.cases.find((x) => x.id === 'node_0009');
+  c.call.sole_input = 'input: 3';
+  c.ports[0].targets[0].sole = true;
+  const text = renderReport(report, { format: 'text', pseudocode: true, optimize: true }).text;
+  assert.match(text, /case 'input: 2':\n\s+case 'node_0009':\{ \/\/ called from 'node_0001: Finite_Loop'\n\s+await Composite\['Test_Double'\]\(\$, Comp \+ "_Comp_0009", \{\}, "input: 3"\);/);
 });

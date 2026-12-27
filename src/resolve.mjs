@@ -4,9 +4,10 @@ import { pinKindName } from './model.mjs';
 
 const KIND_SYSCALL = 22000, KIND_STUB = 22001;
 export const MULTI_BRANCH = 3; // shell node id of "Multiple Branches": in.flow#0, in#0 = Control Expression, in#1 = valid_pin_list, out.flow#0 = Default, out.flow#k = branch k
-// Assembly List / Assembly Dictionary (every variant): the editor stores 100 slots (in#1..in#100) whatever the node holds, and the hidden
+// Assembly List / Assembly Dictionary / Get Entity Type List (every variant): the editor has a fixed row of slots (in#1..in#100, ten of them for the type
+// list) whatever the node holds, and the hidden
 // in#0 "Count" says how many of them the person added with the "+" button (a dictionary counts its keys and values, one each); it is stored only when it differs from the default the database holds.
-const ASSEMBLY_NODES = new Set([169, 200049, 200191, 1788, 200152, 200228]);
+const ASSEMBLY_NODES = new Set([169, 200049, 200191, 1788, 200152, 200228, 200050, 200312]);
 const VALID_PIN_LIST = { kind: 3, index: 1 };
 const isValidPinList = (p) => p.kind === VALID_PIN_LIST.kind && p.index === VALID_PIN_LIST.index;
 
@@ -94,7 +95,7 @@ export class Resolver {
     return n;
   }
 
-  /** True for a slot of an Assembly List / Dictionary beyond its count: a placeholder the editor stores (or a slot the node does not have), not something the person added. */
+  /** True for a slot of a node with a `Count` (ASSEMBLY_NODES) beyond that count: a placeholder the editor stores (or a slot the node does not have), not something the person added. */
   isPlaceholderPin(node, info, pin) {
     if (!ASSEMBLY_NODES.has(info?.shellId) || pin.kind !== 3 || pin.index < 1) return false;
     return pin.index > this.assemblyCount(node, info);

@@ -18,12 +18,12 @@ schema-less dump (`raw`). Users are content authors auditing their own node grap
 | `JSON.md` + `schema/report.schema.json` | Authors of third-party software | The JSON report every mode prints (`--format json`). |
 | `schema/gia.merged.proto` + `schema/CHANGELOG.md` | Anyone checking a field number | Field and enum reference, and notes on it (not a change log). |
 
-A behaviour change to `refs`, `dump`, `code` or `check` comes with a test and a matching update to whichever document owns that fact.
+A behaviour change to `refs`, `calls`, `dump`, `code` or `check` comes with a test and a matching update to whichever document owns that fact.
 
 ## Layers (read in this order)
 
 `container.mjs` → `decode.mjs` / `protoparse.mjs` → `gil.mjs` + `mounts.mjs` → `model.mjs` → `nodedb.mjs` / `resolve.mjs` → `staticres.mjs` → `refs.mjs` /
-`analyze.mjs` → `info.mjs` / `dump.mjs` / `code.mjs` → `report.mjs` (the JSON report of a mode) → `present/` (renders a report; `doc.mjs`, `theme.mjs`, `output/`, `filter.mjs`, `saved.mjs` for a report saved as JSON) → `cli.mjs`. `refs.mjs` is by far the largest and most intricate file
+`analyze.mjs` → `info.mjs` / `dump.mjs` / `code.mjs` / `calls.mjs` → `report.mjs` (the JSON report of a mode) → `present/` (renders a report; `doc.mjs`, `theme.mjs`, `output/`, `filter.mjs`, `saved.mjs` for a report saved as JSON) → `cli.mjs`. `refs.mjs` is by far the largest and most intricate file
 (composite attribution in particular): read its section of `TECHNICAL.md` before touching it, and re-derive the numbers in
 `test/composite-inheritance.test.mjs` by hand before trusting a refactor there.
 
@@ -40,11 +40,12 @@ A behaviour change to `refs`, `dump`, `code` or `check` comes with a test and a 
 * **Styling lives only in `src/present/theme.mjs`.** Builders say what a piece *is* (`S('key', …)`, `graph(…)`, `T` messages); nothing styles by pattern-matching text.
 * **The `text` output is the contract people grep.** `test/expected/` is meant to fail when output changes: read the diff, then `npm run update-expected`.
 * **GUIDs are file-local, and per kind inside a `.gil`.** Never join across files or kinds by GUID; join signals/structs/composites by name, and graphs by GUID *and* service domain.
+* **Placeholder slots of Assembly List / Dictionary / Get Entity Type List are left out on purpose** (`isPlaceholderPin`), also with `--all-pins`: they are up to 100 empty entries a node.
 * **Node pins are sparse.** Never assume a pin object exists; identify pins by `(kind, index)`. An absent pin is the node's default, which the file does not state (data: `triggerDefault` in `ref-rules.json`).
 * **Resources are listed in the editor's order** (`orderResources` in `model.mjs`, applied once in `parseBundle`); do not sort again in a printer.
 * **Which node pins carry names is data** (`data/ref-rules.json`), not code. Adding a named-pin node is usually one entry.
 * Adding a CLI option: update `HELP` in `cli.mjs` (grouped by the modes it affects), the web page's `TABS` if the page should expose it, and README.
-* Modes are always listed in the order `info, dump, code, refs, warns, check, raw`, then `all` (the mode made of the others), then `llm` (`all` with fixed options, and without warns unless it writes an archive with `--tar`; web tab last). The parts of an `all` report are `info, dump, refs, warns`, then `code` (`ALL_PARTS`, the order of the web tabs).
+* Modes are always listed in the order `info, dump, code, refs, calls, warns, check, raw`, then `all` (the mode made of the others), then `llm` (`all` with fixed options, and without warns unless it writes an archive with `--tar`; web tab last). The parts of an `all` report are `info, dump, refs, calls, warns`, then `code` (`ALL_PARTS`, the order of the web tabs).
 * **Options that decide what a report holds** (`--show-tag`, `--kind`, ... : `present/options.mjs`) belong to the report builder and are recorded in `header.options`; a renderer reads them from the header. A new one goes into `options.mjs`, `reportOptions`, the schema and `JSON.md`. **Options that only choose what is shown** (`--details`, `--all-pins`, `--pseudocode`, `--optimize`, `--lazy`, `--dedup`, `--short`, `--tab`) are not recorded: the report always holds that data and `renderReport` takes them as render options (`all` always shows the details).
 * **A report is complete or there is none**: a file error or two files with the same name end the run before any output; an `--output` file is written only for exit code 0. Reports show file *names* only (`parseBundle` gets `basename`).
 * Pseudocode (`src/pseudocode.mjs`, `src/flow.mjs` for the execution type of every node and composite, `present/pseudocode.mjs`): all flow / data analysis in the engine, the renderer only prints (a search is the one exception: `searchedNodes` in `present/code.mjs` greps the plain listing, then the renderer keeps the found cases) (`--all-pins`, `--optimize`, `--lazy` are render options); suite tests on the `codegen` / `codegen72` fixtures (`test/codegen.test.mjs`, engine 7.1.0 / 7.2.0 files, hence their own categories).

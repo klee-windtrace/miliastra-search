@@ -3,7 +3,7 @@ GRAPH '<skill>New Character Skill Node Graph' SKILL_NODE_GRAPH (guid 1082130433)
 '<skill>New Character Skill Node Graph'/[1] Node Graph Starts (200042/2001) out.flow#0 -> [3] Play Timed Effects (200038/2000) in.flow#0
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) @(375,1)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#0 "Special Effects Asset Configuration ID" = id:2 : Cfg
-'<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#1 "Location" <- [4] 3D Vector Zoom (200066/134) out#0 "Result" : Vec
+'<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#1 "Location" <- [4] 3D Vector Zoom _sic_ Scaling (200066/134) out#0 "Result" : Vec
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#1 "Location" = (0, 0, 0) : Vec (default) (also wired)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#2 "Rotate" <- [5] Get Ray Detection Result (200109/1047) out#0 "On-Hit Location" : Vec
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#2 "Rotate" = (0, 0, 0) : Vec (default) (also wired)
@@ -12,10 +12,10 @@ GRAPH '<skill>New Character Skill Node Graph' SKILL_NODE_GRAPH (guid 1082130433)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) in#5 "Play Default Sound Effect" = true : Bol (default)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) meta.rpc#0 = 0 : Int (default)
 '<skill>New Character Skill Node Graph'/[3] Play Timed Effects (200038/2000) meta.rpc#0 bound_to meta.rpc#1 ref=200038
-'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom (200066/134) @(-42,195)
-'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom (200066/134) in#0 "Zoom Multiplier" = 0.00 : Flt (default)
-'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom (200066/134) in#1 "3D Vector" = (0, 0, 0) : Vec (default)
-'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom (200066/134) out#0 "Result" = (0, 0, 0) : Vec (default)
+'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom _sic_ Scaling (200066/134) @(-42,195)
+'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom _sic_ Scaling (200066/134) in#0 "Zoom Multiplier" = 0.00 : Flt (default)
+'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom _sic_ Scaling (200066/134) in#1 "3D Vector" = (0, 0, 0) : Vec (default)
+'<skill>New Character Skill Node Graph'/[4] 3D Vector Zoom _sic_ Scaling (200066/134) out#0 "Result" = (0, 0, 0) : Vec (default)
 '<skill>New Character Skill Node Graph'/[5] Get Ray Detection Result (200109/1047) @(-113.25,499.25)
 '<skill>New Character Skill Node Graph'/[5] Get Ray Detection Result (200109/1047) in#0 "Detect Initiator Entity" <- [6] Get Self Entity (200033/1013) out#0 "Self Entity" : Ety
 '<skill>New Character Skill Node Graph'/[5] Get Ray Detection Result (200109/1047) in#1 "Launch Location" = (0, 0, 0) : Vec (default)

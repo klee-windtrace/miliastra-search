@@ -35,6 +35,9 @@ const CASES = [
   ['info', [G + 'sample_3.gia', L + 'stage_3.gil'], [], ['--search', 'class=', '--match', '^CLASS'], { search: 'class=', match: '^CLASS' }],
   ['info', [G + 'sample_1.gia', G + 'sample_2.gia'], [], ['--search', 'count=1', '--no-file-prefix'], { search: 'count=1', noFilePrefix: true }],
   ['refs', [G + 'sample_2.gia'], [], [], {}],
+  ['calls', [G + 'sample_2.gia'], [], [], {}],
+  ['calls', [C + 'test_All_Composite.gia', C + 'test_composite.gil'], [], ['--all-pins'], { allPins: true }],
+  ['calls', [C + 'test_composite.gil'], [], ['--search', 'Print', '--context', '1'], { search: 'Print', context: 1 }],
   ['refs', [G + 'sample_0_main.gia'], ['--sort-desc'], [], {}],
   ['refs', [C + 'test_composite.gil', C + 'var_change.gia'], [], ['--search', 'get', '--context', '1'], { search: 'get', context: 1 }],
   ['refs', [M + 'test_mount.gil'], [], [], {}],
@@ -111,7 +114,7 @@ test('a file that cannot be read or decoded stops the run: no output, no output 
   const bad = path.join(dir, 'bad.gia').replace(/\\/g, '/');
   fs.writeFileSync(bad, buf);
   const out = path.join(dir, 'out.json');
-  for (const mode of ['info', 'dump', 'refs', 'warns', 'check', 'all']) {
+  for (const mode of ['info', 'dump', 'refs', 'calls', 'warns', 'check', 'all']) {
     for (const format of ['text', 'html', 'json']) {
       const r = cli([mode, G + 'sample_2.gia', bad, '--format', format]);
       assert.equal(r.code, 1, `${mode} ${format}`);
@@ -140,7 +143,7 @@ test('a run that does not succeed does not write the output file (nothing matche
 
 test('files are shown by name only, in every mode and format; files with the same name are refused', () => {
   const files = [G + 'sample_2.gia', L + 'stage_3.gil', C + 'var_change.gia'];
-  for (const mode of ['info', 'dump', 'refs', 'warns', 'check', 'all']) {
+  for (const mode of ['info', 'dump', 'refs', 'calls', 'warns', 'check', 'all']) {
     for (const format of ['text', 'markdown', 'html', 'json']) {
       const r = cli([mode, ...files, '--format', format]);
       assert.equal(r.code, 0, `${mode} ${format}`);
@@ -212,7 +215,7 @@ test('json cannot be combined with grep or --key', () => {
 test('every kind of reference, finding and part shows up in some report and fits the schema', () => {
   // a wide net: all fixture categories through refs and warns, so the schema is checked against real values of every optional field
   const files = ['gia', 'gil', 'composites', 'resolution', 'mounts'].flatMap((cat) => fs.readdirSync(path.join(root, 'test', 'cases', cat)).filter((n) => /\.(gia|gil)$/.test(n)).map((n) => `test/cases/${cat}/${n}`));
-  for (const mode of ['refs', 'warns', 'check', 'info']) {
+  for (const mode of ['refs', 'calls', 'warns', 'check', 'info']) {
     const { report } = reportOf([mode, ...files]);
     assert.deepEqual(validate(report, schema), [], mode);
   }

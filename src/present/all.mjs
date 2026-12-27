@@ -8,13 +8,14 @@ import { codeDocs, searchedNodes } from './code.mjs';
 import { pseudocodeDocument } from './pseudocode.mjs';
 import { fileGroups } from './files.mjs';
 import { refsDocument } from './refs.mjs';
+import { callsDocs } from './calls.mjs';
 import { warnsDocument } from './warns.mjs';
 
 const heading = (name) => ({ t: 'title', spans: name[0].toUpperCase() + name.slice(1), text: [[marker('# '), S('heading', name.toUpperCase())]] });
 // inside the document of `all` the title of each part is a heading of its own, below the part's heading
 const demote = (blocks) => blocks.map((b) => (b.t === 'title' ? { ...b, t: 'heading', level: 2 } : b));
 
-/** Print the all report. Its dump part shows the details unless `noDetails` is set; `dedup` and `short` are the rendering options of the dump and info parts; `allPins`, `pseudocode`, `optimize` and `lazy` those of the code part. */
+/** Print the all report. Its dump part shows the details unless `noDetails` is set; `dedup` and `short` are the rendering options of the dump and info parts; `allPins`, `pseudocode`, `optimize` and `lazy` those of the code part (`allPins` of the calls part too). */
 export function printAll(report, printer, { noFilePrefix = false, allPins = false, pseudocode = false, optimize = false, lazy = false, dedup = false, short = false, noDetails = false } = {}) {
   const { files } = report.header;
   const multi = files.length > 1;
@@ -31,6 +32,7 @@ export function printAll(report, printer, { noFilePrefix = false, allPins = fals
       }
         return { name, groups: fileGroups(codeDocs(sub, { allPins }), { multi, noFilePrefix }), sep: false };
       case 'refs': { const d = refsDocument(sub); if (d.empty) { printer.note('no references found'); printer.fail(); } return { name, groups: [{ prefix: '', blocks: d.blocks }], sep: false }; }
+      case 'calls': return { name, groups: fileGroups(callsDocs(sub, { allPins }), { multi, noFilePrefix }), sep: true };
       case 'warns': return { name, groups: [{ prefix: '', blocks: warnsDocument(sub) }], sep: false };
       default: throw new Error(`the all report lists the unknown mode "${name}"`);
     }

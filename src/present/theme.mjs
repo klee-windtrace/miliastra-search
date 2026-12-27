@@ -67,6 +67,17 @@ export const STYLES = {
   jsString:   { ansi: ['yellow'],              md: 'code',   quote: '"' },  // "MyVar", "Loop_Body", "node_0002"
   jsComment:  { ansi: ['gray'],                md: 'italic' },    // // generated notes: (default), enum names, callers
   jsUserComment: { ansi: ['blue'],             md: 'italic' },    // /// the comment the author wrote on a node
+  // ---- calls ----
+  callName:   { ansi: ['bold', 'brightGreen'], md: 'bold' },      // the name column: signal, composite or node
+  compositeRef:{ ansi: ['yellow'],             md: 'italic', quote: "'" },  // a composite as the source or target of a wire
+  subtitle:   { ansi: ['yellow'],              md: 'none',   quote: '"' },  // the <"name"> under a node's title
+  flowName:   { ansi: ['cyan'],                md: 'none' },      // a flow pin of a node: out(Yes), in(Break_Loop)
+  callId:     { ansi: ['brightRed'],           md: 'none' },      // $0012: the id of a node, in its own column and behind a name
+  unusedRow:  { ansi: ['red'],                 md: 'bold' },      // UNUSED: the node of a row never runs
+  defaultNote:{ ansi: ['gray'],                md: 'none' },      // (default): an input nobody wired or edited
+  droppedName:{ ansi: ['brightRed'],           md: 'none' },      // an output nothing reads, behind `dropped:`
+  // the id behind the function of a data node in the pseudocode: Get_Self_Entity$0012
+  nodeRefId:  { ansi: ['gray'],                md: 'none' },
   // ---- references (refs) ----
   kind:       { ansi: ['magenta'],                md: 'code' },      // graph_variable, custom_variable, signal, ...
   role:       { ansi: ['brightBlue'],          md: 'none' },      // get, set, listen, send, call, ...

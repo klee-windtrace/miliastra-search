@@ -12,6 +12,7 @@ GRAPH 'New Node Graph' ENTITY_NODE_GRAPH (guid 1073741825)
 'New Node Graph'/[9] Multiple Branches (3) out.flow#1 "1" -> [15] Create Composite Node(1) (1610612738) in.flow#0
 'New Node Graph'/[9] Multiple Branches (3) in#0 "Control Expression" <- [3] When Tab Is Selected (307) out#2 "Tab ID" : Int
 'New Node Graph'/[9] Multiple Branches (3) in#0 "Control Expression" = 0 : Int (also wired)
+'New Node Graph'/[9] Multiple Branches (3) in#1 "valid_pin_list" = [1] : L<Int>
 'New Node Graph'/[15] Create Composite Node(1) (1610612738) user=COMPOSITE @(480.42856,307)
 'New Node Graph'/[15] Create Composite Node(1) (1610612738) out.flow#0 "Yes" -> [4] Set Preset Status (66) in.flow#0
 'New Node Graph'/[15] Create Composite Node(1) (1610612738) in#0 "Input" <- [1] Create Composite Node (1610612737) out#0 "Value" : Int

@@ -122,6 +122,18 @@ VARIABLE_CHANGE 1077936131:"Stone Functional Platform" (20001274) 'Add variable 
 graph_variable   "Variable_1" (Pfb)                 ['New Node Graph']: 0 get, 0 set
 literal_id       "Pfb:1077936129" (OBJECT:"Stone Functional Platform") 2 Variables: 'New Node Graph' "Variable_1"; OBJECT_ENTITY:"Stone Functional Platform" "Add variable 1"
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+(none)
+# execution node calls
+(none)
+# data node reads
+(none)
+
 # WARNS
 # findings
 INFO  declared-but-unused: graph variable "Variable_1" (Pfb) in graph 'New Node Graph' is declared but no node references it by literal name

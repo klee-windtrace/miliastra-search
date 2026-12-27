@@ -4,7 +4,7 @@
 // The format is documented in JSON.md and described by schema/report.schema.json.
 //
 //   { header: { software, version, mode, files, options }, <mode>: ... }
-//   { header: { ..., mode: 'all' }, all: [modes], info: ..., dump: ..., code: null, refs: ..., warns: ... }
+//   { header: { ..., mode: 'all' }, all: [modes], info: ..., dump: ..., code: null, refs: ..., calls: ..., warns: ... }
 //
 // `code` is part of an `all` report only with the option `with_code` (it is by far the biggest part).
 import { host } from './host.mjs';
@@ -12,6 +12,7 @@ import { fileInfo } from './info.mjs';
 import { fileCheck } from './check.mjs';
 import { fileDump } from './dump.mjs';
 import { fileCode, nodeUsage } from './code.mjs';
+import { fileCalls } from './calls.mjs';
 import { rawTree } from './raw.mjs';
 import { analyzeBundle } from './analyze.mjs';
 import { buildRefs, buildOverviewRows, loadRules, referenceJson, refUnused, findingJson, limitsJson, unusedJson } from './refs.mjs';
@@ -19,7 +20,7 @@ import { MODE_OPTIONS, DEFAULT_TOP_GRAPHS, ALL_PARTS } from './present/options.m
 
 export const SOFTWARE = 'miliastra-search';
 /** Modes that have a report. */
-export const REPORT_MODES = ['info', 'dump', 'code', 'refs', 'warns', 'check', 'raw', 'all'];
+export const REPORT_MODES = ['info', 'dump', 'code', 'refs', 'calls', 'warns', 'check', 'raw', 'all'];
 
 const softwareVersion = () => JSON.parse(host.data('package.json')).version;
 
@@ -67,7 +68,7 @@ function warnsPayload({ findings, limits, unused }, options) {
 }
 
 /**
- * The report of `mode` (info, dump, code, refs, warns, check or all) over the decoded bundles. `options` as from reportOptions(). Whatever several
+ * The report of `mode` (info, dump, code, refs, calls, warns, check or all) over the decoded bundles. `options` as from reportOptions(). Whatever several
  * modes share (the analysis of each file, the reference index) is computed once, so `all` costs little more than its slowest part.
  */
 export function buildReport(mode, { bundles, db, options }) {
@@ -81,6 +82,7 @@ export function buildReport(mode, { bundles, db, options }) {
     code: () => bundles.map((b, i) => fileCode(b, db, { analysis: analysis()[i], expand: options.expand })),
     check: () => bundles.map((b, i) => fileCheck(b, db, { analysis: analysis()[i] })),
     refs: () => refsPayload(refsIndex(), options, usedNodesOf(bundles, analysis, db)),
+    calls: () => bundles.map((b, i) => fileCalls(b, db, { analysis: analysis()[i], name: options.name ?? null })),
     warns: () => warnsPayload(refsIndex(), options),
   };
   if (mode === 'all') {

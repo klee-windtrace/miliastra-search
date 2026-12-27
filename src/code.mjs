@@ -49,7 +49,7 @@ const resourceOfBundle = (bundle) => {
   const resources = resourceGuidIndexOf(bundle);
   return (val) => { const hit = literalResource(resources, val); return hit ? { class_name: hit.className, name: hit.name } : null; };
 };
-const codeBuilder = (bundle, db, analysis, expand) => pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf: resourceOfBundle(bundle), expandComposites: expand });
+export const codeBuilder = (bundle, db, analysis, expand) => pseudocodeBuilder(bundle, db, analysis, { valueJson, resourceOf: resourceOfBundle(bundle), expandComposites: expand });
 
 /**
  * Which nodes of a file run: `(graph resource) -> Set` of `path/index` (see `usedNodes` in pseudocode.mjs). The graphs are seen with their composite calls
@@ -98,6 +98,7 @@ export function fileCode(bundle, db, { analysis = null, expand = false } = {}) {
 
     const nodes = [...g.nodes].sort((a, b) => a.index - b.index).map((n) => {
       const info = labels.get(n.index);
+      // the slots of an Assembly List / Dictionary beyond its count are left out on purpose, whatever the options: they would be up to 100 empty entries
       const pins = n.pins.filter((p) => !R.isPlaceholderPin(n, info, p)).sort((a, b) => a.kind - b.kind || a.index - b.index).map((p) => ({
         kind: pinKindName(p.kind), index: p.index, name: R.pinName(info, p).name ?? null, type: pinTypeLabel(p, g),
         hidden: R.isHiddenPin(info, p), // Multiple Branches: its case list is shown as the names of its branches

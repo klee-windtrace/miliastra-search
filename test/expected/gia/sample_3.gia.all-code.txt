@@ -40,6 +40,22 @@ struct           "Structure_1"                      defined guid=1077936130 fiel
                                                     1 assemble: ['Structs']
                                                     1 split: ['Structs']
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+(none)
+# event nodes
+When_Entity_Is_Removed_Destroyed         'Structs'                                $0008  out(0) => Modify_Structure<"Structure">$0002; dropped: Event_Source_GUID
+# execution node calls
+Modify_Structure<"Structure">            'Structs'                                $0002  in(0) <= When_Entity_Is_Removed_Destroyed$0008; Structure <= Assemble_Structure<"Structure">$0004; Add_variable_1 = "" (default); 是否设置_Add_variable_1 <= Split_Structure<"Structure">$0006; 是否设置_Add_variable_1_2 = true  out(0) => Modify_Structure<"Structure_1">$0010
+Modify_Structure<"Structure_1">          'Structs'                                $0010  in(0) <= Modify_Structure<"Structure">$0002; Structure_1 = {} (default); Add_variable_1 = [] (default); 是否设置_Add_variable_1 <= Split_Structure<"Structure_1">$0014.Add_variable_1; Add_variable_2 = true; 是否设置_Add_variable_2 = Enum(No) (default); Add_variable_3 = false; 是否设置_Add_variable_3 <= Assemble_Structure<"Structure">$0004; Add_variable_4 = true; 是否设置_Add_variable_4 = Enum(No) (default); 是否设置_Add_variable_4_2 = false  out(0) => void
+# data node reads
+Assemble_Structure<"Structure">          'Structs'                                $0004  Add_variable_1 = "9"  used: Structure
+Assemble_Structure<"Structure_1">        'Structs'                                $0013  Add_variable_1 = [] (default); Add_variable_2 = 8; Add_variable_3 = {} (default); Add_variable_4 = [] (default)  used: Structure_1
+Split_Structure<"Structure">             'Structs'                                $0006  Structure <= Assemble_Structure<"Structure">$0004  used: Add_variable_1
+Split_Structure<"Structure_1">           'Structs'                                $0014  Structure_1 <= Assemble_Structure<"Structure_1">$0013  used: Add_variable_1; dropped: Add_variable_2, Add_variable_3, Add_variable_4
+
 # WARNS
 # findings
 (no findings)

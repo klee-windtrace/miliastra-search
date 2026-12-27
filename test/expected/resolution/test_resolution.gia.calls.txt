@@ -1,0 +1,77 @@
+# signal calls
+(none)
+# composite calls
+Create Composite Node                    '<composite>Create Composite Node(1)'    $0032  x <= In.yy  used: y
+Create Composite Node                    'Dynamic'                                $0024  x <= Get_Custom_Variable<"test">$0023  used: y
+Create Composite Node<"gvar4">           'Dynamic'                                $0031  x <= 'Create Composite Node(1)'<"gvar4">$0035  used: y
+Create Composite Node<"gvar4">           'Static'                                 $0031  x <= 'Create Composite Node(1)'<"gvar4">$0035  used: y
+Create Composite Node<"test2">           UNUSED 'Indirect'                        $0004  x = "test2"  used: y
+Create Composite Node<"tm">              'Static'                                 $0024  x <= Get_Local_Variable$0025.Value  used: y
+Create Composite Node(1)<"gvar4">        'Dynamic'                                $0035  yy = "gvar4"  used: yy
+Create Composite Node(1)<"gvar4">        'Static'                                 $0035  yy = "gvar4"  used: yy
+Create Composite Node(1)<"test3">        UNUSED 'Indirect'                        $0006  yy <= Get_Local_Variable$0007.Value  used: yy
+# event nodes
+When_Custom_Variable_Changes             'Dynamic'                                $0001  out(0) => Multiple_Branches$0005; used: Variable_Name; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value, Post_Change_Value
+When_Custom_Variable_Changes             'Static'                                 $0001  out(0) => Multiple_Branches$0005; used: Variable_Name; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value, Post_Change_Value
+When_Global_Timer_Is_Triggered           'Dynamic'                                $0004  out(0) => Settle_Stage$0022; dropped: Event_Source_Entity, Event_Source_GUID, Timer_Name
+When_Global_Timer_Is_Triggered           'Static'                                 $0004  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Timer_Name
+When_Node_Graph_Variable_Changes         'Dynamic'                                $0002  out(0) => Double_Branch$0008; used: Variable_Name, Post_Change_Value; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value
+When_Node_Graph_Variable_Changes         'Static'                                 $0002  out(0) => Double_Branch$0008; used: Variable_Name; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value, Post_Change_Value
+When_Timer_Is_Triggered                  'Dynamic'                                $0003  out(0) => Double_Branch$0019; used: Event_Source_Entity, Timer_Name; dropped: Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
+When_Timer_Is_Triggered                  'Static'                                 $0003  out(0) => Double_Branch$0019; used: Timer_Name; dropped: Event_Source_Entity, Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
+# execution node calls
+Double_Branch                            'Dynamic'                                $0008  in(0) <= When_Node_Graph_Variable_Changes$0002; Condition <= Equal$0009  out(Yes) => Settle_Stage$0010; out(No) => Double_Branch$0011
+Double_Branch                            'Dynamic'                                $0011  in(0) <= Double_Branch$0008 out(No); Condition <= Equal$0012  out(Yes) => void; out(No) => Multiple_Branches$0014
+Double_Branch                            'Dynamic'                                $0015  in(0) <= Multiple_Branches$0014; Condition <= Equal$0016  out(Yes) => Settle_Stage$0028; out(No) => Double_Branch$0029
+Double_Branch                            'Dynamic'                                $0019  in(0) <= When_Timer_Is_Triggered$0003; Condition <= Equal$0020  out(Yes) => Settle_Stage$0026; out(No) => void
+Double_Branch                            'Dynamic'                                $0029  in(0) <= Double_Branch$0015 out(No); Condition <= Equal$0030  out(Yes) => void; out(No) => void
+Double_Branch                            'Static'                                 $0008  in(0) <= When_Node_Graph_Variable_Changes$0002; Condition <= Equal$0009  out(Yes) => Settle_Stage$0010; out(No) => Double_Branch$0011
+Double_Branch                            'Static'                                 $0011  in(0) <= Double_Branch$0008 out(No); Condition <= Equal$0012  out(Yes) => void; out(No) => Multiple_Branches$0014
+Double_Branch                            'Static'                                 $0015  in(0) <= Multiple_Branches$0014; Condition <= Equal$0016  out(Yes) => Settle_Stage$0028; out(No) => Double_Branch$0029
+Double_Branch                            'Static'                                 $0019  in(0) <= When_Timer_Is_Triggered$0003; Condition <= Equal$0020  out(Yes) => Settle_Stage$0026; out(No) => void
+Double_Branch                            'Static'                                 $0029  in(0) <= Double_Branch$0015 out(No); Condition <= Equal$0030  out(Yes) => void; out(No) => void
+Multiple_Branches                        'Dynamic'                                $0005  in(0) <= When_Custom_Variable_Changes$0001; Control_Expression <= When_Custom_Variable_Changes$0001.Variable_Name  out(Default) => Multiple_Branches$0007; out(var1) => void; out(var2) => Settle_Stage$0006
+Multiple_Branches                        'Dynamic'                                $0007  in(0) <= Multiple_Branches$0005 out(Default); Control_Expression <= When_Custom_Variable_Changes$0001.Variable_Name  out(Default) => Settle_Stage$0021; out(var3) => void
+Multiple_Branches                        'Dynamic'                                $0014  in(0) <= Double_Branch$0011 out(No); Control_Expression <= When_Node_Graph_Variable_Changes$0002.Variable_Name  out(Default) => Double_Branch$0015
+Multiple_Branches                        'Static'                                 $0005  in(0) <= When_Custom_Variable_Changes$0001; Control_Expression <= When_Custom_Variable_Changes$0001.Variable_Name  out(Default) => Multiple_Branches$0007; out(var1) => void; out(var2) => Settle_Stage$0006
+Multiple_Branches                        'Static'                                 $0007  in(0) <= Multiple_Branches$0005 out(Default); Control_Expression <= When_Custom_Variable_Changes$0001.Variable_Name  out(Default) => void; out(var3) => void
+Multiple_Branches                        'Static'                                 $0014  in(0) <= Double_Branch$0011 out(No); Control_Expression <= When_Node_Graph_Variable_Changes$0002.Variable_Name  out(Default) => Double_Branch$0015
+Settle_Stage                             'Dynamic'                                $0006  in(0) <= Multiple_Branches$0005 out(var2); Success = false (default)  out(0) => void
+Settle_Stage                             'Dynamic'                                $0010  in(0) <= Double_Branch$0008 out(Yes); Success = false (default)  out(0) => void
+Settle_Stage                             'Dynamic'                                $0021  in(0) <= Multiple_Branches$0007 out(Default); Success = false (default)  out(0) => void
+Settle_Stage                             'Dynamic'                                $0022  in(0) <= When_Global_Timer_Is_Triggered$0004; Success = false (default)  out(0) => void
+Settle_Stage                             'Dynamic'                                $0026  in(0) <= Double_Branch$0019 out(Yes); Success = false (default)  out(0) => void
+Settle_Stage                             'Dynamic'                                $0028  in(0) <= Double_Branch$0015 out(Yes); Success = false (default)  out(0) => void
+Settle_Stage                             'Static'                                 $0006  in(0) <= Multiple_Branches$0005 out(var2); Success = false (default)  out(0) => void
+Settle_Stage                             'Static'                                 $0010  in(0) <= Double_Branch$0008 out(Yes); Success = false (default)  out(0) => void
+Settle_Stage                             'Static'                                 $0026  in(0) <= Double_Branch$0019 out(Yes); Success = false (default)  out(0) => void
+Settle_Stage                             'Static'                                 $0028  in(0) <= Double_Branch$0015 out(Yes); Success = false (default)  out(0) => void
+Stop_Timer<"test4">                      UNUSED 'Indirect'                        $0009  in(0) <= void; Target_Entity <= Get_Self_Entity$0010; Timer_Name <= Get_Node_Graph_Variable<"test2">$0011  out(0) => void
+# data node reads
+Equal                                    'Dynamic'                                $0009  Input_1 <= When_Node_Graph_Variable_Changes$0002.Variable_Name; Input_2 = "gvar1"  used: Result
+Equal                                    'Dynamic'                                $0012  Input_1 <= Get_Local_Variable$0013.Value; Input_2 <= When_Node_Graph_Variable_Changes$0002.Post_Change_Value  used: Result
+Equal                                    'Dynamic'                                $0016  Input_1 <= Get_Local_Variable$0017.Value; Input_2 <= Get_Node_Graph_Variable<"name">$0018  used: Result
+Equal                                    'Dynamic'                                $0020  Input_1 <= 'Create Composite Node'$0024; Input_2 <= When_Timer_Is_Triggered$0003.Timer_Name  used: Result
+Equal                                    'Dynamic'                                $0030  Input_1 <= 'Create Composite Node'<"gvar4">$0031; Input_2 <= Get_Local_Variable$0017.Value  used: Result
+Equal                                    'Static'                                 $0009  Input_1 <= When_Node_Graph_Variable_Changes$0002.Variable_Name; Input_2 = "gvar1"  used: Result
+Equal                                    'Static'                                 $0012  Input_1 <= Get_Local_Variable$0013.Value; Input_2 <= When_Node_Graph_Variable_Changes$0002.Variable_Name  used: Result
+Equal                                    'Static'                                 $0016  Input_1 <= Get_Local_Variable$0017.Value; Input_2 <= Get_Node_Graph_Variable<"name">$0018  used: Result
+Equal                                    'Static'                                 $0020  Input_1 <= 'Create Composite Node'<"tm">$0024; Input_2 <= When_Timer_Is_Triggered$0003.Timer_Name  used: Result
+Equal                                    'Static'                                 $0030  Input_1 <= 'Create Composite Node'<"gvar4">$0031; Input_2 <= Get_Local_Variable$0017.Value  used: Result
+Get_Current_Global_Timer_Time<"test3">   UNUSED 'Indirect'                        $0005  Target_Entity <= Get_Self_Entity$0010; Timer_Name <= 'Create Composite Node(1)'<"test3">$0006  dropped: Current_Time
+Get_Custom_Variable<"test">              'Dynamic'                                $0023  Target_Entity <= When_Timer_Is_Triggered$0003.Event_Source_Entity; Variable_Name = "test"  used: Variable_Value
+Get_Custom_Variable<"test1">             UNUSED 'Indirect'                        $0001  Target_Entity <= Get_Self_Entity$0010; Variable_Name <= Get_Local_Variable$0002.Value  dropped: Variable_Value
+Get_Local_Variable                       '<composite>Create Composite Node'       $0001  Initial_Value <= In.x  used: Value; dropped: Local_Variable
+Get_Local_Variable                       '<composite>Create Composite Node'       $0021  Initial_Value <= Get_Local_Variable$0001.Value  used: Value; dropped: Local_Variable
+Get_Local_Variable                       'Dynamic'                                $0013  Initial_Value = "gvar1"  used: Value; dropped: Local_Variable
+Get_Local_Variable                       'Dynamic'                                $0017  Initial_Value <= When_Node_Graph_Variable_Changes$0002.Variable_Name  used: Value; dropped: Local_Variable
+Get_Local_Variable                       UNUSED 'Indirect'                        $0002  Initial_Value = "test1"  used: Value; dropped: Local_Variable
+Get_Local_Variable                       UNUSED 'Indirect'                        $0007  Initial_Value = "test3"  used: Value; dropped: Local_Variable
+Get_Local_Variable                       'Static'                                 $0013  Initial_Value = "gvar1"  used: Value; dropped: Local_Variable
+Get_Local_Variable                       'Static'                                 $0017  Initial_Value <= When_Node_Graph_Variable_Changes$0002.Variable_Name  used: Value; dropped: Local_Variable
+Get_Local_Variable                       'Static'                                 $0025  Initial_Value = "tm"  used: Value; dropped: Local_Variable
+Get_Node_Graph_Variable<"name">          'Dynamic'                                $0018  Variable_Name = "name"  used: Variable_Value
+Get_Node_Graph_Variable<"name">          'Static'                                 $0018  Variable_Name = "name"  used: Variable_Value
+Get_Node_Graph_Variable<"test2">         UNUSED 'Indirect'                        $0003  Variable_Name <= 'Create Composite Node'<"test2">$0004  dropped: Variable_Value
+Get_Node_Graph_Variable<"test2">         UNUSED 'Indirect'                        $0011  Variable_Name = "test2"  used: Variable_Value
+Get_Self_Entity                          UNUSED 'Indirect'                        $0010    used: Self_Entity

@@ -172,6 +172,16 @@
 | --- | --- | --- | --- |
 | '*New Node Graph*' | '**Var\_1**' | *Int* | 1 |
 
+# File `test_remap.gia`
+
+## Graphs (3)
+
+| Name | Class | Guid | Nodes | Role |
+| --- | --- | --- | ---: | --- |
+| '<u>\<composite\></u>*Test\_Double*' | ENTITY\_NODE\_GRAPH | '`1610612765`' | **3** | dependency |
+| '<u>\<composite\></u>*Test\_Remap*' | ENTITY\_NODE\_GRAPH | '`1610612748`' | **2** | dependency |
+| '<u>\<composite\></u>*Test\_Triple*' | ENTITY\_NODE\_GRAPH | '`1610612756`' | **3** | dependency |
+
 # File `var_change.gia`
 
 ## Graphs (4)

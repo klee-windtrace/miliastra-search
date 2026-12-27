@@ -34,6 +34,26 @@ composite        "VAR_TEST_3"                       1 call: ['VAR_TEST']
 custom_variable  "Var1" (Int)                       0 get: [], 0 set: [], 1 trigger: ['VAR_TEST'], 1 listen: ['VAR_TEST']
 custom_variable  "Var2" (Str)                       0 get: [], 0 set: [], 1 trigger: ['<composite>VAR_TEST_2'], 1 listen: ['<composite>VAR_TEST_3']
 
+# CALLS
+# signal calls
+(none)
+# composite calls
+VAR_TEST_1<"Var1">                       'VAR_TEST'                               $0009  in(0) <= When_Entity_Is_Created$0003; Target_Entity <= When_Entity_Is_Created$0003.Event_Source_Entity; Variable_Name = "Var1"  out(0) => 'VAR_TEST_2'$0015
+VAR_TEST_2                               'VAR_TEST'                               $0015  in(0) <= 'VAR_TEST_1'<"Var1">$0009; Target_Entity <= When_Entity_Is_Created$0003.Event_Source_Entity  out(0) => Settle_Stage$0014
+VAR_TEST_3                               'VAR_TEST'                               $0013    out(1) => Settle_Stage$0014; dropped: Post_Change_Value
+# event nodes
+When_Custom_Variable_Changes             'VAR_TEST'                               $0001  out(0) => Multiple_Branches$0002; used: Variable_Name; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value, Post_Change_Value
+When_Custom_Variable_Changes             '<composite>VAR_TEST_3'                  $0006  out(0) => Multiple_Branches$0007; used: Variable_Name, Post_Change_Value; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value
+When_Entity_Is_Created                   'VAR_TEST'                               $0003  out(0) => 'VAR_TEST_1'<"Var1">$0009; used: Event_Source_Entity; dropped: Event_Source_GUID
+# execution node calls
+Multiple_Branches                        'VAR_TEST'                               $0002  in(0) <= When_Custom_Variable_Changes$0001; Control_Expression <= When_Custom_Variable_Changes$0001.Variable_Name  out(Default) => void; out(Var1) => Settle_Stage$0014
+Multiple_Branches                        '<composite>VAR_TEST_3'                  $0007  in(0) <= When_Custom_Variable_Changes$0006; Control_Expression <= When_Custom_Variable_Changes$0006.Variable_Name  out(Default) => void; out(Var2) => exit(1)
+Set_Custom_Variable                      '<composite>VAR_TEST_1'                  $0004  in(0) <= entry(0); Target_Entity <= In.Target_Entity; Variable_Name <= In.Variable_Name; Variable_Value = 1; Trigger_Event = true (default)  out(0) => exit(0)
+Set_Custom_Variable<"Var2">              '<composite>VAR_TEST_2'                  $0005  in(0) <= entry(0); Target_Entity <= In.Target_Entity; Variable_Name = "Var2"; Variable_Value = "2"; Trigger_Event = true (default)  out(0) => exit(0)
+Settle_Stage                             'VAR_TEST'                               $0014  in(0) <= Multiple_Branches$0002 out(Var1), 'VAR_TEST_3'$0013, 'VAR_TEST_2'$0015; Success = false (default)  out(0) => void
+# data node reads
+(none)
+
 # WARNS
 # findings
 (no findings)

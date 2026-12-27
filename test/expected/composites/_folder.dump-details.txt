@@ -116,6 +116,10 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 GRAPH_VARIABLE 'New Node Graph' 'Var_1' : Int = 1
+# FILE test_remap.gia
+GRAPH '<composite>Test_Double' ENTITY_NODE_GRAPH class=9 guid='1610612765' kind=21002 service=20000 nodes=3 role=dependency decl='1610612761'
+GRAPH '<composite>Test_Remap' ENTITY_NODE_GRAPH class=9 guid='1610612748' kind=21002 service=20000 nodes=2 role=dependency decl='1610612753'
+GRAPH '<composite>Test_Triple' ENTITY_NODE_GRAPH class=9 guid='1610612756' kind=21002 service=20000 nodes=3 role=dependency decl='1610612760'
 # FILE var_change.gia
 GRAPH 'VAR_TEST' ENTITY_NODE_GRAPH class=9 guid='1073741841' kind=21001 service=20000 nodes=7
 GRAPH '<composite>VAR_TEST_1' ENTITY_NODE_GRAPH class=9 guid='1610612743' kind=21002 service=20000 nodes=1 role=dependency decl='1610612743'

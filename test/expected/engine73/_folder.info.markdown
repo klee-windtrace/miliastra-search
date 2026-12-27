@@ -80,6 +80,46 @@
 
 ---
 
+# File `nested_signals.gia`
+
+## File
+
+| Property | Value |
+| --- | --- |
+| format | gia |
+| detected\_by | header |
+| file\_size | 7268 |
+| container\_file\_type | gia |
+| engine\_version | 7.3.0 |
+| mode | beyond |
+| export\_name | nested\_signals.gia |
+| node\_db\_version | 7.3.0 |
+
+## Contents
+
+| Property | Value |
+| --- | --- |
+| resources | 17 |
+| primary | 1 |
+| dependencies | 16 |
+| graphs | 5 |
+| nodes | 16 |
+| composite\_bodies | 4 |
+| declarations | 12 |
+| structs | 0 |
+| mounts | 0 |
+| unresolved\_node\_types | 0 |
+
+### Resources by class
+
+| Class | Class id | Count | Size |
+| --- | ---: | ---: | ---: |
+| ENTITY\_NODE\_GRAPH | 9 | **5** | 2.42 kb (34.03%) |
+| COMPOSITE\_NODE\_DECL | 12 | **8** | 2.88 kb (40.55%) |
+| SIGNAL\_NODE\_DECL | 14 | **4** | 1.72 kb (24.27%) |
+
+---
+
 # File `save_mirror.gil`
 
 ## File
