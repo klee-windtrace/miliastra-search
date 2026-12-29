@@ -1,7 +1,7 @@
-# findings
+## findings
 INFO  signal-never-used: signal "Signal_Name" is declared but never sent or listened to in the scanned graphs
 
-# unused resources
+## unused resources
 ENTITY_NODE_GRAPH guid='1073741827' 'Saved to custom (New Folder)'
 ENTITY_NODE_GRAPH guid='1073741825' 'Saved to default (Uncategorized Tab)'
 STATUS_NODE_GRAPH guid='1073741830' '<status>Status, saved to custom (New Folder)'
@@ -23,7 +23,7 @@ INTEGER_FILTER_GRAPH guid='1082130445' '<filter>Integer filter, default'
 Composite node guid='1610612738' '<composite>Composite in custom'
 Composite node guid='1610612737' '<composite>Composite in default'
 
-# limits
+## limits
 composites: 2/1000 declared
 signals: 1/99 declared
 dynamic entities (OBJECT_ENTITY): 4/3000

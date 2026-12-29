@@ -5,6 +5,7 @@
 //   files.log                  every file with its lines and size
 //   info/<stage>.txt           per input file
 //   dump/graphs.<stage>.txt    per input file: graphs and declarations (also resources.<stage>.txt and variables.<stage>.txt)
+//   attr/statuses.<stage>.txt  per input file: unit statuses with their settings and effects
 //   refs/<kind>.txt            per kind that has references
 //   calls/<table>.<stage>.txt  per input file: signals, composites, event_nodes, exec_nodes and data_nodes
 //   warns/findings.txt         also unused.txt and limits.txt (with the biggest graphs)
@@ -14,10 +15,11 @@
 //
 // <stage> and <graph> are names made safe as file names (see `fileNames`); <tag> is the tag of the graph, `entity` for a graph without one.
 import { createPrinter } from './emit.mjs';
-import { graph, graphLabelOf, plain, S } from './doc.mjs';
+import { graph, graphLabelOf, plain, flat, S } from './doc.mjs';
 import { partOf } from './parts.mjs';
 import { infoBlocks } from './info.mjs';
 import { dumpBlocks } from './dump.mjs';
+import { attrBlocks } from './attr.mjs';
 import { entryLines } from './refs.mjs';
 import { warnsSections } from './warns.mjs';
 import { callSection, CALL_TABLES } from './calls.mjs';
@@ -70,7 +72,7 @@ const REF_HELP = {
   literal_id: 'IDs written into pins and variables, the resource each one points at, and where they are used',
 };
 
-function llmDocument({ info, graphs, resources, variables, refs, calls }) {
+function llmDocument({ info, graphs, resources, variables, attrs, refs, calls }) {
   const list = (paths) => paths.map((p) => `- /${p}`);
   return [
     '# Miliastra Wonderland parsed stage report',
@@ -88,6 +90,8 @@ function llmDocument({ info, graphs, resources, variables, refs, calls }) {
     ...list(resources),
     '## List of all declared variables: of graphs, of prefabs, and what placed entities change',
     ...list(variables),
+    '## Attributes set in the editor: unit statuses with their settings and effects',
+    ...list(attrs),
     '## Cross-references and usages, one file per kind (a kind without a file has no references)',
     ...(refs.length ? refs.map((r) => `- /${r.path} (${REF_HELP[r.kind] ?? r.kind})`) : ['(no references found)']),
     '## Every node instance with its wires, values and flow, one per line; signals also as each graph sends and listens to them',
@@ -120,6 +124,10 @@ function fileList(files, at, path) {
 }
 
 // ---- the files --------------------------------------------------------------------------------------------------------------------------------------
+// a file holds one thing, which its name says: the section headings of the report are left out (not a heading that only reads as a label)
+const isSection = (b) => b.t === 'heading' && !!b.text?.length && flat(b.text[0]).some((x) => typeof x !== 'string' && x.s === 'marker');
+const unsectioned = (blocks) => blocks.map((b) => (isSection(b) && !b.keep ? { ...b, text: null } : b.keep ? { ...b, level: 1 } : b));
+
 const oneLine = (t) => t.replace(/[\x00-\x1f]/g, (c) => (c === '\n' ? '\\n' : ' '));
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -161,7 +169,7 @@ export function archiveFiles(report, { tab = false, short = false, dedup = false
   const stageName = fileNames();
   const stages = report.header.files.map((f) => stageName(f.slice(0, f.length - extname(f).length)));
   const files = [];
-  const add = (path, blocks) => { files.push({ path, text: render(blocks) }); return path; };
+  const add = (path, blocks) => { files.push({ path, text: render(unsectioned(blocks)) }); return path; };
 
   const info = report.info.map((item, i) => add(`info/${stages[i]}.txt`, infoBlocks(item, { showTag: report.header.options.show_tag, short })));
 
@@ -174,6 +182,8 @@ export function archiveFiles(report, { tab = false, short = false, dedup = false
     variables.push(add(`dump/variables.${stages[i]}.txt`, blocks([], { variables: dump.variables })));
   });
 
+  const attrs = report.attr.map((item, i) => add(`attr/statuses.${stages[i]}.txt`, attrBlocks(item)));
+
   const { entries } = report.refs;
   const refs = [...new Set(entries.map((e) => e.kind))].map((kind) => ({ kind, path: add(`refs/${kind}.txt`, [{ t: 'lines', lines: entries.filter((e) => e.kind === kind).flatMap(entryLines) }]) }));
 
@@ -185,7 +195,7 @@ export function archiveFiles(report, { tab = false, short = false, dedup = false
 
   files.push(...codeFiles(report, { allPins, optimize, lazy }, render));
 
-  const all = [{ path: 'llm.md', text: llmDocument({ info, graphs, resources, variables, refs, calls }) }, ...files];
+  const all = [{ path: 'llm.md', text: llmDocument({ info, graphs, resources, variables, attrs, refs, calls }) }, ...files];
   all.splice(1, 0, { path: 'files.log', text: fileList(all, 1, 'files.log') });
   return all;
 }

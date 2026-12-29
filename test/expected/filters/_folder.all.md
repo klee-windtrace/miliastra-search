@@ -12,7 +12,10 @@ level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741889<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741889<br>
-created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-10T10:06:09Z<br>
+created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-10T10:06:09Z
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;81<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20<br>
@@ -20,7 +23,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=13 size=9.71 kb (18.79%)<br>
 CLASS OBJECT\_ENTITY class=3 count=1 size=1.42 kb (2.75%)<br>
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (6.89%)<br>
@@ -41,7 +47,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=1 size=3.83 kb (7.41%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.10%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.36%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (3.83%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.06%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.06%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='`level name`'<br>
 SECTION root.4 resources=18 size=12.97 kb (25.10%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=12 size=4.61 kb (8.91%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -72,7 +81,10 @@ SECTION root.36 resources=0 size=0.06 kb (0.12%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.02%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.02 kb (0.05%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.01%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
+
+### Folders
+
 FOLDER /(default)/ graphs=20 resources=10
 
 ---
@@ -86,7 +98,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gia<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.2.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 export\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;filters\_b.gia<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;19<br>
 primary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;19<br>
 dependencies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
@@ -96,7 +111,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS UNIT\_STATUS class=7 count=3 size=0.77 kb (14.57%)<br>
 CLASS BOOLEAN\_FILTER\_GRAPH class=10 count=10 size=1.85 kb (34.85%)<br>
 CLASS SCAN\_TAG class=45 count=3 size=1.18 kb (22.15%)<br>
@@ -117,7 +135,10 @@ level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741890<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741889<br>
-created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-10T10:06:09Z<br>
+created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-10T10:06:09Z
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;60<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11<br>
@@ -125,7 +146,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (12.40%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.13%)<br>
 CLASS UNIT\_STATUS class=7 count=3 size=0.68 kb (2.37%)<br>
@@ -145,7 +169,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=1 size=3.83 kb (13.34%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.18%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.65%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (6.89%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.11%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.11%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.01 kb (0.04%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.21 kb (4.23%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.19 kb (11.10%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -163,7 +190,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.02%) description='`level settings`
 SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='`level settings`'<br>
 SECTION root.14 resources=0 size=0.08 kb (0.27%)<br>
 SECTION root.15 resources=12 size=11.11 kb (38.74%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=1.88 kb (6.56%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=1.88 kb (6.56%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=1 size=0.08 kb (0.29%) description='`cameras`'<br>
 SECTION root.21 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.22 resources=0 size=0.12 kb (0.43%) description='`component names`'<br>
@@ -175,7 +202,10 @@ SECTION root.36 resources=0 size=0.06 kb (0.21%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.05 kb (0.16%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.02%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.02%)
+
+### Folders
+
 FOLDER /(default)/ graphs=11 resources=3
 
 ---
@@ -183,6 +213,8 @@ FOLDER /(default)/ graphs=11 resources=3
 # DUMP
 
 ## FILE `filters_a.gil`
+
+### Graphs
 
 **GRAPH** /(default)/'<u>\<filter\></u>*Bubble\_Bool*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130439`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*CharDis\_Bool*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130453`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
@@ -203,7 +235,10 @@ FOLDER /(default)/ graphs=11 resources=3
 **GRAPH** /(default)/'<u>\<filter\></u>*Proj\_Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130446`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130436`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Tab\_Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130434`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*VFX\_Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130449`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*VFX\_Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130449`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -290,6 +325,8 @@ MOUNT '<u>\<filter\></u>*Nameplate\_Bool*' -\> OBJECT\_ENTITY "**Name**" filter<
 
 ## FILE `filters_b.gia`
 
+### Graphs
+
 **GRAPH** '<u>\<filter\></u>*Attack DMG Adjustment*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130461`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** '<u>\<filter\></u>*Character Hidden*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130458`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** '<u>\<filter\></u>*Creation Invisible*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130456`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
@@ -300,7 +337,10 @@ MOUNT '<u>\<filter\></u>*Nameplate\_Bool*' -\> OBJECT\_ENTITY "**Name**" filter<
 **GRAPH** '<u>\<filter\></u>*Object Invisible*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130457`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** '<u>\<filter\></u>*Scan\_Bool*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130435`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** '<u>\<filter\></u>*Timed\_Bool*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130454`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
-**GRAPH** '<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130436`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
+**GRAPH** '<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130436`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3
+
+### Resources
+
 **RESOURCE** "**Status\_Crea**" UNIT\_STATUS class=7 guid='`1077936129`'<br>
 MOUNT '<u>\<filter\></u>*Creation Invisible*' -\> UNIT\_STATUS "**Status\_Crea**" filter<br>
 MOUNT '<u>\<filter\></u>*Enable Outline Effect*' -\> UNIT\_STATUS "**Status\_Crea**" filter<br>
@@ -323,6 +363,8 @@ MOUNT '<u>\<filter\></u>*Looped\_Bool*' -\> VFX\_TOOL "**Tool\_Looped**" filter
 
 ## FILE `filters_c.gil`
 
+### Graphs
+
 **GRAPH** /(default)/'<u>\<filter\></u>*Attack DMG Adjustment*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130461`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Character Hidden*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130458`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Creation Invisible*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130456`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
@@ -333,7 +375,10 @@ MOUNT '<u>\<filter\></u>*Looped\_Bool*' -\> VFX\_TOOL "**Tool\_Looped**" filter
 **GRAPH** /(default)/'<u>\<filter\></u>*Object Invisible*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130457`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Scan\_Bool*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130435`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Timed\_Bool*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130454`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130436`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130436`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -397,7 +442,57 @@ MOUNT '<u>\<filter\></u>*Looped\_Bool*' -\> VFX\_TOOL "**Tool\_Looped**" filter<
 
 ---
 
+# ATTR
+
+## FILE `filters_a.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `filters_b.gia`
+
+### Statuses
+
+1077936129 "**Status\_Crea**" Filters: '*Creation Invisible*', '*Enable Outline Effect*', '*Enable Transparency Effect*', '*Attack DMG Adjustment*', '*DMG Taken Adjustment*' 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Creation Invisible (filter='*Creation Invisible*'); Enable Outline Effect (faction color, filter='*Enable Outline Effect*'); Enable Transparency Effect (faction color, filter='*Enable Transparency Effect*'); Attack DMG Adjustment (filter='*Attack DMG Adjustment*'); DMG Taken Adjustment (filter='*DMG Taken Adjustment*')<br>
+1077936130 "**Status\_Char**" Filters: '*Character Hidden*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Character Hidden (filter='*Character Hidden*', mute\_audio=false, hide\_vfx=false)<br>
+1077936131 "**Status\_Obj**"  Filters: '*Object Invisible*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Object Invisible (filter='*Object Invisible*')
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values<br>
+stack=N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Maximum Stack Layers (default 1)<br>
+no-upd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a stack over the maximum is discarded (no Overlapping Data Update)<br>
+shared(ext=S,max=M)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on<br>
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)<br>
+no-record&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+---
+
+## FILE `filters_c.gil`
+
+### Statuses
+
+1077936129 /(default)/"**Status\_Crea**" Filters: '*Creation Invisible*', '*Enable Outline Effect*', '*Enable Transparency Effect*', '*Attack DMG Adjustment*', '*DMG Taken Adjustment*' 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Creation Invisible (filter='*Creation Invisible*'); Enable Outline Effect (faction color, filter='*Enable Outline Effect*'); Enable Transparency Effect (faction color, filter='*Enable Transparency Effect*'); Attack DMG Adjustment (filter='*Attack DMG Adjustment*'); DMG Taken Adjustment (filter='*DMG Taken Adjustment*')<br>
+1077936130 /(default)/"**Status\_Char**" Filters: '*Character Hidden*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Character Hidden (filter='*Character Hidden*', mute\_audio=false, hide\_vfx=false)<br>
+1077936131 /(default)/"**Status\_Obj**"  Filters: '*Object Invisible*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Object Invisible (filter='*Object Invisible*')
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values<br>
+stack=N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Maximum Stack Layers (default 1)<br>
+no-upd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a stack over the maximum is discarded (no Overlapping Data Update)<br>
+shared(ext=S,max=M)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on<br>
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)<br>
+no-record&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+---
+
 # REFS
+
+### `mount`
 
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Bubble\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** filter: OBJECT:"**Bubble**"<br>
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*CharDis\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** filter: OBJECT:"**Disruptor**"<br>
@@ -435,42 +530,11 @@ MOUNT '<u>\<filter\></u>*Looped\_Bool*' -\> VFX\_TOOL "**Tool\_Looped**" filter<
 
 ## FILE `filters_a.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Bubble\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*CharDis\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*CreaDis\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Hit\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Loot\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Nameplate\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Proj\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Scan\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Tab\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*VFX\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Bubble\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*CharDis\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*CreaDis\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Hit\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Loot\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Nameplate\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Proj\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Scan\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Tab\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*VFX\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -478,33 +542,11 @@ MOUNT '<u>\<filter\></u>*Looped\_Bool*' -\> VFX\_TOOL "**Tool\_Looped**" filter<
 
 ## FILE `filters_b.gia`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Attack DMG Adjustment*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Character Hidden*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Creation Invisible*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*DMG Taken Adjustment*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Enable Outline Effect*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Enable Transparency Effect*'&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Looped\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Object Invisible*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Scan\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Timed\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Scan\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -512,33 +554,11 @@ MOUNT '<u>\<filter\></u>*Looped\_Bool*' -\> VFX\_TOOL "**Tool\_Looped**" filter<
 
 ## FILE `filters_c.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Attack DMG Adjustment*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Character Hidden*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Creation Invisible*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*DMG Taken Adjustment*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Enable Outline Effect*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Enable Transparency Effect*'&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Looped\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Object Invisible*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Scan\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Timed\_Bool*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Scan\_Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -546,13 +566,13 @@ MOUNT '<u>\<filter\></u>*Looped\_Bool*' -\> VFX\_TOOL "**Tool\_Looped**" filter<
 
 # WARNS
 
-## findings
+### findings
 
 (no findings)
 
 ---
 
-## unused resources
+### unused resources
 
 OBJECT (prefab) guid='`1077936129`' "**Tab**" \[`filters_a.gil`\]<br>
 OBJECT (prefab) guid='`1077936130`' "**Nothing**" \[`filters_a.gil`\]<br>
@@ -570,7 +590,7 @@ OBJECT (prefab) guid='`1077936136`' "**Loot3**" \[`filters_a.gil`\]
 
 ---
 
-## limits
+### limits
 
 prefabs (OBJECT): 13/1000<br>
 dynamic entities (OBJECT\_ENTITY): 1/3000<br>
@@ -582,8 +602,7 @@ TERRAIN\_ENTITY: 2/1200
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '<u>\<filter\></u>*Bubble\_Bool*': 1/3000 nodes \[`filters_a.gil`\]<br>
 '<u>\<filter\></u>*CharDis\_Bool*': 1/3000 nodes \[`filters_a.gil`\]<br>
 '<u>\<filter\></u>*CreaDis\_Bool*': 1/3000 nodes \[`filters_a.gil`\]<br>

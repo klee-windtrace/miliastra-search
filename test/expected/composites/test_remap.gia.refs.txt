@@ -1,3 +1,4 @@
+## composite
 composite        "Test_Double"                      1 call: ['<composite>Test_Remap']
 composite        "Test_Remap"                       0 call: []
 composite        "Test_Triple"                      2 call: ['<composite>Test_Double']

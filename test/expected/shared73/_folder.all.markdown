@@ -2,7 +2,7 @@
 
 ## File `1073741918.gilh+gis`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -19,7 +19,7 @@
 | created | 2026-12-19T11:59:44Z |
 | shared\_creation | stage |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -32,7 +32,7 @@
 | mounts | 2 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -87,7 +87,7 @@
 | GIL\_PLAYER\_NOTIFICATION | - | **1** | 0.05 kb (0.06%) |
 | GIL\_RESPAWN\_POINT | - | **2** | 0.06 kb (0.08%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -114,7 +114,7 @@
 | root.12 | **2** | 0.05 kb (0.07%) | global timers |
 | root.14 | **0** | 0.16 kb (0.20%) |   |
 | root.15 | **31** | 20.14 kb (26.08%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 1.58 kb (2.04%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 1.58 kb (2.04%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.20 kb (0.26%) | cameras |
 | root.20 | **0** | 0.98 kb (1.27%) |   |
 | root.21 | **0** | 0.01 kb (0.01%) |   |
@@ -151,7 +151,7 @@
 | ---: | --- | --- | ---: | ---: | ---: | --- |
 | 1 | Shared Creation Section\_1 | true | 0 | 10 | 165 | yes |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -161,7 +161,7 @@
 
 ## File `1073741919.gil`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -178,7 +178,7 @@
 | created | 2026-12-19T11:59:44Z |
 | shared\_creation | gil |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -191,7 +191,7 @@
 | mounts | 2 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -246,7 +246,7 @@
 | GIL\_PLAYER\_NOTIFICATION | - | **1** | 0.05 kb (0.06%) |
 | GIL\_RESPAWN\_POINT | - | **2** | 0.06 kb (0.08%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -273,7 +273,7 @@
 | root.12 | **2** | 0.05 kb (0.06%) | global timers |
 | root.14 | **0** | 0.16 kb (0.19%) |   |
 | root.15 | **35** | 26.24 kb (31.02%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 2.18 kb (2.58%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 2.18 kb (2.58%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.20 kb (0.24%) | cameras |
 | root.20 | **0** | 1.69 kb (1.99%) |   |
 | root.21 | **0** | 0.01 kb (0.01%) |   |
@@ -296,7 +296,7 @@
 | root.54 | **1** | 0.04 kb (0.05%) | mirrored saves |
 | root.55 | **1** | 0.05 kb (0.06%) | player notifications |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -306,7 +306,7 @@
 
 ## File `1073741919.gilh+gis`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -323,7 +323,7 @@
 | created | 2026-12-19T11:59:44Z |
 | shared\_creation | stage |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -336,7 +336,7 @@
 | mounts | 2 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -391,7 +391,7 @@
 | GIL\_PLAYER\_NOTIFICATION | - | **1** | 0.05 kb (0.05%) |
 | GIL\_RESPAWN\_POINT | - | **2** | 0.06 kb (0.07%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -418,7 +418,7 @@
 | root.12 | **2** | 0.05 kb (0.06%) | global timers |
 | root.14 | **0** | 0.16 kb (0.17%) |   |
 | root.15 | **35** | 26.24 kb (27.60%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 2.18 kb (2.29%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 2.18 kb (2.29%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.20 kb (0.21%) | cameras |
 | root.20 | **0** | 1.69 kb (1.77%) |   |
 | root.21 | **0** | 0.01 kb (0.01%) |   |
@@ -457,7 +457,7 @@
 | 1 | Shared Creation Section\_1 | true | 0 | 10 | 165 |   |
 | 10 | Shared Creation Section\_10 | true | 1 | 1 | 7 | yes |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -467,7 +467,7 @@
 
 ## File `1074331650.gil`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -484,7 +484,7 @@
 | created | 2026-12-19T12:16:16Z |
 | shared\_creation | gil |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -497,7 +497,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -516,7 +516,7 @@
 | GIL\_PLAYER\_ENTITY | - | **17** | 4.22 kb (20.47%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.16%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -550,7 +550,7 @@
 | root.46 | **0** | 0.02 kb (0.12%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -560,7 +560,7 @@
 
 ## File `1074331650.gilh+gis`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -577,7 +577,7 @@
 | created | 2026-12-19T12:16:16Z |
 | shared\_creation | stage |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -590,7 +590,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -609,7 +609,7 @@
 | GIL\_PLAYER\_ENTITY | - | **17** | 4.22 kb (14.68%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.11%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -656,7 +656,7 @@
 | ---: | --- | --- | ---: | ---: | ---: | --- |
 | 1 |   | - | - | - | 51 |   |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -668,13 +668,13 @@
 
 ## File `1073741918.gilh+gis`
 
-## Graphs (1)
+### Graphs (1)
 
 | Name | Class | Class id | Guid | Kind | Service | Nodes | Folder |
 | --- | --- | ---: | --- | ---: | ---: | ---: | --- |
 | '*Graph*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **0** | /(default)/ |
 
-## Resources (148)
+### Resources (148)
 
 | Name | Class | Class id | Guid | Section | Parent | Folder | Mounted graphs |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -829,13 +829,13 @@
 
 ## File `1073741919.gil`
 
-## Graphs (1)
+### Graphs (1)
 
 | Name | Class | Class id | Guid | Kind | Service | Nodes | Folder |
 | --- | --- | ---: | --- | ---: | ---: | ---: | --- |
 | '*Graph*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **0** | /(default)/ |
 
-## Resources (155)
+### Resources (155)
 
 | Name | Class | Class id | Guid | Section | Parent | Folder | Mounted graphs |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -997,13 +997,13 @@
 
 ## File `1073741919.gilh+gis`
 
-## Graphs (1)
+### Graphs (1)
 
 | Name | Class | Class id | Guid | Kind | Service | Nodes | Folder |
 | --- | --- | ---: | --- | ---: | ---: | ---: | --- |
 | '*Graph*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **0** | /(default)/ |
 
-## Resources (155)
+### Resources (155)
 
 | Name | Class | Class id | Guid | Section | Parent | Folder | Mounted graphs |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -1165,7 +1165,7 @@
 
 ## File `1074331650.gil`
 
-## Resources (52)
+### Resources (52)
 
 | Name | Class | Class id | Guid | Section | Parent | Folder |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -1222,7 +1222,7 @@
 | "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741842`' | root.9 |   |   |
 | "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741843`' | root.9 |   |   |
 
-## Variables
+### Variables
 
 | Prefab | Variable | Type | Value |
 | --- | --- | --- | --- |
@@ -1230,7 +1230,7 @@
 
 ## File `1074331650.gilh+gis`
 
-## Resources (52)
+### Resources (52)
 
 | Name | Class | Class id | Guid | Section | Parent | Folder |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -1287,7 +1287,7 @@
 | "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741842`' | root.9 |   |   |
 | "**Function Button Area**" | UI\_CONTROL | 15 | '`1073741843`' | root.9 |   |   |
 
-## Variables
+### Variables
 
 | Prefab | Variable | Type | Value |
 | --- | --- | --- | --- |
@@ -1295,9 +1295,96 @@
 
 ---
 
-# Refs
+# Attr
 
-## Reference index
+## File `1073741918.gilh+gis`
+
+### Statuses (2)
+
+| Status | Graph | Duration | Lists | Properties | Effects |
+| --- | --- | --- | --- | --- | --- |
+| 1077936129 /(default)/<br>"**New Status**" | *-* | 1.00s | *-* | *-* | Move to designated location (Run, x=0.00, z=0.00, radius=0.00) |
+| 1077936130 /(default)/<br>"**New Status\_1**" | *-* | 1.00s | *-* | *-* | Special Status: Sitting ("`High`", target="", point="") |
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+
+| Property | Meaning |
+| --- | --- |
+| stack=N | Maximum Stack Layers (default 1) |
+| no-upd | a stack over the maximum is discarded (no Overlapping Data Update) |
+| shared(ext=S,max=M) | Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on |
+| no-mix(limit=N,strategy) | different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time) |
+| no-record | first applier is not overwritten (Record Latest Applier is off; without no-mix) |
+
+---
+
+## File `1073741919.gil`
+
+### Statuses (3)
+
+| Status | Graph | Duration | Lists | Properties | Effects |
+| --- | --- | --- | --- | --- | --- |
+| 1077936129 /(default)/<br>"**New Status**" | *-* | 1.00s | *-* | *-* | Move to designated location (Run, x=0.00, z=0.00, radius=0.00) |
+| 1077936130 /(default)/<br>"**New Status\_1**" | *-* | 1.00s | *-* | *-* | Special Status: Sitting ("`High`", target="", point="") |
+| 1078525955 /(default)/<br>"**New Status\_2**" | *-* | 1.00s | *-* | *-* | *-* |
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+
+| Property | Meaning |
+| --- | --- |
+| stack=N | Maximum Stack Layers (default 1) |
+| no-upd | a stack over the maximum is discarded (no Overlapping Data Update) |
+| shared(ext=S,max=M) | Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on |
+| no-mix(limit=N,strategy) | different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time) |
+| no-record | first applier is not overwritten (Record Latest Applier is off; without no-mix) |
+
+---
+
+## File `1073741919.gilh+gis`
+
+### Statuses (3)
+
+| Status | Graph | Duration | Lists | Properties | Effects |
+| --- | --- | --- | --- | --- | --- |
+| 1077936129 /(default)/<br>"**New Status**" | *-* | 1.00s | *-* | *-* | Move to designated location (Run, x=0.00, z=0.00, radius=0.00) |
+| 1077936130 /(default)/<br>"**New Status\_1**" | *-* | 1.00s | *-* | *-* | Special Status: Sitting ("`High`", target="", point="") |
+| 1078525955 /(default)/<br>"**New Status\_2**" | *-* | 1.00s | *-* | *-* | *-* |
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+
+| Property | Meaning |
+| --- | --- |
+| stack=N | Maximum Stack Layers (default 1) |
+| no-upd | a stack over the maximum is discarded (no Overlapping Data Update) |
+| shared(ext=S,max=M) | Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on |
+| no-mix(limit=N,strategy) | different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time) |
+| no-record | first applier is not overwritten (Record Latest Applier is off; without no-mix) |
+
+---
+
+## File `1074331650.gil`
+
+### Statuses (0)
+
+(none)
+
+---
+
+## File `1074331650.gilh+gis`
+
+### Statuses (0)
+
+(none)
+
+---
+
+# Refs
 
 Scanned 5 files:
 
@@ -1306,8 +1393,6 @@ Scanned 5 files:
 - `1073741919.gilh+gis`
 - `1074331650.gil`
 - `1074331650.gilh+gis`
-
-## References
 
 ### `mount` (1)
 
@@ -1332,23 +1417,11 @@ Scanned 5 files:
 
 ## File `1073741918.gilh+gis`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -1356,23 +1429,11 @@ Scanned 5 files:
 
 ## File `1073741919.gil`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -1380,23 +1441,11 @@ Scanned 5 files:
 
 ## File `1073741919.gilh+gis`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -1404,23 +1453,11 @@ Scanned 5 files:
 
 ## File `1074331650.gil`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -1428,31 +1465,17 @@ Scanned 5 files:
 
 ## File `1074331650.gilh+gis`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
 ---
 
 # Warns
-
-## Warnings and limits
 
 Scanned 5 files:
 
@@ -1462,13 +1485,13 @@ Scanned 5 files:
 - `1074331650.gil`
 - `1074331650.gilh+gis`
 
-## Findings
+### Findings
 
 (no findings)
 
 ---
 
-## Unused resources
+### Unused resources
 
 | Resource | Guid | Name | File |
 | --- | --- | --- | --- |
@@ -1489,7 +1512,7 @@ Scanned 5 files:
 
 ---
 
-## Limits
+### Limits
 
 | Resource | Used / max |
 | --- | ---: |
@@ -1507,7 +1530,7 @@ Scanned 5 files:
 
 ---
 
-## Top graphs by node count
+#### Top graphs by node count
 
 | Graph | Effective nodes | File |
 | --- | ---: | --- |

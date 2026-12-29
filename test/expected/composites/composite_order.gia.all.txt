@@ -1,5 +1,5 @@
 # INFO
-# FILE composite_order.gia
+## FILE composite_order.gia
 format                 gia
 detected_by            header
 file_size              4647
@@ -8,6 +8,7 @@ engine_version         7.2.0
 mode                   beyond
 export_name            composite_order.gia
 node_db_version        7.3.0
+### Contents
 resources              18
 primary                4
 dependencies           14
@@ -18,11 +19,13 @@ declarations           7
 structs                0
 mounts                 3
 unresolved_node_types  0
+### Resources
 CLASS OBJECT_ENTITY class=3 count=3 size=1.88 kb (41.45%)
 CLASS ENTITY_NODE_GRAPH class=9 count=8 size=1.66 kb (36.54%)
 CLASS COMPOSITE_NODE_DECL class=12 count=7 size=0.92 kb (20.19%)
 
 # DUMP
+### Graphs
 GRAPH 'Flows' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=8
 GRAPH '<composite>C1' ENTITY_NODE_GRAPH class=9 guid='1610612737' kind=21002 service=20000 nodes=1 role=dependency decl='1610612737'
 GRAPH '<composite>C2' ENTITY_NODE_GRAPH class=9 guid='1610612738' kind=21002 service=20000 nodes=1 role=dependency decl='1610612738'
@@ -31,6 +34,7 @@ GRAPH '<composite>C4' ENTITY_NODE_GRAPH class=9 guid='1610612740' kind=21002 ser
 GRAPH '<composite>C5' ENTITY_NODE_GRAPH class=9 guid='1610612741' kind=21002 service=20000 nodes=1 role=dependency decl='1610612741'
 GRAPH '<composite>C6' ENTITY_NODE_GRAPH class=9 guid='1610612742' kind=21002 service=20000 nodes=1 role=dependency decl='1610612742'
 GRAPH '<composite>C7' ENTITY_NODE_GRAPH class=9 guid='1610612743' kind=21002 service=20000 nodes=1 role=dependency decl='1610612743'
+### Resources
 RESOURCE "Empty Model" OBJECT_ENTITY class=3 guid='1077936129' parent=(10005018)
 MOUNT 'Flows' -> OBJECT_ENTITY "Empty Model" entity
 RESOURCE "Empty Model" OBJECT_ENTITY class=3 guid='1077936130' parent=(10005018)
@@ -38,7 +42,12 @@ MOUNT 'Flows' -> OBJECT_ENTITY "Empty Model" entity
 RESOURCE "Empty Model" OBJECT_ENTITY class=3 guid='1077936131' parent=(10005018)
 MOUNT 'Flows' -> OBJECT_ENTITY "Empty Model" entity
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "C1"                               1 call: ['Flows']
 composite        "C2"                               1 call: ['Flows']
 composite        "C3"                               1 call: ['Flows']
@@ -46,12 +55,13 @@ composite        "C4"                               1 call: ['Flows']
 composite        "C5"                               1 call: ['Flows']
 composite        "C6"                               1 call: ['Flows']
 composite        "C7"                               1 call: ['Flows']
+### mount
 mount            'Flows'                            3 entity: OBJECT_ENTITY:"Empty Model" (x3)
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 C1                                       'Flows'                                  $0021  in(0) <= When_Entity_Is_Removed_Destroyed$0023  out(0) => 'C2'$0010, 'C3'$0012
 C2                                       'Flows'                                  $0010  in(0) <= 'C1'$0021  out(0) => 'C4'$0014
 C3                                       'Flows'                                  $0012  in(0) <= 'C1'$0021  out(0) => 'C4'$0014
@@ -59,27 +69,15 @@ C4                                       'Flows'                                
 C5                                       'Flows'                                  $0026  in(0) <= 'C4'$0014  out(0) => 'C7'$0022
 C6                                       'Flows'                                  $0025  in(0) <= 'C4'$0014  out(0) => 'C7'$0022
 C7                                       'Flows'                                  $0022  in(0) <= 'C6'$0025, 'C5'$0026  out(0) => void
-# event nodes
-When_Entity_Is_Removed_Destroyed         'Flows'                                  $0023  out(0) => 'C1'$0021; dropped: Event_Source_GUID
-# execution node calls
-Print_String                             '<composite>C1'                          $0001  in(0) <= entry(0); String = "1"  out(0) => exit(0)
-Print_String                             '<composite>C2'                          $0002  in(0) <= entry(0); String = "2"  out(0) => exit(0)
-Print_String                             '<composite>C3'                          $0003  in(0) <= entry(0); String = "3"  out(0) => exit(0)
-Print_String                             '<composite>C4'                          $0004  in(0) <= entry(0); String = "4"  out(0) => exit(0)
-Print_String                             '<composite>C5'                          $0006  in(0) <= entry(0); String = "5"  out(0) => exit(0)
-Print_String                             '<composite>C6'                          $0005  in(0) <= entry(0); String = "6"  out(0) => exit(0)
-Print_String                             '<composite>C7'                          $0007  in(0) <= entry(0); String = "7"  out(0) => exit(0)
-# data node reads
-(none)
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 (no unused graphs or prefabs)
 
-# limits
+### limits
 composites: 7/1000 declared
 dynamic entities (OBJECT_ENTITY): 3/3000
 

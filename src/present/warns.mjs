@@ -42,7 +42,7 @@ export function warnsSections({ findings, unused, limits, multi }) {
 /** The default `warns` report: findings, unused resources, limits, top graphs by effective node count. */
 export function warnsReport({ findings, unused, limits, files, multi }) {
   const sections = warnsSections({ findings, unused, limits, multi });
-  return [{ t: 'title', spans: 'Warnings and limits', text: null }, ...scannedBlocks(files), ...sections.findings, { t: 'hr' }, ...sections.unused, { t: 'hr' }, ...sections.limits];
+  return [{ t: 'title', report: true, spans: 'Warnings and limits', text: null }, ...scannedBlocks(files), ...sections.findings, { t: 'hr' }, ...sections.unused, { t: 'hr' }, ...sections.limits];
 }
 
 function limitsBlocks(limits, multi) {
@@ -59,7 +59,7 @@ function limitsBlocks(limits, multi) {
 
   blocks.push({ t: 'hr' });
   const top = limits.graph_sizes;
-  blocks.push({ t: 'heading', level: 2, spans: 'Top graphs by node count', text: [[S('section', 'top graphs by node count'), ':']] });
+  blocks.push({ t: 'heading', level: 3, spans: 'Top graphs by node count', text: [[S('section', 'top graphs by node count'), ':']] });
   if (!top.length) blocks.push({ t: 'para', spans: '(no graphs in the scanned files)' });
   else {
     blocks.push({
@@ -75,7 +75,7 @@ function limitsBlocks(limits, multi) {
 /** `warns --kind/--name`: only the findings for that selection (limits are not about a key). */
 export function warnsDetailReport(findings, { multi, files, what }) {
   return [
-    { t: 'title', spans: `Findings matching ${what}`, text: null },
+    { t: 'title', report: true, spans: `Findings matching ${what}`, text: null },
     ...scannedBlocks(files),
     ...findingsBlocks(findings, multi),
   ];

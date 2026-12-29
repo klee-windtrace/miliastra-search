@@ -1,5 +1,5 @@
 # INFO
-# FILE sharedmode_before.gil
+## FILE sharedmode_before.gil
 format                 gil
 detected_by            header
 file_size              76502
@@ -12,6 +12,7 @@ stage_id               1073741914
 origin_id              1073741914
 created                2026-12-19T11:29:25Z
 export_tag             null
+### Contents
 resources              169
 graphs                 1
 nodes                  0
@@ -20,6 +21,7 @@ declarations           18
 structs                2
 mounts                 2
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=4 size=2.57 kb (3.44%)
 CLASS CREATION class=2 count=1 size=0.85 kb (1.14%)
 CLASS OBJECT_ENTITY class=3 count=7 size=4.83 kb (6.46%)
@@ -70,6 +72,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.27%)
 CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (5.56%)
 CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
 CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.09%)
+### Sections
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='level name'
 SECTION root.4 resources=10 size=6.82 kb (9.13%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=33 size=14.39 kb (19.27%) description='entities placed in the level, plus the stage, player and character entities'
@@ -93,7 +96,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.12 resources=2 size=0.05 kb (0.07%) description='global timers'
 SECTION root.14 resources=0 size=0.16 kb (0.21%)
 SECTION root.15 resources=31 size=20.14 kb (26.95%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=1.58 kb (2.11%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=1.58 kb (2.11%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=2 size=0.20 kb (0.27%) description='cameras'
 SECTION root.20 resources=0 size=0.98 kb (1.31%)
 SECTION root.22 resources=0 size=0.28 kb (0.37%) description='component names'
@@ -114,10 +117,13 @@ SECTION root.46 resources=0 size=0.05 kb (0.06%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 SECTION root.54 resources=1 size=0.04 kb (0.06%) description='mirrored saves'
 SECTION root.55 resources=1 size=0.05 kb (0.07%) description='player notifications'
+### Folders
 FOLDER /(default)/ graphs=1 resources=6
 
 # DUMP
+### Graphs
 GRAPH /(default)/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Graph' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
@@ -269,35 +275,49 @@ RESOURCE "Asset Group" UI_CONTROL class=15 guid='1073741867' section=root.9
 RESOURCE "Image" UI_CONTROL class=15 guid='1073741866' section=root.9
 RESOURCE "PresetButton" UI_CONTROL class=15 guid='1073741864' section=root.9
 
+# ATTR
+### Statuses
+1077936129 /(default)/"New Status"   - 1.00s -  -  Move to designated location (Run, x=0.00, z=0.00, radius=0.00)
+1077936130 /(default)/"New Status_1" - 1.00s -  -  Special Status: Sitting ("High", target="", point="")
+#### notes
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+stack=N                  Maximum Stack Layers (default 1)
+no-upd                   a stack over the maximum is discarded (no Overlapping Data Update)
+shared(ext=S,max=M)      Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)
+no-record                first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
 # REFS
+### mount
 mount            'Graph'                            1 entity: GIL_LEVEL_ENTITY:"Stage Entity", 1 player: PLAYER_TEMPLATE:"Default Template"
+### struct
 struct           "Structure"                        defined guid=1077936129 fields=
                                                     1 player-notification: Player Notification
 struct           "Structure_1"                      defined guid=1077936130 fields=
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 (none)
-# execution node calls
+### execution nodes
 (none)
-# data node reads
+### data nodes
 (none)
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 OBJECT (prefab) guid='1077936130' "Cuboid"
 OBJECT (prefab) guid='1077936131' "Teen Male"
 OBJECT (prefab) guid='1077936132' "Challenge Coin Loot"
 OBJECT (prefab) guid='1077936133' "Prefab Group"
 
-# limits
+### limits
 prefabs (OBJECT): 4/1000
 dynamic entities (OBJECT_ENTITY): 7/3000
 ENTITY_DEPLOYMENT_GROUP: 2/500

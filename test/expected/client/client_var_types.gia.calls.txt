@@ -1,12 +1,12 @@
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 (none)
-# event nodes
+## event nodes
 Node_Graph_Starts                        '<skill>client_var_types'                $0001  out(0) => void
-# execution node calls
+## execution nodes
 (none)
-# data node reads
+## data nodes
 Get_Custom_Variable<"var_bool">          UNUSED '<skill>client_var_types'         $0002  Target_Entity = null (default); Variable_Name = "var_bool"  dropped: Variable_Value
 Get_Custom_Variable<"var_bool_list">     UNUSED '<skill>client_var_types'         $0015  Target_Entity = null (default); Variable_Name = "var_bool_list"  dropped: Variable_Value
 Get_Custom_Variable<"var_config">        UNUSED '<skill>client_var_types'         $0016  Target_Entity = null (default); Variable_Name = "var_config"  dropped: Variable_Value

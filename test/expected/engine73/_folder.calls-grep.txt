@@ -1,6 +1,6 @@
-classic_normal.gil:# signal calls
+classic_normal.gil:## signal calls
 nested_signals.gia:# FILE nested_signals.gia
-nested_signals.gia:# signal calls
+nested_signals.gia:## signal calls
 nested_signals.gia:send   S_Inner                                  'Graph' [inlined via 'Outer' -> 'Wrap']  $0004$0022$0002 Int2 = 0 (default); Str2 <= Monitor_Signal<"S_Outer">$0004$0021.Str; Cred2 = undefined (default); Bool = true
 nested_signals.gia:send   S_Inner                                  'Graph' [inlined via 'Outer' -> 'Wrap']  $0005$0022$0002 Int2 <= 'Outer'$0004.Int; Str2 <= Monitor_Signal<"S_Outer">$0005$0021.Str; Cred2 = undefined (default); Bool = true
 nested_signals.gia:listen S_Inner                                  'Graph' [inlined via 'Unused']           $0013$0007 dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Int2, Str2, Cred2, Bool
@@ -17,8 +17,8 @@ nested_signals.gia:Send_Signal<"S_Inner">                   UNUSED '<composite>U
 nested_signals.gia:Send_Signal<"S_Inner">                   '<composite>Wrap'                        $0002  in(0) <= entry(0); Int2 <= In.Int2; Str2 <= In.Str2; Cred2 <= In.Cred2; Bool = true  out(0) => exit(0)
 nested_signals.gia:Send_Signal<"S_Outer">                   '<composite>Double'                      $0001  in(0) <= entry(0); Int <= In.Int; Str <= In.Str; Cred <= In.Cred; Bool = false (default)  out(0) => 'Wrap'$0002
 nested_signals.gia:Get_Local_Variable                       '<composite>Outer'                       $0001  Initial_Value <= Monitor_Signal<"S_Outer">$0021.Int  used: Value; dropped: Local_Variable
-save_mirror.gil:# signal calls
-sharedmode_after.gil:# signal calls
-sharedmode_before.gia:# signal calls
-sharedmode_before.gil:# signal calls
-status_vfx.gia:# signal calls
+save_mirror.gil:## signal calls
+sharedmode_after.gil:## signal calls
+sharedmode_before.gia:## signal calls
+sharedmode_before.gil:## signal calls
+status_vfx.gia:## signal calls

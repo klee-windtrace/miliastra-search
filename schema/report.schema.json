@@ -6,6 +6,7 @@
   "oneOf": [
     { "$ref": "#/$defs/infoReport" },
     { "$ref": "#/$defs/dumpReport" },
+    { "$ref": "#/$defs/attrReport" },
     { "$ref": "#/$defs/codeReport" },
     { "$ref": "#/$defs/refsReport" },
     { "$ref": "#/$defs/callsReport" },
@@ -1255,11 +1256,129 @@
         }
       }
     },
+    "attrReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["header", "attr"],
+      "properties": {
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["software", "version", "mode", "files", "options"],
+          "properties": {
+            "software": { "const": "miliastra-search" },
+            "version": { "$ref": "#/$defs/str" },
+            "mode": { "const": "attr" },
+            "files": { "$ref": "#/$defs/strings" },
+            "options": { "$ref": "#/$defs/parseOptions" }
+          }
+        },
+        "attr": { "$ref": "#/$defs/attrBody" }
+      }
+    },
+    "attrBody": { "description": "One item per decoded file.", "type": "array", "items": { "$ref": "#/$defs/attrItem" } },
+    "attrItem": {
+      "description": "The attributes set in the editor, of one file.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "container_warnings", "engine_version", "node_db_version", "statuses"],
+      "properties": {
+        "file": { "$ref": "#/$defs/str" },
+        "container_warnings": { "$ref": "#/$defs/strings" },
+        "engine_version": { "$ref": "#/$defs/strOrNull" },
+        "node_db_version": { "$ref": "#/$defs/strOrNull" },
+        "statuses": { "type": "array", "items": { "$ref": "#/$defs/attrStatus" } }
+      }
+    },
+    "attrStatus": {
+      "description": "A unit status with every stored setting, also one that another setting switches off.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["guid", "name", "folder", "graph", "graph_guid", "filters", "duration", "infinite", "max_stacks", "overlap_update", "shared_duration", "extended_duration", "limit_extended", "max_duration", "stack_sources", "record_applier", "coexistence_limit", "update_strategy", "yields", "replaces", "effects"],
+      "properties": {
+        "guid": { "$ref": "#/$defs/int" },
+        "name": { "$ref": "#/$defs/str" },
+        "folder": { "$ref": "#/$defs/strOrNull" },
+        "graph": { "$ref": "#/$defs/graphRefOrNull" },
+        "graph_guid": { "type": ["integer", "null"] },
+        "filters": { "type": "array", "items": { "$ref": "#/$defs/attrFilter" } },
+      "duration": { "$ref": "#/$defs/floatNumber" },
+        "infinite": { "type": "boolean" },
+        "max_stacks": { "$ref": "#/$defs/int" },
+        "overlap_update": { "type": "boolean" },
+        "shared_duration": { "type": "boolean" },
+        "extended_duration": { "$ref": "#/$defs/floatNumber" },
+        "limit_extended": { "type": "boolean" },
+        "max_duration": { "$ref": "#/$defs/floatNumber" },
+        "stack_sources": { "type": "boolean" },
+        "record_applier": { "type": "boolean" },
+        "coexistence_limit": { "$ref": "#/$defs/int" },
+        "update_strategy": { "$ref": "#/$defs/str" },
+        "yields": { "type": "array", "items": { "$ref": "#/$defs/attrStatusRef" } },
+        "replaces": { "type": "array", "items": { "$ref": "#/$defs/attrStatusRef" } },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/attrEffect" } }
+      }
+    },
+    "attrFilter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["guid", "graph"],
+      "properties": {
+        "guid": { "$ref": "#/$defs/int" },
+        "graph": { "$ref": "#/$defs/graphRefOrNull" }
+      }
+    },
+    "attrStatusRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["guid", "name"],
+      "properties": {
+        "guid": { "$ref": "#/$defs/int" },
+        "name": { "$ref": "#/$defs/strOrNull" }
+      }
+    },
+    "attrEffect": {
+      "description": "An effect of a status: `id` as stored (effect number * 10000 + option number).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "effect", "title", "dynamic", "option", "params"],
+      "properties": {
+        "id": { "$ref": "#/$defs/int" },
+        "effect": { "$ref": "#/$defs/int" },
+        "title": { "$ref": "#/$defs/strOrNull" },
+        "dynamic": { "type": "boolean" },
+        "option": { "oneOf": [{ "$ref": "#/$defs/attrOption" }, { "type": "null" }] },
+        "params": { "type": "array", "items": { "$ref": "#/$defs/attrParam" } }
+      }
+    },
+    "attrOption": {
+      "description": "The choice of the dropdown of an effect; `value` is null for a number without a known name.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "number", "value"],
+      "properties": {
+        "name": { "$ref": "#/$defs/str" },
+        "number": { "$ref": "#/$defs/int" },
+        "value": { "$ref": "#/$defs/strOrNull" }
+      }
+    },
+    "attrParam": {
+      "description": "A setting of an effect: `graph` is the filter graph of a filter, `key` the dictionary key that overrides the value while the game runs.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value", "graph", "key"],
+      "properties": {
+        "name": { "$ref": "#/$defs/str" },
+        "value": { "oneOf": [{ "$ref": "#/$defs/value" }, { "type": "null" }] },
+        "graph": { "$ref": "#/$defs/graphRefOrNull" },
+        "key": { "$ref": "#/$defs/strOrNull" }
+      }
+    },
     "allReport": {
       "description": "The reports of several modes in one object: `all` lists the parts that are there, and each has the payload its single-mode report has; the others are null. `code` is null unless the option `with_code` was given.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["header", "all", "info", "dump", "code", "refs", "calls", "warns"],
+      "required": ["header", "all", "info", "dump", "attr", "code", "refs", "calls", "warns"],
       "properties": {
         "header": {
           "type": "object",
@@ -1273,9 +1392,10 @@
             "options": { "$ref": "#/$defs/allOptions" }
           }
         },
-        "all": { "type": "array", "items": { "enum": ["info", "dump", "code", "refs", "calls", "warns"] } },
+        "all": { "type": "array", "items": { "enum": ["info", "dump", "attr", "code", "refs", "calls", "warns"] } },
         "info": { "oneOf": [{ "$ref": "#/$defs/infoBody" }, { "type": "null" }] },
         "dump": { "oneOf": [{ "$ref": "#/$defs/dumpBody" }, { "type": "null" }] },
+        "attr": { "oneOf": [{ "$ref": "#/$defs/attrBody" }, { "type": "null" }] },
         "code": { "oneOf": [{ "$ref": "#/$defs/codeBody" }, { "type": "null" }] },
         "refs": { "oneOf": [{ "$ref": "#/$defs/refsBody" }, { "type": "null" }] },
         "calls": { "oneOf": [{ "$ref": "#/$defs/callsBody" }, { "type": "null" }] },

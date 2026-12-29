@@ -1,0 +1,210 @@
+# FILE attr_status_fix2.gia
+## Graphs
+GRAPH '<status>Status Graph' STATUS_NODE_GRAPH class=22 guid='1073741825' kind=21001 service=20003 nodes=0
+GRAPH '<filter>F1' BOOLEAN_FILTER_GRAPH class=10 guid='1082130433' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F2' BOOLEAN_FILTER_GRAPH class=10 guid='1082130434' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F3' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F4' BOOLEAN_FILTER_GRAPH class=10 guid='1082130436' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F5' BOOLEAN_FILTER_GRAPH class=10 guid='1082130437' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F6' BOOLEAN_FILTER_GRAPH class=10 guid='1082130438' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F7' BOOLEAN_FILTER_GRAPH class=10 guid='1082130439' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F8' BOOLEAN_FILTER_GRAPH class=10 guid='1082130440' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F9' BOOLEAN_FILTER_GRAPH class=10 guid='1082130441' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041'
+RESOURCE "Custom Skill" SKILL class=8 guid='1098907649' parent=[normal]
+RESOURCE "Custom Skill_1" SKILL class=8 guid='1098907650' parent=[instant]
+RESOURCE "0:Default" UNIT_STATUS class=7 guid='1077936129'
+RESOURCE "1:0+Maximun Stack = 2" UNIT_STATUS class=7 guid='1077936130'
+RESOURCE "2:0+Overlapping Update = false" UNIT_STATUS class=7 guid='1077936131'
+RESOURCE "3:0+Infinite Duration = true" UNIT_STATUS class=7 guid='1077936132'
+RESOURCE "4:0+Runtime Duration = 2.00" UNIT_STATUS class=7 guid='1077936133'
+RESOURCE "5:0+Shared Duration = true" UNIT_STATUS class=7 guid='1077936134'
+RESOURCE "6:5+Extended Duration = 1.00" UNIT_STATUS class=7 guid='1077936135'
+RESOURCE "7:6+Maximum Limit = true" UNIT_STATUS class=7 guid='1077936136'
+RESOURCE "8:7+Maximum Duration = 2.0" UNIT_STATUS class=7 guid='1077936137'
+RESOURCE "9:0+Sources Stack = false" UNIT_STATUS class=7 guid='1077936138'
+RESOURCE "10:9+Coexistence Limit = 2" UNIT_STATUS class=7 guid='1077936140'
+RESOURCE "11:9+Update = Minimum Time" UNIT_STATUS class=7 guid='1077936141'
+RESOURCE "12:9+Update = Earliest Update" UNIT_STATUS class=7 guid='1077936142'
+RESOURCE "13:9+Update = Earliest Appl" UNIT_STATUS class=7 guid='1077936143'
+RESOURCE "14:0+Record Applier = false" UNIT_STATUS class=7 guid='1077936144'
+RESOURCE "15:0+Yielding 1" UNIT_STATUS class=7 guid='1077936145'
+RESOURCE "16:15+Yielding 2" UNIT_STATUS class=7 guid='1077936146'
+RESOURCE "17:0+Replacement 3+10+5" UNIT_STATUS class=7 guid='1077936147'
+RESOURCE "18:Everything(+1.11)" UNIT_STATUS class=7 guid='1077936148'
+RESOURCE "A" UNIT_STATUS class=7 guid='1077936149'
+RESOURCE "B" UNIT_STATUS class=7 guid='1077936150'
+MOUNT '<filter>F9' -> UNIT_STATUS "B" filter
+RESOURCE "C" UNIT_STATUS class=7 guid='1077936151'
+MOUNT '<filter>F1' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F2' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F3' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F4' -> UNIT_STATUS "C" filter
+RESOURCE "D" UNIT_STATUS class=7 guid='1077936152'
+MOUNT '<filter>F5' -> UNIT_STATUS "D" filter
+MOUNT '<filter>F6' -> UNIT_STATUS "D" filter
+MOUNT '<filter>F7' -> UNIT_STATUS "D" filter
+RESOURCE "E" UNIT_STATUS class=7 guid='1077936153'
+MOUNT '<filter>F8' -> UNIT_STATUS "E" filter
+RESOURCE "F" UNIT_STATUS class=7 guid='1077936154'
+RESOURCE "A_Def" UNIT_STATUS class=7 guid='1077936155'
+RESOURCE "B_Def" UNIT_STATUS class=7 guid='1077936156'
+RESOURCE "C_Def" UNIT_STATUS class=7 guid='1077936157'
+RESOURCE "E_Def" UNIT_STATUS class=7 guid='1077936158'
+RESOURCE "F_Def" UNIT_STATUS class=7 guid='1077936159'
+RESOURCE "Dyn_1" UNIT_STATUS class=7 guid='1077936160'
+RESOURCE "Dyn_2" UNIT_STATUS class=7 guid='1077936161'
+RESOURCE "D_Def" UNIT_STATUS class=7 guid='1077936162'
+RESOURCE "19:0+Status Graph" UNIT_STATUS class=7 guid='1077936163'
+MOUNT '<status>Status Graph' -> UNIT_STATUS "19:0+Status Graph" status
+RESOURCE "G" UNIT_STATUS class=7 guid='1077936164'
+RESOURCE "H" UNIT_STATUS class=7 guid='1077936165'
+RESOURCE "I" UNIT_STATUS class=7 guid='1077936166'
+RESOURCE "Scan Tag Template" SCAN_TAG class=45 guid='1161822209'
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825'
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825'
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825'
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033'
+RESOURCE "Shield" SHIELD class=39 guid='1157627905'
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825'
+RESOURCE "Attribute Group" class#59 class=59 guid='1203765249'
+RESOURCE "Attribute Group_1" class#59 class=59 guid='1203765250'
+RESOURCE "Manage Peripheral System" class#66 class=66 guid='1073741825'
+RESOURCE "Manage Background Music" class#67 class=67 guid='1073741825'
+RESOURCE "Stage Settings" class#68 class=68 guid='1073741825'
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826'
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827'
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828'
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829'
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830'
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831'
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832'
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833'
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834'
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835'
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836'
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837'
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838'
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839'
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840'
+RESOURCE "Status Display Area" UI_CONTROL class=15 guid='1073741846'
+# FILE attr_status_fix2.gil
+## Graphs
+GRAPH /(default)/'<status>Status Graph' STATUS_NODE_GRAPH class=22 guid='1073741825' kind=21001 service=20003 nodes=0
+GRAPH /(default)/'<filter>F1' BOOLEAN_FILTER_GRAPH class=10 guid='1082130433' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>F2' BOOLEAN_FILTER_GRAPH class=10 guid='1082130434' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>F3' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>F4' BOOLEAN_FILTER_GRAPH class=10 guid='1082130436' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>F5' BOOLEAN_FILTER_GRAPH class=10 guid='1082130437' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>F6' BOOLEAN_FILTER_GRAPH class=10 guid='1082130438' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>F7' BOOLEAN_FILTER_GRAPH class=10 guid='1082130439' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>F8' BOOLEAN_FILTER_GRAPH class=10 guid='1082130440' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH /(default)/'<filter>F9' BOOLEAN_FILTER_GRAPH class=10 guid='1082130441' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041' section=root.15
+RESOURCE /(default)/"Custom Skill" SKILL class=8 guid='1098907649' parent=[normal] section=root.15
+RESOURCE /(default)/"Custom Skill_1" SKILL class=8 guid='1098907650' parent=[instant] section=root.15
+RESOURCE /Properties/"0:Default" UNIT_STATUS class=7 guid='1077936129' section=root.15
+RESOURCE /Properties/"1:0+Maximun Stack = 2" UNIT_STATUS class=7 guid='1077936130' section=root.15
+RESOURCE /Properties/"2:0+Overlapping Update = false" UNIT_STATUS class=7 guid='1077936131' section=root.15
+RESOURCE /Properties/"3:0+Infinite Duration = true" UNIT_STATUS class=7 guid='1077936132' section=root.15
+RESOURCE /Properties/"4:0+Runtime Duration = 2.00" UNIT_STATUS class=7 guid='1077936133' section=root.15
+RESOURCE /Properties/"5:0+Shared Duration = true" UNIT_STATUS class=7 guid='1077936134' section=root.15
+RESOURCE /Properties/"6:5+Extended Duration = 1.00" UNIT_STATUS class=7 guid='1077936135' section=root.15
+RESOURCE /Properties/"7:6+Maximum Limit = true" UNIT_STATUS class=7 guid='1077936136' section=root.15
+RESOURCE /Properties/"8:7+Maximum Duration = 2.0" UNIT_STATUS class=7 guid='1077936137' section=root.15
+RESOURCE /Properties/"9:0+Sources Stack = false" UNIT_STATUS class=7 guid='1077936138' section=root.15
+RESOURCE /Properties/"10:9+Coexistence Limit = 2" UNIT_STATUS class=7 guid='1077936140' section=root.15
+RESOURCE /Properties/"11:9+Update = Minimum Time" UNIT_STATUS class=7 guid='1077936141' section=root.15
+RESOURCE /Properties/"12:9+Update = Earliest Update" UNIT_STATUS class=7 guid='1077936142' section=root.15
+RESOURCE /Properties/"13:9+Update = Earliest Appl" UNIT_STATUS class=7 guid='1077936143' section=root.15
+RESOURCE /Properties/"14:0+Record Applier = false" UNIT_STATUS class=7 guid='1077936144' section=root.15
+RESOURCE /Properties/"15:0+Yielding 1" UNIT_STATUS class=7 guid='1077936145' section=root.15
+RESOURCE /Properties/"16:15+Yielding 2" UNIT_STATUS class=7 guid='1077936146' section=root.15
+RESOURCE /Properties/"17:0+Replacement 3+10+5" UNIT_STATUS class=7 guid='1077936147' section=root.15
+RESOURCE /Properties/"18:Everything(+1.11)" UNIT_STATUS class=7 guid='1077936148' section=root.15
+RESOURCE /Properties/"19:0+Status Graph" UNIT_STATUS class=7 guid='1077936163' section=root.15
+MOUNT '<status>Status Graph' -> UNIT_STATUS "19:0+Status Graph" status
+RESOURCE /Effects/"A" UNIT_STATUS class=7 guid='1077936149' section=root.15
+RESOURCE /Effects/"B" UNIT_STATUS class=7 guid='1077936150' section=root.15
+MOUNT '<filter>F9' -> UNIT_STATUS "B" filter
+RESOURCE /Effects/"C" UNIT_STATUS class=7 guid='1077936151' section=root.15
+MOUNT '<filter>F1' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F2' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F3' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F4' -> UNIT_STATUS "C" filter
+RESOURCE /Effects/"D" UNIT_STATUS class=7 guid='1077936152' section=root.15
+MOUNT '<filter>F5' -> UNIT_STATUS "D" filter
+MOUNT '<filter>F6' -> UNIT_STATUS "D" filter
+MOUNT '<filter>F7' -> UNIT_STATUS "D" filter
+RESOURCE /Effects/"E" UNIT_STATUS class=7 guid='1077936153' section=root.15
+MOUNT '<filter>F8' -> UNIT_STATUS "E" filter
+RESOURCE /Effects/"F" UNIT_STATUS class=7 guid='1077936154' section=root.15
+RESOURCE /Effects/"A_Def" UNIT_STATUS class=7 guid='1077936155' section=root.15
+RESOURCE /Effects/"B_Def" UNIT_STATUS class=7 guid='1077936156' section=root.15
+RESOURCE /Effects/"C_Def" UNIT_STATUS class=7 guid='1077936157' section=root.15
+RESOURCE /Effects/"E_Def" UNIT_STATUS class=7 guid='1077936158' section=root.15
+RESOURCE /Effects/"F_Def" UNIT_STATUS class=7 guid='1077936159' section=root.15
+RESOURCE /Effects/"Dyn_1" UNIT_STATUS class=7 guid='1077936160' section=root.15
+RESOURCE /Effects/"Dyn_2" UNIT_STATUS class=7 guid='1077936161' section=root.15
+RESOURCE /Effects/"D_Def" UNIT_STATUS class=7 guid='1077936162' section=root.15
+RESOURCE /Types/"G" UNIT_STATUS class=7 guid='1077936164' section=root.15
+RESOURCE /Types/"H" UNIT_STATUS class=7 guid='1077936165' section=root.15
+RESOURCE /Types/"I" UNIT_STATUS class=7 guid='1077936166' section=root.15
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE class=- guid='1119879169' section=root.15
+RESOURCE "Scan Tag Template" SCAN_TAG class=45 guid='1161822209' section=root.15
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825' section=root.18
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825' section=root.7
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741841' section=root.9
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741842' section=root.9
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741843' section=root.9
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741844' section=root.9
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT class=20 guid='1073741845' section=root.9
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033' section=root.15
+RESOURCE "Shield" SHIELD class=39 guid='1157627905' section=root.15
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825' section=root.11.5
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT class=- guid='1073741825' section=root.11.3
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324737' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324738' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324739' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324740' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324741' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324742' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324743' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324744' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324745' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324746' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324747' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324748' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324749' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324750' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324751' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324752' section=root.5
+RESOURCE "Default Template" GIL_PLAYER_ENTITY class=- guid='1086324753' section=root.5
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY class=- guid='1090519041' section=root.5
+RESOURCE "Custom Growth Curve" GIL_GROWTH_CURVE class=- guid='1094713345' section=root.15
+RESOURCE "Attribute Group" GIL_CONFIG_31 class=- guid='1203765249' section=root.15
+RESOURCE "Attribute Group_1" GIL_CONFIG_31 class=- guid='1203765250' section=root.15
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826' section=root.9
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827' section=root.9
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828' section=root.9
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829' section=root.9
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830' section=root.9
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831' section=root.9
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832' section=root.9
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833' section=root.9
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834' section=root.9
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835' section=root.9
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840' section=root.9
+RESOURCE "Status Display Area" UI_CONTROL class=15 guid='1073741846' section=root.9

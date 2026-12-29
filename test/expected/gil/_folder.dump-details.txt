@@ -1,6 +1,8 @@
 # FILE stage_0.gil
+## Graphs
 GRAPH /Импортированные ресурсы/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH /Импортированные ресурсы/'<status>Empty' STATUS_NODE_GRAPH class=22 guid='1073741826' kind=21001 service=20003 nodes=0
+## Resources
 RESOURCE "Сущность уровня" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Шаблон по умолчанию" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Шаблон по умолчанию(Редактор персонажа)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -40,11 +42,14 @@ RESOURCE "Статус сети" UI_CONTROL class=15 guid='1073741836' section=r
 RESOURCE "Кнопка сопротивления" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Кнопка голосового чата" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Очередь подсказок голосового чата" UI_CONTROL class=15 guid='1073741839' section=root.9
+## Variables
 GRAPH_VARIABLE 'Graph' 'Graph_Var' : Ety = null
 # FILE stage_012379.gil
+## Declarations
 DECL "Signal_2" SIGNAL_NODE_DECL class=14 guid='1073741831' category=SEND_SIGNAL
 DECL "Signal_1" SIGNAL_NODE_DECL class=14 guid='1073741828' category=SEND_SIGNAL
 DECL "Signal_3" SIGNAL_NODE_DECL class=14 guid='1073741851' category=SEND_SIGNAL
+## Graphs
 GRAPH /Import Assets/'Both' ENTITY_NODE_GRAPH class=9 guid='1073741832' kind=21001 service=20000 nodes=4
 GRAPH /Import Assets/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH /Import Assets/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=7
@@ -72,6 +77,7 @@ GRAPH /Import Assets/'<filter>New Filter Node Graph' BOOLEAN_FILTER_GRAPH class=
 GRAPH /Import Assets/'<filter>New Filter Node Graph_2' BOOLEAN_FILTER_GRAPH class=10 guid='1082130440' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /Import Assets/'<filter>New Filter Node Graph_1' INTEGER_FILTER_GRAPH class=47 guid='1082130434' kind=21001 service=20006 nodes=3 entry_slot=1 evaluation_interval=0.1
 GRAPH /Import Assets/'<filter>New Filter Node Graph_1_1' INTEGER_FILTER_GRAPH class=47 guid='1082130441' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template_1" PLAYER_TEMPLATE class=18 guid='1086324738' section=root.4
@@ -169,11 +175,14 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741854' section=root.9
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741855' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741856' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741857' section=root.9
+## Variables
 GRAPH_VARIABLE 'Graph' 'Graph_Var' : Ety = null
 # FILE stage_1.gil
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH /(default)/'<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21002 service=20000 nodes=1 decl='1073741825'
 GRAPH /(default)/'<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21002 service=20000 nodes=7 decl='1073741826'
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -214,11 +223,14 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 # FILE stage_2.gil
+## Declarations
 DECL "Signal_2" SIGNAL_NODE_DECL class=14 guid='1073741829' category=SEND_SIGNAL
 DECL "Signal_1" SIGNAL_NODE_DECL class=14 guid='1073741826' category=SEND_SIGNAL
+## Graphs
 GRAPH /(default)/'Both' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=4
 GRAPH /(default)/'Receive' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=3
 GRAPH /(default)/'Send' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=3
+## Resources
 RESOURCE "Сущность уровня" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Шаблон по умолчанию" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Шаблон по умолчанию(Редактор персонажа)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -259,7 +271,9 @@ RESOURCE "Кнопка сопротивления" UI_CONTROL class=15 guid='107
 RESOURCE "Кнопка голосового чата" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Очередь подсказок голосового чата" UI_CONTROL class=15 guid='1073741839' section=root.9
 # FILE stage_3.gil
+## Graphs
 GRAPH /(default)/'Structs' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
+## Resources
 RESOURCE "Сущность уровня" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Шаблон по умолчанию" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Шаблон по умолчанию(Редактор персонажа)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -300,8 +314,10 @@ RESOURCE "Кнопка сопротивления" UI_CONTROL class=15 guid='107
 RESOURCE "Кнопка голосового чата" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Очередь подсказок голосового чата" UI_CONTROL class=15 guid='1073741839' section=root.9
 # FILE stage_6.gil
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=2
 GRAPH /(default)/'New Node Graph_1' ITEM_NODE_GRAPH class=46 guid='1073741826' kind=21001 service=20005 nodes=2
+## Resources
 RESOURCE "Сущность уровня" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Шаблон по умолчанию" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Шаблон по умолчанию(Редактор персонажа)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -343,6 +359,7 @@ RESOURCE "Чувство стихий" UI_CONTROL class=15 guid='1073741840' sec
 RESOURCE "Кнопка голосового чата" UI_CONTROL class=15 guid='1073741841' section=root.9
 RESOURCE "Очередь подсказок голосового чата" UI_CONTROL class=15 guid='1073741842' section=root.9
 # FILE stage_7.gil
+## Graphs
 GRAPH /(default)/'<skill>New Character Skill Node Graph' SKILL_NODE_GRAPH class=11 guid='1082130435' kind=21001 service=20002 nodes=5 entry_slot=1
 GRAPH /(default)/'<creation>New Creation Skill Node Graph' CREATION_SKILL_GRAPH class=52 guid='1082130436' kind=21001 service=20008 nodes=3 entry_slot=1
 GRAPH /(default)/'<creation>New Creation Status Node Graph' CREATION_STATUS_GRAPH class=53 guid='1082130437' kind=21001 service=20009 nodes=2 entry_slot=1
@@ -350,6 +367,7 @@ GRAPH /(default)/'<creation>New Creation Status Decision Node Graph' CREATION_ST
 GRAPH /(default)/'<skill>New Character Control Skill Node Graph' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130438' kind=21001 service=20010 nodes=2 entry_slot=1
 GRAPH /(default)/'<filter>New Filter Node Graph' BOOLEAN_FILTER_GRAPH class=10 guid='1082130433' kind=21001 service=20001 nodes=3 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>New Filter Node Graph_1' INTEGER_FILTER_GRAPH class=47 guid='1082130434' kind=21001 service=20006 nodes=3 entry_slot=1 evaluation_interval=0.1
+## Resources
 RESOURCE "Сущность уровня" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Шаблон по умолчанию" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Шаблон по умолчанию(Редактор персонажа)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -390,7 +408,9 @@ RESOURCE "Кнопка сопротивления" UI_CONTROL class=15 guid='107
 RESOURCE "Кнопка голосового чата" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Очередь подсказок голосового чата" UI_CONTROL class=15 guid='1073741839' section=root.9
 # FILE stage_9.gil
+## Declarations
 DECL "Signal_1" SIGNAL_NODE_DECL class=14 guid='1073741825' category=SEND_SIGNAL
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
 GRAPH /(default)/'<status>New Node Graph_1' STATUS_NODE_GRAPH class=22 guid='1073741826' kind=21001 service=20003 nodes=0
 GRAPH /(default)/'<class>New Node Graph_2' CLASS_NODE_GRAPH class=23 guid='1073741827' kind=21001 service=20004 nodes=0
@@ -402,6 +422,7 @@ GRAPH /(default)/'<creation>New Creation Status Decision Node Graph' CREATION_ST
 GRAPH /(default)/'<skill>New Character Control Skill Node Graph' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130438' kind=21001 service=20010 nodes=1 entry_slot=1
 GRAPH /(default)/'<filter>New Filter Node Graph' BOOLEAN_FILTER_GRAPH class=10 guid='1082130433' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>New Filter Node Graph_1' INTEGER_FILTER_GRAPH class=47 guid='1082130434' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Сущность уровня" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Шаблон по умолчанию" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324738' section=root.4

@@ -63,6 +63,8 @@ const CASES = [
   ['code', [M + 'test_folders.gil', 'test/cases/client/client_var_types.gia'], [], [], {}],
   ['dump', [M + 'test_mount.gil', M + 'test_folders.gil'], [], ['--search', 'MOUNT', '--context', '1'], { search: 'MOUNT', context: 1 }],
   ['dump', [C + 'test_composite.gil', C + 'var_change.gia'], [], ['--match', '^GRAPH', '--no-file-prefix'], { match: '^GRAPH', noFilePrefix: true }],
+  ['attr', ['test/cases/attr/attr_status_fix2.gil', 'test/cases/attr/attr_status_fix2.gia'], [], [], {}],
+  ['attr', ['test/cases/attr/attr_status_fix2.gil', L + 'stage_3.gil'], ['--lang', 'DE'], ['--search', 'Shield', '--context', '1'], { search: 'Shield', context: 1 }],
   ['all', [G + 'sample_2.gia'], [], [], {}],
   ['all', [G + 'sample_3.gia', L + 'stage_3.gil', M + 'test_mount.gil'], ['--show-tag', '--details', '--sort-desc', '--top-graphs', '3'], [], {}],
   ['all', [C + 'test_composite.gil', C + 'var_change.gia'], ['--kind', 'signal'], ['--search', 'signal', '--context', '1'], { search: 'signal', context: 1 }],
@@ -114,7 +116,7 @@ test('a file that cannot be read or decoded stops the run: no output, no output 
   const bad = path.join(dir, 'bad.gia').replace(/\\/g, '/');
   fs.writeFileSync(bad, buf);
   const out = path.join(dir, 'out.json');
-  for (const mode of ['info', 'dump', 'refs', 'calls', 'warns', 'check', 'all']) {
+  for (const mode of ['info', 'dump', 'attr', 'refs', 'calls', 'warns', 'check', 'all']) {
     for (const format of ['text', 'html', 'json']) {
       const r = cli([mode, G + 'sample_2.gia', bad, '--format', format]);
       assert.equal(r.code, 1, `${mode} ${format}`);
@@ -143,7 +145,7 @@ test('a run that does not succeed does not write the output file (nothing matche
 
 test('files are shown by name only, in every mode and format; files with the same name are refused', () => {
   const files = [G + 'sample_2.gia', L + 'stage_3.gil', C + 'var_change.gia'];
-  for (const mode of ['info', 'dump', 'refs', 'calls', 'warns', 'check', 'all']) {
+  for (const mode of ['info', 'dump', 'attr', 'refs', 'calls', 'warns', 'check', 'all']) {
     for (const format of ['text', 'markdown', 'html', 'json']) {
       const r = cli([mode, ...files, '--format', format]);
       assert.equal(r.code, 0, `${mode} ${format}`);

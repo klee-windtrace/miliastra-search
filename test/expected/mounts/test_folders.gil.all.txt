@@ -1,5 +1,5 @@
 # INFO
-# FILE test_folders.gil
+## FILE test_folders.gil
 format                 gil
 detected_by            header
 file_size              29389
@@ -11,6 +11,7 @@ node_db_version        7.3.0
 stage_id               1073741846
 origin_id              1073741845
 created                2026-10-01T13:49:48Z
+### Contents
 resources              77
 graphs                 25
 nodes                  14
@@ -19,6 +20,7 @@ declarations           6
 structs                0
 mounts                 4
 unresolved_node_types  0
+### Resources
 CLASS OBJECT_ENTITY class=3 count=4 size=2.26 kb (7.87%)
 CLASS STATIC_ENTITY class=3 count=1 size=0.41 kb (1.44%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (12.40%)
@@ -49,6 +51,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.18%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.65%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (6.89%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.11%)
+### Sections
 SECTION root.2 resources=0 size=0.01 kb (0.05%) description='level name'
 SECTION root.4 resources=2 size=1.21 kb (4.23%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=16 size=5.86 kb (20.42%) description='entities placed in the level, plus the stage, player and character entities'
@@ -81,12 +84,15 @@ SECTION root.38 resources=0 size=0.01 kb (0.02%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.05 kb (0.16%)
 SECTION root.50 resources=0 size=0.00 kb (0.02%)
+### Folders
 FOLDER /(default)/ graphs=12
 FOLDER /New Folder/ graphs=12
 FOLDER /My/ graphs=1
 
 # DUMP
+### Declarations
 DECL "Signal_Name" SIGNAL_NODE_DECL class=14 guid='1610613129' category=SEND_SIGNAL
+### Graphs
 GRAPH /(default)/'Saved to default (Uncategorized Tab)' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
 GRAPH /New Folder/'Saved to custom (New Folder)' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=0
 GRAPH /My/'Saved to folder (My)' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=0
@@ -112,6 +118,7 @@ GRAPH /(default)/'<filter>Boolean filter, default' BOOLEAN_FILTER_GRAPH class=10
 GRAPH /New Folder/'<filter>Boolean filter, custom' BOOLEAN_FILTER_GRAPH class=10 guid='1082130444' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Integer filter, default' INTEGER_FILTER_GRAPH class=47 guid='1082130445' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /New Folder/'<filter>Integer filter, custom' INTEGER_FILTER_GRAPH class=47 guid='1082130446' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -163,41 +170,30 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "Composite in custom"              0 call: []
 composite        "Composite in default"             0 call: []
+### mount
 mount            'Saved to folder (My)'             4 entity: OBJECT_ENTITY:"Wireframe Cuboid" (x3); OBJECT_ENTITY:"Wireframe Cube"
+### signal
 signal           "Signal_Name"                      0 listen: [], 0 send: []
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
-(none)
-# event nodes
-Execute_only_by_sequence                 '<creation>Creation decision, custom'    $0001
-Execute_only_by_sequence                 '<creation>Creation decision, default'   $0001
-Execute_only_by_sequence                 '<creation>Creation status, custom'      $0001
-Execute_only_by_sequence                 '<creation>Creation status, default'     $0001
-Node_Graph_Starts                        '<skill>Character control, custom'       $0001  out(0) => void
-Node_Graph_Starts                        '<skill>Character control, default'      $0001  out(0) => void
-Node_Graph_Starts                        '<skill>Character skill, custom'         $0001  out(0) => void
-Node_Graph_Starts                        '<skill>Character skill, default'        $0001  out(0) => void
-Node_Graph_Starts                        '<creation>Creation skill, custom'       $0001  out(0) => void
-Node_Graph_Starts                        '<creation>Creation skill, default'      $0001  out(0) => void
-# execution node calls
-Node_Graph_End_Boolean                   '<filter>Boolean filter, custom'         $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Boolean filter, default'        $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Integer                   '<filter>Integer filter, custom'         $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>Integer filter, default'        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-# data node reads
+### composite calls
 (none)
 
 # WARNS
-# findings
+### findings
 INFO  signal-never-used: signal "Signal_Name" is declared but never sent or listened to in the scanned graphs
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'Saved to default (Uncategorized Tab)'
 ENTITY_NODE_GRAPH guid='1073741827' 'Saved to custom (New Folder)'
 STATUS_NODE_GRAPH guid='1073741829' '<status>Status, saved to default (Uncategorized Tab)'
@@ -219,7 +215,7 @@ INTEGER_FILTER_GRAPH guid='1082130446' '<filter>Integer filter, custom'
 Composite node guid='1610612737' '<composite>Composite in default'
 Composite node guid='1610612738' '<composite>Composite in custom'
 
-# limits
+### limits
 composites: 2/1000 declared
 signals: 1/99 declared
 dynamic entities (OBJECT_ENTITY): 4/3000

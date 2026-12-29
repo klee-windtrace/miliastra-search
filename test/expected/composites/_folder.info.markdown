@@ -28,7 +28,7 @@
 | mounts | 3 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -68,7 +68,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -108,7 +108,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -153,7 +153,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -178,7 +178,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 1.98 kb (7.60%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.12%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -203,7 +203,7 @@
 | root.11.9 | **0** | 0.00 kb (0.02%) | level settings |
 | root.14 | **0** | 0.08 kb (0.30%) |   |
 | root.15 | **5** | 8.69 kb (33.37%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 0.53 kb (2.03%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 0.53 kb (2.03%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **1** | 0.08 kb (0.32%) | cameras |
 | root.21 | **0** | 0.01 kb (0.02%) |   |
 | root.22 | **0** | 0.02 kb (0.09%) | component names |
@@ -217,7 +217,7 @@
 | root.46 | **0** | 0.02 kb (0.09%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -255,7 +255,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -294,7 +294,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |

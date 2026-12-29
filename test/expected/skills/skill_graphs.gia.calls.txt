@@ -1,8 +1,8 @@
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 (none)
-# event nodes
+## event nodes
 Node_Graph_Starts                        '<skill>1'                               $0001  out(0) => void
 Node_Graph_Starts                        '<skill>2'                               $0001  out(0) => void
 Node_Graph_Starts                        '<skill>3'                               $0001  out(0) => void
@@ -15,7 +15,7 @@ Node_Graph_Starts                        '<skill>Control3'                      
 Node_Graph_Starts                        '<creation>Creation1'                    $0001  out(0) => void
 Node_Graph_Starts                        '<creation>Creation2'                    $0001  out(0) => void
 Node_Graph_Starts                        '<creation>Creation3'                    $0001  out(0) => void
-# execution node calls
+## execution nodes
 (none)
-# data node reads
+## data nodes
 (none)

@@ -61,8 +61,7 @@ static entities: **1**
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '*New Node Graph*': 16/3000 nodes \[`sample_1.gia`\]<br>
 '*Lists*': 14/3000 nodes \[`sample_4.gia`\]<br>
 '*Variables*': 10/3000 nodes \[`sample_5.gia`\]<br>

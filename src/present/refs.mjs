@@ -2,7 +2,7 @@
 //  * `text`  – the console lines (kind/key columns padded, one line per group), used by text/color/md/htm;
 //  * the structured fields (headings, tables with real columns) – used by markdown/html.
 // Input: the `refs` object of a refs report (JSON.md): `entries` (the overview) or `references` (one by one, for --name).
-import { S, graph, graphLabelOf, key as keySpan, join, plain, gap, pad, sep, fromRich } from './doc.mjs';
+import { S, graph, graphLabelOf, key as keySpan, join, plain, gap, pad, sep, fromRich, marker } from './doc.mjs';
 
 const G = (ref) => graph(graphLabelOf(ref)); // a graph reference of the report as a graph span
 // Canonical left-to-right order of role columns in md/html tables; unknown roles follow in first-seen order.
@@ -63,7 +63,7 @@ function overviewBlocks(rows) {
       }
       return cells;
     });
-    blocks.push({ t: 'heading', level: 3, spans: [S('kind', kind), ` (${rs.length})`], text: null });
+    blocks.push({ t: 'heading', level: 2, spans: [S('kind', kind), ` (${rs.length})`], text: [[marker('# '), S('kind', kind)]] });
     const table = { t: 'table', cols, rows: tableRows, text: rs.flatMap(entryLines) };
     if (kind === 'mount') {
       const lead = cols.length - roles.length, at = (list) => list.map((role) => cols.findIndex((c, i) => i >= lead && c.title === role)).filter((i) => i >= 0);
@@ -84,9 +84,8 @@ export const scannedBlocks = (files) => [
 /** The default `refs` report (no --name): one table per reference kind. */
 export function refsReport(entries, { files }) {
   const blocks = [];
-  blocks.push({ t: 'title', spans: 'Reference index', text: null });
+  blocks.push({ t: 'title', report: true, spans: 'Reference index', text: null });
   blocks.push(...scannedBlocks(files));
-  blocks.push({ t: 'heading', level: 2, spans: 'References', text: null });
   if (entries.length) blocks.push(...overviewBlocks(entries));
   else blocks.push({ t: 'para', spans: '(no references found)', text: null });
   return blocks;
@@ -111,7 +110,7 @@ export function referenceLine(r, { showFile = true } = {}) {
 /** `refs --name`: every matching reference individually. */
 export function refsDetailReport(references, { multi, files, what }) {
   const blocks = [];
-  blocks.push({ t: 'title', spans: `References matching ${what}`, text: null });
+  blocks.push({ t: 'title', report: true, spans: `References matching ${what}`, text: null });
   blocks.push({ t: 'para', spans: `Scanned ${files.length} file${files.length === 1 ? '' : 's'}: ${files.join(', ')}`, text: null });
   const cols = [...(multi ? [{ title: 'File' }] : []), { title: 'Kind' }, { title: 'Key' }, { title: 'Mode' }, { title: 'Role' }, { title: 'Location' }, { title: 'Pin' }, { title: 'Details' }];
   blocks.push({

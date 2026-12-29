@@ -1,3 +1,4 @@
+## composite
 composite        "Calling Twice"                    1 call: ['<status>Status']
 composite        "Exposed Computed"                 1 call: ['<status>Status']
 composite        "Exposed Local"                    1 call: ['<status>Status']
@@ -8,9 +9,12 @@ composite        "Terminal"                         1 call: ['<status>Status']
 composite        "Two Exclusive Outs"               1 call: ['<status>Status']
 composite        "Two In One Out"                   1 call: ['<status>Status']
 composite        "With Event"                       1 call: ['<status>Status']
+## custom_variable
 custom_variable  "none"                             0 get: [], 0 set: [], 1 trigger: ['<composite>With Event']
 custom_variable  "x" (Bol)                          0 get: [], 0 set: [], 1 trigger: ['<status>Status']
 custom_variable  "y" (Bol)                          0 get: [], 0 set: [], 1 trigger: ['<status>Status']
 custom_variable  "z" (Bol)                          0 get: [], 0 set: [], 1 trigger: ['<status>Status']
+## graph_variable
 graph_variable   "gvar" (Int)                       ['<status>Status']: 0 get, 1 set, 1 trigger
+## timer
 timer            "timer"                            0 start: [], 0 stop: [], 1 listen: ['<composite>With Event']

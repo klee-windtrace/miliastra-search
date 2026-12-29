@@ -28,7 +28,7 @@ test('info: gia facts line, content counts and one CLASS line per resource class
   const out = run(['info', giaPath, '--format', 'text']);
   assert.match(out, /^# FILE sample_3\.gia$/m, 'a file is shown by its name only');
   assert.match(out, /^format +gia\ndetected_by +header\nfile_size +\d+\ncontainer_file_type +gia\n/m, 'File and Contents are two-column key/value lines');
-  assert.match(out, /^engine_version +7\.0\.0\nmode +beyond\nexport_name +sample_3\.gia\nnode_db_version +\S+\nresources +\d+\n/m);
+  assert.match(out, /^engine_version +7\.0\.0\nmode +beyond\nexport_name +sample_3\.gia\nnode_db_version +\S+\n## Contents\nresources +\d+\n/m);
   assert.match(out, /^CLASS ENTITY_NODE_GRAPH class=9 count=1 size=\S+ kb \(\S+%\)$/m);
   assert.match(out, /^CLASS STRUCTURE class=29 count=2 size=\S+ kb \(\S+%\)$/m);
 });

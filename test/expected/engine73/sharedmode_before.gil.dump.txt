@@ -1,4 +1,6 @@
+## Graphs
 GRAPH /(default)/'Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 MOUNT 'Graph' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'

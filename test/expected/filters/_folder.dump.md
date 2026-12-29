@@ -1,5 +1,7 @@
 ﻿# FILE `filters_a.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'<u>\<filter\></u>*Bubble\_Bool*' BOOLEAN\_FILTER\_GRAPH guid='`1082130439`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*CharDis\_Bool*' BOOLEAN\_FILTER\_GRAPH guid='`1082130453`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*CreaDis\_Bool*' BOOLEAN\_FILTER\_GRAPH guid='`1082130452`' nodes=1<br>
@@ -19,7 +21,10 @@
 **GRAPH** /(default)/'<u>\<filter\></u>*Proj\_Int*' INTEGER\_FILTER\_GRAPH guid='`1082130446`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH guid='`1082130436`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Tab\_Int*' INTEGER\_FILTER\_GRAPH guid='`1082130434`' nodes=1<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*VFX\_Int*' INTEGER\_FILTER\_GRAPH guid='`1082130449`' nodes=1<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*VFX\_Int*' INTEGER\_FILTER\_GRAPH guid='`1082130449`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -106,6 +111,8 @@ MOUNT '<u>\<filter\></u>*Nameplate\_Bool*' -\> OBJECT\_ENTITY "**Name**" filter<
 
 # FILE `filters_b.gia`
 
+## Graphs
+
 **GRAPH** '<u>\<filter\></u>*Attack DMG Adjustment*' BOOLEAN\_FILTER\_GRAPH guid='`1082130461`' nodes=1<br>
 **GRAPH** '<u>\<filter\></u>*Character Hidden*' BOOLEAN\_FILTER\_GRAPH guid='`1082130458`' nodes=1<br>
 **GRAPH** '<u>\<filter\></u>*Creation Invisible*' BOOLEAN\_FILTER\_GRAPH guid='`1082130456`' nodes=1<br>
@@ -116,7 +123,10 @@ MOUNT '<u>\<filter\></u>*Nameplate\_Bool*' -\> OBJECT\_ENTITY "**Name**" filter<
 **GRAPH** '<u>\<filter\></u>*Object Invisible*' BOOLEAN\_FILTER\_GRAPH guid='`1082130457`' nodes=1<br>
 **GRAPH** '<u>\<filter\></u>*Scan\_Bool*' BOOLEAN\_FILTER\_GRAPH guid='`1082130435`' nodes=1<br>
 **GRAPH** '<u>\<filter\></u>*Timed\_Bool*' BOOLEAN\_FILTER\_GRAPH guid='`1082130454`' nodes=1<br>
-**GRAPH** '<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH guid='`1082130436`' nodes=1<br>
+**GRAPH** '<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH guid='`1082130436`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Status\_Crea**" UNIT\_STATUS guid='`1077936129`'<br>
 MOUNT '<u>\<filter\></u>*Creation Invisible*' -\> UNIT\_STATUS "**Status\_Crea**" filter<br>
 MOUNT '<u>\<filter\></u>*Enable Outline Effect*' -\> UNIT\_STATUS "**Status\_Crea**" filter<br>
@@ -139,6 +149,8 @@ MOUNT '<u>\<filter\></u>*Looped\_Bool*' -\> VFX\_TOOL "**Tool\_Looped**" filter
 
 # FILE `filters_c.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'<u>\<filter\></u>*Attack DMG Adjustment*' BOOLEAN\_FILTER\_GRAPH guid='`1082130461`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Character Hidden*' BOOLEAN\_FILTER\_GRAPH guid='`1082130458`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Creation Invisible*' BOOLEAN\_FILTER\_GRAPH guid='`1082130456`' nodes=1<br>
@@ -149,7 +161,10 @@ MOUNT '<u>\<filter\></u>*Looped\_Bool*' -\> VFX\_TOOL "**Tool\_Looped**" filter
 **GRAPH** /(default)/'<u>\<filter\></u>*Object Invisible*' BOOLEAN\_FILTER\_GRAPH guid='`1082130457`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Scan\_Bool*' BOOLEAN\_FILTER\_GRAPH guid='`1082130435`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Timed\_Bool*' BOOLEAN\_FILTER\_GRAPH guid='`1082130454`' nodes=1<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH guid='`1082130436`' nodes=1<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*Scan\_Int*' INTEGER\_FILTER\_GRAPH guid='`1082130436`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>

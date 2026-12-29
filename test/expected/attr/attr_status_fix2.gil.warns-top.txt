@@ -1,0 +1,17 @@
+## findings
+(no findings)
+
+## unused resources
+(no unused graphs or prefabs)
+
+## limits
+PRESET_POINT: 1/2000
+ENVIRONMENT_CONFIGURATION: 1/50
+CLASS: 1/100
+UNIT_STATUS: 37/1000
+SKILL: 2/100
+TERRAIN_ENTITY: 1/1200
+
+top graphs by node count:
+'<filter>F1': 1/3000 nodes
+'<filter>F2': 1/3000 nodes

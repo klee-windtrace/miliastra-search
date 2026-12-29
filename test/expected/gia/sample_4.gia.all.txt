@@ -1,5 +1,5 @@
 # INFO
-# FILE sample_4.gia
+## FILE sample_4.gia
 format                 gia
 detected_by            header
 file_size              15167
@@ -8,6 +8,7 @@ engine_version         7.0.0
 mode                   beyond
 export_name            sample_4.gia
 node_db_version        7.3.0
+### Contents
 resources              1
 primary                1
 dependencies           0
@@ -18,46 +19,36 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=14.74 kb (99.49%)
 
 # DUMP
+### Graphs
 GRAPH 'Lists' ENTITY_NODE_GRAPH class=9 guid='1073741830' kind=21001 service=20000 nodes=14
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### literal_id
 literal_id       "Cfg:10"                           1 Ref: ['Lists']
 literal_id       "Pfb:20"                           1 Ref: ['Lists']
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
-When_Character_Revives                   'Lists'                                  $0014  out(0) => Clear_List$0001; dropped: Character_Entity
-# execution node calls
-Clear_Dictionary                         'Lists'                                  $0005  in(0) <= Concatenate_List$0003; Dictionary <= Assembly_Dictionary$0006  out(0) => Insert_Value_Into_List$0013
-Clear_List                               'Lists'                                  $0001  in(0) <= When_Character_Revives$0014; List <= Assembly_List$0002  out(0) => Concatenate_List$0003
-Concatenate_List                         'Lists'                                  $0003  in(0) <= Clear_List$0001; Target_List <= Assembly_List$0004; Input_List <= Get_List_of_Values_From_Dictionary$0007  out(0) => Clear_Dictionary$0005
-Insert_Value_Into_List                   'Lists'                                  $0013  in(0) <= Clear_Dictionary$0005; List <= Assembly_List$0002; Insert_ID = 0; Insert_Value <= _3D_Vector_Dot_Product$0012  out(0) => void
-# data node reads
-_3D_Vector_Dot_Product                   'Lists'                                  $0012  _3D_Vector_1 <= Create_3D_Vector$0011; _3D_Vector_2 <= Create_3D_Vector$0011  used: Result
-_3D_Vector_Zero_Vector                   'Lists'                                  $0009    used: _0_0_0
-Assembly_Dictionary                      'Lists'                                  $0006  Key_0 = 10; Value_0 = 20  used: Dictionary
-Assembly_List                            'Lists'                                  $0002  _0 = 0.00 (default)  used: List
-Assembly_List                            'Lists'                                  $0004  _0 = "2"; _1 = "3"  used: List
-Create_3D_Vector                         'Lists'                                  $0011  X_Component <= Split_3D_Vector$0010.X_Component; Y_Component = 44.00; Z_Component = 55.00  used: _3D_Vector
-Create_Dictionary                        'Lists'                                  $0008  Key_List = [] (default); Value_List = [] (default)  used: Dictionary
-Get_List_of_Values_From_Dictionary       'Lists'                                  $0007  Dictionary <= Create_Dictionary$0008  used: Value_List
-Split_3D_Vector                          'Lists'                                  $0010  _3D_Vector <= _3D_Vector_Zero_Vector$0009  used: X_Component; dropped: Y_Component, Z_Component
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741830' 'Lists'
 
-# limits
+### limits
 
 top graphs by node count:
 'Lists': 14/3000 nodes

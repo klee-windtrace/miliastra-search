@@ -1,5 +1,5 @@
 # INFO
-# FILE client_var_types.gia
+## FILE client_var_types.gia
 format                 gia
 detected_by            header
 file_size              3730
@@ -12,6 +12,7 @@ export_tag             909814789-1791063343-1073741854-\client_var_types.gia
 uid                    909814789
 time                   1791063343
 file_id                1073741854
+### Contents
 resources              1
 primary                1
 dependencies           0
@@ -22,12 +23,19 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS SKILL_NODE_GRAPH class=11 count=1 size=3.56 kb (97.69%)
 
 # DUMP
+### Graphs
 GRAPH '<skill>client_var_types' SKILL_NODE_GRAPH class=11 guid='1082130433' kind=21001 service=20002 nodes=23 entry_slot=1
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### custom_variable
 custom_variable  "var_bool" (Bol)                   1 get: ['<skill>client_var_types'], 0 set: []
 custom_variable  "var_bool_list" (L<Bol>)           1 get: ['<skill>client_var_types'], 0 set: []
 custom_variable  "var_config" (Cfg)                 1 get: ['<skill>client_var_types'], 0 set: []
@@ -52,15 +60,15 @@ custom_variable  "var_vector" (Vec)                 1 get: ['<skill>client_var_t
 custom_variable  "var_vector_list" (L<Vec>)         1 get: ['<skill>client_var_types'], 0 set: []
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 Node_Graph_Starts                        '<skill>client_var_types'                $0001  out(0) => void
-# execution node calls
+### execution nodes
 (none)
-# data node reads
+### data nodes
 Get_Custom_Variable<"var_bool">          UNUSED '<skill>client_var_types'         $0002  Target_Entity = null (default); Variable_Name = "var_bool"  dropped: Variable_Value
 Get_Custom_Variable<"var_bool_list">     UNUSED '<skill>client_var_types'         $0015  Target_Entity = null (default); Variable_Name = "var_bool_list"  dropped: Variable_Value
 Get_Custom_Variable<"var_config">        UNUSED '<skill>client_var_types'         $0016  Target_Entity = null (default); Variable_Name = "var_config"  dropped: Variable_Value
@@ -85,13 +93,13 @@ Get_Custom_Variable<"var_vector">        UNUSED '<skill>client_var_types'       
 Get_Custom_Variable<"var_vector_list">   UNUSED '<skill>client_var_types'         $0014  Target_Entity = null (default); Variable_Name = "var_vector_list"  dropped: Variable_Value
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 SKILL_NODE_GRAPH guid='1082130433' '<skill>client_var_types'
 
-# limits
+### limits
 
 top graphs by node count:
 '<skill>client_var_types': 23/3000 nodes

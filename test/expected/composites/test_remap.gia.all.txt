@@ -1,5 +1,5 @@
 # INFO
-# FILE test_remap.gia
+## FILE test_remap.gia
 format                 gia
 detected_by            header
 file_size              1751
@@ -8,6 +8,7 @@ engine_version         7.3.0
 mode                   beyond
 export_name            test_remap.gia
 node_db_version        7.3.0
+### Contents
 resources              6
 primary                1
 dependencies           5
@@ -18,45 +19,42 @@ declarations           3
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.00 kb (58.48%)
 CLASS COMPOSITE_NODE_DECL class=12 count=3 size=0.63 kb (36.95%)
 
 # DUMP
+### Graphs
 GRAPH '<composite>Test_Double' ENTITY_NODE_GRAPH class=9 guid='1610612765' kind=21002 service=20000 nodes=3 role=dependency decl='1610612761'
 GRAPH '<composite>Test_Remap' ENTITY_NODE_GRAPH class=9 guid='1610612748' kind=21002 service=20000 nodes=2 role=dependency decl='1610612753'
 GRAPH '<composite>Test_Triple' ENTITY_NODE_GRAPH class=9 guid='1610612756' kind=21002 service=20000 nodes=3 role=dependency decl='1610612760'
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "Test_Double"                      1 call: ['<composite>Test_Remap']
 composite        "Test_Remap"                       0 call: []
 composite        "Test_Triple"                      2 call: ['<composite>Test_Double']
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 Test_Double                              UNUSED '<composite>Test_Remap'           $0009  in(0) <= Finite_Loop$0001 out(Loop_Body); in(Break_Loop) <= Finite_Loop$0001 out(Loop_Body); in(2) <= Finite_Loop$0001 out(Loop_Body); in(3) <= Finite_Loop$0001 out(Loop_Body), entry(2); in(4) <= Finite_Loop$0001 out(Loop_Body); in(5) <= Finite_Loop$0001 out(Loop_Body); in(6) <= Finite_Loop$0001 out(Loop_Body)
 Test_Triple                              UNUSED '<composite>Test_Double'          $0001  in(0) <= entry(5); in(1) <= entry(6); in(2) <= entry(5); Condition = true
 Test_Triple                              UNUSED '<composite>Test_Double'          $0006  in(0) <= entry(3); in(1) <= entry(0); in(2) <= entry(4); Condition = false
-# event nodes
-(none)
-# execution node calls
-Double_Branch                            UNUSED '<composite>Test_Triple'          $0001  in(0) <= entry(2); Condition <= In.Condition  out(Yes) => void; out(No) => void
-Double_Branch                            UNUSED '<composite>Test_Triple'          $0003  in(0) <= entry(0); Condition <= In.Condition  out(Yes) => void; out(No) => void
-Double_Branch                            UNUSED '<composite>Test_Triple'          $0004  in(0) <= entry(1); Condition <= In.Condition  out(Yes) => void; out(No) => void
-Finite_Loop                              UNUSED '<composite>Test_Double'          $0002  in(0) <= entry(2); in(Break_Loop) <= entry(Break_Loop); Loop_Start_Value = 0 (default); Loop_Termination_Value = 0 (default)  out(Loop_Body) => void; out(Loop_Complete) => void; dropped: Current_Loop_Value
-Finite_Loop                              UNUSED '<composite>Test_Remap'           $0001  in(0) <= entry(0); in(Break_Loop) <= entry(Break_Loop); Loop_Start_Value = 0 (default); Loop_Termination_Value = 0 (default)  out(Loop_Body) => 'Test_Double'$0009 in(0), 'Test_Double'$0009 in(Break_Loop), 'Test_Double'$0009 in(2), 'Test_Double'$0009 in(3), 'Test_Double'$0009 in(4), 'Test_Double'$0009 in(5), 'Test_Double'$0009 in(6); out(Loop_Complete) => void; dropped: Current_Loop_Value
-# data node reads
-(none)
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 Composite node guid='1610612748' '<composite>Test_Remap'
 
-# limits
+### limits
 composites: 3/1000 declared
 
 top graphs by node count:

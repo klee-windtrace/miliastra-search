@@ -31,8 +31,7 @@ TERRAIN\_ENTITY: 1/1200
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '*All\_Composite*': 52/3000 nodes \[`test_All_Composite.gia`\]<br>
 '*New Node Graph*': 17/3000 nodes \[`test_composite.gia`\]<br>
 '*New Node Graph*': 17/3000 nodes \[`test_composite.gil`\]<br>

@@ -8,6 +8,7 @@ mode                   classic
 level_name             Настраиваемая вкладка_1_Сохранение_5
 node_db_version        7.3.0
 export_tag             null
+## Contents
 resources              42
 graphs                 2
 nodes                  4
@@ -16,6 +17,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.57 kb (19.88%)
 CLASS PRESET_POINT class=6 count=1 size=0.07 kb (0.40%)
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.17 kb (0.97%)
@@ -32,6 +34,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (1.14%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=2.10 kb (11.71%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.30%)
 CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (1.62%)
+## Sections
 SECTION root.2 resources=0 size=0.07 kb (0.37%) description='level name'
 SECTION root.4 resources=2 size=1.08 kb (6.00%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=3.17 kb (17.68%) description='entities placed in the level, plus the stage, player and character entities'
@@ -58,4 +61,5 @@ SECTION root.36 resources=0 size=0.08 kb (0.45%) description='multi-language tex
 SECTION root.38 resources=0 size=0.01 kb (0.04%)
 SECTION root.43 resources=0 size=0.01 kb (0.04%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.14%)
+## Folders
 FOLDER /(default)/ graphs=2

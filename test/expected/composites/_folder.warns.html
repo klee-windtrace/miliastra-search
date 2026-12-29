@@ -84,6 +84,8 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.effectName{color:#F9F1A5}
+.listName{color:#13A10E}
 .callName{font-weight:700;color:#16C60C}
 .compositeRef{color:#C19C00}
 .subtitle{color:#C19C00}
@@ -102,7 +104,7 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <body>
 <main>
 <h1>Warnings and limits</h1>
-<nav class="toc"><a href="#findings">Findings</a><a href="#unused-resources">Unused resources</a><a href="#limits">Limits</a><a href="#top-graphs-by-node-count">Top graphs by node count</a></nav>
+<nav class="toc"><a href="#findings">Findings</a><a href="#unused-resources">Unused resources</a><a href="#limits">Limits</a></nav>
 <p>Scanned 6 files:</p>
 <ul><li><span class="fileName">composite_order.gia</span></li><li><span class="fileName">test_All_Composite.gia</span></li><li><span class="fileName">test_composite.gia</span></li><li><span class="fileName">test_composite.gil</span></li><li><span class="fileName">test_remap.gia</span></li><li><span class="fileName">var_change.gia</span></li></ul>
 <h2 id="findings">Findings</h2>
@@ -114,7 +116,7 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <h2 id="limits">Limits</h2>
 <div class="tablewrap"><table><thead><tr><th>Resource</th><th class="right">Used / max</th></tr></thead><tbody><tr><td>composites (declared)</td><td class="right"><span class="limitOk">43/1000</span></td></tr><tr><td>signals (declared)</td><td class="right"><span class="limitOk">2/99</span></td></tr><tr><td>prefabs (OBJECT)</td><td class="right"><span class="limitOk">2/1000</span></td></tr><tr><td>dynamic entities (OBJECT_ENTITY)</td><td class="right"><span class="limitOk">5/3000</span></td></tr><tr><td>PRESET_POINT</td><td class="right"><span class="limitOk">1/2000</span></td></tr><tr><td>ENVIRONMENT_CONFIGURATION</td><td class="right"><span class="limitOk">1/50</span></td></tr><tr><td>CLASS</td><td class="right"><span class="limitOk">1/100</span></td></tr><tr><td>SKILL</td><td class="right"><span class="limitOk">2/100</span></td></tr><tr><td>TERRAIN_ENTITY</td><td class="right"><span class="limitOk">1/1200</span></td></tr></tbody></table></div>
 <hr>
-<h2 id="top-graphs-by-node-count">Top graphs by node count</h2>
+<h3>Top graphs by node count</h3>
 <div class="tablewrap"><table><thead><tr><th>Graph</th><th class="right">Effective nodes</th><th>File</th></tr></thead><tbody><tr><td>'<span class="graphName">All_Composite</span>'</td><td class="right"><span class="limitOk">52/3000</span></td><td><span class="fileName">test_All_Composite.gia</span></td></tr><tr><td>'<span class="graphName">New Node Graph</span>'</td><td class="right"><span class="limitOk">17/3000</span></td><td><span class="fileName">test_composite.gia</span></td></tr><tr><td>'<span class="graphName">New Node Graph</span>'</td><td class="right"><span class="limitOk">17/3000</span></td><td><span class="fileName">test_composite.gil</span></td></tr><tr><td>'<span class="graphName">Flows</span>'</td><td class="right"><span class="limitOk">15/3000</span></td><td><span class="fileName">composite_order.gia</span></td></tr><tr><td>'<span class="graphName">VAR_TEST</span>'</td><td class="right"><span class="limitOk">11/3000</span></td><td><span class="fileName">var_change.gia</span></td></tr></tbody></table></div>
 </main>
 </body>

@@ -1,4 +1,6 @@
+## Graphs
 GRAPH 'Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=0
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 MOUNT 'Graph' -> PLAYER_TEMPLATE "Default Template" player
 RESOURCE "Custom Player Template" PLAYER_TEMPLATE guid='1086324738'

@@ -1,10 +1,10 @@
-# findings
+## findings
 INFO  catch-all-listener: [5] When Timer Is Triggered in graph 'Send' also runs code for every name: [4] Send Signal runs for every name (not a name switch) [sample_2.gia]
 INFO  catch-all-listener: [1] When Custom Variable Changes in graph 'Variables' also runs code for every name: [6] Double Branch: condition is not an Equal comparison [sample_5.gia]
 INFO  catch-all-listener: [3] When Node Graph Variable Changes in graph 'Variables' also runs code for every name: [5] Set Node Graph Variable runs for every name (not a name switch) [sample_5.gia]
 INFO  signal-never-used: signal "Signal_1" is declared but never sent or listened to in the scanned graphs [sample_9.gia]
 
-# unused resources
+## unused resources
 OBJECT (prefab) guid='1077936131' "Arrow Sign" [sample_9.gia]
 OBJECT (prefab) guid='1077936132' "Wooden Bridge" [sample_9.gia]
 OBJECT (prefab) guid='1077936133' "Challenge Coin Loot" [sample_9.gia]
@@ -35,7 +35,7 @@ BOOLEAN_FILTER_GRAPH guid='1082130438' '<filter>New Filter Node Graph' [sample_9
 INTEGER_FILTER_GRAPH guid='1082130439' '<filter>New Filter Node Graph_1' [sample_7.gia]
 INTEGER_FILTER_GRAPH guid='1082130439' '<filter>New Filter Node Graph_1' [sample_9.gia]
 
-# limits
+## limits
 composites: 2/1000 declared
 signals: 2/99 declared
 prefabs (OBJECT): 5/1000

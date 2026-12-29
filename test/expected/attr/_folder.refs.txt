@@ -1,0 +1,11 @@
+## mount
+mount            '<status>Status Graph'             2 status: UNIT_STATUS:"19:0+Status Graph" (x2)
+mount            '<filter>F1'                       2 filter: UNIT_STATUS:"C" (x2)
+mount            '<filter>F2'                       2 filter: UNIT_STATUS:"C" (x2)
+mount            '<filter>F3'                       2 filter: UNIT_STATUS:"C" (x2)
+mount            '<filter>F4'                       2 filter: UNIT_STATUS:"C" (x2)
+mount            '<filter>F5'                       2 filter: UNIT_STATUS:"D" (x2)
+mount            '<filter>F6'                       2 filter: UNIT_STATUS:"D" (x2)
+mount            '<filter>F7'                       2 filter: UNIT_STATUS:"D" (x2)
+mount            '<filter>F8'                       2 filter: UNIT_STATUS:"E" (x2)
+mount            '<filter>F9'                       2 filter: UNIT_STATUS:"B" (x2)

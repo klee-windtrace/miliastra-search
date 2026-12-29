@@ -11,6 +11,7 @@ stage_id               1073741918
 origin_id              1073741917
 created                2026-12-19T11:59:44Z
 shared_creation        stage
+## Contents
 resources              169
 graphs                 1
 nodes                  0
@@ -19,6 +20,7 @@ declarations           18
 structs                2
 mounts                 2
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=4 size=2.57 kb (3.32%)
 CLASS CREATION class=2 count=1 size=0.85 kb (1.10%)
 CLASS OBJECT_ENTITY class=3 count=7 size=4.83 kb (6.25%)
@@ -69,6 +71,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.26%)
 CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (5.38%)
 CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
 CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.08%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.02%) description='level name'
 SECTION root.4 resources=10 size=6.82 kb (8.83%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=33 size=14.39 kb (18.64%) description='entities placed in the level, plus the stage, player and character entities'
@@ -92,7 +95,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.12 resources=2 size=0.05 kb (0.07%) description='global timers'
 SECTION root.14 resources=0 size=0.16 kb (0.20%)
 SECTION root.15 resources=31 size=20.14 kb (26.08%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=1.58 kb (2.04%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=1.58 kb (2.04%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=2 size=0.20 kb (0.26%) description='cameras'
 SECTION root.20 resources=0 size=0.98 kb (1.27%)
 SECTION root.21 resources=0 size=0.01 kb (0.01%)
@@ -114,10 +117,13 @@ SECTION root.46 resources=0 size=0.07 kb (0.09%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 SECTION root.54 resources=1 size=0.04 kb (0.05%) description='mirrored saves'
 SECTION root.55 resources=1 size=0.05 kb (0.06%) description='player notifications'
+## Shared creation files
 PART 1073741918.gilh kind=gilh resources=4
 PART 1073741918_1.gis kind=gis section=1 resources=165
 PART local_setting.gils kind=gils
+## Shared creation sections
 SHARED_SECTION 1 name='Shared Creation Section_1' used=yes ownership=0 category=10 resources=165 editing=yes
+## Folders
 FOLDER /(default)/ graphs=1 resources=6
 
 # FILE 1073741919.gil
@@ -133,6 +139,7 @@ stage_id               1073741919
 origin_id              1073741917
 created                2026-12-19T11:59:44Z
 shared_creation        gil
+## Contents
 resources              176
 graphs                 1
 nodes                  0
@@ -141,6 +148,7 @@ declarations           18
 structs                2
 mounts                 2
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=5 size=3.11 kb (3.68%)
 CLASS CREATION class=2 count=1 size=0.85 kb (1.01%)
 CLASS OBJECT_ENTITY class=3 count=8 size=5.38 kb (6.36%)
@@ -191,6 +199,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.24%)
 CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (4.91%)
 CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
 CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.08%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.02%) description='level name'
 SECTION root.4 resources=12 size=8.06 kb (9.52%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=34 size=14.95 kb (17.67%) description='entities placed in the level, plus the stage, player and character entities'
@@ -214,7 +223,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.00%) description='level settings'
 SECTION root.12 resources=2 size=0.05 kb (0.06%) description='global timers'
 SECTION root.14 resources=0 size=0.16 kb (0.19%)
 SECTION root.15 resources=35 size=26.24 kb (31.02%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=2.18 kb (2.58%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=2.18 kb (2.58%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=2 size=0.20 kb (0.24%) description='cameras'
 SECTION root.20 resources=0 size=1.69 kb (1.99%)
 SECTION root.21 resources=0 size=0.01 kb (0.01%)
@@ -236,6 +245,7 @@ SECTION root.46 resources=0 size=0.07 kb (0.08%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 SECTION root.54 resources=1 size=0.04 kb (0.05%) description='mirrored saves'
 SECTION root.55 resources=1 size=0.05 kb (0.06%) description='player notifications'
+## Folders
 FOLDER /(default)/ graphs=1 resources=9
 
 # FILE 1073741919.gilh+gis
@@ -251,6 +261,7 @@ stage_id               1073741919
 origin_id              1073741917
 created                2026-12-19T11:59:44Z
 shared_creation        stage
+## Contents
 resources              176
 graphs                 1
 nodes                  0
@@ -259,6 +270,7 @@ declarations           18
 structs                2
 mounts                 2
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=5 size=3.11 kb (3.27%)
 CLASS CREATION class=2 count=1 size=0.85 kb (0.89%)
 CLASS OBJECT_ENTITY class=3 count=8 size=5.38 kb (5.66%)
@@ -309,6 +321,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.21%)
 CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (4.37%)
 CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.05%)
 CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.07%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.02%) description='level name'
 SECTION root.4 resources=12 size=8.06 kb (8.47%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=34 size=14.95 kb (15.73%) description='entities placed in the level, plus the stage, player and character entities'
@@ -332,7 +345,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.00%) description='level settings'
 SECTION root.12 resources=2 size=0.05 kb (0.06%) description='global timers'
 SECTION root.14 resources=0 size=0.16 kb (0.17%)
 SECTION root.15 resources=35 size=26.24 kb (27.60%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=2.18 kb (2.29%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=2.18 kb (2.29%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=2 size=0.20 kb (0.21%) description='cameras'
 SECTION root.20 resources=0 size=1.69 kb (1.77%)
 SECTION root.21 resources=0 size=0.01 kb (0.01%)
@@ -354,12 +367,15 @@ SECTION root.46 resources=0 size=0.07 kb (0.07%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 SECTION root.54 resources=1 size=0.04 kb (0.04%) description='mirrored saves'
 SECTION root.55 resources=1 size=0.05 kb (0.05%) description='player notifications'
+## Shared creation files
 PART 1073741919.gilh kind=gilh resources=4
 PART 1073741919_1.gis kind=gis section=1 resources=165
 PART 1073741919_10.gis kind=gis section=10 resources=7
 PART local_setting.gils kind=gils
+## Shared creation sections
 SHARED_SECTION 1 name='Shared Creation Section_1' used=yes ownership=0 category=10 resources=165
 SHARED_SECTION 10 name='Shared Creation Section_10' used=yes ownership=1 category=1 resources=7 editing=yes
+## Folders
 FOLDER /(default)/ graphs=1 resources=9
 
 # FILE 1074331650.gil
@@ -375,6 +391,7 @@ stage_id               1074331650
 origin_id              1074331650
 created                2026-12-19T12:16:16Z
 shared_creation        gil
+## Contents
 resources              52
 graphs                 0
 nodes                  0
@@ -383,6 +400,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=1 size=0.92 kb (4.45%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (17.27%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.18%)
@@ -397,6 +415,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.26%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.91%)
 CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.22 kb (20.47%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.16%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.08%) description='level name'
 SECTION root.4 resources=3 size=1.84 kb (8.95%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=19 size=5.11 kb (24.79%) description='entities placed in the level, plus the stage, player and character entities'
@@ -426,6 +445,7 @@ SECTION root.38 resources=0 size=0.01 kb (0.03%)
 SECTION root.43 resources=0 size=0.01 kb (0.04%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.12%)
 SECTION root.50 resources=0 size=0.00 kb (0.02%)
+## Folders
 FOLDER /(default)/ resources=1
 
 # FILE 1074331650.gilh+gis
@@ -441,6 +461,7 @@ stage_id               1074331650
 origin_id              1074331650
 created                2026-12-19T12:16:16Z
 shared_creation        stage
+## Contents
 resources              52
 graphs                 0
 nodes                  0
@@ -449,6 +470,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=1 size=0.92 kb (3.19%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (12.38%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.13%)
@@ -463,6 +485,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.18%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.65%)
 CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.22 kb (14.68%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.11%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.05%) description='level name'
 SECTION root.4 resources=3 size=1.84 kb (6.42%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=19 size=5.11 kb (17.78%) description='entities placed in the level, plus the stage, player and character entities'
@@ -492,7 +515,10 @@ SECTION root.38 resources=0 size=0.01 kb (0.02%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.08%)
 SECTION root.50 resources=0 size=0.00 kb (0.02%)
+## Shared creation files
 PART 1074331650.gilh kind=gilh resources=1
 PART 1074331650_1.gis kind=gis section=1 resources=51
+## Shared creation sections
 SHARED_SECTION 1 resources=51
+## Folders
 FOLDER /(default)/ resources=1

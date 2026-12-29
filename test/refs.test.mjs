@@ -291,7 +291,7 @@ test('cli: warns limits section reports resource-class counts and is quoted cons
 test('cli: warns limits section omits lines whose used count is 0', () => {
   const r = cli('warns', sample('sample_1.gia'));
   assert.equal(r.status, 0);
-  const section = r.stdout.slice(r.stdout.indexOf('# limits'));
+  const section = r.stdout.slice(r.stdout.indexOf('## limits'));
   assert.doesNotMatch(section, /: 0\//); // e.g. no "SKILL: 0/100" or "signals: 0/99"
   assert.match(section, /composites: \d+\/1000 declared/); // sample_1 does declare composites, kept
 });

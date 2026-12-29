@@ -86,8 +86,7 @@ static entities: **2**
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '*New Node Graph*': 16/3000 nodes \[`stage_012379.gil`\]<br>
 '*New Node Graph*': 16/3000 nodes \[`stage_1.gil`\]<br>
 '*Graph*': 7/3000 nodes \[`stage_0.gil`\]<br>

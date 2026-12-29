@@ -1,3 +1,4 @@
+## Graphs
 GRAPH '<skill>1' SKILL_NODE_GRAPH guid='1082130433' nodes=1 role=dependency
 GRAPH '<skill>2' SKILL_NODE_GRAPH guid='1082130437' nodes=1 role=dependency
 GRAPH '<skill>3' SKILL_NODE_GRAPH guid='1082130435' nodes=1 role=dependency
@@ -13,6 +14,7 @@ GRAPH '<skill>Bow Rapid Shot 03' SKILL_NODE_GRAPH guid='1082130447' nodes=12 rol
 GRAPH '<skill>Charge Effect_Pyro 01' SKILL_NODE_GRAPH guid='1082130449' nodes=4 role=dependency
 GRAPH '<skill>Charge Effect_Pyro 02' SKILL_NODE_GRAPH guid='1082130450' nodes=4 role=dependency
 GRAPH '<skill>Charge Effect_Pyro 03' SKILL_NODE_GRAPH guid='1082130451' nodes=4 role=dependency
+## Resources
 RESOURCE "Bow Combo" SKILL guid='1098907656' parent=[combo]
 MOUNT '<skill>1' -> SKILL "Bow Combo" skill
 MOUNT '<skill>2' -> SKILL "Bow Combo" skill

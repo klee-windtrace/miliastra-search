@@ -22,8 +22,7 @@ composites: 3/1000 declared
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '*Composite with event*': 39/3000 nodes<br>
 '*Nested event*': 31/3000 nodes<br>
 '*Dead composite*': 20/3000 nodes<br>

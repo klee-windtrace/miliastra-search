@@ -1,4 +1,5 @@
 # FILE classic_normal.gil
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -50,17 +51,22 @@ RESOURCE "Elemental Sight" UI_CONTROL class=15 guid='1073741840' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741841' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741842' section=root.9
 RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741843' section=root.9
+## Variables
 VARIABLE Player 1086324737:"Default Template" 'Creds' : L<Cred> = [null]
 # FILE nested_signals.gia
+## Declarations
 DECL "S_Outer" SIGNAL_NODE_DECL class=14 guid='1610612738' category=SEND_SIGNAL role=dependency
 DECL "S_Inner" SIGNAL_NODE_DECL class=14 guid='1610612742' category=SEND_SIGNAL role=dependency
+## Graphs
 GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=4
 GRAPH '<composite>Double' ENTITY_NODE_GRAPH class=9 guid='1610612739' kind=21002 service=20000 nodes=2 role=dependency decl='1610612747'
 GRAPH '<composite>Outer' ENTITY_NODE_GRAPH class=9 guid='1610612737' kind=21002 service=20000 nodes=6 role=dependency decl='1610612737'
 GRAPH '<composite>Unused' ENTITY_NODE_GRAPH class=9 guid='1610612740' kind=21002 service=20000 nodes=2 role=dependency decl='1610612748'
 GRAPH '<composite>Wrap' ENTITY_NODE_GRAPH class=9 guid='1610612738' kind=21002 service=20000 nodes=2 role=dependency decl='1610612746'
 # FILE save_mirror.gil
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=20
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 MOUNT 'New Node Graph' -> PLAYER_TEMPLATE "Default Template" player
@@ -116,6 +122,7 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840' section=root.9
+## Variables
 GRAPH_VARIABLE 'New Node Graph' 'PlayerCred' : Cred = null
 GRAPH_VARIABLE 'New Node Graph' 'PlayerCredList' : L<Cred> = []
 VARIABLE Player 1086324737:"Default Template" 'cred_list' : L<Cred> = [null, null, null, null, null, null, null, null, null, null]
@@ -158,7 +165,9 @@ VARIABLE_CHANGE 1086324752:"Default Template" (1086324737:"Default Template") '2
 VARIABLE_CHANGE 1086324753:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
 VARIABLE_CHANGE 1086324753:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
 # FILE sharedmode_after.gil
+## Graphs
 GRAPH /(default)/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Graph' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
@@ -310,7 +319,9 @@ RESOURCE "Asset Group" UI_CONTROL class=15 guid='1073741867' section=root.9
 RESOURCE "Image" UI_CONTROL class=15 guid='1073741866' section=root.9
 RESOURCE "PresetButton" UI_CONTROL class=15 guid='1073741864' section=root.9
 # FILE sharedmode_before.gia
+## Graphs
 GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 MOUNT 'Graph' -> PLAYER_TEMPLATE "Default Template" player
 RESOURCE "Custom Player Template" PLAYER_TEMPLATE class=18 guid='1086324738'
@@ -414,7 +425,9 @@ RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741861'
 RESOURCE "Interactive Button" UI_CONTROL class=15 guid='1073741870'
 RESOURCE "Image" UI_CONTROL class=15 guid='1073741869'
 # FILE sharedmode_before.gil
+## Graphs
 GRAPH /(default)/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Graph' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
@@ -566,10 +579,12 @@ RESOURCE "Asset Group" UI_CONTROL class=15 guid='1073741867' section=root.9
 RESOURCE "Image" UI_CONTROL class=15 guid='1073741866' section=root.9
 RESOURCE "PresetButton" UI_CONTROL class=15 guid='1073741864' section=root.9
 # FILE status_vfx.gia
+## Graphs
 GRAPH '<filter>0' BOOLEAN_FILTER_GRAPH class=10 guid='1082130437' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>1' BOOLEAN_FILTER_GRAPH class=10 guid='1082130434' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>2' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>3' BOOLEAN_FILTER_GRAPH class=10 guid='1082130436' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Custom Skill" SKILL class=8 guid='1098907649' parent=[instant]
 RESOURCE "Ref_bare" UNIT_STATUS class=7 guid='1077936129'
 RESOURCE "Ref_filtered" UNIT_STATUS class=7 guid='1077936130'

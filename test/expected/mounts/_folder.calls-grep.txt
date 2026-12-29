@@ -1,5 +1,5 @@
-composite_folders.gil:# signal calls
-graph_folders.gil:# signal calls
-test_folders.gia:# signal calls
-test_folders.gil:# signal calls
-test_mount.gil:# signal calls
+composite_folders.gil:## signal calls
+graph_folders.gil:## signal calls
+test_folders.gia:## signal calls
+test_folders.gil:## signal calls
+test_mount.gil:## signal calls

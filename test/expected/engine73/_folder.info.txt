@@ -10,6 +10,7 @@ node_db_version        7.3.0
 stage_id               1074331649
 origin_id              1074331649
 created                2026-12-19T12:14:32Z
+## Contents
 resources              51
 graphs                 0
 nodes                  0
@@ -18,6 +19,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (19.06%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.19%)
 CLASS CAMERA class=13 count=1 size=0.08 kb (0.44%)
@@ -31,6 +33,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.28%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (1.00%)
 CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.22 kb (22.59%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.17%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.08%) description='level name'
 SECTION root.4 resources=2 size=0.93 kb (4.97%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=19 size=5.11 kb (27.37%) description='entities placed in the level, plus the stage, player and character entities'
@@ -67,6 +70,7 @@ engine_version         7.3.0
 mode                   beyond
 export_name            nested_signals.gia
 node_db_version        7.3.0
+## Contents
 resources              17
 primary                1
 dependencies           16
@@ -77,6 +81,7 @@ declarations           12
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=5 size=2.42 kb (34.03%)
 CLASS COMPOSITE_NODE_DECL class=12 count=8 size=2.88 kb (40.55%)
 CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.72 kb (24.27%)
@@ -93,6 +98,7 @@ node_db_version        7.3.0
 stage_id               1073741912
 origin_id              1073741912
 created                2026-12-19T07:18:16Z
+## Contents
 resources              105
 graphs                 1
 nodes                  20
@@ -101,6 +107,7 @@ declarations           45
 structs                5
 mounts                 1
 unresolved_node_types  0
+## Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (7.84%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.08%)
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=7.44 kb (16.38%)
@@ -120,6 +127,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.12%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.41%)
 CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.81 kb (10.61%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.07%)
+## Sections
 SECTION root.2 resources=0 size=0.01 kb (0.03%) description='level name'
 SECTION root.4 resources=2 size=1.28 kb (2.82%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=19 size=6.02 kb (13.27%) description='entities placed in the level, plus the stage, player and character entities'
@@ -153,6 +161,7 @@ SECTION root.43 resources=0 size=0.01 kb (0.02%) description='engine version'
 SECTION root.46 resources=0 size=0.07 kb (0.15%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 SECTION root.54 resources=2 size=0.19 kb (0.42%) description='mirrored saves'
+## Folders
 FOLDER /(default)/ graphs=1
 
 # FILE sharedmode_after.gil
@@ -168,6 +177,7 @@ stage_id               1073741918
 origin_id              1073741917
 created                2026-12-19T11:59:44Z
 shared_creation        gil
+## Contents
 resources              169
 graphs                 1
 nodes                  0
@@ -176,6 +186,7 @@ declarations           18
 structs                2
 mounts                 2
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=4 size=2.57 kb (3.43%)
 CLASS CREATION class=2 count=1 size=0.85 kb (1.14%)
 CLASS OBJECT_ENTITY class=3 count=7 size=4.83 kb (6.46%)
@@ -226,6 +237,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.27%)
 CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (5.55%)
 CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
 CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.09%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.02%) description='level name'
 SECTION root.4 resources=10 size=6.82 kb (9.13%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=33 size=14.39 kb (19.26%) description='entities placed in the level, plus the stage, player and character entities'
@@ -249,7 +261,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.12 resources=2 size=0.05 kb (0.07%) description='global timers'
 SECTION root.14 resources=0 size=0.16 kb (0.21%)
 SECTION root.15 resources=31 size=20.14 kb (26.94%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=1.58 kb (2.11%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=1.58 kb (2.11%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=2 size=0.20 kb (0.27%) description='cameras'
 SECTION root.20 resources=0 size=0.98 kb (1.31%)
 SECTION root.21 resources=0 size=0.01 kb (0.01%)
@@ -271,6 +283,7 @@ SECTION root.46 resources=0 size=0.07 kb (0.09%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 SECTION root.54 resources=1 size=0.04 kb (0.06%) description='mirrored saves'
 SECTION root.55 resources=1 size=0.05 kb (0.07%) description='player notifications'
+## Folders
 FOLDER /(default)/ graphs=1 resources=6
 
 # FILE sharedmode_before.gia
@@ -282,6 +295,7 @@ engine_version         7.3.0
 mode                   beyond
 export_name            sharedmode_before.gia
 node_db_version        7.3.0
+## Contents
 resources              112
 primary                69
 dependencies           43
@@ -292,6 +306,7 @@ declarations           9
 structs                1
 mounts                 1
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=4 size=2.72 kb (5.55%)
 CLASS CREATION class=2 count=1 size=0.89 kb (1.81%)
 CLASS OBJECT_ENTITY class=3 count=7 size=5.18 kb (10.56%)
@@ -349,6 +364,7 @@ node_db_version        7.3.0
 stage_id               1073741914
 origin_id              1073741914
 created                2026-12-19T11:29:25Z
+## Contents
 resources              169
 graphs                 1
 nodes                  0
@@ -357,6 +373,7 @@ declarations           18
 structs                2
 mounts                 2
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=4 size=2.57 kb (3.44%)
 CLASS CREATION class=2 count=1 size=0.85 kb (1.14%)
 CLASS OBJECT_ENTITY class=3 count=7 size=4.83 kb (6.46%)
@@ -407,6 +424,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.27%)
 CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (5.56%)
 CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
 CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.09%)
+## Sections
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='level name'
 SECTION root.4 resources=10 size=6.82 kb (9.13%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=33 size=14.39 kb (19.27%) description='entities placed in the level, plus the stage, player and character entities'
@@ -430,7 +448,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.12 resources=2 size=0.05 kb (0.07%) description='global timers'
 SECTION root.14 resources=0 size=0.16 kb (0.21%)
 SECTION root.15 resources=31 size=20.14 kb (26.95%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=1.58 kb (2.11%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=1.58 kb (2.11%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=2 size=0.20 kb (0.27%) description='cameras'
 SECTION root.20 resources=0 size=0.98 kb (1.31%)
 SECTION root.22 resources=0 size=0.28 kb (0.37%) description='component names'
@@ -451,6 +469,7 @@ SECTION root.46 resources=0 size=0.05 kb (0.06%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 SECTION root.54 resources=1 size=0.04 kb (0.06%) description='mirrored saves'
 SECTION root.55 resources=1 size=0.05 kb (0.07%) description='player notifications'
+## Folders
 FOLDER /(default)/ graphs=1 resources=6
 
 # FILE status_vfx.gia
@@ -462,6 +481,7 @@ engine_version         7.3.0
 mode                   beyond
 export_name            status_vfx.gia
 node_db_version        7.3.0
+## Contents
 resources              8
 primary                8
 dependencies           0
@@ -472,6 +492,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS UNIT_STATUS class=7 count=2 size=0.90 kb (40.51%)
 CLASS SKILL class=8 count=1 size=0.48 kb (21.70%)
 CLASS BOOLEAN_FILTER_GRAPH class=10 count=4 size=0.62 kb (27.71%)

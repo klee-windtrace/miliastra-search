@@ -12,7 +12,10 @@ level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741855<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741855<br>
-created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-16T16:55:21Z<br>
+created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-16T16:55:21Z
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;46<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;63<br>
@@ -20,7 +23,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (5.33%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.05%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=1.61 kb (2.42%)<br>
@@ -40,7 +46,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=1 size=3.83 kb (5.74%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.08%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.28%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (2.96%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.05%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.05%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.21 kb (1.82%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.19 kb (4.78%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -68,18 +77,26 @@ SECTION root.36 resources=0 size=0.06 kb (0.09%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.02 kb (0.04%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.01%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
+
+### Folders
+
 FOLDER /(default)/ graphs=5
 
 ---
 
 # DUMP
 
+### Graphs
+
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=14<br>
 **GRAPH** /(default)/'<u>\<status\></u>*New Node Graph\_1*' STATUS\_NODE\_GRAPH class=22 guid='`1073741826`' kind=21001 service=20003 nodes=11<br>
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Skill Node Graph*' SKILL\_NODE\_GRAPH class=11 guid='`1082130433`' kind=21001 service=20002 nodes=15 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Node Graph*' CREATION\_STATUS\_GRAPH class=53 guid='`1082130435`' kind=21001 service=20009 nodes=17 entry\_slot=1<br>
-**GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Decision Node Graph*' CREATION\_STATUS\_DECISION\_GRAPH class=51 guid='`1082130434`' kind=21001 service=20007 nodes=6 entry\_slot=1<br>
+**GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Decision Node Graph*' CREATION\_STATUS\_DECISION\_GRAPH class=51 guid='`1082130434`' kind=21001 service=20007 nodes=6 entry\_slot=1
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -124,111 +141,52 @@ FOLDER /(default)/ graphs=5
 
 ---
 
+# ATTR
+
+### Statuses
+
+(none)
+
+---
+
 # REFS
+
+### `graph_variable`
 
 `graph_variable`&nbsp;&nbsp; "**\<unset\>**" (*Bol*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*New Node Graph*'\]: **3** get, **0** set<br>
 `graph_variable`&nbsp;&nbsp; "**\<unset\>**" (*Cfg*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*New Node Graph*'\]: **1** get, **0** set<br>
 `graph_variable`&nbsp;&nbsp; "**\<unset\>**" (*Ety*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*New Node Graph*'\]: **1** get, **0** set<br>
 `graph_variable`&nbsp;&nbsp; "**\<unset\>**" (*Flt*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*New Node Graph*'\]: **1** get, **0** set<br>
 `graph_variable`&nbsp;&nbsp; "**\<unset\>**" (*Str*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*New Node Graph*'\]: **1** get, **0** set<br>
-`graph_variable`&nbsp;&nbsp; "**\<unset\>**" (*Vec*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*New Node Graph*'\]: **2** get, **0** set<br>
+`graph_variable`&nbsp;&nbsp; "**\<unset\>**" (*Vec*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*New Node Graph*'\]: **2** get, **0** set
+
+### `literal_id`
+
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Cfg:2**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Ref: \['*New Node Graph*'\]
 
 ---
 
 # CALLS
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
+### composite calls
 
 (none)
-
-## event nodes
-
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph*' \$0001<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0001  out(0) =\> *void*
-
-## execution node calls
-
-**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0004  in(0) \<= *void*; Condition = false (default)&nbsp;&nbsp;out(Yes) =\> *void*; out(No) =\> Tactic\_Ground\_Escape\$0003<br>
-**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0005  in(0) \<= Tactic\_Ground\_Escape\$0003; Condition = false (default)&nbsp;&nbsp;out(Yes) =\> *void*; out(No) =\> *void*<br>
-**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0002  in(0) \<= *void*; Control\_Expression = undefined (default); valid\_pin\_list = undefined (default)&nbsp;&nbsp;out(Default) =\> *void*; out(1) =\> *void*; out(2) =\> *void*; out(3) =\> *void*; out(4) =\> *void*; out(5) =\> *void*; out(6) =\> *void*; out(7) =\> *void*; out(8) =\> *void*; out(9) =\> *void*; out(10) =\> *void*<br>
-**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0003  in(0) \<= *void*; Control\_Expression = 0 (default); valid\_pin\_list = \[\] (default)&nbsp;&nbsp;out(Default) =\> *void*; out(1) =\> *void*; out(2) =\> *void*; out(3) =\> *void*; out(4) =\> *void*; out(5) =\> *void*; out(6) =\> *void*; out(7) =\> *void*; out(8) =\> *void*; out(9) =\> *void*; out(10) =\> *void*<br>
-**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0004  in(0) \<= *void*; Control\_Expression = "" (default); valid\_pin\_list = \[\] (default)&nbsp;&nbsp;out(Default) =\> *void*; out(1) =\> *void*; out(2) =\> *void*; out(3) =\> *void*; out(4) =\> *void*; out(5) =\> *void*; out(6) =\> *void*; out(7) =\> *void*; out(8) =\> *void*; out(9) =\> *void*; out(10) =\> *void*<br>
-**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0005  in(0) \<= Multiple\_Branches\$0006 out(Default), Multiple\_Branches\$0006 out(1), Multiple\_Branches\$0006 out(2), Multiple\_Branches\$0006 out(3), Multiple\_Branches\$0006 out(4), Multiple\_Branches\$0006 out(5), Multiple\_Branches\$0006 out(6), Multiple\_Branches\$0006 out(7), Multiple\_Branches\$0006 out(8), Multiple\_Branches\$0006 out(9), Multiple\_Branches\$0006 out(10); Control\_Expression = 0 (default); valid\_pin\_list = \[0, 0, 0, 0, 0, 0, 0, 0, 0, 0\]&nbsp;&nbsp;out(Default) =\> *void*; out(1) =\> *void*; out(2) =\> *void*; out(3) =\> *void*; out(4) =\> *void*; out(5) =\> *void*; out(6) =\> *void*; out(7) =\> *void*; out(8) =\> *void*; out(9) =\> *void*; out(10) =\> *void*<br>
-**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0006  in(0) \<= *void*; Control\_Expression = 0; valid\_pin\_list = \[0, 0, 0, 0, 0, 0, 0, 0, 0, 0\]&nbsp;&nbsp;out(Default) =\> Multiple\_Branches\$0005; out(1) =\> Multiple\_Branches\$0005; out(2) =\> Multiple\_Branches\$0005; out(3) =\> Multiple\_Branches\$0005; out(4) =\> Multiple\_Branches\$0005; out(5) =\> Multiple\_Branches\$0005; out(6) =\> Multiple\_Branches\$0005; out(7) =\> Multiple\_Branches\$0005; out(8) =\> Multiple\_Branches\$0005; out(9) =\> Multiple\_Branches\$0005; out(10) =\> Multiple\_Branches\$0005<br>
-**Play\_Timed\_Effects**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= *void*; Special\_Effects\_Asset = null (default); Target\_Entity = null (default); Attachment\_Point\_Name = "" (default); Move\_With\_the\_Target = true (default); Rotate\_With\_the\_Target = true (default); Location\_Offset = *Vec*(0, 0, 0) (default); Rotation\_Offset = *Vec*(0, 0, 0) (default); Zoom\_Multiplier = 0.00 (default); Play\_Built\_In\_Sound\_Effect = true (default)&nbsp;&nbsp;out(0) =\> *void*<br>
-**Play\_Timed\_Effects**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= *void*; Special\_Effects\_Asset = 2; Target\_Entity = null (default); Attachment\_Point\_Name = "`GI_RootNode`"; Move\_With\_the\_Target = false; Rotate\_With\_the\_Target = false; Location\_Offset = *Vec*(0, 0, 0); Rotation\_Offset = *Vec*(1, 1, 1); Zoom\_Multiplier = 2.00; Play\_Built\_In\_Sound\_Effect = false&nbsp;&nbsp;out(0) =\> *void*<br>
-**Play\_Timed\_Effects**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  in(0) \<= Settle\_Stage\$0004; Special\_Effects\_Asset \<= Get\_Node\_Graph\_Variable\$0009; Target\_Entity \<= Get\_Node\_Graph\_Variable\$0012; Attachment\_Point\_Name \<= Get\_Node\_Graph\_Variable\$0010; Move\_With\_the\_Target \<= Get\_Node\_Graph\_Variable\$0011; Rotate\_With\_the\_Target \<= Get\_Node\_Graph\_Variable\$0013; Location\_Offset \<= Get\_Node\_Graph\_Variable\$0014; Rotation\_Offset \<= Get\_Node\_Graph\_Variable\$0015; Zoom\_Multiplier \<= Get\_Node\_Graph\_Variable\$0016; Play\_Built\_In\_Sound\_Effect \<= Get\_Node\_Graph\_Variable\$0017&nbsp;&nbsp;out(0) =\> Settle\_Stage\$0005<br>
-**Settle\_Stage**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= *void*; Success = false (default)&nbsp;&nbsp;out(0) =\> Play\_Timed\_Effects\$0003<br>
-**Settle\_Stage**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  in(0) \<= Play\_Timed\_Effects\$0003; Success = false (default)&nbsp;&nbsp;out(0) =\> *void*<br>
-**Tactic\_Ground\_Escape**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0002  in(0) \<= *void*; Execute = true (default); Escape\_Trigger\_Distance = 0.00 (default); Movement\_Speed = *Enum*(Walk) (default); Maximum\_Escape\_Angle = 0.00 (default); Minimum\_Escape\_Segments = 0 (default); Maximum\_Escape\_Segments = 0 (default); Minimum\_Escape\_Distance = 0.00 (default); Maximum\_Escape\_Distance = 0.00 (default); Escape\_Trigger\_CD = 1.00 (default); Clear\_aggro\_and\_cancel\_tactic\_after\_countdown = 0.00 (default); Whether\_restricted\_by\_territory = true (default); Tactical\_Context = "" (default); Can\_skill\_be\_interrupted = false (default)&nbsp;&nbsp;out(Failed\_Execution) =\> *void*<br>
-**Tactic\_Ground\_Escape**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0003  in(0) \<= Double\_Branch\$0004 out(No); Execute \<= Equal\$0007; Escape\_Trigger\_Distance \<= Addition\$0008; Movement\_Speed = *Enum*(Run); Maximum\_Escape\_Angle \<= Addition\$0009; Minimum\_Escape\_Segments \<= Addition\$0010; Maximum\_Escape\_Segments \<= Addition\$0011; Minimum\_Escape\_Distance \<= Addition\$0012; Maximum\_Escape\_Distance \<= Addition\$0013; Escape\_Trigger\_CD \<= Addition\$0014; Clear\_aggro\_and\_cancel\_tactic\_after\_countdown \<= Addition\$0015; Whether\_restricted\_by\_territory \<= Equal\$0016; Tactical\_Context = "` `"; Can\_skill\_be\_interrupted \<= Equal\$0017&nbsp;&nbsp;out(Failed\_Execution) =\> Double\_Branch\$0005<br>
-**Tactic\_Ground\_Escape**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0006  in(0) \<= *void*; Execute = false; Escape\_Trigger\_Distance = 1.00; Movement\_Speed = *Enum*(Run); Maximum\_Escape\_Angle = 2.00; Minimum\_Escape\_Segments = 3; Maximum\_Escape\_Segments = 4; Minimum\_Escape\_Distance = 5.00; Maximum\_Escape\_Distance = 6.00; Escape\_Trigger\_CD = 7.00; Clear\_aggro\_and\_cancel\_tactic\_after\_countdown = 8.00; Whether\_restricted\_by\_territory = false; Tactical\_Context = "`9`"; Can\_skill\_be\_interrupted = true&nbsp;&nbsp;out(Failed\_Execution) =\> *void*<br>
-**Taunt\_Target**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0013  in(0) \<= *void*; Taunter\_Entity = null (default); Target\_Entity = null (default)&nbsp;&nbsp;out(0) =\> *void*<br>
-**Taunt\_Target**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0014  in(0) \<= *void*; Taunter\_Entity \<= Get\_Self\_Entity\$0015; Target\_Entity \<= Get\_Self\_Entity\$0016&nbsp;&nbsp;out(0) =\> *void*
-
-## data node reads
-
-**Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0008  \_1 = 0.00 (default); \_2 = 0.00 (default)&nbsp;&nbsp;used: Result<br>
-**Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0009  \_1 = 0.00 (default); \_2 = 0.00 (default)&nbsp;&nbsp;used: Result<br>
-**Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0010  \_1 = 0 (default); \_2 = 0 (default)&nbsp;&nbsp;used: Result<br>
-**Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0011  \_1 = 0 (default); \_2 = 0 (default)&nbsp;&nbsp;used: Result<br>
-**Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0012  \_1 = 0.00 (default); \_2 = 0.00 (default)&nbsp;&nbsp;used: Result<br>
-**Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0013  \_1 = 0.00 (default); \_2 = 0.00 (default)&nbsp;&nbsp;used: Result<br>
-**Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0014  \_1 = 0.00 (default); \_2 = 0.00 (default)&nbsp;&nbsp;used: Result<br>
-**Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0015  \_1 = 0.00 (default); \_2 = 0.00 (default)&nbsp;&nbsp;used: Result<br>
-**Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0013  \_0 = 0 (default); \_1 = 0 (default)&nbsp;&nbsp;used: Result<br>
-**Assembly\_Dictionary**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  Key\_0 = undefined (default); Value\_0 = undefined (default)&nbsp;&nbsp;dropped: Dictionary<br>
-**Assembly\_Dictionary**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  Key\_0 = 0 (default); Value\_0 = 0 (default)&nbsp;&nbsp;dropped: Dictionary<br>
-**Assembly\_Dictionary**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  Key\_0 = 0 (default); Value\_0 = 0 (default); Key\_1 = 0 (default); Value\_1 = 0 (default); Key\_2 = 0 (default); Value\_2 = 0 (default); Key\_3 = 0 (default); Value\_3 = 0 (default); Key\_4 = 0 (default); Value\_4 = 0 (default); Key\_5 = 0 (default); Value\_5 = 0 (default)&nbsp;&nbsp;dropped: Dictionary<br>
-**Assembly\_Dictionary**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  Key\_0 = 0; Value\_0 = 0; Key\_1 = 1; Value\_1 = 1; Key\_2 = 2; Value\_2 = 2; Key\_3 = 3; Value\_3 = 3; Key\_4 = 4; Value\_4 = 4; Key\_5 = 5; Value\_5 = 5&nbsp;&nbsp;dropped: Dictionary<br>
-**Assembly\_Dictionary**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0012  Key\_0 \<= Addition\$0013; Value\_0 \<= Addition\$0013; Key\_1 \<= Addition\$0013; Value\_1 \<= Addition\$0013; Key\_2 \<= Addition\$0013; Value\_2 \<= Addition\$0013; Key\_3 \<= Addition\$0013; Value\_3 \<= Addition\$0013; Key\_4 \<= Addition\$0013; Value\_4 \<= Addition\$0013; Key\_5 \<= Addition\$0013; Value\_5 \<= Addition\$0013&nbsp;&nbsp;dropped: Dictionary<br>
-**Assembly\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  \_0 = undefined (default)&nbsp;&nbsp;dropped: List<br>
-**Assembly\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  \_0 = 0 (default)&nbsp;&nbsp;dropped: List<br>
-**Assembly\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  \_0 = 0 (default); \_1 = 0 (default); \_2 = 0 (default); \_3 = 0 (default); \_4 = 0 (default); \_5 = 0 (default)&nbsp;&nbsp;dropped: List<br>
-**Assembly\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0008  \_0 = 0; \_1 = 1; \_2 = 2; \_3 = 3; \_4 = 4; \_5 = 5&nbsp;&nbsp;dropped: List<br>
-**Assembly\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<status\></u>*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0011  \_0 \<= Addition\$0013; \_1 \<= Addition\$0013; \_2 \<= Addition\$0013; \_3 \<= Addition\$0013; \_4 \<= Addition\$0013; \_5 \<= Addition\$0013&nbsp;&nbsp;dropped: List<br>
-**Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0007  \_1 = undefined (default); \_2 = undefined (default)&nbsp;&nbsp;used: Result<br>
-**Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0016  \_1 = undefined (default); \_2 = undefined (default)&nbsp;&nbsp;used: Result<br>
-**Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0017  \_1 = undefined (default); \_2 = undefined (default)&nbsp;&nbsp;used: Result<br>
-**Get\_Entity\_Type\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0011  Count = 1 (default); \_0 = *Enum*(No \| Default \| None) (default)&nbsp;&nbsp;used: List<br>
-**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0005  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0006  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0007  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0010  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0009  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0010  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0011  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0012  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0013  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0014  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0015  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0016  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Node\_Graph\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0017  Variable\_Name = "" (default)&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Ray\_Detection\_Result**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0002  Detect\_Initiator\_Entity = null (default); Launch\_Location = *Vec*(0, 0, 0) (default); Launch\_Direction = *Vec*(0, 0, 0) (default); Max\_Ray\_Length = 0.00 (default); Faction\_Filter = *Enum*(No \| Default \| None) (default); Entity\_Type\_Filter = \[\] (default); Hit\_Layer\_Filter = \[\] (default)&nbsp;&nbsp;dropped: On\_Hit\_Location, On\_Hit\_Entity<br>
-**Get\_Ray\_Detection\_Result**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0003  Detect\_Initiator\_Entity = null (default); Launch\_Location = *Vec*(0, 0, 0); Launch\_Direction = *Vec*(1, 1, 1); Max\_Ray\_Length = 2.00; Faction\_Filter = *Enum*(All); Entity\_Type\_Filter = \[\] (default); Hit\_Layer\_Filter = \[\] (default)&nbsp;&nbsp;dropped: On\_Hit\_Location, On\_Hit\_Entity<br>
-**Get\_Ray\_Detection\_Result**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0009  Detect\_Initiator\_Entity \<= Get\_Local\_Variable\$0005; Launch\_Location \<= Get\_Local\_Variable\$0006; Launch\_Direction \<= Get\_Local\_Variable\$0007; Max\_Ray\_Length \<= Get\_Local\_Variable\$0010; Faction\_Filter = *Enum*(Don't Find Target); Entity\_Type\_Filter \<= Get\_Entity\_Type\_List\$0011; Hit\_Layer\_Filter \<= Get\_Ray\_Filter\_Type\_List\$0012&nbsp;&nbsp;dropped: On\_Hit\_Location, On\_Hit\_Entity<br>
-**Get\_Ray\_Filter\_Type\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0012  Count = 0 (default); \_0 = *Enum*(No \| Default \| None) (default); \_1 = *Enum*(No \| Default \| None) (default); \_2 = *Enum*(No \| Default \| None) (default); \_3 = *Enum*(No \| Default \| None) (default); \_4 = *Enum*(No \| Default \| None) (default); \_5 = *Enum*(No \| Default \| None) (default); \_6 = *Enum*(No \| Default \| None) (default); \_7 = *Enum*(No \| Default \| None) (default); \_8 = *Enum*(No \| Default \| None) (default); \_9 = *Enum*(No \| Default \| None) (default)&nbsp;&nbsp;used: List<br>
-**Get\_Self\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0015  &nbsp;&nbsp;used: Self\_Entity<br>
-**Get\_Self\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0016  &nbsp;&nbsp;used: Self\_Entity<br>
-**Get\_Self\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0017  &nbsp;&nbsp;dropped: Self\_Entity
 
 ---
 
 # WARNS
 
-## findings
+### findings
 
 (no findings)
 
 ---
 
-## unused resources
+### unused resources
 
 ENTITY\_NODE\_GRAPH guid='`1073741825`' '*New Node Graph*'<br>
 STATUS\_NODE\_GRAPH guid='`1073741826`' '<u>\<status\></u>*New Node Graph\_1*'<br>
@@ -236,7 +194,7 @@ SKILL\_NODE\_GRAPH guid='`1082130433`' '<u>\<skill\></u>*New Character Skill Nod
 
 ---
 
-## limits
+### limits
 
 PRESET\_POINT: 1/2000<br>
 ENVIRONMENT\_CONFIGURATION: 1/50<br>
@@ -245,8 +203,7 @@ TERRAIN\_ENTITY: 1/1200
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '<u>\<creation\></u>*New Creation Status Node Graph*': 17/3000 nodes<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*': 15/3000 nodes<br>
 '*New Node Graph*': 14/3000 nodes<br>

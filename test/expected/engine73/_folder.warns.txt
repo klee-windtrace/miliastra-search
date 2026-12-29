@@ -1,8 +1,8 @@
-# findings
+## findings
 INFO  custom-variable-type-conflict: custom variable "1_chip_1" is declared with 2 different types: L<Struct> struct=Structure on "Default Template"; L<Struct> struct=Structure_1 on "Default Template" [save_mirror.gil]
 INFO  custom-variable-type-conflict: custom variable "2_mirror_1" is declared with 2 different types: Struct struct=Mirrored Save on "Default Template"; Struct struct=Mirrored Save_1 on "Default Template" [save_mirror.gil]
 
-# unused resources
+## unused resources
 OBJECT (prefab) guid='1077936130' "Cuboid" [sharedmode_after.gil]
 OBJECT (prefab) guid='1077936131' "Teen Male" [sharedmode_after.gil]
 OBJECT (prefab) guid='1077936132' "Challenge Coin Loot" [sharedmode_after.gil]
@@ -17,7 +17,7 @@ OBJECT (prefab) guid='1077936132' "Challenge Coin Loot" [sharedmode_before.gil]
 OBJECT (prefab) guid='1077936133' "Prefab Group" [sharedmode_before.gil]
 ENTITY_NODE_GRAPH guid='1073741825' 'Graph' [nested_signals.gia]
 
-# limits
+## limits
 composites: 4/1000 declared
 signals: 2/99 declared
 prefabs (OBJECT): 12/1000

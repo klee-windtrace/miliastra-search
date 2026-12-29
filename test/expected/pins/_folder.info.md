@@ -10,7 +10,10 @@ level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741855<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741855<br>
-created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-16T16:55:21Z<br>
+created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-16T16:55:21Z
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;46<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;63<br>
@@ -18,7 +21,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (5.33%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.05%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=1.61 kb (2.42%)<br>
@@ -38,7 +44,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=1 size=3.83 kb (5.74%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.08%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.28%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (2.96%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.05%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.05%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.21 kb (1.82%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.19 kb (4.78%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -66,5 +75,8 @@ SECTION root.36 resources=0 size=0.06 kb (0.09%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.02 kb (0.04%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.01%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
+
+## Folders
+
 FOLDER /(default)/ graphs=5

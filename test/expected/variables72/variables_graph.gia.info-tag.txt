@@ -11,6 +11,7 @@ export_tag             909814789-1794477551-1073741879-\variables_graph.gia
 uid                    909814789
 time                   1794477551
 file_id                1073741879
+## Contents
 resources              13
 primary                12
 dependencies           1
@@ -21,6 +22,7 @@ declarations           0
 structs                0
 mounts                 9
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=3 size=1.92 kb (25.37%)
 CLASS OBJECT_ENTITY class=3 count=5 size=3.47 kb (45.98%)
 CLASS ENTITY_NODE_GRAPH class=9 count=2 size=0.38 kb (5.08%)

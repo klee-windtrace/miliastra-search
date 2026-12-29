@@ -135,8 +135,7 @@ static entities: **5**
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '<u>\<skill\></u>*New Character Skill Node Graph - 14*': 1/3000 nodes \[`graph_folders.gil`\]<br>
 '<u>\<skill\></u>*New Character Skill Node Graph - 15*': 1/3000 nodes \[`graph_folders.gil`\]<br>
 '<u>\<creation\></u>*New Creation Skill Node Graph - 16*': 1/3000 nodes \[`graph_folders.gil`\]<br>

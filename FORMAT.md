@@ -290,7 +290,7 @@ are user/exporter data: in one observed file the modify-structure flag pins are 
 | 11 | level settings: `3.2` respawn points `{2 guid, 501 name}`, `5.1` preset points `{1 guid, 501 name}` | factions and score settings not decoded |
 | 12 | global timers `{1 name}` | **no GUID** |
 | 15 | configs: `{1 guid, 2 config type, 4 components[]}` | skills, statuses, items, classes, … (type table below) |
-| 16 | skill timelines | same GUIDs as 15, one entry per skill; repeats the skill's timeline component of root 15 (see "Skills"); not read |
+| 16 | config *drafts* | the editor's working copy of configs of root 15: `{1 guid, 2 guid, 3 components[]}`, under the same GUIDs; see "Config drafts". Not read |
 | 18 / 30 / 32 / 33 | cameras / unit tags / paths / deployment groups | named entries |
 | 31 | `1 {1 guid, 2 {1: 1, 2 slot*, 501 name}}` (in-game saves), `3 {1 guid, 100 {1 {501 name}}}` (temporary in-game save data) | see "In-game saves" |
 | 54 / 55 | mirrored saves / player notifications | see "Mirrored saves" |
@@ -347,6 +347,8 @@ resolved. A resource lives in the section given by bits 16 to 21 of its GUID (`(
 
 The values of the three flags of a section in `.gils` (3, 4, 5) are not understood; the section being edited has `3 = 1` in the files observed, and the first section's category is 10.
 
+**Config drafts (root 16).** What the editor shows for a config is its entry in root 16; root 15 holds what was last saved. It is the counterpart of root 8 for the things of root 15 (statuses, skills, …). An entry is `{1: guid, 2: guid (again), 3: component*}`, against `{1: guid, 2: config type, 4: component*}` in root 15. The components are laid out as in root 15, except that the name component (kind 1) is empty (`11 = {}`). Only part of the configs have an entry, and an entry without unsaved edits equals its config apart from the name. In two exports of one stage, taken before and after saving an edited status, the edits are only in root 16 in the first one and in both sections in the second. Saving also changes roots 15, 40 (the save time, unix seconds) and 46.
+
 ## 8. Components, mounts and static entities
 
 Entities, templates and configs hold **component lists** (several repeated fields per entry: root 4 uses 6/7/8, root 5 uses 5/6/7, root 15 uses
@@ -387,7 +389,7 @@ absent. Next to the reference is the **type of filter** that was selected, `13` 
 service domain, which the reference itself does not carry. The GUID of the reference and that domain identify the graph, as for a mount. An integer filter's list of accepted
 integers is stored in the same item (packed varints) and is not read.
 
-The items of a **unit status** are its effects `{ 1: effect id, 2: parameter* }`; every parameter is `{ 1: type, 4: value, 12: { 1: 1, 2: guid } }` and a VFX, a VFX tool and a skill are referred to in the same way, so only the position tells a filter apart. The parameter that selects a filter is, per effect id: 380001 (create VFX) the 9th (index 8), 2110001 (cast skill) the 4th (index 3), 2160001 and 2170001 the 3rd (index 2). The parameters of any other effect that have type 10 are filters.
+The filters of a **unit status** are parameters of its effects (see "Unit statuses"); a VFX, a VFX tool and a skill are referred to in the same way, so only the effect and the position tell a filter apart.
 
 Component kinds are numbered per list: in the lists of entities and templates (root 5 / 4) kind 6 is an effect player, in a config (root 15) kind 6 is a status. Observed in game 7.2.0:
 
@@ -411,6 +413,54 @@ Component kinds are numbered per list: in the lists of entities and templates (r
 * A site without a type field accepts one kind of filter only (a unit status effect: Boolean); the service domain is then fixed by the site.
 * A VFX tool's tracks can choose the same filter; the tool lists it once.
 * In a `.gia` the config is at resource field `15 → 1` and has the same layout as a root-15 entry, so scan tags, statuses and VFX tools give the same filters as in a `.gil`.
+
+### Unit statuses
+
+A status config (root 15, config type 1; resource class 7 of a `.gia`, at field `15 → 1`) is `{1: guid, 2: 1, 4: component*}`. The component of kind 6 holds
+in field `21 → 1` the status itself. A field with the zero value is absent.
+
+| Field | Holds |
+|---|---|
+| `1` settings | `1` initial duration in seconds (float, default 1), `2` status graph, `4` infinite duration, `5` maximum stack layers (default 1), `6` overlapping data update (default true), `7` stack shared duration, `8` extended duration (float), `9` maximum duration (float, default 1, stored also while the limit is off), `10` maximum extended duration limit |
+| `2` coexistence | `1` stack from different applier sources (default true), `2` same name update strategy (absent Cannot Update, 1 Minimum Time Remaining, 2 Earliest Update Time, 3 Earliest Application Time), `3` record latest applier (default true), `4` coexistence limit (default 1) |
+| `3` effects | `1`: `{1: effect id, 2: parameter*}`, one per effect in the editor's order; `2`: not read |
+| `4` replacement status list | `1*`: `{1: 1, 2: status guid}` |
+| `5` yielding status list | the same |
+
+A setting that another one makes inapplicable keeps its stored value.
+
+An **effect id** is `effect number * 10000 + option`, the option being the choice of the effect's dropdown (1 for an effect without one). A value effect
+whose number is taken from a dictionary at run time has an effect number of its own (for example 2 and 172 for Movement SPD Adjustment Rate) and one
+parameter of type 11. A **parameter** is `{1: type, value field, 10, 12, 13}`; an untouched value is absent:
+
+| Type | Value | Holds |
+|---|---|---|
+| 2 | `3` | enum value |
+| 3 | `4` | integer |
+| 4 | `5` | float |
+| 5 | `6` | boolean |
+| 6 | `7` | string |
+| 7 | `8` | vector |
+| 8 | `8` | set of enum values (packed varints) |
+| 9 | `9*` | list of strings |
+| 10 | `12` `{1: 1, 2: guid}` | reference; a built-in VFX is `12: {2: id}` with type 3 and the id in `4` |
+| 11 | `13` `{1: key, 2: float}` | a value with the dictionary key that overrides it |
+
+Element and reaction options are numbered in the order of the editor's dropdown, not by the enum:
+
+| Effects | Options from 1 |
+|---|---|
+| Elemental DMG Bonus, Elemental RES, Elemental DMG Immunity | Physical, Pyro, Hydro, Dendro, Electro, Cryo, Anemo, Geo |
+| Elemental Effects | Pyro, Hydro, Dendro, Electro, Cryo, Anemo, Geo |
+| Transformative Reaction DMG Bonus | Swirl (Pyro, Cryo, Hydro, Electro), Superconduct, Electro-Charged, Burning; 9 Overloaded, Shatter, Bloom, Burgeon, Hyperbloom (8 is not used) |
+| Amplifying Reaction DMG Bonus | Vaporize, Melt |
+| Catalyze Reaction DMG Bonus | Aggravate, Spread |
+| Bloom Reaction RES | Bloom, Burgeon, Hyperbloom |
+| Monitor Elemental Reactions (event target) | Self, Trigger, Owner, Top Level Owner, Stage |
+| Move to designated location | 走 (walk), 跑 (run) |
+
+The parameters of Monitor Movement Rate are the comparison, the Monitor Speed Value and the Trigger CD; those of Move to designated location are X, Z and
+Radius. The effect numbers with their parameters are listed in `data/status-effects.json`.
 
 ### Skills
 

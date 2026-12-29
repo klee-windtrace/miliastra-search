@@ -11,6 +11,7 @@ export_tag             658181221-1789913512-1073742390-\sample_2.gia
 uid                    658181221
 time                   1789913512
 file_id                1073742390
+## Contents
 resources              9
 primary                5
 dependencies           4
@@ -21,6 +22,7 @@ declarations           6
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.57 kb (34.05%)
 CLASS COMPOSITE_NODE_DECL class=12 count=2 size=1.08 kb (23.46%)
 CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.88 kb (40.83%)

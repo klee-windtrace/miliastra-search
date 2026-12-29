@@ -11,6 +11,7 @@ export_tag             658181221-1796750874-1073742501-\skill_graphs.gia
 uid                    658181221
 time                   1796750874
 file_id                1073742501
+## Contents
 resources              24
 primary                24
 dependencies           0
@@ -21,6 +22,7 @@ declarations           0
 structs                0
 mounts                 57
 unresolved_node_types  0
+## Resources
 CLASS SKILL class=8 count=7 size=6.85 kb (60.09%)
 CLASS SKILL_NODE_GRAPH class=11 count=6 size=0.53 kb (4.68%)
 CLASS CREATION_SKILL_GRAPH class=52 count=3 size=0.31 kb (2.75%)

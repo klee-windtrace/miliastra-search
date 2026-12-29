@@ -84,6 +84,8 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.effectName{color:#F9F1A5}
+.listName{color:#13A10E}
 .callName{font-weight:700;color:#16C60C}
 .compositeRef{color:#C19C00}
 .subtitle{color:#C19C00}
@@ -102,6 +104,7 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <body>
 <main>
 <h1><span class="heading">FILE</span> <span class="fileName">classic_normal.gil</span></h1>
+<h2><span class="section">Resources</span></h2>
 <pre class="lines"><span class="heading">RESOURCE</span> "<span class="declName">Stage Entity</span>" <span class="className">GIL_LEVEL_ENTITY</span> <span class="metaKey">guid</span>='<span class="guid">1094713345</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Default Template</span>" <span class="className">PLAYER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1086324737</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Default Template(Edit Character)</span>" <span class="className">CHARACTER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1090519041</span>'
@@ -152,19 +155,24 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="heading">RESOURCE</span> "<span class="declName">Elemental Sight</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741840</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Voice Chat Button</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741841</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Voice Chat Hint Queue</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741842</span>'
-<span class="heading">RESOURCE</span> "<span class="declName">Function Button Area</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741843</span>'
-<span class="heading">VARIABLE</span> <span class="className">Player</span> <span class="metaValue">1086324737</span>:"<span class="key">Default Template</span>" '<span class="variableName">Creds</span>' : <span class="typeName">L&lt;Cred&gt;</span> <span class="arrow">=</span> [<span class="bool">null</span>]</pre>
+<span class="heading">RESOURCE</span> "<span class="declName">Function Button Area</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741843</span>'</pre>
+<h2><span class="section">Variables</span></h2>
+<pre class="lines"><span class="heading">VARIABLE</span> <span class="className">Player</span> <span class="metaValue">1086324737</span>:"<span class="key">Default Template</span>" '<span class="variableName">Creds</span>' : <span class="typeName">L&lt;Cred&gt;</span> <span class="arrow">=</span> [<span class="bool">null</span>]</pre>
 <h1><span class="heading">FILE</span> <span class="fileName">nested_signals.gia</span></h1>
+<h2><span class="section">Declarations</span></h2>
 <pre class="lines"><span class="heading">DECL</span> "<span class="declName">S_Outer</span>" <span class="className">SIGNAL_NODE_DECL</span> <span class="metaKey">guid</span>='<span class="guid">1610612738</span>' <span class="metaKey">role</span>=<span class="metaValue">dependency</span>
-<span class="heading">DECL</span> "<span class="declName">S_Inner</span>" <span class="className">SIGNAL_NODE_DECL</span> <span class="metaKey">guid</span>='<span class="guid">1610612742</span>' <span class="metaKey">role</span>=<span class="metaValue">dependency</span>
-<span class="heading">GRAPH</span> '<span class="graphName">Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">4</span>
+<span class="heading">DECL</span> "<span class="declName">S_Inner</span>" <span class="className">SIGNAL_NODE_DECL</span> <span class="metaKey">guid</span>='<span class="guid">1610612742</span>' <span class="metaKey">role</span>=<span class="metaValue">dependency</span></pre>
+<h2><span class="section">Graphs</span></h2>
+<pre class="lines"><span class="heading">GRAPH</span> '<span class="graphName">Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">4</span>
 <span class="heading">GRAPH</span> '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Double</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1610612739</span>' <span class="metaKey">nodes</span>=<span class="metaValue">2</span> <span class="metaKey">role</span>=<span class="metaValue">dependency</span>
 <span class="heading">GRAPH</span> '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Outer</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1610612737</span>' <span class="metaKey">nodes</span>=<span class="metaValue">6</span> <span class="metaKey">role</span>=<span class="metaValue">dependency</span>
 <span class="heading">GRAPH</span> '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Unused</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1610612740</span>' <span class="metaKey">nodes</span>=<span class="metaValue">2</span> <span class="metaKey">role</span>=<span class="metaValue">dependency</span>
 <span class="heading">GRAPH</span> '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Wrap</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1610612738</span>' <span class="metaKey">nodes</span>=<span class="metaValue">2</span> <span class="metaKey">role</span>=<span class="metaValue">dependency</span></pre>
 <h1><span class="heading">FILE</span> <span class="fileName">save_mirror.gil</span></h1>
-<pre class="lines"><span class="heading">GRAPH</span> /<span class="folderName">(default)</span>/'<span class="graphName">New Node Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">20</span>
-<span class="heading">RESOURCE</span> "<span class="declName">Stage Entity</span>" <span class="className">GIL_LEVEL_ENTITY</span> <span class="metaKey">guid</span>='<span class="guid">1094713345</span>'
+<h2><span class="section">Graphs</span></h2>
+<pre class="lines"><span class="heading">GRAPH</span> /<span class="folderName">(default)</span>/'<span class="graphName">New Node Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">20</span></pre>
+<h2><span class="section">Resources</span></h2>
+<pre class="lines"><span class="heading">RESOURCE</span> "<span class="declName">Stage Entity</span>" <span class="className">GIL_LEVEL_ENTITY</span> <span class="metaKey">guid</span>='<span class="guid">1094713345</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Default Template</span>" <span class="className">PLAYER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1086324737</span>'
 <span class="keyword">MOUNT</span> '<span class="graphName">New Node Graph</span>' <span class="arrow">-&gt;</span> <span class="className">PLAYER_TEMPLATE</span> "<span class="key">Default Template</span>" <span class="metaValue">player</span>
 <span class="heading">RESOURCE</span> "<span class="declName">Default Template(Edit Character)</span>" <span class="className">CHARACTER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1090519041</span>'
@@ -218,8 +226,9 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="heading">RESOURCE</span> "<span class="declName">Struggle Button</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741837</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Voice Chat Button</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741838</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Voice Chat Hint Queue</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741839</span>'
-<span class="heading">RESOURCE</span> "<span class="declName">Function Button Area</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741840</span>'
-<span class="heading">GRAPH_VARIABLE</span> '<span class="graphName">New Node Graph</span>' '<span class="variableName">PlayerCred</span>' : <span class="typeName">Cred</span> <span class="arrow">=</span> <span class="bool">null</span>
+<span class="heading">RESOURCE</span> "<span class="declName">Function Button Area</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741840</span>'</pre>
+<h2><span class="section">Variables</span></h2>
+<pre class="lines"><span class="heading">GRAPH_VARIABLE</span> '<span class="graphName">New Node Graph</span>' '<span class="variableName">PlayerCred</span>' : <span class="typeName">Cred</span> <span class="arrow">=</span> <span class="bool">null</span>
 <span class="heading">GRAPH_VARIABLE</span> '<span class="graphName">New Node Graph</span>' '<span class="variableName">PlayerCredList</span>' : <span class="typeName">L&lt;Cred&gt;</span> <span class="arrow">=</span> []
 <span class="heading">VARIABLE</span> <span class="className">Player</span> <span class="metaValue">1086324737</span>:"<span class="key">Default Template</span>" '<span class="variableName">cred_list</span>' : <span class="typeName">L&lt;Cred&gt;</span> <span class="arrow">=</span> [<span class="bool">null</span>, <span class="bool">null</span>, <span class="bool">null</span>, <span class="bool">null</span>, <span class="bool">null</span>, <span class="bool">null</span>, <span class="bool">null</span>, <span class="bool">null</span>, <span class="bool">null</span>, <span class="bool">null</span>]
 <span class="heading">VARIABLE</span> <span class="className">Player</span> <span class="metaValue">1086324737</span>:"<span class="key">Default Template</span>" '<span class="variableName">1_chip_1</span>' : <span class="typeName">L&lt;Struct&gt;</span> <span class="metaKey">struct</span>=<span class="structName">Structure</span> <span class="arrow">=</span> []
@@ -261,8 +270,10 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="heading">VARIABLE_CHANGE</span> <span class="metaValue">1086324753</span>:"<span class="key">Default Template</span>" (<span class="metaValue">1086324737</span>:"<span class="key">Default Template</span>") '<span class="variableName">1_chip_1</span>' <span class="role">newtype</span>: <span class="typeName">L&lt;Struct&gt;</span> <span class="metaKey">struct</span>=<span class="structName">Structure_1</span> <span class="arrow">=</span> []
 <span class="heading">VARIABLE_CHANGE</span> <span class="metaValue">1086324753</span>:"<span class="key">Default Template</span>" (<span class="metaValue">1086324737</span>:"<span class="key">Default Template</span>") '<span class="variableName">2_mirror_1</span>' <span class="role">newtype</span>: <span class="typeName">Struct</span> <span class="metaKey">struct</span>=<span class="structName">Mirrored Save_1</span> <span class="arrow">=</span> struct{}</pre>
 <h1><span class="heading">FILE</span> <span class="fileName">sharedmode_after.gil</span></h1>
-<pre class="lines"><span class="heading">GRAPH</span> /<span class="folderName">(default)</span>/'<span class="graphName">Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">0</span>
-<span class="heading">RESOURCE</span> "<span class="declName">Stage Entity</span>" <span class="className">GIL_LEVEL_ENTITY</span> <span class="metaKey">guid</span>='<span class="guid">1094713345</span>'
+<h2><span class="section">Graphs</span></h2>
+<pre class="lines"><span class="heading">GRAPH</span> /<span class="folderName">(default)</span>/'<span class="graphName">Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">0</span></pre>
+<h2><span class="section">Resources</span></h2>
+<pre class="lines"><span class="heading">RESOURCE</span> "<span class="declName">Stage Entity</span>" <span class="className">GIL_LEVEL_ENTITY</span> <span class="metaKey">guid</span>='<span class="guid">1094713345</span>'
 <span class="keyword">MOUNT</span> '<span class="graphName">Graph</span>' <span class="arrow">-&gt;</span> <span class="className">GIL_LEVEL_ENTITY</span> "<span class="key">Stage Entity</span>" <span class="metaValue">entity</span>
 <span class="heading">RESOURCE</span> "<span class="declName">Default Template</span>" <span class="className">PLAYER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1086324737</span>'
 <span class="keyword">MOUNT</span> '<span class="graphName">Graph</span>' <span class="arrow">-&gt;</span> <span class="className">PLAYER_TEMPLATE</span> "<span class="key">Default Template</span>" <span class="metaValue">player</span>
@@ -413,8 +424,10 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="heading">RESOURCE</span> "<span class="declName">Image</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741866</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">PresetButton</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741864</span>'</pre>
 <h1><span class="heading">FILE</span> <span class="fileName">sharedmode_before.gia</span></h1>
-<pre class="lines"><span class="heading">GRAPH</span> '<span class="graphName">Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">0</span>
-<span class="heading">RESOURCE</span> "<span class="declName">Default Template</span>" <span class="className">PLAYER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1086324737</span>'
+<h2><span class="section">Graphs</span></h2>
+<pre class="lines"><span class="heading">GRAPH</span> '<span class="graphName">Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">0</span></pre>
+<h2><span class="section">Resources</span></h2>
+<pre class="lines"><span class="heading">RESOURCE</span> "<span class="declName">Default Template</span>" <span class="className">PLAYER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1086324737</span>'
 <span class="keyword">MOUNT</span> '<span class="graphName">Graph</span>' <span class="arrow">-&gt;</span> <span class="className">PLAYER_TEMPLATE</span> "<span class="key">Default Template</span>" <span class="metaValue">player</span>
 <span class="heading">RESOURCE</span> "<span class="declName">Custom Player Template</span>" <span class="className">PLAYER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1086324738</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Default Template(Edit Character)</span>" <span class="className">CHARACTER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1090519041</span>'
@@ -517,8 +530,10 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="heading">RESOURCE</span> "<span class="declName">Interactive Button</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741870</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Image</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741869</span>'</pre>
 <h1><span class="heading">FILE</span> <span class="fileName">sharedmode_before.gil</span></h1>
-<pre class="lines"><span class="heading">GRAPH</span> /<span class="folderName">(default)</span>/'<span class="graphName">Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">0</span>
-<span class="heading">RESOURCE</span> "<span class="declName">Stage Entity</span>" <span class="className">GIL_LEVEL_ENTITY</span> <span class="metaKey">guid</span>='<span class="guid">1094713345</span>'
+<h2><span class="section">Graphs</span></h2>
+<pre class="lines"><span class="heading">GRAPH</span> /<span class="folderName">(default)</span>/'<span class="graphName">Graph</span>' <span class="className">ENTITY_NODE_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1073741825</span>' <span class="metaKey">nodes</span>=<span class="metaValue">0</span></pre>
+<h2><span class="section">Resources</span></h2>
+<pre class="lines"><span class="heading">RESOURCE</span> "<span class="declName">Stage Entity</span>" <span class="className">GIL_LEVEL_ENTITY</span> <span class="metaKey">guid</span>='<span class="guid">1094713345</span>'
 <span class="keyword">MOUNT</span> '<span class="graphName">Graph</span>' <span class="arrow">-&gt;</span> <span class="className">GIL_LEVEL_ENTITY</span> "<span class="key">Stage Entity</span>" <span class="metaValue">entity</span>
 <span class="heading">RESOURCE</span> "<span class="declName">Default Template</span>" <span class="className">PLAYER_TEMPLATE</span> <span class="metaKey">guid</span>='<span class="guid">1086324737</span>'
 <span class="keyword">MOUNT</span> '<span class="graphName">Graph</span>' <span class="arrow">-&gt;</span> <span class="className">PLAYER_TEMPLATE</span> "<span class="key">Default Template</span>" <span class="metaValue">player</span>
@@ -669,11 +684,13 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="heading">RESOURCE</span> "<span class="declName">Image</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741866</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">PresetButton</span>" <span class="className">UI_CONTROL</span> <span class="metaKey">guid</span>='<span class="guid">1073741864</span>'</pre>
 <h1><span class="heading">FILE</span> <span class="fileName">status_vfx.gia</span></h1>
+<h2><span class="section">Graphs</span></h2>
 <pre class="lines"><span class="heading">GRAPH</span> '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">0</span>' <span class="className">BOOLEAN_FILTER_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1082130437</span>' <span class="metaKey">nodes</span>=<span class="metaValue">1</span>
 <span class="heading">GRAPH</span> '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">1</span>' <span class="className">BOOLEAN_FILTER_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1082130434</span>' <span class="metaKey">nodes</span>=<span class="metaValue">1</span>
 <span class="heading">GRAPH</span> '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">2</span>' <span class="className">BOOLEAN_FILTER_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1082130435</span>' <span class="metaKey">nodes</span>=<span class="metaValue">1</span>
-<span class="heading">GRAPH</span> '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">3</span>' <span class="className">BOOLEAN_FILTER_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1082130436</span>' <span class="metaKey">nodes</span>=<span class="metaValue">1</span>
-<span class="heading">RESOURCE</span> "<span class="declName">Custom Skill</span>" <span class="className">SKILL</span> <span class="metaKey">guid</span>='<span class="guid">1098907649</span>' <span class="metaKey">parent</span>=[<span class="metaValue">instant</span>]
+<span class="heading">GRAPH</span> '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">3</span>' <span class="className">BOOLEAN_FILTER_GRAPH</span> <span class="metaKey">guid</span>='<span class="guid">1082130436</span>' <span class="metaKey">nodes</span>=<span class="metaValue">1</span></pre>
+<h2><span class="section">Resources</span></h2>
+<pre class="lines"><span class="heading">RESOURCE</span> "<span class="declName">Custom Skill</span>" <span class="className">SKILL</span> <span class="metaKey">guid</span>='<span class="guid">1098907649</span>' <span class="metaKey">parent</span>=[<span class="metaValue">instant</span>]
 <span class="heading">RESOURCE</span> "<span class="declName">Ref_bare</span>" <span class="className">UNIT_STATUS</span> <span class="metaKey">guid</span>='<span class="guid">1077936129</span>'
 <span class="heading">RESOURCE</span> "<span class="declName">Ref_filtered</span>" <span class="className">UNIT_STATUS</span> <span class="metaKey">guid</span>='<span class="guid">1077936130</span>'
 <span class="keyword">MOUNT</span> '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">1</span>' <span class="arrow">-&gt;</span> <span class="className">UNIT_STATUS</span> "<span class="key">Ref_filtered</span>" <span class="metaValue">filter</span>

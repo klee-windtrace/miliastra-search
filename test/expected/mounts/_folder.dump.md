@@ -1,5 +1,7 @@
 ﻿# FILE `composite_folders.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'<u>\<composite\></u>*01*' ENTITY\_NODE\_GRAPH guid='`1610612838`' nodes=0<br>
 **GRAPH** /(default)/'<u>\<composite\></u>*02*' ENTITY\_NODE\_GRAPH guid='`1610612862`' nodes=0<br>
 **GRAPH** /(default)/'<u>\<composite\></u>*03*' ENTITY\_NODE\_GRAPH guid='`1610612842`' nodes=0<br>
@@ -29,7 +31,10 @@
 **GRAPH** /H/'<u>\<composite\></u>*H3*' ENTITY\_NODE\_GRAPH guid='`1073742048`' nodes=0<br>
 **GRAPH** /I/'<u>\<composite\></u>*I1*' ENTITY\_NODE\_GRAPH guid='`1610612797`' nodes=0<br>
 **GRAPH** /I/'<u>\<composite\></u>*I2*' ENTITY\_NODE\_GRAPH guid='`1610612755`' nodes=0<br>
-**GRAPH** /I/'<u>\<composite\></u>*I3*' ENTITY\_NODE\_GRAPH guid='`1610612826`' nodes=0<br>
+**GRAPH** /I/'<u>\<composite\></u>*I3*' ENTITY\_NODE\_GRAPH guid='`1610612826`' nodes=0
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Player\_Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Player\_Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -95,7 +100,10 @@
 **RESOURCE** "**Network Status**" UI\_CONTROL guid='`1073756699`'<br>
 **RESOURCE** "**Struggle Button**" UI\_CONTROL guid='`1073756700`'<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL guid='`1073756701`'<br>
-**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073756702`'<br>
+**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073756702`'
+
+## Variables
+
 **VARIABLE** Stage 1094713345:"**Stage Entity**" '**Environment**' : *Int* = 0<br>
 **VARIABLE** Stage 1094713345:"**Stage Entity**" '**Phase**' : *Str* = ''<br>
 **VARIABLE** Stage 1094713345:"**Stage Entity**" '**Hunt\_Weights**' : *Flt* = 0.00<br>
@@ -151,6 +159,8 @@
 
 # FILE `graph_folders.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'*A - 01*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=0<br>
 **GRAPH** /(default)/'*B - 02*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=0<br>
 **GRAPH** /(default)/'*C - 03*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
@@ -180,7 +190,10 @@
 **GRAPH** /Creation Decision Graph Tab/'<u>\<creation\></u>*New Creation Status Decision Node Graph - 21*' CREATION\_STATUS\_DECISION\_GRAPH guid='`1082130444`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Control Skill Node Graph*' CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130437`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph Bool*' BOOLEAN\_FILTER\_GRAPH guid='`1082130438`' nodes=1<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph Int*' INTEGER\_FILTER\_GRAPH guid='`1082130439`' nodes=1<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph Int*' INTEGER\_FILTER\_GRAPH guid='`1082130439`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -249,7 +262,12 @@
 
 # FILE `test_folders.gia`
 
-**DECL** "**Signal\_Name**" SIGNAL\_NODE\_DECL guid='`1610613129`'<br>
+## Declarations
+
+**DECL** "**Signal\_Name**" SIGNAL\_NODE\_DECL guid='`1610613129`'
+
+## Graphs
+
 **GRAPH** '*Saved to custom (New Folder)*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=0<br>
 **GRAPH** '*Saved to default (Uncategorized Tab)*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
 **GRAPH** '*Saved to folder (My)*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=0<br>
@@ -274,7 +292,10 @@
 **GRAPH** '<u>\<filter\></u>*Boolean filter, custom*' BOOLEAN\_FILTER\_GRAPH guid='`1082130444`' nodes=1<br>
 **GRAPH** '<u>\<filter\></u>*Boolean filter, default*' BOOLEAN\_FILTER\_GRAPH guid='`1082130443`' nodes=1<br>
 **GRAPH** '<u>\<filter\></u>*Integer filter, custom*' INTEGER\_FILTER\_GRAPH guid='`1082130446`' nodes=1<br>
-**GRAPH** '<u>\<filter\></u>*Integer filter, default*' INTEGER\_FILTER\_GRAPH guid='`1082130445`' nodes=1<br>
+**GRAPH** '<u>\<filter\></u>*Integer filter, default*' INTEGER\_FILTER\_GRAPH guid='`1082130445`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
 **RESOURCE** "**Custom Class**" CLASS guid='`1090519041`'<br>
@@ -312,7 +333,12 @@ MOUNT '*Saved to folder (My)*' -\> OBJECT\_ENTITY "**Wireframe Cube**" entity<br
 
 # FILE `test_folders.gil`
 
-**DECL** "**Signal\_Name**" SIGNAL\_NODE\_DECL guid='`1610613129`'<br>
+## Declarations
+
+**DECL** "**Signal\_Name**" SIGNAL\_NODE\_DECL guid='`1610613129`'
+
+## Graphs
+
 **GRAPH** /(default)/'*Saved to default (Uncategorized Tab)*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
 **GRAPH** /New Folder/'*Saved to custom (New Folder)*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=0<br>
 **GRAPH** /My/'*Saved to folder (My)*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=0<br>
@@ -337,7 +363,10 @@ MOUNT '*Saved to folder (My)*' -\> OBJECT\_ENTITY "**Wireframe Cube**" entity<br
 **GRAPH** /(default)/'<u>\<filter\></u>*Boolean filter, default*' BOOLEAN\_FILTER\_GRAPH guid='`1082130443`' nodes=1<br>
 **GRAPH** /New Folder/'<u>\<filter\></u>*Boolean filter, custom*' BOOLEAN\_FILTER\_GRAPH guid='`1082130444`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Integer filter, default*' INTEGER\_FILTER\_GRAPH guid='`1082130445`' nodes=1<br>
-**GRAPH** /New Folder/'<u>\<filter\></u>*Integer filter, custom*' INTEGER\_FILTER\_GRAPH guid='`1082130446`' nodes=1<br>
+**GRAPH** /New Folder/'<u>\<filter\></u>*Integer filter, custom*' INTEGER\_FILTER\_GRAPH guid='`1082130446`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -391,6 +420,8 @@ MOUNT '*Saved to folder (My)*' -\> OBJECT\_ENTITY "**Wireframe Cube**" entity<br
 
 # FILE `test_mount.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'*Mounted\_Character*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=0<br>
 **GRAPH** /(default)/'*Mounted\_Creation*' ENTITY\_NODE\_GRAPH guid='`1073741830`' nodes=0<br>
 **GRAPH** /(default)/'*Mounted\_Entity*' ENTITY\_NODE\_GRAPH guid='`1073741828`' nodes=0<br>
@@ -399,7 +430,10 @@ MOUNT '*Saved to folder (My)*' -\> OBJECT\_ENTITY "**Wireframe Cube**" entity<br
 **GRAPH** /(default)/'*Mounted\_Prefab*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=0<br>
 **GRAPH** /(default)/'<u>\<status\></u>*Mounted\_Status*' STATUS\_NODE\_GRAPH guid='`1073741831`' nodes=0<br>
 **GRAPH** /(default)/'<u>\<class\></u>*Mounted\_Class\_Character*' CLASS\_NODE\_GRAPH guid='`1073741833`' nodes=0<br>
-**GRAPH** /(default)/'<u>\<class\></u>*Mounted\_Class\_Player*' CLASS\_NODE\_GRAPH guid='`1073741834`' nodes=0<br>
+**GRAPH** /(default)/'<u>\<class\></u>*Mounted\_Class\_Player*' CLASS\_NODE\_GRAPH guid='`1073741834`' nodes=0
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 MOUNT '*Mounted\_Everywhere*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**No\_Graphs**" PLAYER\_TEMPLATE guid='`1086324737`'<br>

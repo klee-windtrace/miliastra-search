@@ -126,7 +126,7 @@ test('dump lists graphs as a table (no STRUCT entries); code lists structs', () 
 
 test('dump order: declarations, graphs, then resources by class (CLASS_ORDER, the rest alphabetically); no declaration splits the graphs', () => {
   const s9 = path.join(casesDir, 'gia', 'sample_9.gia');
-  const kinds = run(['dump', s9, '--format', 'text']).split('\n').filter(Boolean).map((l) => l.split(' ')[0]);
+  const kinds = run(['dump', s9, '--format', 'text']).split('\n').filter((l) => l && !/^## /.test(l)).map((l) => l.split(' ')[0]);
   assert.deepEqual([...new Set(kinds)], ['DECL', 'GRAPH', 'RESOURCE']);
   const classes = run(['dump', s9, '--format', 'text']).split('\n').filter((l) => l.startsWith('RESOURCE ')).map((l) => (l.match(/ ([A-Z][A-Z_]+) guid=/) || [, 'class#'])[1]); // an unnamed class sorts after the named ones
   const rank = (c) => { const i = CLASS_ORDER.indexOf(c); return i < 0 ? CLASS_ORDER.length : i; };

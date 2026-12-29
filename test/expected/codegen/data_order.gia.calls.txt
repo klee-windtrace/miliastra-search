@@ -1,17 +1,17 @@
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 Composite_data                           UNUSED 'Graph'                           $0025  Player_Entity <= Get_Self_Entity$0021; Target_Entity <= Get_Self_Entity$0024
 Composite_exec                           UNUSED 'Graph'                           $0032  in(0) <= void; Player_Entity <= Get_Self_Entity$0027; Target_Entity <= Get_Self_Entity$0026
-# event nodes
+## event nodes
 Monitor_Signal                           'Graph'                                  $0003  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 When_Custom_Variable_Changes             'Graph'                                  $0002  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Variable_Name, Pre_Change_Value, Post_Change_Value
-# execution node calls
+## execution nodes
 Set_Local_Variable                       UNUSED 'Graph'                           $0012  in(0) <= void; Local_Variable <= Get_Local_Variable$0011.Local_Variable; Value = undefined (default)  out(0) => void
 Set_Player_Revive_Time                   UNUSED '<composite>Composite_data'       $0020  in(0) <= void; Player_Entity <= In.Player_Entity; Duration = 0 (default)  out(0) => void
 Set_Player_Revive_Time                   UNUSED '<composite>Composite_exec'       $0029  in(0) <= entry(0); Player_Entity <= In.Player_Entity; Duration = 0 (default)  out(0) => void
 Start_Timer                              UNUSED 'Graph'                           $0019  in(0) <= void; Target_Entity = null (default); Timer_Name = "" (default); Loop = false (default); Timer_Sequence = undefined (default)  out(0) => void
-# data node reads
+## data nodes
 _3D_Vector_Normalization                 UNUSED 'Graph'                           $0018  _3D_Vector = Vec(0, 0, 0) (default)  used: Result
 Assembly_Dictionary                      UNUSED 'Graph'                           $0005  Key_0 = undefined (default); Value_0 = undefined (default)  dropped: Dictionary
 Assembly_List                            UNUSED 'Graph'                           $0004  _0 = undefined (default)  dropped: List

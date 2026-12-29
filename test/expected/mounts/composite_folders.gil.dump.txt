@@ -1,3 +1,4 @@
+## Graphs
 GRAPH /(default)/'<composite>01' ENTITY_NODE_GRAPH guid='1610612838' nodes=0
 GRAPH /(default)/'<composite>02' ENTITY_NODE_GRAPH guid='1610612862' nodes=0
 GRAPH /(default)/'<composite>03' ENTITY_NODE_GRAPH guid='1610612842' nodes=0
@@ -28,6 +29,7 @@ GRAPH /H/'<composite>H3' ENTITY_NODE_GRAPH guid='1073742048' nodes=0
 GRAPH /I/'<composite>I1' ENTITY_NODE_GRAPH guid='1610612797' nodes=0
 GRAPH /I/'<composite>I2' ENTITY_NODE_GRAPH guid='1610612755' nodes=0
 GRAPH /I/'<composite>I3' ENTITY_NODE_GRAPH guid='1610612826' nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Player_Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Player_Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
@@ -94,6 +96,7 @@ RESOURCE "Network Status" UI_CONTROL guid='1073756699'
 RESOURCE "Struggle Button" UI_CONTROL guid='1073756700'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073756701'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073756702'
+## Variables
 VARIABLE Stage 1094713345:"Stage Entity" 'Environment' : Int = 0
 VARIABLE Stage 1094713345:"Stage Entity" 'Phase' : Str = ''
 VARIABLE Stage 1094713345:"Stage Entity" 'Hunt_Weights' : Flt = 0.00

@@ -1,10 +1,17 @@
 ﻿# FILE `sample_0_main.gia`
 
+## Graphs
+
 **GRAPH** '*Graph*' ENTITY\_NODE\_GRAPH guid='`1073742366`' nodes=7<br>
-**GRAPH** '<u>\<status\></u>*Empty*' STATUS\_NODE\_GRAPH guid='`1073742384`' nodes=0<br>
+**GRAPH** '<u>\<status\></u>*Empty*' STATUS\_NODE\_GRAPH guid='`1073742384`' nodes=0
+
+## Variables
+
 **GRAPH\_VARIABLE** '*Graph*' '**Graph\_Var**' : *Ety* = null
 
 # FILE `sample_1.gia`
+
+## Graphs
 
 **GRAPH** '*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=7<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node*' ENTITY\_NODE\_GRAPH guid='`1610612737`' nodes=1 role=dependency<br>
@@ -12,31 +19,49 @@
 
 # FILE `sample_2.gia`
 
+## Declarations
+
 **DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL guid='`1610612739`'<br>
-**DECL** "**Signal\_2**" SIGNAL\_NODE\_DECL guid='`1610612742`'<br>
+**DECL** "**Signal\_2**" SIGNAL\_NODE\_DECL guid='`1610612742`'
+
+## Graphs
+
 **GRAPH** '*Both*' ENTITY\_NODE\_GRAPH guid='`1073741828`' nodes=4<br>
 **GRAPH** '*Receive*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=3<br>
 **GRAPH** '*Send*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=3
 
 # FILE `sample_3.gia`
 
+## Graphs
+
 **GRAPH** '*Structs*' ENTITY\_NODE\_GRAPH guid='`1073741829`' nodes=7
 
 # FILE `sample_4.gia`
+
+## Graphs
 
 **GRAPH** '*Lists*' ENTITY\_NODE\_GRAPH guid='`1073741830`' nodes=14
 
 # FILE `sample_5.gia`
 
-**GRAPH** '*Variables*' ENTITY\_NODE\_GRAPH guid='`1073741831`' nodes=10<br>
+## Graphs
+
+**GRAPH** '*Variables*' ENTITY\_NODE\_GRAPH guid='`1073741831`' nodes=10
+
+## Variables
+
 **GRAPH\_VARIABLE** '*Variables*' '**Variable\_1**' : *Bol* = false
 
 # FILE `sample_6.gia`
+
+## Graphs
 
 **GRAPH** '*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=2<br>
 **GRAPH** '*New Node Graph\_1*' ITEM\_NODE\_GRAPH guid='`1073741828`' nodes=2
 
 # FILE `sample_7.gia`
+
+## Graphs
 
 **GRAPH** '<u>\<skill\></u>*New Character Skill Node Graph*' SKILL\_NODE\_GRAPH guid='`1082130433`' nodes=5<br>
 **GRAPH** '<u>\<creation\></u>*New Creation Skill Node Graph*' CREATION\_SKILL\_GRAPH guid='`1082130434`' nodes=3<br>
@@ -48,12 +73,22 @@
 
 # FILE `sample_8.gia`
 
-**GRAPH** '*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741832`' nodes=7<br>
+## Graphs
+
+**GRAPH** '*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741832`' nodes=7
+
+## Variables
+
 **GRAPH\_VARIABLE** '*Graph*' '**Graph\_Var**' : *Ety* = null
 
 # FILE `sample_9.gia`
 
-**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL guid='`1610612781`'<br>
+## Declarations
+
+**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL guid='`1610612781`'
+
+## Graphs
+
 **GRAPH** '*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
 **GRAPH** '<u>\<status\></u>*New Node Graph\_1*' STATUS\_NODE\_GRAPH guid='`1073741826`' nodes=0<br>
 **GRAPH** '<u>\<class\></u>*New Node Graph\_2*' CLASS\_NODE\_GRAPH guid='`1073741827`' nodes=0<br>
@@ -64,7 +99,10 @@
 **GRAPH** '<u>\<creation\></u>*New Creation Status Decision Node Graph*' CREATION\_STATUS\_DECISION\_GRAPH guid='`1082130436`' nodes=1<br>
 **GRAPH** '<u>\<skill\></u>*New Character Control Skill Node Graph*' CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130437`' nodes=1<br>
 **GRAPH** '<u>\<filter\></u>*New Filter Node Graph*' BOOLEAN\_FILTER\_GRAPH guid='`1082130438`' nodes=1<br>
-**GRAPH** '<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH guid='`1082130439`' nodes=1<br>
+**GRAPH** '<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH guid='`1082130439`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
 **RESOURCE** "**Custom Class**" CLASS guid='`1090519041`'<br>

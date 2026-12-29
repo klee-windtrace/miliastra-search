@@ -11,6 +11,7 @@ stage_id               1073741844
 origin_id              1073741841
 created                2026-09-29T21:31:25Z
 export_tag             null
+## Contents
 resources              84
 graphs                 9
 nodes                  0
@@ -19,6 +20,7 @@ declarations           0
 structs                0
 mounts                 20
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=5 size=2.58 kb (4.63%)
 CLASS OBJECT_ENTITY class=3 count=5 size=2.78 kb (4.98%)
 CLASS STATIC_ENTITY class=3 count=3 size=1.21 kb (2.18%)
@@ -42,6 +44,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.09%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.37%)
 CLASS GIL_PLAYER_ENTITY class=- count=12 size=2.66 kb (4.77%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.06%)
+## Sections
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='level name'
 SECTION root.4 resources=13 size=7.50 kb (13.46%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=26 size=11.85 kb (21.28%) description='entities placed in the level, plus the stage, player and character entities'
@@ -60,7 +63,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='level settings'
 SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.14 resources=0 size=0.08 kb (0.14%)
 SECTION root.15 resources=12 size=25.00 kb (44.87%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=0.17 kb (0.30%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=0.17 kb (0.30%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=1 size=0.08 kb (0.15%) description='cameras'
 SECTION root.22 resources=0 size=0.04 kb (0.08%) description='component names'
 SECTION root.23 resources=0 size=0.01 kb (0.02%)
@@ -72,4 +75,5 @@ SECTION root.38 resources=0 size=0.01 kb (0.01%)
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='engine version'
 SECTION root.46 resources=0 size=0.09 kb (0.16%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
+## Folders
 FOLDER /(default)/ graphs=9 resources=7

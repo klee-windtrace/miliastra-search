@@ -126,8 +126,8 @@ test('unused resources: the creation status and status decision graphs are not j
 
 test('warns: the unused resources come before the limits; no composite-never-called finding', () => {
   const text = run(['warns', path.join('test', 'cases', 'skills', 'skill_graphs.gia'), '--format', 'text']);
-  assert.match(text, /# unused resources\n\(no unused graphs or prefabs\)\n\n# limits/);
+  assert.match(text, /## unused resources\n\(no unused graphs or prefabs\)\n\n## limits/);
   const t2 = run(['warns', path.join('test', 'cases', 'mounts', 'test_mount.gil'), '--format', 'text']);
-  assert.match(t2, /# unused resources\nOBJECT \(prefab\) guid='\d+' "Prefab_NotPlaced"/);
+  assert.match(t2, /## unused resources\nOBJECT \(prefab\) guid='\d+' "Prefab_NotPlaced"/);
   assert.ok(!/never-called/.test(t2));
 });

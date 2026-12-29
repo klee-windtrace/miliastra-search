@@ -12,11 +12,11 @@
 
 **Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*client\_var\_types*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 **Get\_Custom\_Variable**\<"var\_bool"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*client\_var\_types*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  Target\_Entity = null (default); Variable\_Name = "`var_bool`"&nbsp;&nbsp;dropped: Variable\_Value<br>
 **Get\_Custom\_Variable**\<"var\_bool\_list"\>&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*client\_var\_types*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0015  Target\_Entity = null (default); Variable\_Name = "`var_bool_list`"&nbsp;&nbsp;dropped: Variable\_Value<br>

@@ -1,4 +1,4 @@
-literal_id       "Pfb:1077936132"                   1 Ref: ['<skill>Bow Charged Rapid Shot 01']
+## mount
 mount            '<skill>1'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
 mount            '<skill>2'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"
 mount            '<skill>3'                         9 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"; SKILL:"Instant"; SKILL:"Combo"; SKILL:"Normal"; SKILL:"Aiming"; SKILL:"Set"; SKILL:"Air"; SKILL:"Hold"

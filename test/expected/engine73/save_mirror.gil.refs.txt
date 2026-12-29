@@ -1,7 +1,11 @@
+## custom_variable
 custom_variable  "2_mirror_1" (Struct)              0 get: [], 1 set: ['New Node Graph']
+## graph_variable
 graph_variable   "PlayerCred" (Cred)                ['New Node Graph']: 1 get, 1 set
 graph_variable   "PlayerCredList" (L<Cred>)         ['New Node Graph']: 1 get, 1 set
+## mount
 mount            'New Node Graph'                   1 player: PLAYER_TEMPLATE:"Default Template"
+## struct
 struct           "Mirrored Save"                    defined guid=1077936130 fields=Primary Key|Data Content
                                                     1 mirrored-save: Mirrored Save: 2_mirror_1
                                                     4 graph-affiliation: ['New Node Graph']

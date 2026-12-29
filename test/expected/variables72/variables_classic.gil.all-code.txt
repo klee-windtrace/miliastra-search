@@ -1,5 +1,5 @@
 # INFO
-# FILE variables_classic.gil
+## FILE variables_classic.gil
 format                 gil
 detected_by            header
 file_size              52891
@@ -12,6 +12,7 @@ stage_id               1073741894
 origin_id              1073741875
 created                2026-11-10T14:16:49Z
 export_tag             null
+### Contents
 resources              52
 graphs                 0
 nodes                  0
@@ -20,6 +21,7 @@ declarations           9
 structs                1
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (6.89%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.07%)
 CLASS COMPOSITE_NODE_DECL class=12 count=9 size=2.80 kb (5.42%)
@@ -35,6 +37,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.10%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=1.47 kb (2.84%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=25.01 kb (48.43%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.06%)
+### Sections
 SECTION root.2 resources=0 size=0.02 kb (0.04%) description='level name'
 SECTION root.4 resources=2 size=6.17 kb (11.94%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=29.90 kb (57.88%) description='entities placed in the level, plus the stage, player and character entities'
@@ -68,6 +71,7 @@ SECTION root.46 resources=0 size=0.05 kb (0.09%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 
 # DUMP
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -110,6 +114,7 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741839' section=root.9
 RESOURCE "Elemental Sight" UI_CONTROL class=15 guid='1073741840' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741841' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741842' section=root.9
+### Variables
 VARIABLE Stage 1094713345:"Stage Entity" 'On_Stage' : Str = '0'
 VARIABLE Stage 1094713345:"Stage Entity" 'String' : Dict<Str,Str> = {'1': '1', '2': '2', '3': '3'}
 VARIABLE Stage 1094713345:"Stage Entity" 'String_List' : Dict<Str,L<Str>> = {'1': ['1.1', '1.2', '1.3'], '2': ['2.1', '2.2', '2.3'], '3': ['3.1', '3.2', '3.3']}
@@ -196,34 +201,40 @@ VARIABLE Character 1090519041:"Default Template(Edit Character)" 'Prefab_Dict' :
 VARIABLE Character 1090519041:"Default Template(Edit Character)" 'Faction_Dict' : Dict<Fct,Str> = {id:1: '1'}
 VARIABLE Character 1090519041:"Default Template(Edit Character)" 'Entity_Dict' : Dict<Ety,Str> = {}
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### literal_id
 literal_id       "Cfg:1"                            18 Variables: PLAYER_TEMPLATE:"Default Template" "Config_Dict"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Config"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Config_2" (x2); CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Config_Dict"; GIL_PLAYER_ENTITY:"Default Template" "Config_Dict" (x9); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Config"; GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Config_2" (x2); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Config_Dict"
 literal_id       "Fct:1"                            18 Variables: PLAYER_TEMPLATE:"Default Template" "Faction_Dict"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction_2" (x2); CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction_Dict"; GIL_PLAYER_ENTITY:"Default Template" "Faction_Dict" (x9); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Faction"; GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Faction_2" (x2); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Faction_Dict"
 literal_id       "Gid:1"                            18 Variables: PLAYER_TEMPLATE:"Default Template" "GUID_Dict"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "GUID"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "GUID_2" (x2); CHARACTER_TEMPLATE:"Default Template(Edit Character)" "GUID_Dict"; GIL_PLAYER_ENTITY:"Default Template" "GUID_Dict" (x9); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "GUID"; GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "GUID_2" (x2); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "GUID_Dict"
 literal_id       "Pfb:1"                            18 Variables: PLAYER_TEMPLATE:"Default Template" "Prefab_Dict"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Prefab"; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Prefab_2" (x2); CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Prefab_Dict"; GIL_PLAYER_ENTITY:"Default Template" "Prefab_Dict" (x9); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Prefab"; GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Prefab_2" (x2); GIL_CHARACTER_ENTITY:"Default Template(Edit Character)" "Prefab_Dict"
+### struct
 struct           "Struct"                           defined guid=1077936129 fields=Add variable 1|Add variable 2|Add variable 3|Add variable 4
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 (none)
-# execution node calls
+### execution nodes
 (none)
-# data node reads
+### data nodes
 (none)
 
 # WARNS
-# findings
+### findings
 INFO  custom-variable-type-conflict: custom variable "String" is declared with 2 different types: Dict<Str,Str> on "Stage Entity"; Str on "Default Template", "Default Template(Edit Character)"
 INFO  custom-variable-type-conflict: custom variable "Struct" is declared with 2 different types: Dict<Str,Struct> on "Stage Entity"; Struct struct=Struct on "Default Template", "Default Template(Edit Character)"
 
-# unused resources
+### unused resources
 (no unused graphs or prefabs)
 
-# limits
+### limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50
 TERRAIN_ENTITY: 1/1200

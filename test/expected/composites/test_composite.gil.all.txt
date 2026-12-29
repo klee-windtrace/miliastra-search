@@ -1,5 +1,5 @@
 # INFO
-# FILE test_composite.gil
+## FILE test_composite.gil
 format                 gil
 detected_by            header
 file_size              26658
@@ -11,6 +11,7 @@ node_db_version        7.3.0
 stage_id               1073741943
 origin_id              1073741943
 created                2026-09-24T07:34:36Z
+### Contents
 resources              49
 graphs                 3
 nodes                  12
@@ -19,6 +20,7 @@ declarations           2
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=1 size=0.53 kb (2.05%)
 CLASS OBJECT_ENTITY class=3 count=1 size=0.56 kb (2.15%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (13.67%)
@@ -39,6 +41,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.20%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.72%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (7.60%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.12%)
+### Sections
 SECTION root.2 resources=0 size=0.02 kb (0.07%) description='level name'
 SECTION root.4 resources=3 size=1.75 kb (6.71%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=12 size=3.75 kb (14.39%) description='entities placed in the level, plus the stage, player and character entities'
@@ -60,7 +63,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.02%) description='level settings'
 SECTION root.11.9 resources=0 size=0.00 kb (0.02%) description='level settings'
 SECTION root.14 resources=0 size=0.08 kb (0.30%)
 SECTION root.15 resources=5 size=8.69 kb (33.37%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=0.53 kb (2.03%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=0.53 kb (2.03%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=1 size=0.08 kb (0.32%) description='cameras'
 SECTION root.21 resources=0 size=0.01 kb (0.02%)
 SECTION root.22 resources=0 size=0.02 kb (0.09%) description='component names'
@@ -73,12 +76,15 @@ SECTION root.38 resources=0 size=0.01 kb (0.03%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.09%)
 SECTION root.50 resources=0 size=0.00 kb (0.02%)
+### Folders
 FOLDER /(default)/ graphs=3 resources=2
 
 # DUMP
+### Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH /(default)/'<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1610612900' kind=21002 service=20000 nodes=4 decl='1610613134'
 GRAPH /(default)/'<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1610612901' kind=21002 service=20000 nodes=1 decl='1610613135'
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -123,45 +129,41 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+### Variables
 GRAPH_VARIABLE 'New Node Graph' 'Var_1' : Int = 1
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "Create Composite Node"            2 call: ['New Node Graph']
 composite        "Create Composite Node(1)"         1 call: ['<composite>Create Composite Node']
+### graph_variable
 graph_variable   "Var_1" (Int)                      ['New Node Graph']: 2 get, 2 set
+### literal_id
 literal_id       "Cfg:1098907649" (SKILL:"test_skill") 1 Ref: ['New Node Graph']
 literal_id       "Gid:1077936131" (OBJECT_ENTITY:"entity_test") 1 Ref: ['New Node Graph']
 literal_id       "Int: 1073741825" (INTERFACE_LAYOUT:"Default Layout") 1 Ref: ['New Node Graph']
 literal_id       "Pfb:10005018"                     1 Ref: ['New Node Graph']
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 Create Composite Node                    'New Node Graph'                         $0014  in(0) <= 'Create Composite Node'$0015  out(Yes) => Switch_Current_Interface_Layout$0018
 Create Composite Node                    'New Node Graph'                         $0015  in(0) <= When_Entity_Is_Created$0001  out(Yes) => 'Create Composite Node'$0014
 Create Composite Node(1)                 '<composite>Create Composite Node'       $0007  in(0) <= Double_Branch$0002 out(No)
-# event nodes
-When_Entity_Is_Created                   'New Node Graph'                         $0001  out(0) => 'Create Composite Node'$0015; dropped: Event_Source_Entity, Event_Source_GUID
-# execution node calls
-Double_Branch                            '<composite>Create Composite Node'       $0002  in(0) <= entry(0); Condition <= Equal$0004  out(Yes) => exit(Yes); out(No) => 'Create Composite Node(1)'$0007
-Set_Node_Graph_Variable<"Var_1">         '<composite>Create Composite Node(1)'    $0001  in(0) <= entry(0); Variable_Name = "Var_1"; Variable_Value = 0; Trigger_Event = false  out(0) => void
-Switch_Current_Interface_Layout          'New Node Graph'                         $0018  in(0) <= 'Create Composite Node'$0014; Target_Player = null (default); Layout_Index = 1073741825 {INTERFACE_LAYOUT:"Default Layout"}  out(0) => void
-# data node reads
-Equal                                    '<composite>Create Composite Node'       $0004  Input_1 <= Get_Node_Graph_Variable<"Var_1">$0003; Input_2 = 0  used: Result
-Get_Entity_With_Specified_Prefab_ID_on_the_Field UNUSED 'New Node Graph'                  $0021  Prefab_ID = 10005018  dropped: Entity_List
-Get_Node_Graph_Variable<"Var_1">         '<composite>Create Composite Node'       $0003  Variable_Name = "Var_1"  used: Variable_Value
-Query_All_Skill_Instance_IDs_by_Skill_Config_ID UNUSED 'New Node Graph'                  $0017  Character_Entity = null (default); Skill_Config_ID = 1098907649 {SKILL:"test_skill"}  dropped: Skill_Instance_ID_List
-Query_Entity_by_GUID                     UNUSED 'New Node Graph'                  $0022  GUID = 1077936131 {OBJECT_ENTITY:"entity_test"}  dropped: Entity
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
 
-# limits
+### limits
 composites: 2/1000 declared
 prefabs (OBJECT): 1/1000
 dynamic entities (OBJECT_ENTITY): 1/3000

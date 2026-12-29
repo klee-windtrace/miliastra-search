@@ -11,6 +11,7 @@ export_tag             909814789-1798211571-1074331651-\nested_signals.gia
 uid                    909814789
 time                   1798211571
 file_id                1074331651
+## Contents
 resources              17
 primary                1
 dependencies           16
@@ -21,6 +22,7 @@ declarations           12
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=5 size=2.42 kb (34.03%)
 CLASS COMPOSITE_NODE_DECL class=12 count=8 size=2.88 kb (40.55%)
 CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.72 kb (24.27%)

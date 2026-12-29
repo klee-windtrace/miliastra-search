@@ -1,4 +1,5 @@
 # FILE skill_bow.gia
+## Graphs
 GRAPH '<skill>1' SKILL_NODE_GRAPH class=11 guid='1082130433' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
 GRAPH '<skill>2' SKILL_NODE_GRAPH class=11 guid='1082130437' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
 GRAPH '<skill>3' SKILL_NODE_GRAPH class=11 guid='1082130435' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
@@ -14,6 +15,7 @@ GRAPH '<skill>Bow Rapid Shot 03' SKILL_NODE_GRAPH class=11 guid='1082130447' kin
 GRAPH '<skill>Charge Effect_Pyro 01' SKILL_NODE_GRAPH class=11 guid='1082130449' kind=21001 service=20002 nodes=4 role=dependency entry_slot=1 evaluation_interval=0.3
 GRAPH '<skill>Charge Effect_Pyro 02' SKILL_NODE_GRAPH class=11 guid='1082130450' kind=21001 service=20002 nodes=4 role=dependency entry_slot=1 evaluation_interval=0.3
 GRAPH '<skill>Charge Effect_Pyro 03' SKILL_NODE_GRAPH class=11 guid='1082130451' kind=21001 service=20002 nodes=4 role=dependency entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Bow Combo" SKILL class=8 guid='1098907656' parent=[combo]
 MOUNT '<skill>1' -> SKILL "Bow Combo" skill
 MOUNT '<skill>2' -> SKILL "Bow Combo" skill
@@ -38,6 +40,7 @@ MOUNT '<skill>Charge Effect_Pyro 03' -> SKILL "Bow Aiming" skill
 MOUNT '<skill>Bow Charged Rapid Shot 01' -> SKILL "Bow Aiming" skill
 MOUNT '<skill>Bow Charged Rapid Shot 02' -> SKILL "Bow Aiming" skill
 # FILE skill_graphs.gia
+## Graphs
 GRAPH '<skill>1' SKILL_NODE_GRAPH class=11 guid='1082130433' kind=21001 service=20002 nodes=1 entry_slot=1
 GRAPH '<skill>2' SKILL_NODE_GRAPH class=11 guid='1082130437' kind=21001 service=20002 nodes=1 entry_slot=1
 GRAPH '<skill>3' SKILL_NODE_GRAPH class=11 guid='1082130435' kind=21001 service=20002 nodes=1 entry_slot=1
@@ -50,6 +53,7 @@ GRAPH '<creation>Creation3' CREATION_SKILL_GRAPH class=52 guid='1082130440' kind
 GRAPH '<skill>Control1' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130442' kind=21001 service=20010 nodes=1 entry_slot=1
 GRAPH '<skill>Control2' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130444' kind=21001 service=20010 nodes=1 entry_slot=1
 GRAPH '<skill>Control3' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130443' kind=21001 service=20010 nodes=1 entry_slot=1
+## Resources
 RESOURCE "Instant" SKILL class=8 guid='1098907650' parent=[instant]
 MOUNT '<skill>1' -> SKILL "Instant" skill
 MOUNT '<skill>2' -> SKILL "Instant" skill

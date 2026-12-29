@@ -1,3 +1,4 @@
+## Graphs
 GRAPH '<skill>1' SKILL_NODE_GRAPH guid='1082130433' nodes=1
 GRAPH '<skill>2' SKILL_NODE_GRAPH guid='1082130437' nodes=1
 GRAPH '<skill>3' SKILL_NODE_GRAPH guid='1082130435' nodes=1
@@ -10,6 +11,7 @@ GRAPH '<creation>Creation3' CREATION_SKILL_GRAPH guid='1082130440' nodes=1
 GRAPH '<skill>Control1' CHARACTER_CONTROL_SKILL_GRAPH guid='1082130442' nodes=1
 GRAPH '<skill>Control2' CHARACTER_CONTROL_SKILL_GRAPH guid='1082130444' nodes=1
 GRAPH '<skill>Control3' CHARACTER_CONTROL_SKILL_GRAPH guid='1082130443' nodes=1
+## Resources
 RESOURCE "Instant" SKILL guid='1098907650' parent=[instant]
 MOUNT '<skill>1' -> SKILL "Instant" skill
 MOUNT '<skill>2' -> SKILL "Instant" skill

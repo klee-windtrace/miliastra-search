@@ -2,9 +2,9 @@
 //   md   Markdown:  the same lines as "text"/"color", one fact per line, with **bold** / *italic* / <u>underline</u> / `code`
 //                   from the theme instead of ANSI colors, plus real headings and --- separators.
 //   htm  HTML:      the same lines inside <pre> blocks (alignment kept), <span class="STYLE"> instead of colors, plus
-//                   <h1>/<h2> headings and <hr> separators; the same static dark CSS as "html".
+//                   <h1> ... <h4> headings and <hr> separators; the same static dark CSS as "html".
 // They print what the text format prints (each block's `text` lines); only headings/separators are added.
-import { flat, textLines } from '../doc.mjs';
+import { flat, textLines, depthOf } from '../doc.mjs';
 import { makeMarkdownInline, guardLineStart } from './markdown.mjs';
 import { htmlInline, htmlPage, htmlEsc } from './html.mjs';
 
@@ -24,11 +24,12 @@ export function simpleSequence(blocks) {
     if (b.t === 'hr') { seq.push({ hr: true }); continue; }
     if (b.t === 'title') { const t = b.text?.[0]; seq.push({ h: 1, spans: t ? withoutMarker(t) : b.spans }); if (b.text) pushLines(b.text.slice(1)); continue; }
     if (b.t === 'heading') {
-      if (b.level <= 2 && b.text?.length) {
-        if (b.plain) pushLines(b.text); // the "KIND ..." line is a regular line in the line formats
-        else { seq.push({ h: 2, spans: withoutMarker(b.text[0]) }); pushLines(b.text.slice(1)); }
+      if (b.text?.length) {
+        // only a line with a `#` marker is a heading of the line formats; any other one (the "KIND ..." line of a graph) is a regular line
+        if (b.plain || !flat(b.text[0]).some((x) => typeof x !== 'string' && x.s === 'marker')) pushLines(b.text);
+        else { seq.push({ h: depthOf(b), spans: withoutMarker(b.text[0]) }); pushLines(b.text.slice(1)); }
       }
-      continue; // deeper/untexted headings only structure the table formats
+      continue; // untexted headings only structure the table formats
     }
     pushLines(textLines([b]));
   }

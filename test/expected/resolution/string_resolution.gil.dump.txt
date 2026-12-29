@@ -1,3 +1,4 @@
+## Graphs
 GRAPH /(default)/'Badwired' ENTITY_NODE_GRAPH guid='1073741835' nodes=15
 GRAPH /(default)/'Chain' ENTITY_NODE_GRAPH guid='1073741828' nodes=8
 GRAPH /(default)/'Compose' ENTITY_NODE_GRAPH guid='1073741826' nodes=20
@@ -14,6 +15,7 @@ GRAPH /(default)/'<composite>Test1' ENTITY_NODE_GRAPH guid='1610612740' nodes=4
 GRAPH /(default)/'<composite>Test2' ENTITY_NODE_GRAPH guid='1610612741' nodes=2
 GRAPH /(default)/'<composite>Test4' ENTITY_NODE_GRAPH guid='1610612742' nodes=1
 GRAPH /(default)/'<composite>Test5' ENTITY_NODE_GRAPH guid='1610612743' nodes=4
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 MOUNT 'Mount_2' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
@@ -69,6 +71,7 @@ RESOURCE "Elemental Sight" UI_CONTROL guid='1073741840'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741841'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741842'
 RESOURCE "Function Button Area" UI_CONTROL guid='1073741843'
+## Variables
 GRAPH_VARIABLE 'Badwired' 'Var_1' : Str = 'Correct_1'
 GRAPH_VARIABLE 'Badwired' 'Var_2' : Str = ''
 GRAPH_VARIABLE 'Compose' 'G_Const' : Str = 'Init'

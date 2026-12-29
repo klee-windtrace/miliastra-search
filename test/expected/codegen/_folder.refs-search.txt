@@ -1,4 +1,4 @@
-composite        "With Event"                       1 call: ['<status>Status']
+## custom_variable
 custom_variable  "<dynamic>" (Int)                  1 get: ['Graph'], 0 set: []
 custom_variable  "list" (Dict)                      1 get: ['<filter>New Filter Node Graph'], 0 set: []
 custom_variable  "MyList" (L<Int>)                  1 get: ['New Node Graph'], 0 set: []
@@ -9,5 +9,6 @@ custom_variable  "Var1" (Ety)                       0 get: [], 1 set: ['New Node
 custom_variable  "x" (Bol)                          0 get: [], 0 set: [], 1 trigger: ['<status>Status']
 custom_variable  "y" (Bol)                          0 get: [], 0 set: [], 1 trigger: ['<status>Status']
 custom_variable  "z" (Bol)                          0 get: [], 0 set: [], 1 trigger: ['<status>Status']
+## graph_variable
 graph_variable   "gvar" (Int)                       ['<status>Status']: 0 get, 1 set, 1 trigger
-literal_id       "Pfb:1077936129" (OBJECT:"Empty Model") 1 Ref: ['New Node Graph']
+## literal_id

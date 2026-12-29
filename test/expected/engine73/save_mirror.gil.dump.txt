@@ -1,4 +1,6 @@
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=20
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 MOUNT 'New Node Graph' -> PLAYER_TEMPLATE "Default Template" player
@@ -54,6 +56,7 @@ RESOURCE "Struggle Button" UI_CONTROL guid='1073741837'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741838'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741839'
 RESOURCE "Function Button Area" UI_CONTROL guid='1073741840'
+## Variables
 GRAPH_VARIABLE 'New Node Graph' 'PlayerCred' : Cred = null
 GRAPH_VARIABLE 'New Node Graph' 'PlayerCredList' : L<Cred> = []
 VARIABLE Player 1086324737:"Default Template" 'cred_list' : L<Cred> = [null, null, null, null, null, null, null, null, null, null]

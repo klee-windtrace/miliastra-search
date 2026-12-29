@@ -10,9 +10,7 @@ Scanned 7 files:
 - `sharedmode_before.gil`
 - `status_vfx.gia`
 
-## References
-
-### `composite` (4)
+## `composite` (4)
 
 | composite | call |
 | --- | --- |
@@ -21,20 +19,20 @@ Scanned 7 files:
 | "**Unused**" | **1**<br>'*Graph*' |
 | "**Wrap**" | **2**<br>'<u>\<composite\></u>*Double*'<br>'<u>\<composite\></u>*Outer*' |
 
-### `custom_variable` (1)
+## `custom_variable` (1)
 
 | custom\_variable | Type | get | set |
 | --- | --- | --- | --- |
 | "**2\_mirror\_1**" | *Struct* | **0** | **1**<br>'*New Node Graph*' |
 
-### `graph_variable` (2)
+## `graph_variable` (2)
 
 | graph\_variable | Type | Graph | get | set |
 | --- | --- | --- | --- | --- |
 | "**PlayerCred**" | *Cred* | '*New Node Graph*' | **1** | **1** |
 | "**PlayerCredList**" | *L\<Cred\>* | '*New Node Graph*' | **1** | **1** |
 
-### `mount` (6)
+## `mount` (6)
 
 | mount | entity | player |
 | --- | --- | --- |
@@ -48,14 +46,14 @@ Scanned 7 files:
 | '<u>\<filter\></u>*2*' | **1**<br>UNIT\_STATUS:"**Ref\_filtered**" |
 | '<u>\<filter\></u>*3*' | **1**<br>UNIT\_STATUS:"**Ref\_filtered**" |
 
-### `signal` (2)
+## `signal` (2)
 
 | signal | listen | send |
 | --- | --- | --- |
 | "**S\_Inner**" | **1**<br>'*Graph*' | **7**<br>'*Graph*' |
 | "**S\_Outer**" | **2**<br>'*Graph*' | **2**<br>'*Graph*' |
 
-### `struct` (10)
+## `struct` (10)
 
 | struct | Definition | mirrored-save | graph-affiliation | using-declaration | pin-value | split | field-type | save-slot | mirrored-save-content | player-notification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

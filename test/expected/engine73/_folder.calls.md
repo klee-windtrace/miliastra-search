@@ -12,11 +12,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -52,7 +52,7 @@ listen **S\_Outer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 **Monitor\_Signal**\<"S\_Outer"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Outer*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0021  out(0) =\> Print\_String\$0004, Send\_Signal\<"S\_Inner"\>\$0020, exit(0); used: Int, Str, Cred; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Bool<br>
 **When\_Entity\_Is\_Created**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  out(0) =\> '*Outer*'\$0004; dropped: Event\_Source\_Entity, Event\_Source\_GUID
 
-## execution node calls
+## execution nodes
 
 **Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Outer*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= Monitor\_Signal\<"S\_Outer"\>\$0021, entry(0); String \<= Monitor\_Signal\<"S\_Outer"\>\$0021.Str&nbsp;&nbsp;out(0) =\> Send\_Signal\<"S\_Inner"\>\$0020<br>
 **Send\_Signal**\<"S\_Inner"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Outer*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0020  in(0) \<= Print\_String\$0004, Monitor\_Signal\<"S\_Outer"\>\$0021; Int2 \<= Get\_Local\_Variable\$0001.Value; Str2 \<= In.Str2; Cred2 \<= In.Cred2; Bool = false&nbsp;&nbsp;out(0) =\> '*Wrap*'\$0022, '*Double*'\$0019<br>
@@ -60,7 +60,7 @@ listen **S\_Outer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 **Send\_Signal**\<"S\_Inner"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Wrap*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= entry(0); Int2 \<= In.Int2; Str2 \<= In.Str2; Cred2 \<= In.Cred2; Bool = true&nbsp;&nbsp;out(0) =\> exit(0)<br>
 **Send\_Signal**\<"S\_Outer"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Double*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= entry(0); Int \<= In.Int; Str \<= In.Str; Cred \<= In.Cred; Bool = false (default)&nbsp;&nbsp;out(0) =\> '*Wrap*'\$0002
 
-## data node reads
+## data nodes
 
 **Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Outer*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Initial\_Value \<= Monitor\_Signal\<"S\_Outer"\>\$0021.Int&nbsp;&nbsp;used: Value; dropped: Local\_Variable<br>
 **Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Wrap*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Initial\_Value \<= In.Cred2&nbsp;&nbsp;used: Value; dropped: Local\_Variable
@@ -80,7 +80,7 @@ listen **S\_Outer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 **When\_Entity\_Is\_Created**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> Set\_Node\_Graph\_Variable\<"PlayerCred"\>\$0017; used: Event\_Source\_Entity; dropped: Event\_Source\_GUID<br>
 **When\_Mirrored\_Save\_Is\_Retrieved**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  out(0) =\> Multiple\_Branches\$0006; used: Mirrored\_Save\_Request\_Event\_Name, Mirrored\_Save\_Request\_Result, Mirrored\_Save\_Dictionary
 
-## execution node calls
+## execution nodes
 
 **Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0008  in(0) \<= Multiple\_Branches\$0006 out(req); Condition \<= Enumerations\_Equal\$0007&nbsp;&nbsp;out(Yes) =\> Set\_Custom\_Variable\<"2\_mirror\_1"\>\$0009; out(No) =\> *void*<br>
 **Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= When\_Mirrored\_Save\_Is\_Retrieved\$0005; Control\_Expression \<= When\_Mirrored\_Save\_Is\_Retrieved\$0005.Mirrored\_Save\_Request\_Event\_Name&nbsp;&nbsp;out(Default) =\> *void*; out(req) =\> Double\_Branch\$0008<br>
@@ -90,7 +90,7 @@ listen **S\_Outer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 **Set\_Node\_Graph\_Variable**\<"PlayerCred"\>&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0017  in(0) \<= When\_Entity\_Is\_Created\$0001; Variable\_Name = "`PlayerCred`"; Variable\_Value \<= Get\_Target\_Player\_Credential\$0004; Trigger\_Event = false&nbsp;&nbsp;out(0) =\> Set\_Node\_Graph\_Variable\<"PlayerCredList"\>\$0018<br>
 **Set\_Node\_Graph\_Variable**\<"PlayerCredList"\> '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0018  in(0) \<= Set\_Node\_Graph\_Variable\<"PlayerCred"\>\$0017; Variable\_Name = "`PlayerCredList`"; Variable\_Value \<= Assembly\_List\$0003; Trigger\_Event = false&nbsp;&nbsp;out(0) =\> Request\_Specified\_Player\_Mirrored\_Save\$0002
 
-## data node reads
+## data nodes
 
 **Assembly\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  \_0 \<= Get\_Node\_Graph\_Variable\<"PlayerCred"\>\$0019&nbsp;&nbsp;used: List<br>
 **Enumerations\_Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  Enumeration\_1 \<= When\_Mirrored\_Save\_Is\_Retrieved\$0005.Mirrored\_Save\_Request\_Result; Enumeration\_2 = *Enum*(Success)&nbsp;&nbsp;used: Result<br>
@@ -118,11 +118,11 @@ listen **S\_Outer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -140,11 +140,11 @@ listen **S\_Outer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -162,11 +162,11 @@ listen **S\_Outer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -184,13 +184,13 @@ listen **S\_Outer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 
 (none)
 
-## execution node calls
+## execution nodes
 
 **Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*0*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
 **Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
 **Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*2*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
 **Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*3*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)
 
-## data node reads
+## data nodes
 
 (none)

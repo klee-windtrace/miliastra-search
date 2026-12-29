@@ -84,6 +84,8 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.effectName{color:#F9F1A5}
+.listName{color:#13A10E}
 .callName{font-weight:700;color:#16C60C}
 .compositeRef{color:#C19C00}
 .subtitle{color:#C19C00}
@@ -102,19 +104,25 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <body>
 <main>
 <h1>Reference index</h1>
+<h2><span class="kind">composite</span></h2>
 <pre class="lines"><span class="kind">composite</span>        "<span class="key">Create Composite Node</span>"            <span class="count">4</span> <span class="role">call</span>: ['<span class="graphName">New Node Graph</span>']
-<span class="kind">composite</span>        "<span class="key">Create Composite Node(1)</span>"         <span class="count">2</span> <span class="role">call</span>: ['<span class="graphName">New Node Graph</span>']
-<span class="kind">custom_variable</span>  "<span class="key">test</span>" (<span class="typeName">Int</span>)                       <span class="count">2</span> <span class="role">get</span>: ['<span class="graphTag">&lt;filter&gt;</span><span class="graphName">New Filter Node Graph_1</span>'], <span class="count">0</span> <span class="role">set</span>: []
-<span class="kind">graph_variable</span>   "<span class="key">Graph_Var</span>" (<span class="typeName">Ety</span>)                  ['<span class="graphName">Graph</span>']: <span class="count">1</span> <span class="role">get</span>, <span class="count">0</span> <span class="role">set</span>
-<span class="kind">graph_variable</span>   "<span class="key">Graph_Var</span>" (<span class="typeName">Ety</span>)                  ['<span class="graphName">Graph</span>']: <span class="count">1</span> <span class="role">get</span>, <span class="count">0</span> <span class="role">set</span>
-<span class="kind">literal_id</span>       "<span class="key">Cfg:1082130437</span>"                   <span class="count">2</span> <span class="role">Ref</span>: ['<span class="graphTag">&lt;creation&gt;</span><span class="graphName">New Creation Status Decision Node Graph</span>']
+<span class="kind">composite</span>        "<span class="key">Create Composite Node(1)</span>"         <span class="count">2</span> <span class="role">call</span>: ['<span class="graphName">New Node Graph</span>']</pre>
+<h2><span class="kind">custom_variable</span></h2>
+<pre class="lines"><span class="kind">custom_variable</span>  "<span class="key">test</span>" (<span class="typeName">Int</span>)                       <span class="count">2</span> <span class="role">get</span>: ['<span class="graphTag">&lt;filter&gt;</span><span class="graphName">New Filter Node Graph_1</span>'], <span class="count">0</span> <span class="role">set</span>: []</pre>
+<h2><span class="kind">graph_variable</span></h2>
+<pre class="lines"><span class="kind">graph_variable</span>   "<span class="key">Graph_Var</span>" (<span class="typeName">Ety</span>)                  ['<span class="graphName">Graph</span>']: <span class="count">1</span> <span class="role">get</span>, <span class="count">0</span> <span class="role">set</span>
+<span class="kind">graph_variable</span>   "<span class="key">Graph_Var</span>" (<span class="typeName">Ety</span>)                  ['<span class="graphName">Graph</span>']: <span class="count">1</span> <span class="role">get</span>, <span class="count">0</span> <span class="role">set</span></pre>
+<h2><span class="kind">literal_id</span></h2>
+<pre class="lines"><span class="kind">literal_id</span>       "<span class="key">Cfg:1082130437</span>"                   <span class="count">2</span> <span class="role">Ref</span>: ['<span class="graphTag">&lt;creation&gt;</span><span class="graphName">New Creation Status Decision Node Graph</span>']
 <span class="kind">literal_id</span>       "<span class="key">Cfg:2</span>"                            <span class="count">2</span> <span class="role">Ref</span>: ['<span class="graphTag">&lt;skill&gt;</span><span class="graphName">New Character Skill Node Graph</span>']
 <span class="kind">literal_id</span>       "<span class="key">Cfg:6</span>"                            <span class="count">2</span> <span class="role">Ref</span>: ['<span class="graphName">Send</span>']
-<span class="kind">literal_id</span>       "<span class="key">Pfb:5</span>"                            <span class="count">2</span> <span class="role">Ref</span>: ['<span class="graphName">Send</span>']
-<span class="kind">signal</span>           "<span class="key">Signal_1</span>"                         <span class="count">4</span> <span class="role">listen</span>: ['<span class="graphName">Both</span>'; '<span class="graphName">Receive</span>'], <span class="count">4</span> <span class="role">send</span>: ['<span class="graphName">Both</span>'; '<span class="graphName">Send</span>']
+<span class="kind">literal_id</span>       "<span class="key">Pfb:5</span>"                            <span class="count">2</span> <span class="role">Ref</span>: ['<span class="graphName">Send</span>']</pre>
+<h2><span class="kind">signal</span></h2>
+<pre class="lines"><span class="kind">signal</span>           "<span class="key">Signal_1</span>"                         <span class="count">4</span> <span class="role">listen</span>: ['<span class="graphName">Both</span>'; '<span class="graphName">Receive</span>'], <span class="count">4</span> <span class="role">send</span>: ['<span class="graphName">Both</span>'; '<span class="graphName">Send</span>']
 <span class="kind">signal</span>           "<span class="key">Signal_2</span>"                         <span class="count">4</span> <span class="role">listen</span>: ['<span class="graphName">Both</span>'; '<span class="graphName">Receive</span>'], <span class="count">4</span> <span class="role">send</span>: ['<span class="graphName">Both</span>'; '<span class="graphName">Send</span>']
-<span class="kind">signal</span>           "<span class="key">Signal_3</span>"                         <span class="count">0</span> <span class="role">listen</span>: [], <span class="count">0</span> <span class="role">send</span>: []
-<span class="kind">struct</span>           "<span class="key">Structure</span>"                        defined guid=1077936129 fields=Add variable 1
+<span class="kind">signal</span>           "<span class="key">Signal_3</span>"                         <span class="count">0</span> <span class="role">listen</span>: [], <span class="count">0</span> <span class="role">send</span>: []</pre>
+<h2><span class="kind">struct</span></h2>
+<pre class="lines"><span class="kind">struct</span>           "<span class="key">Structure</span>"                        defined guid=1077936129 fields=Add variable 1
                                                     <span class="count">2</span> <span class="role">field-type</span>: Structure_1.Add variable 3; Structure_1.Add variable 4
                                                     <span class="count">1</span> <span class="role">modify</span>: ['<span class="graphName">Structs</span>']
                                                     <span class="count">1</span> <span class="role">assemble</span>: ['<span class="graphName">Structs</span>']
@@ -133,8 +141,9 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
                                                     <span class="count">1</span> <span class="role">modify</span>: ['<span class="graphName">Structs</span>']
                                                     <span class="count">1</span> <span class="role">assemble</span>: ['<span class="graphName">Structs</span>']
                                                     <span class="count">1</span> <span class="role">split</span>: ['<span class="graphName">Structs</span>']
-<span class="kind">struct</span>           "<span class="key">Structure</span>"                        defined guid=1077936129 fields=
-<span class="kind">timer</span>            "<span class="key">* (listener for any name)</span>"        <span class="count">2</span> <span class="role">listen</span>: ['<span class="graphName">Send</span>']</pre>
+<span class="kind">struct</span>           "<span class="key">Structure</span>"                        defined guid=1077936129 fields=</pre>
+<h2><span class="kind">timer</span></h2>
+<pre class="lines"><span class="kind">timer</span>            "<span class="key">* (listener for any name)</span>"        <span class="count">2</span> <span class="role">listen</span>: ['<span class="graphName">Send</span>']</pre>
 </main>
 </body>
 </html>

@@ -44,11 +44,12 @@ applies to; an option that does not apply to a mode is ignored.
 | `dump` | An overview: one line per graph and declaration, and a list of every other resource in the stage (with where each graph is mounted), then the variables of the graphs, the custom variables of the prefabs and what entities change in them. |
 | `code` | The code: every graph node by node, with its pins, values and wires (or as pseudocode). |
 | `refs` | The reference index: for every named thing, who uses it and how. |
-| `calls` | Every node instance with what its inputs are given and where its outputs go: signal calls, composite calls, event nodes, execution node calls, data node reads. |
+| `attr` | The attributes set in the editor, which are not in the graphs: the unit statuses with their settings and effects. |
+| `calls` | Every node instance with what its inputs are given and where its outputs go: signal calls, composite calls, event nodes, execution nodes, data nodes. |
 | `warns` | Findings (likely problems), unused resources, resource and graph-size limits, and the largest graphs. |
 | `check` | Whether the tool understood the whole file: unknown fields and node types it has no name for. |
 | `raw` | A schema-less dump of one file, for when the game has changed and nothing else works. |
-| `all` | `info`, `dump`, `refs`, `calls` and `warns` one after the other, each under its own heading (`# INFO`, ...). Add `--with-code` for `code` too (a lot of text, so it is off by default). It takes the options of every mode. |
+| `all` | `info`, `dump`, `attr`, `refs`, `calls` and `warns` one after the other, each under its own heading (`# INFO`, ...), the headings of the part one level below it (`## FILE`, `### Contents`). Of `calls` it lists the signal and composite calls; `--with-code` adds the tables of the native nodes and `code` (a lot of text, so they are off by default). It takes the options of every mode. |
 | `llm` | Everything a language model needs to read your stage, as one plain text or an archive of small files. See [below](#for-a-language-model-llm). |
 
 ## Reading graphs: `code` and `dump`
@@ -164,6 +165,33 @@ The **Variables** section at the end lists the variables in three tables under o
 variables as custom variables of its own, after its regular ones (`VARIABLE Player 1086324737:"Default Template" '1_chip_1' : L<Struct> struct=Structure_Save_1 = []`), and the player entities have them too. A graph
 that reads a save variable by name is therefore not reported as using an undeclared variable. A **mirrored save** adds the variable `2_mirror_1` the same way, but of type `Struct` (the structure the editor generates for the save, with the fields Primary Key and Data Content), and refers to the structures it uses.
 
+## Editor settings: `attr`
+
+```
+$ node miliastra-search.mjs attr my_stage.gil
+## Statuses
+1077936130 /Combat/"Burning" 'Burning Graph'; Filters: 'Alive' 5.00s Replace: "Wet", "Frozen"  stack=3 shared(ext=1.00) no-mix(limit=1,min-time)  ATK Adjustment Rate (-200); Elemental Effects (Pyro, 500)
+### notes
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, ...
+stack=N                  Maximum Stack Layers (default 1)
+...
+```
+
+One table of the unit statuses per input file, one line per status, the columns padded to their widest cell, and below it the notes: what the columns and the property flags mean. In Rich and Markdown a cell breaks into lines: the name below the GUID and folder, `Filters:` below the status graph, each status of a list and each effect on a line of its own.
+
+| Column | Holds |
+|---|---|
+| Status | GUID, folder and name. |
+| Graph | The status graph, then `Filters:` and the filter graphs the effects choose; `-` with neither. |
+| Duration | Initial duration in seconds, or `Inf`. |
+| Lists | `Replace:` and `Yield:` with the statuses of the Replacement and Yielding Status Lists, or `-`. |
+| Properties | Short flags for the stacking and coexistence settings away from their defaults, or `-`. The notes list every flag. A setting that another one switches off is not shown; `shared` always says `ext=`, as the editor does. |
+| Effects | Each effect by its name in the editor, with its settings in parentheses, or `-`. |
+
+In the parentheses of an effect a number or a choice stands alone (`(Geo, -77)`), other settings are `name=value`. `key="d1"` after a value is the dictionary key that overrides it while the game runs. A reference is the GUID and the name (`1157627905 "Shield"`), a filter the name of its graph (`filter='F1'`). A filter that is not chosen is left out. Vectors (coordinates) and the settings of the movement of a motion device are not shown. An option whose name is not known is written by its number (`element #4`), an effect that is not known as `<unknown effect id>`.
+
+`--search`, `--match`, `--context`, `--tab`, `--no-file-prefix`, `--lang` and the output formats apply. `--lang` changes the names that come from the node database (elements, reactions, skill slots); the names of effects and settings are English. *Walk* and *Run* of Move to designated location translate the editor's 走 and 跑.
+
 ## Searching: `--search`, `--match`
 
 Any mode can be turned into a search over what it prints:
@@ -235,13 +263,13 @@ listen Static_1                                 'Main' [inlined via 'Create Comp
 Create Composite Node(1)                 'New Node Graph'                         $0015  in(0) <= Print_String$0014; Input <= 'Create Composite Node'$0001  out(Yes) => Set_Preset_Status$0004; out(No) => void; used: X_Component; dropped: Z_Component
 # event nodes
 Monitor_Signal<"Signal_2">               'Receive'                                $0005  out(0) => Print_String$0006; used: Parameter_10; dropped: Event_Source_Entity, ...
-# execution node calls
+# execution nodes
 Print_String                             'Receive'                                $0006  in(0) <= Monitor_Signal<"Signal_2">$0005; String <= Monitor_Signal<"Signal_2">$0005.Parameter_10  out(0) => void
-# data node reads
+# data nodes
 Get_Node_Graph_Variable<"Graph_Var">     'Graph'                                  $0008  Variable_Name = "Graph_Var"  used: Variable_Value
 ```
 
-Five tables per input file, sorted by name so that all uses of one thing are together. Where `refs` says *which graphs* use something, `calls` shows *each node*
+Five tables per input file (in `all` the last three only with `--with-code`), sorted by name so that all uses of one thing are together. Where `refs` says *which graphs* use something, `calls` shows *each node*
 that does, with its wires and values.
 
 | Table | One row per | Columns |
@@ -249,8 +277,8 @@ that does, with its wires and values.
 | **signal calls** | signal that a graph sends or listens to, composite calls followed | role, signal, graph, node, pins (what is sent, or the outputs that are read or not) |
 | **composite calls** | call of a composite | name, graph, node, inputs, outputs |
 | **event nodes** | native node where a flow starts | name, graph, node, outputs |
-| **execution node calls** | other native node with flow pins | name, graph, node, inputs, outputs |
-| **data node reads** | native node without flow pins | name, graph, node, inputs, outputs |
+| **execution nodes** | other native node with flow pins | name, graph, node, inputs, outputs |
+| **data nodes** | native node without flow pins | name, graph, node, inputs, outputs |
 
 The last four list the nodes of every graph once, a composite's body being a graph of its own. Signal nodes are among them, with all their pins.
 The signal table shows what the graphs really send and listen to: a signal node inside a composite has a row for each place a graph calls it from, directly or
@@ -357,7 +385,7 @@ the composites it calls). Static entities have no limit and are only counted. Th
 of graphs and of other resources in each, a zero left out). The File and Contents blocks are two-column tables (`property  value`) in every format. The export tag contains your **account UID** and is hidden unless
 you pass `--show-tag`.
 
-`--key KEY` prints only one value, as plain text in any format: a property of those two blocks or the count of a resource class (the **Class** column of "Resources by class"), ignoring case. For scripts:
+`--key KEY` prints only one value, as plain text in any format: a property of those two blocks or the count of a resource class (the **Class** column of "Resources"), ignoring case. For scripts:
 
 ```
 $ node miliastra-search.mjs info stage.gil --key level_name
@@ -403,7 +431,7 @@ It needs game files, not a saved report. The text ends with a `# END` line.
 node miliastra-search.mjs llm my_stage.gil --tar stage.tar
 ```
 
-For a model that can unpack an archive and search files, so that it reads only what a question needs. The files hold the lines of the one text, split up, and the `warns` report on top:
+For a model that can unpack an archive and search files, so that it reads only what a question needs. The files hold the lines of the one text, split up, and the `warns` report on top. What a file is called says what is in it, so the section headings are left out (`# notes` in `attr/` stays):
 
 | File | Holds |
 |---|---|
@@ -411,6 +439,7 @@ For a model that can unpack an archive and search files, so that it reads only w
 | `files.log` | Every file with its number of lines and its size. |
 | `info/<stage>.txt` | The `info` part, per input file. |
 | `dump/graphs.<stage>.txt`, `dump/resources.<stage>.txt`, `dump/variables.<stage>.txt` | The `dump` part, per input file: graphs and declarations; resources; variables. |
+| `attr/statuses.<stage>.txt` | The `attr` part, per input file. |
 | `refs/<kind>.txt` | The `refs` overview, one file per kind that has references. |
 | `calls/signals.<stage>.txt`, `calls/composites.<stage>.txt`, `calls/event_nodes.<stage>.txt`, `calls/exec_nodes.<stage>.txt`, `calls/data_nodes.<stage>.txt` | The five tables of `calls`, per input file (an empty one says `(none)`). |
 | `warns/findings.txt`, `warns/unused.txt`, `warns/limits.txt` | The sections of `warns`; `limits.txt` ends with the biggest graphs. |
@@ -455,7 +484,7 @@ A report saved as JSON (`node miliastra-search.mjs all exports/ -o all.json`) ca
 $ node miliastra-search.mjs refs all.json --format html -o refs.html
 ```
 
-Only one report at a time (and not together with game files); a `.json` file inside a folder is not picked up. The mode must be the report's own, or any part of an `all` report (`info`, `dump`, `code`, `refs`,
+Only one report at a time (and not together with game files); a `.json` file inside a folder is not picked up. The mode must be the report's own, or any part of an `all` report (`info`, `dump`, `attr`, `code`, `refs`,
 `warns`, `all`; `code` only if the report was made with `--with-code`). `check` and `raw` cannot be rendered from a report. Options that change *what* is reported (`--kind`, `--name`, `--sort-desc`,
 `--top-graphs`, `--show-tag`, `--lang`, ...) were applied when the report was made; if they differ on the command line, one warning line lists them. `--details` and `--all-pins` only change what is *shown* (a
 report always holds that data), so they work on a saved report, with or without. `--lenient` reads a report that does not fit the format as far as it can. The presentation options (`--format`, `--search`,

@@ -1,10 +1,10 @@
-# findings
+## findings
 INFO  declared-but-unused: graph variable "Variable_1" (Pfb) in graph 'New Node Graph' is declared but no node references it by literal name
 
-# unused resources
+## unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
 
-# limits
+## limits
 prefabs (OBJECT): 1/1000
 dynamic entities (OBJECT_ENTITY): 1/3000
 PRESET_POINT: 1/2000

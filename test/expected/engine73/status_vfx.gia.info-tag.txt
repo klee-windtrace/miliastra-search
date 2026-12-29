@@ -11,6 +11,7 @@ export_tag             909814789-1797666529-1073741913-\status_vfx.gia
 uid                    909814789
 time                   1797666529
 file_id                1073741913
+## Contents
 resources              8
 primary                8
 dependencies           0
@@ -21,6 +22,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS UNIT_STATUS class=7 count=2 size=0.90 kb (40.51%)
 CLASS SKILL class=8 count=1 size=0.48 kb (21.70%)
 CLASS BOOLEAN_FILTER_GRAPH class=10 count=4 size=0.62 kb (27.71%)

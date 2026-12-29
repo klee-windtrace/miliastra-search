@@ -8,6 +8,7 @@ mode                   beyond
 level_name             Custom Tab_1_Save_2
 node_db_version        7.3.0
 export_tag             null
+## Contents
 resources              165
 graphs                 27
 nodes                  67
@@ -16,6 +17,7 @@ declarations           38
 structs                3
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=5 size=2.73 kb (3.84%)
 CLASS CREATION class=2 count=2 size=1.75 kb (2.47%)
 CLASS OBJECT_ENTITY class=3 count=3 size=1.73 kb (2.43%)
@@ -71,6 +73,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.26%)
 CLASS GIL_PLAYER_ENTITY class=- count=10 size=2.19 kb (3.09%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.05%)
 CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (0.41%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.03%) description='level name'
 SECTION root.4 resources=12 size=7.57 kb (10.66%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=19 size=8.15 kb (11.49%) description='entities placed in the level, plus the stage, player and character entities'
@@ -94,7 +97,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.12 resources=1 size=0.03 kb (0.04%) description='global timers'
 SECTION root.14 resources=0 size=0.08 kb (0.11%)
 SECTION root.15 resources=18 size=14.65 kb (20.64%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=1.46 kb (2.05%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=1.46 kb (2.05%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=2 size=0.16 kb (0.23%) description='cameras'
 SECTION root.23 resources=0 size=0.01 kb (0.01%)
 SECTION root.25 resources=0 size=0.16 kb (0.22%) description='peripheral systems: score groups, achievements, leaderboards'
@@ -110,5 +113,6 @@ SECTION root.43 resources=0 size=0.01 kb (0.01%) description='engine version'
 SECTION root.44.1 resources=1 size=0.63 kb (0.89%) description='scene templates, first list'
 SECTION root.44.2 resources=2 size=1.28 kb (1.80%) description='scene templates, second list'
 SECTION root.46 resources=0 size=0.02 kb (0.03%)
+## Folders
 FOLDER /Import Assets/ graphs=25 resources=7
 FOLDER /导入资产/ graphs=2

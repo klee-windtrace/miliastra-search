@@ -10,7 +10,10 @@ level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741889<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741889<br>
-created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-10T10:06:09Z<br>
+created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-10T10:06:09Z
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;81<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20<br>
@@ -18,7 +21,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS OBJECT class=1 count=13 size=9.71 kb (18.79%)<br>
 CLASS OBJECT\_ENTITY class=3 count=1 size=1.42 kb (2.75%)<br>
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (6.89%)<br>
@@ -39,7 +45,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=1 size=3.83 kb (7.41%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.10%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.36%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (3.83%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.06%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.06%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='`level name`'<br>
 SECTION root.4 resources=18 size=12.97 kb (25.10%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=12 size=4.61 kb (8.91%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -70,7 +79,10 @@ SECTION root.36 resources=0 size=0.06 kb (0.12%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.02%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.02 kb (0.05%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.01%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
+
+## Folders
+
 FOLDER /(default)/ graphs=20 resources=10
 
 ---
@@ -84,7 +96,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gia<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.2.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 export\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;filters\_b.gia<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;19<br>
 primary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;19<br>
 dependencies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
@@ -94,7 +109,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS UNIT\_STATUS class=7 count=3 size=0.77 kb (14.57%)<br>
 CLASS BOOLEAN\_FILTER\_GRAPH class=10 count=10 size=1.85 kb (34.85%)<br>
 CLASS SCAN\_TAG class=45 count=3 size=1.18 kb (22.15%)<br>
@@ -115,7 +133,10 @@ level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741890<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741889<br>
-created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-10T10:06:09Z<br>
+created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-10T10:06:09Z
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;60<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11<br>
@@ -123,7 +144,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (12.40%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.13%)<br>
 CLASS UNIT\_STATUS class=7 count=3 size=0.68 kb (2.37%)<br>
@@ -143,7 +167,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=1 size=3.83 kb (13.34%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.18%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.65%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (6.89%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.11%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.11%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.01 kb (0.04%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.21 kb (4.23%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.19 kb (11.10%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -161,7 +188,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.02%) description='`level settings`
 SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='`level settings`'<br>
 SECTION root.14 resources=0 size=0.08 kb (0.27%)<br>
 SECTION root.15 resources=12 size=11.11 kb (38.74%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=1.88 kb (6.56%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=1.88 kb (6.56%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=1 size=0.08 kb (0.29%) description='`cameras`'<br>
 SECTION root.21 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.22 resources=0 size=0.12 kb (0.43%) description='`component names`'<br>
@@ -173,5 +200,8 @@ SECTION root.36 resources=0 size=0.06 kb (0.21%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.05 kb (0.16%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.02%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.02%)
+
+## Folders
+
 FOLDER /(default)/ graphs=11 resources=3

@@ -1,5 +1,5 @@
 # INFO
-# FILE sample_9.gia
+## FILE sample_9.gia
 format                 gia
 detected_by            header
 file_size              32048
@@ -12,6 +12,7 @@ export_tag             658181221-1789916442-1073742392-\sample_0.gia
 uid                    658181221
 time                   1789916442
 file_id                1073742392
+### Contents
 resources              80
 primary                54
 dependencies           26
@@ -22,6 +23,7 @@ declarations           12
 structs                1
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=5 size=2.91 kb (9.31%)
 CLASS CREATION class=2 count=2 size=1.83 kb (5.85%)
 CLASS OBJECT_ENTITY class=3 count=3 size=1.90 kb (6.06%)
@@ -72,7 +74,9 @@ CLASS CHARACTER_CONTROL_SKILL_GRAPH class=64 count=1 size=0.16 kb (0.52%)
 CLASS CONTROL_SKILL class=65 count=1 size=0.54 kb (1.72%)
 
 # DUMP
+### Declarations
 DECL "Signal_1" SIGNAL_NODE_DECL class=14 guid='1610612781' category=SEND_SIGNAL
+### Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
 GRAPH '<status>New Node Graph_1' STATUS_NODE_GRAPH class=22 guid='1073741826' kind=21001 service=20003 nodes=0
 GRAPH '<class>New Node Graph_2' CLASS_NODE_GRAPH class=23 guid='1073741827' kind=21001 service=20004 nodes=0
@@ -84,6 +88,7 @@ GRAPH '<creation>New Creation Status Decision Node Graph' CREATION_STATUS_DECISI
 GRAPH '<skill>New Character Control Skill Node Graph' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130437' kind=21001 service=20010 nodes=1 entry_slot=1
 GRAPH '<filter>New Filter Node Graph' BOOLEAN_FILTER_GRAPH class=10 guid='1082130438' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>New Filter Node Graph_1' INTEGER_FILTER_GRAPH class=47 guid='1082130439' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+### Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
 RESOURCE "Custom Class" CLASS class=17 guid='1090519041'
@@ -141,32 +146,45 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837'
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839'
 
+# ATTR
+### Statuses
+1077936129 "New Status" - 1.00s -  -  -
+#### notes
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+stack=N                  Maximum Stack Layers (default 1)
+no-upd                   a stack over the maximum is discarded (no Overlapping Data Update)
+shared(ext=S,max=M)      Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)
+no-record                first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
 # REFS
+### signal
 signal           "Signal_1"                         0 listen: [], 0 send: []
+### struct
 struct           "Structure"                        defined guid=1077936129 fields=
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 Execute_only_by_sequence                 '<creation>New Creation Status Decision Node Graph' $0001
 Execute_only_by_sequence                 '<creation>New Creation Status Node Graph' $0001
 Node_Graph_Starts                        '<skill>New Character Control Skill Node Graph' $0001  out(0) => void
 Node_Graph_Starts                        '<skill>New Character Skill Node Graph'  $0001  out(0) => void
 Node_Graph_Starts                        '<creation>New Creation Skill Node Graph' $0001  out(0) => void
-# execution node calls
+### execution nodes
 Node_Graph_End_Boolean                   '<filter>New Filter Node Graph'          $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
 Node_Graph_End_Integer                   '<filter>New Filter Node Graph_1'        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-# data node reads
+### data nodes
 (none)
 
 # WARNS
-# findings
+### findings
 INFO  signal-never-used: signal "Signal_1" is declared but never sent or listened to in the scanned graphs
 
-# unused resources
+### unused resources
 OBJECT (prefab) guid='1077936131' "Arrow Sign"
 OBJECT (prefab) guid='1077936132' "Wooden Bridge"
 OBJECT (prefab) guid='1077936133' "Challenge Coin Loot"
@@ -180,7 +198,7 @@ CHARACTER_CONTROL_SKILL_GRAPH guid='1082130437' '<skill>New Character Control Sk
 BOOLEAN_FILTER_GRAPH guid='1082130438' '<filter>New Filter Node Graph'
 INTEGER_FILTER_GRAPH guid='1082130439' '<filter>New Filter Node Graph_1'
 
-# limits
+### limits
 signals: 1/99 declared
 prefabs (OBJECT): 5/1000
 dynamic entities (OBJECT_ENTITY): 3/3000

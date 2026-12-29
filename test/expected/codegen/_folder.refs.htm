@@ -84,6 +84,8 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.effectName{color:#F9F1A5}
+.listName{color:#13A10E}
 .callName{font-weight:700;color:#16C60C}
 .compositeRef{color:#C19C00}
 .subtitle{color:#C19C00}
@@ -102,6 +104,7 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <body>
 <main>
 <h1>Reference index</h1>
+<h2><span class="kind">composite</span></h2>
 <pre class="lines"><span class="kind">composite</span>        "<span class="key">Calling Twice</span>"                    <span class="count">1</span> <span class="role">call</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']
 <span class="kind">composite</span>        "<span class="key">Composite_data</span>"                   <span class="count">1</span> <span class="role">call</span>: ['<span class="graphName">Graph</span>']
 <span class="kind">composite</span>        "<span class="key">Composite_exec</span>"                   <span class="count">1</span> <span class="role">call</span>: ['<span class="graphName">Graph</span>']
@@ -113,8 +116,9 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="kind">composite</span>        "<span class="key">Terminal</span>"                         <span class="count">1</span> <span class="role">call</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']
 <span class="kind">composite</span>        "<span class="key">Two Exclusive Outs</span>"               <span class="count">1</span> <span class="role">call</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']
 <span class="kind">composite</span>        "<span class="key">Two In One Out</span>"                   <span class="count">1</span> <span class="role">call</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']
-<span class="kind">composite</span>        "<span class="key">With Event</span>"                       <span class="count">1</span> <span class="role">call</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']
-<span class="kind">custom_variable</span>  "<span class="key">&lt;dynamic&gt;</span>" (<span class="typeName">Int</span>)                  <span class="count">1</span> <span class="role">get</span>: ['<span class="graphName">Graph</span>'], <span class="count">0</span> <span class="role">set</span>: []
+<span class="kind">composite</span>        "<span class="key">With Event</span>"                       <span class="count">1</span> <span class="role">call</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']</pre>
+<h2><span class="kind">custom_variable</span></h2>
+<pre class="lines"><span class="kind">custom_variable</span>  "<span class="key">&lt;dynamic&gt;</span>" (<span class="typeName">Int</span>)                  <span class="count">1</span> <span class="role">get</span>: ['<span class="graphName">Graph</span>'], <span class="count">0</span> <span class="role">set</span>: []
 <span class="kind">custom_variable</span>  "<span class="key">list</span>" (<span class="typeName">Dict</span>)                      <span class="count">1</span> <span class="role">get</span>: ['<span class="graphTag">&lt;filter&gt;</span><span class="graphName">New Filter Node Graph</span>'], <span class="count">0</span> <span class="role">set</span>: []
 <span class="kind">custom_variable</span>  "<span class="key">MyList</span>" (<span class="typeName">L&lt;Int&gt;</span>)                  <span class="count">1</span> <span class="role">get</span>: ['<span class="graphName">New Node Graph</span>'], <span class="count">0</span> <span class="role">set</span>: []
 <span class="kind">custom_variable</span>  "<span class="key">none</span>"                             <span class="count">0</span> <span class="role">get</span>: [], <span class="count">0</span> <span class="role">set</span>: [], <span class="count">1</span> <span class="role">trigger</span>: ['<span class="graphTag">&lt;composite&gt;</span><span class="graphName">With Event</span>']
@@ -123,10 +127,13 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <span class="kind">custom_variable</span>  "<span class="key">Var1</span>" (<span class="typeName">Ety</span>)                       <span class="count">0</span> <span class="role">get</span>: [], <span class="count">1</span> <span class="role">set</span>: ['<span class="graphName">New Node Graph</span>']
 <span class="kind">custom_variable</span>  "<span class="key">x</span>" (<span class="typeName">Bol</span>)                          <span class="count">0</span> <span class="role">get</span>: [], <span class="count">0</span> <span class="role">set</span>: [], <span class="count">1</span> <span class="role">trigger</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']
 <span class="kind">custom_variable</span>  "<span class="key">y</span>" (<span class="typeName">Bol</span>)                          <span class="count">0</span> <span class="role">get</span>: [], <span class="count">0</span> <span class="role">set</span>: [], <span class="count">1</span> <span class="role">trigger</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']
-<span class="kind">custom_variable</span>  "<span class="key">z</span>" (<span class="typeName">Bol</span>)                          <span class="count">0</span> <span class="role">get</span>: [], <span class="count">0</span> <span class="role">set</span>: [], <span class="count">1</span> <span class="role">trigger</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']
-<span class="kind">graph_variable</span>   "<span class="key">gvar</span>" (<span class="typeName">Int</span>)                       ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']: <span class="count">0</span> <span class="role">get</span>, <span class="count">1</span> <span class="role">set</span>, <span class="count">1</span> <span class="role">trigger</span>
-<span class="kind">literal_id</span>       "<span class="key">Pfb:1077936129</span>" (<span class="className">OBJECT</span>:"<span class="key">Empty Model</span>") <span class="count">1</span> <span class="role">Ref</span>: ['<span class="graphName">New Node Graph</span>']
-<span class="kind">timer</span>            "<span class="key">&lt;unset&gt;</span>"                          <span class="count">1</span> <span class="role">start</span>: ['<span class="graphName">Graph</span>'], <span class="count">0</span> <span class="role">stop</span>: []
+<span class="kind">custom_variable</span>  "<span class="key">z</span>" (<span class="typeName">Bol</span>)                          <span class="count">0</span> <span class="role">get</span>: [], <span class="count">0</span> <span class="role">set</span>: [], <span class="count">1</span> <span class="role">trigger</span>: ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']</pre>
+<h2><span class="kind">graph_variable</span></h2>
+<pre class="lines"><span class="kind">graph_variable</span>   "<span class="key">gvar</span>" (<span class="typeName">Int</span>)                       ['<span class="graphTag">&lt;status&gt;</span><span class="graphName">Status</span>']: <span class="count">0</span> <span class="role">get</span>, <span class="count">1</span> <span class="role">set</span>, <span class="count">1</span> <span class="role">trigger</span></pre>
+<h2><span class="kind">literal_id</span></h2>
+<pre class="lines"><span class="kind">literal_id</span>       "<span class="key">Pfb:1077936129</span>" (<span class="className">OBJECT</span>:"<span class="key">Empty Model</span>") <span class="count">1</span> <span class="role">Ref</span>: ['<span class="graphName">New Node Graph</span>']</pre>
+<h2><span class="kind">timer</span></h2>
+<pre class="lines"><span class="kind">timer</span>            "<span class="key">&lt;unset&gt;</span>"                          <span class="count">1</span> <span class="role">start</span>: ['<span class="graphName">Graph</span>'], <span class="count">0</span> <span class="role">stop</span>: []
 <span class="kind">timer</span>            "<span class="key">timer</span>"                            <span class="count">0</span> <span class="role">start</span>: [], <span class="count">0</span> <span class="role">stop</span>: [], <span class="count">1</span> <span class="role">listen</span>: ['<span class="graphTag">&lt;composite&gt;</span><span class="graphName">With Event</span>']</pre>
 </main>
 </body>

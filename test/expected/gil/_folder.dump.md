@@ -1,7 +1,12 @@
 ﻿# FILE `stage_0.gil`
 
+## Graphs
+
 **GRAPH** /Импортированные ресурсы/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=7<br>
-**GRAPH** /Импортированные ресурсы/'<u>\<status\></u>*Empty*' STATUS\_NODE\_GRAPH guid='`1073741826`' nodes=0<br>
+**GRAPH** /Импортированные ресурсы/'<u>\<status\></u>*Empty*' STATUS\_NODE\_GRAPH guid='`1073741826`' nodes=0
+
+## Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -40,14 +45,22 @@
 **RESOURCE** "**Статус сети**" UI\_CONTROL guid='`1073741836`'<br>
 **RESOURCE** "**Кнопка сопротивления**" UI\_CONTROL guid='`1073741837`'<br>
 **RESOURCE** "**Кнопка голосового чата**" UI\_CONTROL guid='`1073741838`'<br>
-**RESOURCE** "**Очередь подсказок голосового чата**" UI\_CONTROL guid='`1073741839`'<br>
+**RESOURCE** "**Очередь подсказок голосового чата**" UI\_CONTROL guid='`1073741839`'
+
+## Variables
+
 **GRAPH\_VARIABLE** '*Graph*' '**Graph\_Var**' : *Ety* = null
 
 # FILE `stage_012379.gil`
 
+## Declarations
+
 **DECL** "**Signal\_2**" SIGNAL\_NODE\_DECL guid='`1073741831`'<br>
 **DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL guid='`1073741828`'<br>
-**DECL** "**Signal\_3**" SIGNAL\_NODE\_DECL guid='`1073741851`'<br>
+**DECL** "**Signal\_3**" SIGNAL\_NODE\_DECL guid='`1073741851`'
+
+## Graphs
+
 **GRAPH** /Import Assets/'*Both*' ENTITY\_NODE\_GRAPH guid='`1073741832`' nodes=4<br>
 **GRAPH** /Import Assets/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=7<br>
 **GRAPH** /Import Assets/'*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=7<br>
@@ -74,7 +87,10 @@
 **GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph*' BOOLEAN\_FILTER\_GRAPH guid='`1082130433`' nodes=3<br>
 **GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph\_2*' BOOLEAN\_FILTER\_GRAPH guid='`1082130440`' nodes=1<br>
 **GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH guid='`1082130434`' nodes=3<br>
-**GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph\_1\_1*' INTEGER\_FILTER\_GRAPH guid='`1082130441`' nodes=1<br>
+**GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph\_1\_1*' INTEGER\_FILTER\_GRAPH guid='`1082130441`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template\_1**" PLAYER\_TEMPLATE guid='`1086324738`'<br>
@@ -171,14 +187,22 @@
 **RESOURCE** "**Network Status**" UI\_CONTROL guid='`1073741854`'<br>
 **RESOURCE** "**Struggle Button**" UI\_CONTROL guid='`1073741855`'<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL guid='`1073741856`'<br>
-**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741857`'<br>
+**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741857`'
+
+## Variables
+
 **GRAPH\_VARIABLE** '*Graph*' '**Graph\_Var**' : *Ety* = null
 
 # FILE `stage_1.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=7<br>
 **GRAPH** /(default)/'<u>\<composite\></u>*Create Composite Node*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=1<br>
-**GRAPH** /(default)/'<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=7<br>
+**GRAPH** /(default)/'<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=7
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -221,11 +245,19 @@
 
 # FILE `stage_2.gil`
 
+## Declarations
+
 **DECL** "**Signal\_2**" SIGNAL\_NODE\_DECL guid='`1073741829`'<br>
-**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL guid='`1073741826`'<br>
+**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL guid='`1073741826`'
+
+## Graphs
+
 **GRAPH** /(default)/'*Both*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=4<br>
 **GRAPH** /(default)/'*Receive*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=3<br>
-**GRAPH** /(default)/'*Send*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=3<br>
+**GRAPH** /(default)/'*Send*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=3
+
+## Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -268,7 +300,12 @@
 
 # FILE `stage_3.gil`
 
-**GRAPH** /(default)/'*Structs*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=7<br>
+## Graphs
+
+**GRAPH** /(default)/'*Structs*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=7
+
+## Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -311,8 +348,13 @@
 
 # FILE `stage_6.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=2<br>
-**GRAPH** /(default)/'*New Node Graph\_1*' ITEM\_NODE\_GRAPH guid='`1073741826`' nodes=2<br>
+**GRAPH** /(default)/'*New Node Graph\_1*' ITEM\_NODE\_GRAPH guid='`1073741826`' nodes=2
+
+## Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -356,13 +398,18 @@
 
 # FILE `stage_7.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Skill Node Graph*' SKILL\_NODE\_GRAPH guid='`1082130435`' nodes=5<br>
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Skill Node Graph*' CREATION\_SKILL\_GRAPH guid='`1082130436`' nodes=3<br>
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Node Graph*' CREATION\_STATUS\_GRAPH guid='`1082130437`' nodes=2<br>
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Decision Node Graph*' CREATION\_STATUS\_DECISION\_GRAPH guid='`1082130439`' nodes=3<br>
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Control Skill Node Graph*' CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130438`' nodes=2<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph*' BOOLEAN\_FILTER\_GRAPH guid='`1082130433`' nodes=3<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH guid='`1082130434`' nodes=3<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH guid='`1082130434`' nodes=3
+
+## Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -405,7 +452,12 @@
 
 # FILE `stage_9.gil`
 
-**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL guid='`1073741825`'<br>
+## Declarations
+
+**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL guid='`1073741825`'
+
+## Graphs
+
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
 **GRAPH** /(default)/'<u>\<status\></u>*New Node Graph\_1*' STATUS\_NODE\_GRAPH guid='`1073741826`' nodes=0<br>
 **GRAPH** /(default)/'<u>\<class\></u>*New Node Graph\_2*' CLASS\_NODE\_GRAPH guid='`1073741827`' nodes=0<br>
@@ -416,7 +468,10 @@
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Decision Node Graph*' CREATION\_STATUS\_DECISION\_GRAPH guid='`1082130439`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Control Skill Node Graph*' CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130438`' nodes=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph*' BOOLEAN\_FILTER\_GRAPH guid='`1082130433`' nodes=1<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH guid='`1082130434`' nodes=1<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH guid='`1082130434`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324738`'<br>

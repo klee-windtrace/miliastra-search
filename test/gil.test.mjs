@@ -123,7 +123,7 @@ test('CLI: file names do not matter; directories pick up .gia/.gil and extension
   fs.writeFileSync(path.join(d, 'notes.txt'), 'not a container');
   const bin = path.join(here, '..', 'miliastra-search.mjs');
   const out = execFileSync('node', [bin, 'info', d], { encoding: 'utf8' });
-  assert.match(out, /# FILE .*noext\nformat +gil\ndetected_by +header\nfile_size +\d+\ncontainer_file_type +gil\nengine_version +7\.0\.0\nmode +beyond\nlevel_name +.*\nnode_db_version +\S+\nresources +60\n/);
+  assert.match(out, /# FILE .*noext\nformat +gil\ndetected_by +header\nfile_size +\d+\ncontainer_file_type +gil\nengine_version +7\.0\.0\nmode +beyond\nlevel_name +.*\nnode_db_version +\S+\n## Contents\nresources +60\n/);
   assert.match(out, /# FILE .*renamed\.bin\nformat +gia\ndetected_by +header\nfile_size +\d+\ncontainer_file_type +gia\nengine_version +7\.0\.0\nmode +beyond\nexport_name +/);
   assert.doesNotMatch(out, /notes\.txt/);
   // several files in one dump/code run: each file's lines are introduced by a `# FILE` line (a single file prints none)

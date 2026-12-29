@@ -1,3 +1,4 @@
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
@@ -40,6 +41,7 @@ RESOURCE "Struggle Button" UI_CONTROL guid='1073741839'
 RESOURCE "Elemental Sight" UI_CONTROL guid='1073741840'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741841'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741842'
+## Variables
 VARIABLE Stage 1094713345:"Stage Entity" 'On_Stage' : Str = '0'
 VARIABLE Stage 1094713345:"Stage Entity" 'String' : Dict<Str,Str> = {'1': '1', '2': '2', '3': '3'}
 VARIABLE Stage 1094713345:"Stage Entity" 'String_List' : Dict<Str,L<Str>> = {'1': ['1.1', '1.2', '1.3'], '2': ['2.1', '2.2', '2.3'], '3': ['3.1', '3.2', '3.3']}

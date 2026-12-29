@@ -1,4 +1,4 @@
-# findings
+## findings
 INFO  catch-all-listener: [5] When Timer Is Triggered in graph 'Send' also runs code for every name: [4] Send Signal runs for every name (not a name switch) [stage_012379.gil]
 INFO  catch-all-listener: [5] When Timer Is Triggered in graph 'Send' also runs code for every name: [4] Send Signal runs for every name (not a name switch) [stage_2.gil]
 INFO  signal-never-used: signal "Signal_3" is declared but never sent or listened to in the scanned graphs [stage_012379.gil]
@@ -8,7 +8,7 @@ WARN  composite-definition-count-anomaly: composite "Create Composite Node(1)" h
 INFO  custom-variable-undeclared: custom variable "test" (Int) is used in ['<filter>New Filter Node Graph_1'] but no entity, prefab or template declares it [stage_012379.gil]
 INFO  custom-variable-undeclared: custom variable "test" (Int) is used in ['<filter>New Filter Node Graph_1'] but no entity, prefab or template declares it [stage_7.gil]
 
-# unused resources
+## unused resources
 OBJECT (prefab) guid='1077936131' "Wooden Bridge" [stage_012379.gil]
 OBJECT (prefab) guid='1077936130' "Arrow Sign" [stage_012379.gil]
 OBJECT (prefab) guid='1077936132' "Challenge Coin Loot" [stage_012379.gil]
@@ -60,7 +60,7 @@ INTEGER_FILTER_GRAPH guid='1082130441' '<filter>New Filter Node Graph_1_1' [stag
 INTEGER_FILTER_GRAPH guid='1082130434' '<filter>New Filter Node Graph_1' [stage_7.gil]
 INTEGER_FILTER_GRAPH guid='1082130434' '<filter>New Filter Node Graph_1' [stage_9.gil]
 
-# limits
+## limits
 composites: 4/1000 declared
 signals: 3/99 declared
 prefabs (OBJECT): 10/1000

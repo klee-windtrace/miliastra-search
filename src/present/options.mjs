@@ -24,6 +24,7 @@ const PARSE = ['lang', 'node_db', 'input', 'lenient'];
 export const MODE_OPTIONS = {
   info: [...PARSE, 'show_tag'],
   dump: PARSE,
+  attr: PARSE,
   refs: [...PARSE, 'kind', 'name', 'sort_desc'],
   calls: [...PARSE, 'name'],
   warns: [...PARSE, 'kind', 'name', 'top_graphs'],
@@ -34,4 +35,4 @@ export const MODE_OPTIONS = {
 };
 
 /** The modes `all` is made of, in the order they are listed (`code` only with the option `with_code`). */
-export const ALL_PARTS = ['info', 'dump', 'refs', 'calls', 'warns', 'code']; // the order of the web tabs; the code view is the heavy one
+export const ALL_PARTS = ['info', 'dump', 'attr', 'refs', 'calls', 'warns', 'code']; // the order of the web tabs; the code view is the heavy one

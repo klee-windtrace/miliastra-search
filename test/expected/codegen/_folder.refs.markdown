@@ -6,9 +6,7 @@ Scanned 3 files:
 - `codetest_2.gia`
 - `data_order.gia`
 
-## References
-
-### `composite` (12)
+## `composite` (12)
 
 | composite | call |
 | --- | --- |
@@ -25,7 +23,7 @@ Scanned 3 files:
 | "**Two In One Out**" | **1**<br>'<u>\<status\></u>*Status*' |
 | "**With Event**" | **1**<br>'<u>\<status\></u>*Status*' |
 
-### `custom_variable` (10)
+## `custom_variable` (10)
 
 | custom\_variable | Type | get | set | trigger |
 | --- | --- | --- | --- | --- |
@@ -40,19 +38,19 @@ Scanned 3 files:
 | "**y**" | *Bol* | **0** | **0** | **1**<br>'<u>\<status\></u>*Status*' |
 | "**z**" | *Bol* | **0** | **0** | **1**<br>'<u>\<status\></u>*Status*' |
 
-### `graph_variable` (1)
+## `graph_variable` (1)
 
 | graph\_variable | Type | Graph | get | set | trigger |
 | --- | --- | --- | --- | --- | --- |
 | "**gvar**" | *Int* | '<u>\<status\></u>*Status*' | **0** | **1** | **1** |
 
-### `literal_id` (1)
+## `literal_id` (1)
 
 | literal\_id | Resolved | Ref |
 | --- | --- | --- |
 | "**Pfb:1077936129**" | OBJECT:"**Empty Model**" | **1**<br>'*New Node Graph*' |
 
-### `timer` (2)
+## `timer` (2)
 
 | timer | start | stop | listen |
 | --- | --- | --- | --- |

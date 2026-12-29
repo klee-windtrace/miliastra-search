@@ -1,4 +1,6 @@
+## Graphs
 GRAPH /(default)/'Player' ENTITY_NODE_GRAPH guid='1073741825' nodes=8
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 MOUNT 'Player' -> PLAYER_TEMPLATE "Default Template" player
@@ -43,6 +45,7 @@ RESOURCE "Network Status" UI_CONTROL guid='1073741836'
 RESOURCE "Struggle Button" UI_CONTROL guid='1073741837'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741838'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741839'
+## Variables
 VARIABLE Player 1086324737:"Default Template" 'Norm1' : L<Struct> struct=Structure_Normal_1 = [struct{struct{'test1'}, [struct{'test2'}, struct{'test3'}]}]
 VARIABLE Player 1086324737:"Default Template" 'Norm2' : L<Struct> struct=Structure_Normal_2 = [struct{'test'}, struct{'test'}]
 VARIABLE Player 1086324737:"Default Template" '1_chip_1' : L<Struct> struct=Structure_Save_1 = []

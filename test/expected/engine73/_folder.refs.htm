@@ -84,6 +84,8 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 .jsString{color:#C19C00}
 .jsComment{color:#767676}
 .jsUserComment{color:#0037DA}
+.effectName{color:#F9F1A5}
+.listName{color:#13A10E}
 .callName{font-weight:700;color:#16C60C}
 .compositeRef{color:#C19C00}
 .subtitle{color:#C19C00}
@@ -102,22 +104,28 @@ pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pr
 <body>
 <main>
 <h1>Reference index</h1>
+<h2><span class="kind">composite</span></h2>
 <pre class="lines"><span class="kind">composite</span>        "<span class="key">Double</span>"                           <span class="count">1</span> <span class="role">call</span>: ['<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Outer</span>']
 <span class="kind">composite</span>        "<span class="key">Outer</span>"                            <span class="count">2</span> <span class="role">call</span>: ['<span class="graphName">Graph</span>']
 <span class="kind">composite</span>        "<span class="key">Unused</span>"                           <span class="count">1</span> <span class="role">call</span>: ['<span class="graphName">Graph</span>']
-<span class="kind">composite</span>        "<span class="key">Wrap</span>"                             <span class="count">2</span> <span class="role">call</span>: ['<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Double</span>'; '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Outer</span>']
-<span class="kind">custom_variable</span>  "<span class="key">2_mirror_1</span>" (<span class="typeName">Struct</span>)              <span class="count">0</span> <span class="role">get</span>: [], <span class="count">1</span> <span class="role">set</span>: ['<span class="graphName">New Node Graph</span>']
-<span class="kind">graph_variable</span>   "<span class="key">PlayerCred</span>" (<span class="typeName">Cred</span>)                ['<span class="graphName">New Node Graph</span>']: <span class="count">1</span> <span class="role">get</span>, <span class="count">1</span> <span class="role">set</span>
-<span class="kind">graph_variable</span>   "<span class="key">PlayerCredList</span>" (<span class="typeName">L&lt;Cred&gt;</span>)         ['<span class="graphName">New Node Graph</span>']: <span class="count">1</span> <span class="role">get</span>, <span class="count">1</span> <span class="role">set</span>
-<span class="kind">mount</span>            '<span class="graphName">New Node Graph</span>'                   <span class="count">1</span> <span class="role">player</span>: <span class="className">PLAYER_TEMPLATE</span>:"<span class="key">Default Template</span>"
+<span class="kind">composite</span>        "<span class="key">Wrap</span>"                             <span class="count">2</span> <span class="role">call</span>: ['<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Double</span>'; '<span class="graphTag">&lt;composite&gt;</span><span class="graphName">Outer</span>']</pre>
+<h2><span class="kind">custom_variable</span></h2>
+<pre class="lines"><span class="kind">custom_variable</span>  "<span class="key">2_mirror_1</span>" (<span class="typeName">Struct</span>)              <span class="count">0</span> <span class="role">get</span>: [], <span class="count">1</span> <span class="role">set</span>: ['<span class="graphName">New Node Graph</span>']</pre>
+<h2><span class="kind">graph_variable</span></h2>
+<pre class="lines"><span class="kind">graph_variable</span>   "<span class="key">PlayerCred</span>" (<span class="typeName">Cred</span>)                ['<span class="graphName">New Node Graph</span>']: <span class="count">1</span> <span class="role">get</span>, <span class="count">1</span> <span class="role">set</span>
+<span class="kind">graph_variable</span>   "<span class="key">PlayerCredList</span>" (<span class="typeName">L&lt;Cred&gt;</span>)         ['<span class="graphName">New Node Graph</span>']: <span class="count">1</span> <span class="role">get</span>, <span class="count">1</span> <span class="role">set</span></pre>
+<h2><span class="kind">mount</span></h2>
+<pre class="lines"><span class="kind">mount</span>            '<span class="graphName">New Node Graph</span>'                   <span class="count">1</span> <span class="role">player</span>: <span class="className">PLAYER_TEMPLATE</span>:"<span class="key">Default Template</span>"
 <span class="kind">mount</span>            '<span class="graphName">Graph</span>'                            <span class="count">2</span> <span class="role">entity</span>: <span class="className">GIL_LEVEL_ENTITY</span>:"<span class="key">Stage Entity</span>" (x2), <span class="count">3</span> <span class="role">player</span>: <span class="className">PLAYER_TEMPLATE</span>:"<span class="key">Default Template</span>" (x3)
 <span class="kind">mount</span>            '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">0</span>'                        <span class="count">1</span> <span class="role">filter</span>: <span class="className">VFX_TOOL</span>:"<span class="key">VFX Tool</span>"
 <span class="kind">mount</span>            '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">1</span>'                        <span class="count">1</span> <span class="role">filter</span>: <span class="className">UNIT_STATUS</span>:"<span class="key">Ref_filtered</span>"
 <span class="kind">mount</span>            '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">2</span>'                        <span class="count">1</span> <span class="role">filter</span>: <span class="className">UNIT_STATUS</span>:"<span class="key">Ref_filtered</span>"
-<span class="kind">mount</span>            '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">3</span>'                        <span class="count">1</span> <span class="role">filter</span>: <span class="className">UNIT_STATUS</span>:"<span class="key">Ref_filtered</span>"
-<span class="kind">signal</span>           "<span class="key">S_Inner</span>"                          <span class="count">1</span> <span class="role">listen</span>: ['<span class="graphName">Graph</span>'], <span class="count">7</span> <span class="role">send</span>: ['<span class="graphName">Graph</span>']
-<span class="kind">signal</span>           "<span class="key">S_Outer</span>"                          <span class="count">2</span> <span class="role">listen</span>: ['<span class="graphName">Graph</span>'], <span class="count">2</span> <span class="role">send</span>: ['<span class="graphName">Graph</span>']
-<span class="kind">struct</span>           "<span class="key">Mirrored Save</span>"                    defined guid=1077936130 fields=Primary Key|Data Content
+<span class="kind">mount</span>            '<span class="graphTag">&lt;filter&gt;</span><span class="graphName">3</span>'                        <span class="count">1</span> <span class="role">filter</span>: <span class="className">UNIT_STATUS</span>:"<span class="key">Ref_filtered</span>"</pre>
+<h2><span class="kind">signal</span></h2>
+<pre class="lines"><span class="kind">signal</span>           "<span class="key">S_Inner</span>"                          <span class="count">1</span> <span class="role">listen</span>: ['<span class="graphName">Graph</span>'], <span class="count">7</span> <span class="role">send</span>: ['<span class="graphName">Graph</span>']
+<span class="kind">signal</span>           "<span class="key">S_Outer</span>"                          <span class="count">2</span> <span class="role">listen</span>: ['<span class="graphName">Graph</span>'], <span class="count">2</span> <span class="role">send</span>: ['<span class="graphName">Graph</span>']</pre>
+<h2><span class="kind">struct</span></h2>
+<pre class="lines"><span class="kind">struct</span>           "<span class="key">Mirrored Save</span>"                    defined guid=1077936130 fields=Primary Key|Data Content
                                                     <span class="count">1</span> <span class="role">mirrored-save</span>: Mirrored Save: 2_mirror_1
                                                     <span class="count">4</span> <span class="role">graph-affiliation</span>: ['<span class="graphName">New Node Graph</span>']
                                                     <span class="count">4</span> <span class="role">using-declaration</span>: ['<span class="graphName">New Node Graph</span>']

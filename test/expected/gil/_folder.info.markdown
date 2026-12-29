@@ -26,7 +26,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -49,7 +49,7 @@
 | GIL\_RESPAWN\_POINT | - | **1** | 0.05 kb (0.22%) |
 | GIL\_UI\_UNNAMED | - | **3** | 0.29 kb (1.19%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -80,7 +80,7 @@
 | root.43 | **0** | 0.01 kb (0.03%) | engine version |
 | root.46 | **0** | 0.02 kb (0.10%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -116,7 +116,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -176,7 +176,7 @@
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.05%) |
 | GIL\_UI\_UNNAMED | - | **3** | 0.29 kb (0.41%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -203,7 +203,7 @@
 | root.12 | **1** | 0.03 kb (0.04%) | global timers |
 | root.14 | **0** | 0.08 kb (0.11%) |   |
 | root.15 | **18** | 14.65 kb (20.64%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 1.46 kb (2.05%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 1.46 kb (2.05%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.16 kb (0.23%) | cameras |
 | root.23 | **0** | 0.01 kb (0.01%) |   |
 | root.25 | **0** | 0.16 kb (0.22%) | peripheral systems: score groups, achievements, leaderboards |
@@ -220,7 +220,7 @@
 | root.44.2 | **2** | 1.28 kb (1.80%) | scene templates, second list |
 | root.46 | **0** | 0.02 kb (0.03%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -257,7 +257,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -280,7 +280,7 @@
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.14%) |
 | GIL\_UI\_UNNAMED | - | **3** | 0.29 kb (1.25%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -313,7 +313,7 @@
 | root.43 | **0** | 0.01 kb (0.03%) | engine version |
 | root.46 | **0** | 0.02 kb (0.11%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -349,7 +349,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -373,7 +373,7 @@
 | GIL\_RESPAWN\_POINT | - | **1** | 0.05 kb (0.19%) |
 | GIL\_UI\_UNNAMED | - | **3** | 0.29 kb (1.03%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -406,7 +406,7 @@
 | root.43 | **0** | 0.01 kb (0.03%) | engine version |
 | root.46 | **0** | 0.02 kb (0.09%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -442,7 +442,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -466,7 +466,7 @@
 | GIL\_RESPAWN\_POINT | - | **1** | 0.05 kb (0.18%) |
 | GIL\_UI\_UNNAMED | - | **3** | 0.29 kb (0.96%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -499,7 +499,7 @@
 | root.43 | **0** | 0.01 kb (0.03%) | engine version |
 | root.46 | **0** | 0.02 kb (0.08%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -535,7 +535,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -556,7 +556,7 @@
 | GIL\_RESPAWN\_POINT | - | **1** | 0.05 kb (0.30%) |
 | GIL\_UI\_UNNAMED | - | **3** | 0.29 kb (1.62%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -587,7 +587,7 @@
 | root.43 | **0** | 0.01 kb (0.04%) | engine version |
 | root.46 | **0** | 0.02 kb (0.14%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -623,7 +623,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -651,7 +651,7 @@
 | GIL\_RESPAWN\_POINT | - | **1** | 0.05 kb (0.20%) |
 | GIL\_UI\_UNNAMED | - | **3** | 0.29 kb (1.07%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -682,7 +682,7 @@
 | root.43 | **0** | 0.01 kb (0.03%) | engine version |
 | root.46 | **0** | 0.02 kb (0.09%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -718,7 +718,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -778,7 +778,7 @@
 | GIL\_RESPAWN\_POINT | - | **1** | 0.05 kb (0.09%) |
 | GIL\_UI\_UNNAMED | - | **3** | 0.29 kb (0.51%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -803,7 +803,7 @@
 | root.12 | **1** | 0.03 kb (0.05%) | global timers |
 | root.14 | **0** | 0.08 kb (0.14%) |   |
 | root.15 | **18** | 14.73 kb (25.78%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 1.46 kb (2.55%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 1.46 kb (2.55%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.19 kb (0.33%) | cameras |
 | root.21 | **0** | 0.01 kb (0.01%) |   |
 | root.23 | **0** | 0.01 kb (0.02%) |   |
@@ -821,7 +821,7 @@
 | root.44.2 | **2** | 1.28 kb (2.24%) | scene templates, second list |
 | root.46 | **0** | 0.02 kb (0.04%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |

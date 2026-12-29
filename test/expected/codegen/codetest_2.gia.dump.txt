@@ -1,3 +1,4 @@
+## Graphs
 GRAPH '<status>Status' STATUS_NODE_GRAPH guid='1073741830' nodes=17
 GRAPH '<composite>Calling Twice' ENTITY_NODE_GRAPH guid='1610612743' nodes=3 role=dependency
 GRAPH '<composite>Exposed Computed' ENTITY_NODE_GRAPH guid='1610612748' nodes=2 role=dependency
@@ -9,4 +10,5 @@ GRAPH '<composite>Terminal' ENTITY_NODE_GRAPH guid='1610612739' nodes=1 role=dep
 GRAPH '<composite>Two Exclusive Outs' ENTITY_NODE_GRAPH guid='1610612742' nodes=1 role=dependency
 GRAPH '<composite>Two In One Out' ENTITY_NODE_GRAPH guid='1610612741' nodes=2 role=dependency
 GRAPH '<composite>With Event' ENTITY_NODE_GRAPH guid='1610612744' nodes=4 role=dependency
+## Variables
 GRAPH_VARIABLE '<status>Status' 'gvar' : Int = 1

@@ -1,5 +1,5 @@
 # INFO
-# FILE filters_c.gil
+## FILE filters_c.gil
 format                 gil
 detected_by            header
 file_size              29378
@@ -12,6 +12,7 @@ stage_id               1073741890
 origin_id              1073741889
 created                2026-12-10T10:06:09Z
 export_tag             null
+### Contents
 resources              60
 graphs                 11
 nodes                  11
@@ -20,6 +21,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (12.40%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.13%)
 CLASS UNIT_STATUS class=7 count=3 size=0.68 kb (2.37%)
@@ -40,6 +42,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.18%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.65%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (6.89%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.11%)
+### Sections
 SECTION root.2 resources=0 size=0.01 kb (0.04%) description='level name'
 SECTION root.4 resources=2 size=1.21 kb (4.23%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=3.19 kb (11.10%) description='entities placed in the level, plus the stage, player and character entities'
@@ -57,7 +60,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.02%) description='level settings'
 SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.14 resources=0 size=0.08 kb (0.27%)
 SECTION root.15 resources=12 size=11.11 kb (38.74%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=1.88 kb (6.56%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=1.88 kb (6.56%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=1 size=0.08 kb (0.29%) description='cameras'
 SECTION root.21 resources=0 size=0.01 kb (0.02%)
 SECTION root.22 resources=0 size=0.12 kb (0.43%) description='component names'
@@ -70,9 +73,11 @@ SECTION root.38 resources=0 size=0.01 kb (0.02%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.05 kb (0.16%)
 SECTION root.50 resources=0 size=0.00 kb (0.02%)
+### Folders
 FOLDER /(default)/ graphs=11 resources=3
 
 # DUMP
+### Graphs
 GRAPH /(default)/'<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH class=10 guid='1082130461' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Character Hidden' BOOLEAN_FILTER_GRAPH class=10 guid='1082130458' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Creation Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130456' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
@@ -84,6 +89,7 @@ GRAPH /(default)/'<filter>Object Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='
 GRAPH /(default)/'<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Timed_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130454' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -145,7 +151,21 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 
+# ATTR
+### Statuses
+1077936129 /(default)/"Status_Crea" Filters: 'Creation Invisible', 'Enable Outline Effect', 'Enable Transparency Effect', 'Attack DMG Adjustment', 'DMG Taken Adjustment' 1.00s -  -  Creation Invisible (filter='Creation Invisible'); Enable Outline Effect (faction color, filter='Enable Outline Effect'); Enable Transparency Effect (faction color, filter='Enable Transparency Effect'); Attack DMG Adjustment (filter='Attack DMG Adjustment'); DMG Taken Adjustment (filter='DMG Taken Adjustment')
+1077936130 /(default)/"Status_Char" Filters: 'Character Hidden'                                                                                                           1.00s -  -  Character Hidden (filter='Character Hidden', mute_audio=false, hide_vfx=false)
+1077936131 /(default)/"Status_Obj"  Filters: 'Object Invisible'                                                                                                           1.00s -  -  Object Invisible (filter='Object Invisible')
+#### notes
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+stack=N                  Maximum Stack Layers (default 1)
+no-upd                   a stack over the maximum is discarded (no Overlapping Data Update)
+shared(ext=S,max=M)      Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)
+no-record                first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
 # REFS
+### mount
 mount            '<filter>Attack DMG Adjustment'    1 filter: UNIT_STATUS:"Status_Crea"
 mount            '<filter>Character Hidden'         1 filter: UNIT_STATUS:"Status_Char"
 mount            '<filter>Creation Invisible'       1 filter: UNIT_STATUS:"Status_Crea"
@@ -159,13 +179,13 @@ mount            '<filter>Timed_Bool'               1 filter: VFX_TOOL:"Tool_Tim
 mount            '<filter>Scan_Int'                 1 filter: SCAN_TAG:"Scan3"
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 (none)
-# execution node calls
+### execution nodes
 Node_Graph_End_Boolean                   '<filter>Attack DMG Adjustment'          $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
 Node_Graph_End_Boolean                   '<filter>Character Hidden'               $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
 Node_Graph_End_Boolean                   '<filter>Creation Invisible'             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
@@ -177,17 +197,17 @@ Node_Graph_End_Boolean                   '<filter>Object Invisible'             
 Node_Graph_End_Boolean                   '<filter>Scan_Bool'                      $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
 Node_Graph_End_Boolean                   '<filter>Timed_Bool'                     $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
 Node_Graph_End_Integer                   '<filter>Scan_Int'                       $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-# data node reads
+### data nodes
 (none)
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 (no unused graphs or prefabs)
 
-# limits
+### limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50
 CLASS: 1/100

@@ -12,11 +12,11 @@
 
 (none)
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -58,7 +58,7 @@
 | **Monitor\_Signal**\<"S\_Outer"\> | '<u>\<composite\></u>*Outer*' | \$0021 | out(0) =\> Print\_String\$0004, Send\_Signal\<"S\_Inner"\>\$0020, exit(0)<br>used: Int, Str, Cred<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Bool |
 | **When\_Entity\_Is\_Created** | '*Graph*' | \$0003 | out(0) =\> '*Outer*'\$0004<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID |
 
-## Execution node calls (5)
+## Execution nodes (5)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@
 | **Send\_Signal**\<"S\_Inner"\> | '<u>\<composite\></u>*Wrap*' | \$0002 | in(0) \<= entry(0)<br>Int2 \<= In.Int2<br>Str2 \<= In.Str2<br>Cred2 \<= In.Cred2<br>Bool = true | out(0) =\> exit(0) |
 | **Send\_Signal**\<"S\_Outer"\> | '<u>\<composite\></u>*Double*' | \$0001 | in(0) \<= entry(0)<br>Int \<= In.Int<br>Str \<= In.Str<br>Cred \<= In.Cred<br>Bool = false (default) | out(0) =\> '*Wrap*'\$0002 |
 
-## Data node reads (2)
+## Data nodes (2)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -92,7 +92,7 @@
 | **When\_Entity\_Is\_Created** | '*New Node Graph*' | \$0001 | out(0) =\> Set\_Node\_Graph\_Variable\<"PlayerCred"\>\$0017<br>used: Event\_Source\_Entity<br>dropped: Event\_Source\_GUID |
 | **When\_Mirrored\_Save\_Is\_Retrieved** | '*New Node Graph*' | \$0005 | out(0) =\> Multiple\_Branches\$0006<br>used: Mirrored\_Save\_Request\_Event\_Name, Mirrored\_Save\_Request\_Result, Mirrored\_Save\_Dictionary |
 
-## Execution node calls (7)
+## Execution nodes (7)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -104,7 +104,7 @@
 | **Set\_Node\_Graph\_Variable**\<"PlayerCred"\> | '*New Node Graph*' | \$0017 | in(0) \<= When\_Entity\_Is\_Created\$0001<br>Variable\_Name = "`PlayerCred`"<br>Variable\_Value \<= Get\_Target\_Player\_Credential\$0004<br>Trigger\_Event = false | out(0) =\> Set\_Node\_Graph\_Variable\<"PlayerCredList"\>\$0018 |
 | **Set\_Node\_Graph\_Variable**\<"PlayerCredList"\> | '*New Node Graph*' | \$0018 | in(0) \<= Set\_Node\_Graph\_Variable\<"PlayerCred"\>\$0017<br>Variable\_Name = "`PlayerCredList`"<br>Variable\_Value \<= Assembly\_List\$0003<br>Trigger\_Event = false | out(0) =\> Request\_Specified\_Player\_Mirrored\_Save\$0002 |
 
-## Data node reads (11)
+## Data nodes (11)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -134,11 +134,11 @@
 
 (none)
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -156,11 +156,11 @@
 
 (none)
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -178,11 +178,11 @@
 
 (none)
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -200,7 +200,7 @@
 
 (none)
 
-## Execution node calls (4)
+## Execution nodes (4)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -209,6 +209,6 @@
 | **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*2*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
 | **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*3*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)

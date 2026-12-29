@@ -1,5 +1,7 @@
+## Declarations
 DECL "Static_2" SIGNAL_NODE_DECL guid='1610612741' role=dependency
 DECL "Static_1" SIGNAL_NODE_DECL guid='1610612737' role=dependency
+## Graphs
 GRAPH 'All_Composite' ENTITY_NODE_GRAPH guid='1073741826' nodes=26
 GRAPH '<composite>Create Composite Node' ENTITY_NODE_GRAPH guid='1610612737' nodes=1 role=dependency
 GRAPH '<composite>Create Composite Node(2)' ENTITY_NODE_GRAPH guid='1610612739' nodes=1 role=dependency
@@ -27,4 +29,5 @@ GRAPH '<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH guid='1610612738' 
 GRAPH '<composite>Create Composite Node(5)' ENTITY_NODE_GRAPH guid='1610612742' nodes=1 role=dependency
 GRAPH '<composite>Create Composite Node(3)' ENTITY_NODE_GRAPH guid='1610612740' nodes=1 role=dependency
 GRAPH '<composite>Create Composite Node(7)' ENTITY_NODE_GRAPH guid='1610612744' nodes=1 role=dependency
+## Variables
 GRAPH_VARIABLE 'All_Composite' 'Static_Graph' : L<Gid> = []

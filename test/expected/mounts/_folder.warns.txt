@@ -1,10 +1,10 @@
-# findings
+## findings
 INFO  signal-never-used: signal "Signal_Name" is declared but never sent or listened to in the scanned graphs [test_folders.gia]
 INFO  signal-never-used: signal "Signal_Name" is declared but never sent or listened to in the scanned graphs [test_folders.gil]
 WARN  composite-definition-count-anomaly: composite "Composite in custom" has 2 definition(s) in the scanned files (expected exactly 1) – guid=1610612738; guid=1610612738; this points to a structural bug in the GIL/GIA or in how this tool parsed it [test_folders.gia]
 WARN  composite-definition-count-anomaly: composite "Composite in default" has 2 definition(s) in the scanned files (expected exactly 1) – guid=1610612737; guid=1610612737; this points to a structural bug in the GIL/GIA or in how this tool parsed it [test_folders.gia]
 
-# unused resources
+## unused resources
 OBJECT (prefab) guid='1077936264' "Collision_Wall" [composite_folders.gil]
 OBJECT (prefab) guid='1077936131' "B in 1st - 01" [graph_folders.gil]
 OBJECT (prefab) guid='1077936134' "A in 1st - 02" [graph_folders.gil]
@@ -111,7 +111,7 @@ Composite node guid='1610612737' '<composite>Composite in default' [test_folders
 Composite node guid='1610612737' '<composite>Composite in default' [test_folders.gil]
 Composite node guid='1610612738' '<composite>Composite in custom' [test_folders.gil]
 
-# limits
+## limits
 composites: 40/1000 declared
 signals: 1/99 declared
 prefabs (OBJECT): 12/1000

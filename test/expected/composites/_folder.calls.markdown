@@ -22,7 +22,7 @@
 | --- | --- | --- | --- |
 | **When\_Entity\_Is\_Removed\_Destroyed** | '*Flows*' | \$0023 | out(0) =\> '*C1*'\$0021<br>dropped: Event\_Source\_GUID |
 
-## Execution node calls (7)
+## Execution nodes (7)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@
 | **Print\_String** | '<u>\<composite\></u>*C6*' | \$0005 | in(0) \<= entry(0)<br>String = "`6`" | out(0) =\> exit(0) |
 | **Print\_String** | '<u>\<composite\></u>*C7*' | \$0007 | in(0) \<= entry(0)<br>String = "`7`" | out(0) =\> exit(0) |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -91,7 +91,7 @@
 | **When\_Node\_Graph\_Variable\_Changes** | '<u>\<composite\></u>*Create Composite Node(16)*' | \$0004 | out(0) =\> exit(0)<br>used: Variable\_Name<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Pre\_Change\_Value, Post\_Change\_Value |
 | **When\_Timer\_Is\_Triggered** | '<u>\<composite\></u>*Create Composite Node(2)*' | \$0006 | out(0) =\> exit(0)<br>used: Event\_Source\_Entity, Timer\_Name<br>dropped: Event\_Source\_GUID, Timer\_Sequence\_ID, Number\_of\_Loops, context\_GUID |
 
-## Execution node calls (14)
+## Execution nodes (14)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -110,7 +110,7 @@
 | **Stop\_Global\_Timer** | '<u>\<composite\></u>*Create Composite Node(9)*' | \$0032 | in(0) \<= entry(0)<br>Target\_Entity \<= In.Target\_Entity<br>Timer\_Name \<= In.Timer\_Name | out(0) =\> *void* |
 | **Stop\_Timer** | '<u>\<composite\></u>*Create Composite Node(11)*' | \$0035 | in(0) \<= entry(0)<br>Target\_Entity \<= In.Target\_Entity<br>Timer\_Name \<= In.Timer\_Name | out(0) =\> *void* |
 
-## Data node reads (6)
+## Data nodes (6)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -141,7 +141,7 @@
 | --- | --- | --- | --- |
 | **When\_Entity\_Is\_Created** | '*New Node Graph*' | \$0001 | out(0) =\> '*Create Composite Node*'\$0015<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID |
 
-## Execution node calls (3)
+## Execution nodes (3)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -149,7 +149,7 @@
 | **Set\_Node\_Graph\_Variable**\<"Var\_1"\> | '<u>\<composite\></u>*Create Composite Node(1)*' | \$0001 | in(0) \<= entry(0)<br>Variable\_Name = "`Var_1`"<br>Variable\_Value = 0<br>Trigger\_Event = false | out(0) =\> *void* |
 | **Switch\_Current\_Interface\_Layout** | '*New Node Graph*' | \$0018 | in(0) \<= '*Create Composite Node*'\$0014<br>Target\_Player = null (default)<br>Layout\_Index = 1073741825 {INTERFACE\_LAYOUT:"**Default Layout**"} | out(0) =\> *void* |
 
-## Data node reads (5)
+## Data nodes (5)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -179,7 +179,7 @@
 | --- | --- | --- | --- |
 | **When\_Entity\_Is\_Created** | '*New Node Graph*' | \$0001 | out(0) =\> '*Create Composite Node*'\$0015<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID |
 
-## Execution node calls (3)
+## Execution nodes (3)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -187,7 +187,7 @@
 | **Set\_Node\_Graph\_Variable**\<"Var\_1"\> | '<u>\<composite\></u>*Create Composite Node(1)*' | \$0001 | in(0) \<= entry(0)<br>Variable\_Name = "`Var_1`"<br>Variable\_Value = 0<br>Trigger\_Event = false | out(0) =\> *void* |
 | **Switch\_Current\_Interface\_Layout** | '*New Node Graph*' | \$0018 | in(0) \<= '*Create Composite Node*'\$0014<br>Target\_Player = null (default)<br>Layout\_Index = 1073741825 {INTERFACE\_LAYOUT:"**Default Layout**"} | out(0) =\> *void* |
 
-## Data node reads (5)
+## Data nodes (5)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -215,7 +215,7 @@
 
 (none)
 
-## Execution node calls (5)
+## Execution nodes (5)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -225,7 +225,7 @@
 | **Finite\_Loop** | **UNUSED** '<u>\<composite\></u>*Test\_Double*' | \$0002 | in(0) \<= entry(2)<br>in(Break\_Loop) \<= entry(Break\_Loop)<br>Loop\_Start\_Value = 0 (default)<br>Loop\_Termination\_Value = 0 (default) | out(Loop\_Body) =\> *void*<br>out(Loop\_Complete) =\> *void*<br>dropped: Current\_Loop\_Value |
 | **Finite\_Loop** | **UNUSED** '<u>\<composite\></u>*Test\_Remap*' | \$0001 | in(0) \<= entry(0)<br>in(Break\_Loop) \<= entry(Break\_Loop)<br>Loop\_Start\_Value = 0 (default)<br>Loop\_Termination\_Value = 0 (default) | out(Loop\_Body) =\> '*Test\_Double*'\$0009 in(0), '*Test\_Double*'\$0009 in(Break\_Loop), '*Test\_Double*'\$0009 in(2), '*Test\_Double*'\$0009 in(3), '*Test\_Double*'\$0009 in(4), '*Test\_Double*'\$0009 in(5), '*Test\_Double*'\$0009 in(6)<br>out(Loop\_Complete) =\> *void*<br>dropped: Current\_Loop\_Value |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -251,7 +251,7 @@
 | **When\_Custom\_Variable\_Changes** | '<u>\<composite\></u>*VAR\_TEST\_3*' | \$0006 | out(0) =\> Multiple\_Branches\$0007<br>used: Variable\_Name, Post\_Change\_Value<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Pre\_Change\_Value |
 | **When\_Entity\_Is\_Created** | '*VAR\_TEST*' | \$0003 | out(0) =\> '*VAR\_TEST\_1*'\<"Var1"\>\$0009<br>used: Event\_Source\_Entity<br>dropped: Event\_Source\_GUID |
 
-## Execution node calls (5)
+## Execution nodes (5)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -261,6 +261,6 @@
 | **Set\_Custom\_Variable**\<"Var2"\> | '<u>\<composite\></u>*VAR\_TEST\_2*' | \$0005 | in(0) \<= entry(0)<br>Target\_Entity \<= In.Target\_Entity<br>Variable\_Name = "`Var2`"<br>Variable\_Value = "`2`"<br>Trigger\_Event = true (default) | out(0) =\> exit(0) |
 | **Settle\_Stage** | '*VAR\_TEST*' | \$0014 | in(0) \<= Multiple\_Branches\$0002 out(Var1), '*VAR\_TEST\_3*'\$0013, '*VAR\_TEST\_2*'\$0015<br>Success = false (default) | out(0) =\> *void* |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)

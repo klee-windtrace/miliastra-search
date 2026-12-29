@@ -21,13 +21,28 @@ const save = (dir, name, args) => { const f = path.join(dir, name); const r = cl
 
 // ---------- all ----------
 
+test('all puts the headings of every report one level below the part; the native calls come with --with-code', () => {
+  const file = G + 'sample_2.gia';
+  const heads = (...args) => cli([...args, '--format', 'text']).out.split('\n').filter((l) => /^#+ /.test(l));
+  const all = heads('all', file);
+  const under = (part, list) => list.slice(list.indexOf(`# ${part}`) + 1).filter((l, i, rest) => !rest.slice(0, i + 1).some((x) => /^# /.test(x)));
+  assert.equal(under('INFO', all)[0], '## FILE sample_2.gia');
+  assert.ok(under('INFO', all).includes('### Contents'));
+  assert.deepEqual(under('CALLS', all), ['### signal calls', '### composite calls']);
+  assert.ok(under('CALLS', heads('all', file, '--with-code')).includes('### data nodes'));
+  for (const h of under('WARNS', all)) assert.match(h, /^### /);
+  assert.ok(heads('calls', file).includes('## data nodes'), 'the calls report itself lists every node');
+  const md = cli(['all', file, '--format', 'markdown']).out;
+  assert.match(md, /^## File `sample_2\.gia`$/m); assert.match(md, /^### Contents$/m);
+});
+
 test('all prints info, dump, refs, calls and warns under headings of their own; code only with --with-code', () => {
   const files = [G + 'sample_2.gia', L + 'stage_3.gil'];
   const t = cli(['all', ...files, '--format', 'text']);
   assert.equal(t.code, 0, t.err);
   const heads = t.out.split('\n').filter((l) => /^# (INFO|DUMP|CODE|REFS|WARNS)$/.test(l));
   assert.deepEqual(heads, ['# INFO', '# DUMP', '# REFS', '# WARNS']);
-  assert.match(t.out, /^# FILE sample_2\.gia$/m); assert.match(t.out, /^GRAPH /m); assert.match(t.out, /^# findings$/m);
+  assert.match(t.out, /^## FILE sample_2\.gia$/m); assert.match(t.out, /^GRAPH /m); assert.match(t.out, /^### findings$/m);
   const withCode = cli(['all', ...files, '--with-code', '--format', 'text']);
   assert.deepEqual(withCode.out.split('\n').filter((l) => /^# (INFO|DUMP|CODE|REFS|WARNS)$/.test(l)), ['# INFO', '# DUMP', '# REFS', '# WARNS', '# CODE']);
   assert.match(withCode.out, /^'Both'\/\[\d+\] /m, 'the code lines are there');
@@ -53,12 +68,12 @@ test('the all report: header.mode all, the list of its parts, and each part as i
   const files = [G + 'sample_2.gia', M + 'test_mount.gil'];
   const all = JSON.parse(cli(['all', ...files, '--format', 'json']).out);
   assert.equal(all.header.mode, 'all');
-  assert.deepEqual(all.all, ['info', 'dump', 'refs', 'calls', 'warns']);
+  assert.deepEqual(all.all, ['info', 'dump', 'attr', 'refs', 'calls', 'warns']);
   assert.equal(all.code, null);
   assert.deepEqual(validate(all, schema), []);
   for (const mode of all.all) assert.deepEqual(all[mode], JSON.parse(cli([mode, ...files, '--format', 'json']).out)[mode], mode);
   const withCode = JSON.parse(cli(['all', ...files, '--with-code', '--format', 'json']).out);
-  assert.deepEqual(withCode.all, ['info', 'dump', 'refs', 'calls', 'warns', 'code']);
+  assert.deepEqual(withCode.all, ['info', 'dump', 'attr', 'refs', 'calls', 'warns', 'code']);
   assert.equal(withCode.header.options.with_code, true);
   assert.deepEqual(withCode.code, JSON.parse(cli(['code', ...files, '--format', 'json']).out).code, 'the code part is the payload of the code report');
   assert.deepEqual(validate(withCode, schema), []);
@@ -69,7 +84,7 @@ test('the all report: header.mode all, the list of its parts, and each part as i
 
 test('a saved report of the same mode renders like the direct run, in every format, without the game files', () => {
   const dir = tmp();
-  for (const [mode, extra] of [['info', ['--show-tag']], ['dump', ['--details']], ['refs', ['--sort-desc']], ['calls', []], ['warns', ['--top-graphs', '2']], ['all', ['--show-tag', '--kind', 'signal']]]) {
+  for (const [mode, extra] of [['info', ['--show-tag']], ['dump', ['--details']], ['attr', []], ['refs', ['--sort-desc']], ['calls', []], ['warns', ['--top-graphs', '2']], ['all', ['--show-tag', '--kind', 'signal']]]) {
     const args = [mode, G + 'sample_2.gia', C + 'var_change.gia', ...extra];
     const f = save(dir, `${mode}.json`, args);
     for (const format of ['text', 'markdown', 'html']) {
@@ -86,7 +101,7 @@ test('any part of an all report can be asked for, as well as all itself; the oth
   const dir = tmp();
   const files = [G + 'sample_2.gia', C + 'var_change.gia'];
   const f = save(dir, 'all.json', ['all', ...files]);
-  for (const mode of ['info', 'dump', 'refs', 'calls', 'warns', 'all']) {
+  for (const mode of ['info', 'dump', 'attr', 'refs', 'calls', 'warns', 'all']) {
     assert.equal(cli([mode, f, '--format', 'text']).out, cli([mode, ...files, '--format', 'text']).out, mode);
   }
   assert.deepEqual(JSON.parse(cli(['refs', f, '--format', 'json']).out), JSON.parse(cli(['refs', ...files, '--format', 'json']).out), 'a part as JSON is the report of that mode');

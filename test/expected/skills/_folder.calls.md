@@ -26,7 +26,7 @@
 **Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Charge Effect\_Pyro 02*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> Play\_Timed\_Effects\$0002<br>
 **Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Charge Effect\_Pyro 03*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> Play\_Timed\_Effects\$0002
 
-## execution node calls
+## execution nodes
 
 **Camera\_Orientation\_Detection\_Data**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Bow Charged Rapid Shot 01*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  in(0) \<= Node\_Graph\_Starts\$0001; Target\_Type = *Enum*(All Except Self); Launch\_Location \<= Get\_Target\_Attachment\_Point\_Location\$0005; Nearest\_Distance = 0.00; Furthest\_Distance = 1000.00&nbsp;&nbsp;out(0) =\> Fixed\_Point\_Projectile\_Launch\$0002; used: Target\_Rotation; dropped: Target\_Location<br>
 **Camera\_Orientation\_Detection\_Data**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Bow Charged Rapid Shot 02*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  in(0) \<= Node\_Graph\_Starts\$0001; Target\_Type = *Enum*(All Except Self); Launch\_Location \<= Get\_Target\_Attachment\_Point\_Location\$0005; Nearest\_Distance = 0.00; Furthest\_Distance = 1000.00&nbsp;&nbsp;out(0) =\> Fixed\_Point\_Projectile\_Launch\$0002; used: Target\_Rotation; dropped: Target\_Location<br>
@@ -53,7 +53,7 @@
 **Player\_Turning**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Bow Rapid Shot 02*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0012  in(0) \<= Double\_Branch\$0009 out(Yes); Turning\_Mode = *Enum*(Target Orientation)&nbsp;&nbsp;out(0) =\> Fixed\_Point\_Projectile\_Launch\$0010<br>
 **Player\_Turning**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Bow Rapid Shot 03*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0012  in(0) \<= Double\_Branch\$0009 out(Yes); Turning\_Mode = *Enum*(Target Orientation)&nbsp;&nbsp;out(0) =\> Fixed\_Point\_Projectile\_Launch\$0010
 
-## data node reads
+## data nodes
 
 **\_3D\_Vector\_Modulo\_Operation\_\_sic\_\_Magnitude** '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'  \$0003  \_3D\_Vector \<= Create\_3D\_Vector\$0004&nbsp;&nbsp;used: Result<br>
 **\_3D\_Vector\_Subtraction**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Bow Combo: Turn Towards Target*'  \$0006  \_3D\_Vector\_1 \<= Get\_Entity\_Location\$0008; \_3D\_Vector\_2 \<= Get\_Entity\_Location\$0007&nbsp;&nbsp;used: Calculation\_Result<br>
@@ -124,10 +124,10 @@
 **Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation2*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
 **Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation3*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)

@@ -16,6 +16,5 @@ SKILL\_NODE\_GRAPH guid='`1082130433`' '<u>\<skill\></u>*client\_var\_types*'
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '<u>\<skill\></u>*client\_var\_types*': 23/3000 nodes

@@ -1,2 +1,4 @@
+## Graphs
 GRAPH 'Variables' ENTITY_NODE_GRAPH guid='1073741831' nodes=10
+## Variables
 GRAPH_VARIABLE 'Variables' 'Variable_1' : Bol = false

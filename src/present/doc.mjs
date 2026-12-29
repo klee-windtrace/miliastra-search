@@ -153,12 +153,20 @@ export function plain(spans) {
 /** Left-align spans to `width` columns (plain-text width), padding with spaces. */
 export const padSpans = (spans, width) => { const n = plain(spans).length; return n >= width ? spans : [spans, ' '.repeat(width - n)]; };
 
+/** How deep a title or heading block sits: the number of `#` of its line. */
+export const depthOf = (b) => (b.t === 'title' ? 1 : b.level);
+/** The text lines of a title or heading block, the `#` marker of each written for the depth of the block. */
+export const levelled = (b) => b.text.map((line) => {
+  const spans = flat(line), isMarker = (x) => typeof x !== 'string' && x.s === 'marker';
+  return spans.some(isMarker) ? spans.map((x) => (isMarker(x) ? marker(`${'#'.repeat(depthOf(b))} `) : x)) : line;
+});
+
 /** Lines of text-mode content of a block list (blocks with text: null contribute nothing). */
 export function textLines(blocks) {
   const out = [];
   for (const b of blocks) {
     if (b.text === null) continue;
-    if (b.text !== undefined) { out.push(...b.text); continue; }
+    if (b.text !== undefined) { out.push(...((b.t === 'title' || b.t === 'heading') ? levelled(b) : b.text)); continue; }
     switch (b.t) {
       case 'hr': out.push(''); break;
       case 'lines': out.push(...b.lines); break;

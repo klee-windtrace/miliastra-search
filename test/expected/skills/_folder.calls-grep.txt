@@ -1,2 +1,2 @@
-skill_bow.gia:# signal calls
-skill_graphs.gia:# signal calls
+skill_bow.gia:## signal calls
+skill_graphs.gia:## signal calls

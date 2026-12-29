@@ -13,7 +13,10 @@ node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741918<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741917<br>
 created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-19T11:59:44Z<br>
-shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stage<br>
+shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stage
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;169<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
@@ -21,7 +24,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;18<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=4 size=2.57 kb (3.32%)<br>
 CLASS CREATION class=2 count=1 size=0.85 kb (1.10%)<br>
 CLASS OBJECT\_ENTITY class=3 count=7 size=4.83 kb (6.25%)<br>
@@ -71,7 +77,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.06 kb (0.07%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.26%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=18 size=4.15 kb (5.38%)<br>
 CLASS GIL\_PLAYER\_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=2 size=0.06 kb (0.08%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=2 size=0.06 kb (0.08%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.02%) description='`level name`'<br>
 SECTION root.4 resources=10 size=6.82 kb (8.83%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=33 size=14.39 kb (18.64%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -95,7 +104,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='`level settings`
 SECTION root.12 resources=2 size=0.05 kb (0.07%) description='`global timers`'<br>
 SECTION root.14 resources=0 size=0.16 kb (0.20%)<br>
 SECTION root.15 resources=31 size=20.14 kb (26.08%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=1.58 kb (2.04%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=1.58 kb (2.04%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=2 size=0.20 kb (0.26%) description='`cameras`'<br>
 SECTION root.20 resources=0 size=0.98 kb (1.27%)<br>
 SECTION root.21 resources=0 size=0.01 kb (0.01%)<br>
@@ -116,11 +125,20 @@ SECTION root.44.2 resources=2 size=1.29 kb (1.67%) description='`scene templates
 SECTION root.46 resources=0 size=0.07 kb (0.09%)<br>
 SECTION root.50 resources=0 size=0.00 kb (0.01%)<br>
 SECTION root.54 resources=1 size=0.04 kb (0.05%) description='`mirrored saves`'<br>
-SECTION root.55 resources=1 size=0.05 kb (0.06%) description='`player notifications`'<br>
+SECTION root.55 resources=1 size=0.05 kb (0.06%) description='`player notifications`'
+
+### Shared creation files
+
 PART `1073741918.gilh` kind=gilh resources=4<br>
 PART `1073741918_1.gis` kind=gis section=1 resources=165<br>
-PART `local_setting.gils` kind=gils<br>
-SHARED\_SECTION 1 name='`Shared Creation Section_1`' used=yes ownership=0 category=10 resources=165 editing=yes<br>
+PART `local_setting.gils` kind=gils
+
+### Shared creation sections
+
+SHARED\_SECTION 1 name='`Shared Creation Section_1`' used=yes ownership=0 category=10 resources=165 editing=yes
+
+### Folders
+
 FOLDER /(default)/ graphs=1 resources=6
 
 ---
@@ -138,7 +156,10 @@ node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741919<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741917<br>
 created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-19T11:59:44Z<br>
-shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
+shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gil
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;176<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
@@ -146,7 +167,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;18<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=5 size=3.11 kb (3.68%)<br>
 CLASS CREATION class=2 count=1 size=0.85 kb (1.01%)<br>
 CLASS OBJECT\_ENTITY class=3 count=8 size=5.38 kb (6.36%)<br>
@@ -196,7 +220,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.06 kb (0.07%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.24%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=18 size=4.15 kb (4.91%)<br>
 CLASS GIL\_PLAYER\_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=2 size=0.06 kb (0.08%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=2 size=0.06 kb (0.08%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.02%) description='`level name`'<br>
 SECTION root.4 resources=12 size=8.06 kb (9.52%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=34 size=14.95 kb (17.67%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -220,7 +247,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.00%) description='`level settings`
 SECTION root.12 resources=2 size=0.05 kb (0.06%) description='`global timers`'<br>
 SECTION root.14 resources=0 size=0.16 kb (0.19%)<br>
 SECTION root.15 resources=35 size=26.24 kb (31.02%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=2.18 kb (2.58%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=2.18 kb (2.58%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=2 size=0.20 kb (0.24%) description='`cameras`'<br>
 SECTION root.20 resources=0 size=1.69 kb (1.99%)<br>
 SECTION root.21 resources=0 size=0.01 kb (0.01%)<br>
@@ -241,7 +268,10 @@ SECTION root.44.2 resources=2 size=1.29 kb (1.52%) description='`scene templates
 SECTION root.46 resources=0 size=0.07 kb (0.08%)<br>
 SECTION root.50 resources=0 size=0.00 kb (0.01%)<br>
 SECTION root.54 resources=1 size=0.04 kb (0.05%) description='`mirrored saves`'<br>
-SECTION root.55 resources=1 size=0.05 kb (0.06%) description='`player notifications`'<br>
+SECTION root.55 resources=1 size=0.05 kb (0.06%) description='`player notifications`'
+
+### Folders
+
 FOLDER /(default)/ graphs=1 resources=9
 
 ---
@@ -259,7 +289,10 @@ node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741919<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741917<br>
 created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-19T11:59:44Z<br>
-shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stage<br>
+shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stage
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;176<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
@@ -267,7 +300,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;18<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=5 size=3.11 kb (3.27%)<br>
 CLASS CREATION class=2 count=1 size=0.85 kb (0.89%)<br>
 CLASS OBJECT\_ENTITY class=3 count=8 size=5.38 kb (5.66%)<br>
@@ -317,7 +353,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.06 kb (0.06%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.21%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=18 size=4.15 kb (4.37%)<br>
 CLASS GIL\_PLAYER\_NOTIFICATION class=- count=1 size=0.05 kb (0.05%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=2 size=0.06 kb (0.07%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=2 size=0.06 kb (0.07%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.02%) description='`level name`'<br>
 SECTION root.4 resources=12 size=8.06 kb (8.47%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=34 size=14.95 kb (15.73%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -341,7 +380,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.00%) description='`level settings`
 SECTION root.12 resources=2 size=0.05 kb (0.06%) description='`global timers`'<br>
 SECTION root.14 resources=0 size=0.16 kb (0.17%)<br>
 SECTION root.15 resources=35 size=26.24 kb (27.60%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=2.18 kb (2.29%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=2.18 kb (2.29%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=2 size=0.20 kb (0.21%) description='`cameras`'<br>
 SECTION root.20 resources=0 size=1.69 kb (1.77%)<br>
 SECTION root.21 resources=0 size=0.01 kb (0.01%)<br>
@@ -362,13 +401,22 @@ SECTION root.44.2 resources=2 size=1.29 kb (1.36%) description='`scene templates
 SECTION root.46 resources=0 size=0.07 kb (0.07%)<br>
 SECTION root.50 resources=0 size=0.00 kb (0.01%)<br>
 SECTION root.54 resources=1 size=0.04 kb (0.04%) description='`mirrored saves`'<br>
-SECTION root.55 resources=1 size=0.05 kb (0.05%) description='`player notifications`'<br>
+SECTION root.55 resources=1 size=0.05 kb (0.05%) description='`player notifications`'
+
+### Shared creation files
+
 PART `1073741919.gilh` kind=gilh resources=4<br>
 PART `1073741919_1.gis` kind=gis section=1 resources=165<br>
 PART `1073741919_10.gis` kind=gis section=10 resources=7<br>
-PART `local_setting.gils` kind=gils<br>
+PART `local_setting.gils` kind=gils
+
+### Shared creation sections
+
 SHARED\_SECTION 1 name='`Shared Creation Section_1`' used=yes ownership=0 category=10 resources=165<br>
-SHARED\_SECTION 10 name='`Shared Creation Section_10`' used=yes ownership=1 category=1 resources=7 editing=yes<br>
+SHARED\_SECTION 10 name='`Shared Creation Section_10`' used=yes ownership=1 category=1 resources=7 editing=yes
+
+### Folders
+
 FOLDER /(default)/ graphs=1 resources=9
 
 ---
@@ -386,7 +434,10 @@ node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1074331650<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1074331650<br>
 created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-19T12:16:16Z<br>
-shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
+shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gil
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;52<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
@@ -394,7 +445,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=1 size=0.92 kb (4.45%)<br>
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (17.27%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.18%)<br>
@@ -408,7 +462,10 @@ CLASS GIL\_CHARACTER\_ENTITY class=- count=1 size=0.70 kb (3.40%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.26%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.91%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=17 size=4.22 kb (20.47%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.16%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.16%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.08%) description='`level name`'<br>
 SECTION root.4 resources=3 size=1.84 kb (8.95%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=19 size=5.11 kb (24.79%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -437,7 +494,10 @@ SECTION root.36 resources=0 size=0.07 kb (0.33%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.04%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.02 kb (0.12%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.02%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.02%)
+
+### Folders
+
 FOLDER /(default)/ resources=1
 
 ---
@@ -455,7 +515,10 @@ node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1074331650<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1074331650<br>
 created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-12-19T12:16:16Z<br>
-shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stage<br>
+shared\_creation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stage
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;52<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
@@ -463,7 +526,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=1 size=0.92 kb (3.19%)<br>
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (12.38%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.13%)<br>
@@ -477,7 +543,10 @@ CLASS GIL\_CHARACTER\_ENTITY class=- count=1 size=0.70 kb (2.44%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.18%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.65%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=17 size=4.22 kb (14.68%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.11%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.11%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.05%) description='`level name`'<br>
 SECTION root.4 resources=3 size=1.84 kb (6.42%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=19 size=5.11 kb (17.78%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -506,10 +575,19 @@ SECTION root.36 resources=0 size=0.07 kb (0.24%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.02 kb (0.08%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.02%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.02%)
+
+### Shared creation files
+
 PART `1074331650.gilh` kind=gilh resources=1<br>
-PART `1074331650_1.gis` kind=gis section=1 resources=51<br>
-SHARED\_SECTION 1 resources=51<br>
+PART `1074331650_1.gis` kind=gis section=1 resources=51
+
+### Shared creation sections
+
+SHARED\_SECTION 1 resources=51
+
+### Folders
+
 FOLDER /(default)/ resources=1
 
 ---
@@ -518,7 +596,12 @@ FOLDER /(default)/ resources=1
 
 ## FILE `1073741918.gilh+gis`
 
-**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0<br>
+### Graphs
+
+**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 MOUNT '*Graph*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
@@ -672,7 +755,12 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 ## FILE `1073741919.gil`
 
-**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0<br>
+### Graphs
+
+**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 MOUNT '*Graph*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
@@ -833,7 +921,12 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 ## FILE `1073741919.gilh+gis`
 
-**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0<br>
+### Graphs
+
+**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 MOUNT '*Graph*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
@@ -994,6 +1087,8 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 ## FILE `1074331650.gil`
 
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -1045,11 +1140,16 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 **RESOURCE** "**Elemental Sight**" UI\_CONTROL class=15 guid='`1073741840`' section=root.9<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL class=15 guid='`1073741841`' section=root.9<br>
 **RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL class=15 guid='`1073741842`' section=root.9<br>
-**RESOURCE** "**Function Button Area**" UI\_CONTROL class=15 guid='`1073741843`' section=root.9<br>
+**RESOURCE** "**Function Button Area**" UI\_CONTROL class=15 guid='`1073741843`' section=root.9
+
+### Variables
+
 **VARIABLE** Player 1086324737:"**Default Template**" '**Creds**' : *L\<Cred\>* = \[null\]
 
 ## FILE `1074331650.gilh+gis`
 
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -1101,14 +1201,96 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 **RESOURCE** "**Elemental Sight**" UI\_CONTROL class=15 guid='`1073741840`' section=root.9<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL class=15 guid='`1073741841`' section=root.9<br>
 **RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL class=15 guid='`1073741842`' section=root.9<br>
-**RESOURCE** "**Function Button Area**" UI\_CONTROL class=15 guid='`1073741843`' section=root.9<br>
+**RESOURCE** "**Function Button Area**" UI\_CONTROL class=15 guid='`1073741843`' section=root.9
+
+### Variables
+
 **VARIABLE** Player 1086324737:"**Default Template**" '**Creds**' : *L\<Cred\>* = \[null\]
+
+---
+
+# ATTR
+
+## FILE `1073741918.gilh+gis`
+
+### Statuses
+
+1077936129 /(default)/"**New Status**"&nbsp;&nbsp; *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Move to designated location (Run, x=0.00, z=0.00, radius=0.00)<br>
+1077936130 /(default)/"**New Status\_1**" *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Special Status: Sitting ("`High`", target="", point="")
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values<br>
+stack=N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Maximum Stack Layers (default 1)<br>
+no-upd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a stack over the maximum is discarded (no Overlapping Data Update)<br>
+shared(ext=S,max=M)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on<br>
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)<br>
+no-record&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+---
+
+## FILE `1073741919.gil`
+
+### Statuses
+
+1077936129 /(default)/"**New Status**"&nbsp;&nbsp; *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Move to designated location (Run, x=0.00, z=0.00, radius=0.00)<br>
+1077936130 /(default)/"**New Status\_1**" *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Special Status: Sitting ("`High`", target="", point="")<br>
+1078525955 /(default)/"**New Status\_2**" *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values<br>
+stack=N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Maximum Stack Layers (default 1)<br>
+no-upd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a stack over the maximum is discarded (no Overlapping Data Update)<br>
+shared(ext=S,max=M)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on<br>
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)<br>
+no-record&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+---
+
+## FILE `1073741919.gilh+gis`
+
+### Statuses
+
+1077936129 /(default)/"**New Status**"&nbsp;&nbsp; *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Move to designated location (Run, x=0.00, z=0.00, radius=0.00)<br>
+1077936130 /(default)/"**New Status\_1**" *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;Special Status: Sitting ("`High`", target="", point="")<br>
+1078525955 /(default)/"**New Status\_2**" *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values<br>
+stack=N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Maximum Stack Layers (default 1)<br>
+no-upd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a stack over the maximum is discarded (no Overlapping Data Update)<br>
+shared(ext=S,max=M)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on<br>
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)<br>
+no-record&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+---
+
+## FILE `1074331650.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `1074331650.gilh+gis`
+
+### Statuses
+
+(none)
 
 ---
 
 # REFS
 
-`mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **3** entity: GIL\_LEVEL\_ENTITY:"**Stage Entity**" (x3), **3** player: PLAYER\_TEMPLATE:"**Default Template**" (x3)<br>
+### `mount`
+
+`mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **3** entity: GIL\_LEVEL\_ENTITY:"**Stage Entity**" (x3), **3** player: PLAYER\_TEMPLATE:"**Default Template**" (x3)
+
+### `struct`
+
 `struct`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Structure**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; defined guid=1077936129 fields=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**1** player-notification: Player Notification<br>
 `struct`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Structure\_1**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; defined guid=1077936130 fields=<br>
@@ -1125,23 +1307,11 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 ## FILE `1073741918.gilh+gis`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-(none)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1149,23 +1319,11 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 ## FILE `1073741919.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-(none)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1173,23 +1331,11 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 ## FILE `1073741919.gilh+gis`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-(none)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1197,23 +1343,11 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 ## FILE `1074331650.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-(none)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1221,23 +1355,11 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 ## FILE `1074331650.gilh+gis`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-(none)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1245,13 +1367,13 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 # WARNS
 
-## findings
+### findings
 
 (no findings)
 
 ---
 
-## unused resources
+### unused resources
 
 OBJECT (prefab) guid='`1077936130`' "**Cuboid**" \[`1073741918.gilh+gis`\]<br>
 OBJECT (prefab) guid='`1077936131`' "**Teen Male**" \[`1073741918.gilh+gis`\]<br>
@@ -1270,7 +1392,7 @@ OBJECT (prefab) guid='`1077936129`' "**Chubby Adult Female**" \[`1074331650.gilh
 
 ---
 
-## limits
+### limits
 
 prefabs (OBJECT): 16/1000<br>
 dynamic entities (OBJECT\_ENTITY): 23/3000<br>
@@ -1286,8 +1408,7 @@ static entities: **9**
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '*Graph*': 0/3000 nodes \[`1073741918.gilh+gis`\]<br>
 '*Graph*': 0/3000 nodes \[`1073741919.gil`\]<br>
 '*Graph*': 0/3000 nodes \[`1073741919.gilh+gis`\]

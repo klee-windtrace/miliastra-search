@@ -1,5 +1,7 @@
 ﻿# FILE `skill_bow.gia`
 
+## Graphs
+
 **GRAPH** '<u>\<skill\></u>*1*' SKILL\_NODE\_GRAPH guid='`1082130433`' nodes=1 role=dependency<br>
 **GRAPH** '<u>\<skill\></u>*2*' SKILL\_NODE\_GRAPH guid='`1082130437`' nodes=1 role=dependency<br>
 **GRAPH** '<u>\<skill\></u>*3*' SKILL\_NODE\_GRAPH guid='`1082130435`' nodes=1 role=dependency<br>
@@ -14,7 +16,10 @@
 **GRAPH** '<u>\<skill\></u>*Bow Rapid Shot 03*' SKILL\_NODE\_GRAPH guid='`1082130447`' nodes=12 role=dependency<br>
 **GRAPH** '<u>\<skill\></u>*Charge Effect\_Pyro 01*' SKILL\_NODE\_GRAPH guid='`1082130449`' nodes=4 role=dependency<br>
 **GRAPH** '<u>\<skill\></u>*Charge Effect\_Pyro 02*' SKILL\_NODE\_GRAPH guid='`1082130450`' nodes=4 role=dependency<br>
-**GRAPH** '<u>\<skill\></u>*Charge Effect\_Pyro 03*' SKILL\_NODE\_GRAPH guid='`1082130451`' nodes=4 role=dependency<br>
+**GRAPH** '<u>\<skill\></u>*Charge Effect\_Pyro 03*' SKILL\_NODE\_GRAPH guid='`1082130451`' nodes=4 role=dependency
+
+## Resources
+
 **RESOURCE** "**Bow Combo**" SKILL guid='`1098907656`' parent=\[combo\]<br>
 MOUNT '<u>\<skill\></u>*1*' -\> SKILL "**Bow Combo**" skill<br>
 MOUNT '<u>\<skill\></u>*2*' -\> SKILL "**Bow Combo**" skill<br>
@@ -41,6 +46,8 @@ MOUNT '<u>\<skill\></u>*Bow Charged Rapid Shot 02*' -\> SKILL "**Bow Aiming**" s
 
 # FILE `skill_graphs.gia`
 
+## Graphs
+
 **GRAPH** '<u>\<skill\></u>*1*' SKILL\_NODE\_GRAPH guid='`1082130433`' nodes=1<br>
 **GRAPH** '<u>\<skill\></u>*2*' SKILL\_NODE\_GRAPH guid='`1082130437`' nodes=1<br>
 **GRAPH** '<u>\<skill\></u>*3*' SKILL\_NODE\_GRAPH guid='`1082130435`' nodes=1<br>
@@ -52,7 +59,10 @@ MOUNT '<u>\<skill\></u>*Bow Charged Rapid Shot 02*' -\> SKILL "**Bow Aiming**" s
 **GRAPH** '<u>\<creation\></u>*Creation3*' CREATION\_SKILL\_GRAPH guid='`1082130440`' nodes=1<br>
 **GRAPH** '<u>\<skill\></u>*Control1*' CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130442`' nodes=1<br>
 **GRAPH** '<u>\<skill\></u>*Control2*' CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130444`' nodes=1<br>
-**GRAPH** '<u>\<skill\></u>*Control3*' CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130443`' nodes=1<br>
+**GRAPH** '<u>\<skill\></u>*Control3*' CHARACTER\_CONTROL\_SKILL\_GRAPH guid='`1082130443`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Instant**" SKILL guid='`1098907650`' parent=\[instant\]<br>
 MOUNT '<u>\<skill\></u>*1*' -\> SKILL "**Instant**" skill<br>
 MOUNT '<u>\<skill\></u>*2*' -\> SKILL "**Instant**" skill<br>

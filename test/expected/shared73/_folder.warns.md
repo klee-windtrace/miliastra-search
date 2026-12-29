@@ -41,8 +41,7 @@ static entities: **9**
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '*Graph*': 0/3000 nodes \[`1073741918.gilh+gis`\]<br>
 '*Graph*': 0/3000 nodes \[`1073741919.gil`\]<br>
 '*Graph*': 0/3000 nodes \[`1073741919.gilh+gis`\]

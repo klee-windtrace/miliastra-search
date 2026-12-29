@@ -26,7 +26,7 @@
 | **When\_Entity\_Is\_Destroyed** | '*Compose*' | \$0021 | out(0) =\> Pause\_Timer\<"Init"\>\$0022, Pause\_Timer\$0026, Pause\_Timer\$0027, Pause\_Timer\<"Change"\>\$0029, Pause\_Timer\$0033, Pause\_Timer\<"Correct"\>\$0035, Pause\_Timer\$0038<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Location, Orientation, Entity\_Type, Faction, Damage\_Source, Owner\_Entity, Custom\_Variable\_Component\_Snapshot |
 | **When\_Entity\_Is\_Destroyed** | '*Source*' | \$0021 | out(0) =\> Pause\_Timer\<"Init"\>\$0022, Pause\_Timer\$0026, Pause\_Timer\$0027, Pause\_Timer\<"Change"\>\$0029, Pause\_Timer\$0033, Pause\_Timer\<"Correct"\>\$0035, Pause\_Timer\$0038<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Location, Orientation, Entity\_Type, Faction, Damage\_Source, Owner\_Entity, Custom\_Variable\_Component\_Snapshot |
 
-## Execution node calls (85)
+## Execution nodes (85)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -116,7 +116,7 @@
 | **Stop\_Timer**\<"Const"\> | '*Source*' | \$0008 | in(0) \<= When\_Entity\_Is\_Created\$0004<br>Target\_Entity = null (default)<br>Timer\_Name = "`Const`" | out(0) =\> Settle\_Stage\$0007 |
 | **Stop\_Timer**\<"Initial"\> | '*Source*' | \$0003 | in(0) \<= When\_Entity\_Is\_Created\$0004<br>Target\_Entity = null (default)<br>Timer\_Name \<= Get\_Local\_Variable\$0002.Value | out(0) =\> Settle\_Stage\$0007 |
 
-## Data node reads (55)
+## Data nodes (55)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -202,7 +202,7 @@
 | **When\_Node\_Graph\_Variable\_Changes** | '*All\_Static*' | \$0004 | out(0) =\> Multiple\_Branches\$0007<br>used: Variable\_Name<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Pre\_Change\_Value, Post\_Change\_Value |
 | **When\_Timer\_Is\_Triggered** | '*All\_Static*' | \$0006 | out(0) =\> Multiple\_Branches\$0010<br>used: Event\_Source\_Entity, Timer\_Name<br>dropped: Event\_Source\_GUID, Timer\_Sequence\_ID, Number\_of\_Loops, context\_GUID |
 
-## Execution node calls (14)
+## Execution nodes (14)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -221,7 +221,7 @@
 | **Stop\_Global\_Timer**\<"Static\_Global"\> | '*All\_Static*' | \$0032 | in(0) \<= Start\_Global\_Timer\<"Static\_Global"\>\$0031<br>Target\_Entity \<= When\_Global\_Timer\_Is\_Triggered\$0014.Event\_Source\_Entity<br>Timer\_Name \<= Get\_Local\_Variable\$0033.Value | out(0) =\> *void* |
 | **Stop\_Timer**\<"Static\_Timer"\> | '*All\_Static*' | \$0035 | in(0) \<= Start\_Timer\<"Static\_Timer"\>\$0034<br>Target\_Entity \<= When\_Timer\_Is\_Triggered\$0006.Event\_Source\_Entity<br>Timer\_Name \<= Get\_Local\_Variable\$0036.Value | out(0) =\> *void* |
 
-## Data node reads (6)
+## Data nodes (6)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -265,7 +265,7 @@
 | **When\_Timer\_Is\_Triggered** | '*Dynamic*' | \$0003 | out(0) =\> Double\_Branch\$0019<br>used: Event\_Source\_Entity, Timer\_Name<br>dropped: Event\_Source\_GUID, Timer\_Sequence\_ID, Number\_of\_Loops, context\_GUID |
 | **When\_Timer\_Is\_Triggered** | '*Static*' | \$0003 | out(0) =\> Double\_Branch\$0019<br>used: Timer\_Name<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Timer\_Sequence\_ID, Number\_of\_Loops, context\_GUID |
 
-## Execution node calls (27)
+## Execution nodes (27)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -297,7 +297,7 @@
 | **Settle\_Stage** | '*Static*' | \$0028 | in(0) \<= Double\_Branch\$0015 out(Yes)<br>Success = false (default) | out(0) =\> *void* |
 | **Stop\_Timer**\<"test4"\> | **UNUSED** '*Indirect*' | \$0009 | in(0) \<= *void*<br>Target\_Entity \<= Get\_Self\_Entity\$0010<br>Timer\_Name \<= Get\_Node\_Graph\_Variable\<"test2"\>\$0011 | out(0) =\> *void* |
 
-## Data node reads (27)
+## Data nodes (27)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |

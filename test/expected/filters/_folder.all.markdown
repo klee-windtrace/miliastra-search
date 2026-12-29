@@ -2,7 +2,7 @@
 
 ## File `filters_a.gil`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -18,7 +18,7 @@
 | origin\_id | 1073741889 |
 | created | 2026-12-10T10:06:09Z |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -31,7 +31,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -57,7 +57,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 1.98 kb (3.83%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.06%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -93,7 +93,7 @@
 | root.46 | **0** | 0.02 kb (0.05%) |   |
 | root.50 | **0** | 0.00 kb (0.01%) |   |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -103,7 +103,7 @@
 
 ## File `filters_b.gia`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -116,7 +116,7 @@
 | export\_name | filters\_b.gia |
 | node\_db\_version | 7.3.0 |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -131,7 +131,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -145,7 +145,7 @@
 
 ## File `filters_c.gil`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -161,7 +161,7 @@
 | origin\_id | 1073741889 |
 | created | 2026-12-10T10:06:09Z |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -174,7 +174,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -199,7 +199,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 1.98 kb (6.89%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.11%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -220,7 +220,7 @@
 | root.11.9 | **0** | 0.00 kb (0.01%) | level settings |
 | root.14 | **0** | 0.08 kb (0.27%) |   |
 | root.15 | **12** | 11.11 kb (38.74%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 1.88 kb (6.56%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 1.88 kb (6.56%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **1** | 0.08 kb (0.29%) | cameras |
 | root.21 | **0** | 0.01 kb (0.02%) |   |
 | root.22 | **0** | 0.12 kb (0.43%) | component names |
@@ -234,7 +234,7 @@
 | root.46 | **0** | 0.05 kb (0.16%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -246,7 +246,7 @@
 
 ## File `filters_a.gil`
 
-## Graphs (20)
+### Graphs (20)
 
 | Name | Class | Class id | Guid | Kind | Service | Nodes | Entry slot | Evaluation interval | Folder |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -271,7 +271,7 @@
 | '<u>\<filter\></u>*Tab\_Int*' | INTEGER\_FILTER\_GRAPH | 47 | '`1082130434`' | 21001 | 20006 | **1** | 1 | 0.3 | /(default)/ |
 | '<u>\<filter\></u>*VFX\_Int*' | INTEGER\_FILTER\_GRAPH | 47 | '`1082130449`' | 21001 | 20006 | **1** | 1 | 0.3 | /(default)/ |
 
-## Resources (61)
+### Resources (61)
 
 | Name | Class | Class id | Guid | Section | Parent | Folder | Mounted graphs |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -339,7 +339,7 @@
 
 ## File `filters_b.gia`
 
-## Graphs (11)
+### Graphs (11)
 
 | Name | Class | Class id | Guid | Kind | Service | Nodes | Entry slot | Evaluation interval |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -355,7 +355,7 @@
 | '<u>\<filter\></u>*Timed\_Bool*' | BOOLEAN\_FILTER\_GRAPH | 10 | '`1082130454`' | 21001 | 20001 | **1** | 1 | 0.3 |
 | '<u>\<filter\></u>*Scan\_Int*' | INTEGER\_FILTER\_GRAPH | 47 | '`1082130436`' | 21001 | 20006 | **1** | 1 | 0.3 |
 
-## Resources (8)
+### Resources (8)
 
 | Name | Class | Class id | Guid | Section | Mounted graphs |
 | --- | --- | ---: | --- | --- | --- |
@@ -370,7 +370,7 @@
 
 ## File `filters_c.gil`
 
-## Graphs (11)
+### Graphs (11)
 
 | Name | Class | Class id | Guid | Kind | Service | Nodes | Entry slot | Evaluation interval | Folder |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -386,7 +386,7 @@
 | '<u>\<filter\></u>*Timed\_Bool*' | BOOLEAN\_FILTER\_GRAPH | 10 | '`1082130454`' | 21001 | 20001 | **1** | 1 | 0.3 | /(default)/ |
 | '<u>\<filter\></u>*Scan\_Int*' | INTEGER\_FILTER\_GRAPH | 47 | '`1082130436`' | 21001 | 20006 | **1** | 1 | 0.3 | /(default)/ |
 
-## Resources (49)
+### Resources (49)
 
 | Name | Class | Class id | Guid | Section | Folder | Mounted graphs |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -442,17 +442,71 @@
 
 ---
 
-# Refs
+# Attr
 
-## Reference index
+## File `filters_a.gil`
+
+### Statuses (0)
+
+(none)
+
+---
+
+## File `filters_b.gia`
+
+### Statuses (3)
+
+| Status | Graph | Duration | Lists | Properties | Effects |
+| --- | --- | --- | --- | --- | --- |
+| 1077936129<br>"**Status\_Crea**" | Filters:<br>'*Creation Invisible*'<br>'*Enable Outline Effect*'<br>'*Enable Transparency Effect*'<br>'*Attack DMG Adjustment*'<br>'*DMG Taken Adjustment*' | 1.00s | *-* | *-* | Creation Invisible (filter='*Creation Invisible*')<br>Enable Outline Effect (faction color, filter='*Enable Outline Effect*')<br>Enable Transparency Effect (faction color, filter='*Enable Transparency Effect*')<br>Attack DMG Adjustment (filter='*Attack DMG Adjustment*')<br>DMG Taken Adjustment (filter='*DMG Taken Adjustment*') |
+| 1077936130<br>"**Status\_Char**" | Filters:<br>'*Character Hidden*' | 1.00s | *-* | *-* | Character Hidden (filter='*Character Hidden*', mute\_audio=false, hide\_vfx=false) |
+| 1077936131<br>"**Status\_Obj**" | Filters:<br>'*Object Invisible*' | 1.00s | *-* | *-* | Object Invisible (filter='*Object Invisible*') |
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+
+| Property | Meaning |
+| --- | --- |
+| stack=N | Maximum Stack Layers (default 1) |
+| no-upd | a stack over the maximum is discarded (no Overlapping Data Update) |
+| shared(ext=S,max=M) | Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on |
+| no-mix(limit=N,strategy) | different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time) |
+| no-record | first applier is not overwritten (Record Latest Applier is off; without no-mix) |
+
+---
+
+## File `filters_c.gil`
+
+### Statuses (3)
+
+| Status | Graph | Duration | Lists | Properties | Effects |
+| --- | --- | --- | --- | --- | --- |
+| 1077936129 /(default)/<br>"**Status\_Crea**" | Filters:<br>'*Creation Invisible*'<br>'*Enable Outline Effect*'<br>'*Enable Transparency Effect*'<br>'*Attack DMG Adjustment*'<br>'*DMG Taken Adjustment*' | 1.00s | *-* | *-* | Creation Invisible (filter='*Creation Invisible*')<br>Enable Outline Effect (faction color, filter='*Enable Outline Effect*')<br>Enable Transparency Effect (faction color, filter='*Enable Transparency Effect*')<br>Attack DMG Adjustment (filter='*Attack DMG Adjustment*')<br>DMG Taken Adjustment (filter='*DMG Taken Adjustment*') |
+| 1077936130 /(default)/<br>"**Status\_Char**" | Filters:<br>'*Character Hidden*' | 1.00s | *-* | *-* | Character Hidden (filter='*Character Hidden*', mute\_audio=false, hide\_vfx=false) |
+| 1077936131 /(default)/<br>"**Status\_Obj**" | Filters:<br>'*Object Invisible*' | 1.00s | *-* | *-* | Object Invisible (filter='*Object Invisible*') |
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+
+| Property | Meaning |
+| --- | --- |
+| stack=N | Maximum Stack Layers (default 1) |
+| no-upd | a stack over the maximum is discarded (no Overlapping Data Update) |
+| shared(ext=S,max=M) | Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on |
+| no-mix(limit=N,strategy) | different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time) |
+| no-record | first applier is not overwritten (Record Latest Applier is off; without no-mix) |
+
+---
+
+# Refs
 
 Scanned 3 files:
 
 - `filters_a.gil`
 - `filters_b.gia`
 - `filters_c.gil`
-
-## References
 
 ### `mount` (29)
 
@@ -494,44 +548,11 @@ Scanned 3 files:
 
 ## File `filters_a.gil`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (20)
-
-| Node | Graph | Node ID | Inputs | Outputs |
-| --- | --- | --- | --- | --- |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Bubble\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*CharDis\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*CreaDis\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Hit\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Loot\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Nameplate\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Proj\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Scan\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Tab\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*VFX\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Bubble\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*CharDis\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*CreaDis\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Hit\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Loot\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Nameplate\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Proj\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Scan\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Tab\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*VFX\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -539,35 +560,11 @@ Scanned 3 files:
 
 ## File `filters_b.gia`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (11)
-
-| Node | Graph | Node ID | Inputs | Outputs |
-| --- | --- | --- | --- | --- |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Attack DMG Adjustment*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Character Hidden*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Creation Invisible*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*DMG Taken Adjustment*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Enable Outline Effect*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Enable Transparency Effect*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Looped\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Object Invisible*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Scan\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Timed\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Scan\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -575,35 +572,11 @@ Scanned 3 files:
 
 ## File `filters_c.gil`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (11)
-
-| Node | Graph | Node ID | Inputs | Outputs |
-| --- | --- | --- | --- | --- |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Attack DMG Adjustment*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Character Hidden*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Creation Invisible*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*DMG Taken Adjustment*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Enable Outline Effect*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Enable Transparency Effect*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Looped\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Object Invisible*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Scan\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Timed\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
-| **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Scan\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -611,21 +584,19 @@ Scanned 3 files:
 
 # Warns
 
-## Warnings and limits
-
 Scanned 3 files:
 
 - `filters_a.gil`
 - `filters_b.gia`
 - `filters_c.gil`
 
-## Findings
+### Findings
 
 (no findings)
 
 ---
 
-## Unused resources
+### Unused resources
 
 | Resource | Guid | Name | File |
 | --- | --- | --- | --- |
@@ -645,7 +616,7 @@ Scanned 3 files:
 
 ---
 
-## Limits
+### Limits
 
 | Resource | Used / max |
 | --- | ---: |
@@ -659,7 +630,7 @@ Scanned 3 files:
 
 ---
 
-## Top graphs by node count
+#### Top graphs by node count
 
 | Graph | Effective nodes | File |
 | --- | ---: | --- |

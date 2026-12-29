@@ -1,8 +1,8 @@
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 (none)
-# event nodes
+## event nodes
 Execute_only_by_sequence                 '<creation>Creation decision, custom'    $0001
 Execute_only_by_sequence                 '<creation>Creation decision, default'   $0001
 Execute_only_by_sequence                 '<creation>Creation status, custom'      $0001
@@ -13,10 +13,10 @@ Node_Graph_Starts                        '<skill>Character skill, custom'       
 Node_Graph_Starts                        '<skill>Character skill, default'        $0001  out(0) => void
 Node_Graph_Starts                        '<creation>Creation skill, custom'       $0001  out(0) => void
 Node_Graph_Starts                        '<creation>Creation skill, default'      $0001  out(0) => void
-# execution node calls
+## execution nodes
 Node_Graph_End_Boolean                   '<filter>Boolean filter, custom'         $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
 Node_Graph_End_Boolean                   '<filter>Boolean filter, default'        $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
 Node_Graph_End_Integer                   '<filter>Integer filter, custom'         $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
 Node_Graph_End_Integer                   '<filter>Integer filter, default'        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-# data node reads
+## data nodes
 (none)

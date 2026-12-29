@@ -1,5 +1,5 @@
 # INFO
-# FILE string_resolution.gil
+## FILE string_resolution.gil
 format                 gil
 detected_by            header
 file_size              47517
@@ -12,6 +12,7 @@ stage_id               1074331652
 origin_id              1074331652
 created                2026-12-26T15:56:12Z
 export_tag             null
+### Contents
 resources              75
 graphs                 16
 nodes                  152
@@ -20,6 +21,7 @@ declarations           7
 structs                0
 mounts                 3
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=1 size=0.59 kb (1.27%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (7.67%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.09%)
@@ -36,6 +38,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.11%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.24 kb (0.52%)
 CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.57 kb (9.84%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.07%)
+### Sections
 SECTION root.2 resources=0 size=0.02 kb (0.04%) description='level name'
 SECTION root.4 resources=3 size=1.54 kb (3.31%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=19 size=5.51 kb (11.88%) description='entities placed in the level, plus the stage, player and character entities'
@@ -68,9 +71,11 @@ SECTION root.38 resources=0 size=0.01 kb (0.01%)
 SECTION root.43 resources=0 size=0.01 kb (0.02%) description='engine version'
 SECTION root.46 resources=0 size=0.05 kb (0.10%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
+### Folders
 FOLDER /(default)/ graphs=16 resources=1
 
 # DUMP
+### Graphs
 GRAPH /(default)/'Badwired' ENTITY_NODE_GRAPH class=9 guid='1073741835' kind=21001 service=20000 nodes=15
 GRAPH /(default)/'Chain' ENTITY_NODE_GRAPH class=9 guid='1073741828' kind=21001 service=20000 nodes=8
 GRAPH /(default)/'Compose' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=20
@@ -87,6 +92,7 @@ GRAPH /(default)/'<composite>Test1' ENTITY_NODE_GRAPH class=9 guid='1610612740' 
 GRAPH /(default)/'<composite>Test2' ENTITY_NODE_GRAPH class=9 guid='1610612741' kind=21002 service=20000 nodes=2 decl='1610612741'
 GRAPH /(default)/'<composite>Test4' ENTITY_NODE_GRAPH class=9 guid='1610612742' kind=21002 service=20000 nodes=1 decl='1610612742'
 GRAPH /(default)/'<composite>Test5' ENTITY_NODE_GRAPH class=9 guid='1610612743' kind=21002 service=20000 nodes=4 decl='1610612743'
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Mount_2' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
@@ -142,6 +148,7 @@ RESOURCE "Elemental Sight" UI_CONTROL class=15 guid='1073741840' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741841' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741842' section=root.9
 RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741843' section=root.9
+### Variables
 GRAPH_VARIABLE 'Badwired' 'Var_1' : Str = 'Correct_1'
 GRAPH_VARIABLE 'Badwired' 'Var_2' : Str = ''
 GRAPH_VARIABLE 'Compose' 'G_Const' : Str = 'Init'
@@ -166,7 +173,12 @@ VARIABLE Stage 1094713345:"Stage Entity" 'G_Over' {'Mount_2'} : Str = 'Newer'
 VARIABLE Player 1086324737:"Default Template" 'G_Over' {'Mount_3'} : Str = 'Player'
 VARIABLE 1077936129:"Empty Model" 'G_Over' {'Mount_3'} : Str = 'Prefab'
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "Gets"                             1 call: ['Compose']
 composite        "Reads"                            1 call: ['Compose']
 composite        "Sets"                             1 call: ['Compose']
@@ -174,10 +186,13 @@ composite        "Test1"                            1 call: ['Custom']
 composite        "Test2"                            1 call: ['Custom']
 composite        "Test4"                            1 call: ['Custom']
 composite        "Test5"                            1 call: ['Custom']
+### custom_variable
 custom_variable  "E" (Str)                          0 get: [], 0 set: [], 1 trigger: ['Custom']
+### global_timer
 global_timer     "<dynamic>"                        2 stop: ['Badwired']
 global_timer     "Correct_1"                        1 stop: ['Wired']
 global_timer     "Correct_2"                        1 stop: ['Wired']
+### graph_variable
 graph_variable   "G_Const" (Str)                    ['Source']: 1 get, 0 set
 graph_variable   "G_Diff" (Str)                     ['Source']: 1 get, 2 set
 graph_variable   "G_Disagree" (Str)                 ['Source']: 1 get, 1 set
@@ -201,8 +216,10 @@ graph_variable   "Var" (Str)                        ['Custom']: 1 get, 0 set, 1 
 graph_variable   "<dynamic>" (Str)                  ['Badwired']: 1 get, 1 set
 graph_variable   "Var_1" (Str)                      ['Badwired']: 0 get, 0 set
 graph_variable   "Var_2" (Str)                      ['Badwired']: 1 get, 0 set
+### mount
 mount            'Mount_2'                          1 entity: GIL_LEVEL_ENTITY:"Stage Entity"
 mount            'Mount_3'                          1 player: PLAYER_TEMPLATE:"Default Template", 1 entity: OBJECT:"Empty Model"
+### timer
 timer            "<dynamic>"                        0 start: [], 4 stop: ['Source'; 'Compose'], 6 pause: ['Compose'; 'Source'], 1 resume: ['Mount_3']
 timer            "<unset>"                          0 start: [], 2 stop: ['Source'; 'Compose'], 2 pause: ['Compose'; 'Source']
 timer            "Agree"                            0 start: [], 2 stop: ['Source'; 'Compose']
@@ -217,9 +234,9 @@ timer            "Newer"                            0 start: [], 0 stop: [], 1 r
 timer            "Older"                            0 start: [], 0 stop: [], 1 resume: ['Mount_1']
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 Gets                                     'Compose'                                $0010    used: Variable_Value, Variable_Value_2, Variable_Value_3, Variable_Value_4, Variable_Value_5, Variable_Value_6, Variable_Value_7
 Reads<"Initial">                         'Compose'                                $0011  in(0) <= When_Entity_Is_Created$0004; in(1) <= When_Entity_Is_Created$0004; in(2) <= When_Entity_Is_Created$0004; in(3) <= When_Entity_Is_Created$0004; in(4) <= When_Entity_Is_Created$0004; in(5) <= When_Entity_Is_Created$0004; in(6) <= When_Entity_Is_Created$0004; Timer_Name <= Get_Local_Variable$0002.Value; Timer_Name_2 <= Get_Local_Variable$0006.Value; Timer_Name_3 <= Get_Local_Variable$0009.Value; Timer_Name_4 <= Get_Local_Variable$0017.Value; Timer_Name_5 <= Get_Local_Variable$0012.Value; Timer_Name_6 <= Get_Local_Variable$0044.Value  out(0) => Settle_Stage$0007; out(1) => Settle_Stage$0007; out(2) => Settle_Stage$0007; out(3) => Settle_Stage$0007; out(4) => Settle_Stage$0007; out(5) => Settle_Stage$0007; out(6) => Settle_Stage$0007
 Sets                                     UNUSED 'Compose'                         $0008  Local_Variable <= Get_Local_Variable$0012.Local_Variable; Local_Variable_2 <= Get_Local_Variable$0009.Local_Variable; Local_Variable_3 <= Get_Local_Variable$0017.Local_Variable; Local_Variable_4 <= Get_Local_Variable$0017.Local_Variable; Local_Variable_5 <= Get_Local_Variable$0044.Local_Variable; Local_Variable_6 <= Get_Local_Variable$0044.Local_Variable
@@ -227,13 +244,13 @@ Test1<"A">                               'Custom'                               
 Test2<"C">                               UNUSED 'Custom'                          $0011  in(0) <= void; Condition = true; String = "C"  out(Yes) => Send_Signal$0013; out(No) => void
 Test4<"D">                               UNUSED 'Custom'                          $0019  in(0) <= Set_Node_Graph_Variable<"Var">$0015; String <= Get_Node_Graph_Variable<"Var">$0016  out(0) => Send_Signal$0013
 Test5<"E">                               UNUSED 'Custom'                          $0025  in(0) <= void; Target_Entity = null (default); Variable_Name = "E"; Variable_Value = "F"  out(0) => Send_Signal$0013
-# event nodes
+### event nodes
 Monitor_Signal                           '<composite>Test1'                       $0004  out(0) => exit(0); dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 When_Entity_Is_Created                   'Compose'                                $0004  out(0) => 'Reads'<"Initial">$0011 in(0), 'Reads'<"Initial">$0011 in(1), 'Reads'<"Initial">$0011 in(2), 'Reads'<"Initial">$0011 in(3), 'Reads'<"Initial">$0011 in(4), 'Reads'<"Initial">$0011 in(5), 'Reads'<"Initial">$0011 in(6); dropped: Event_Source_Entity, Event_Source_GUID
 When_Entity_Is_Created                   'Source'                                 $0004  out(0) => Stop_Timer<"Initial">$0003, Stop_Timer$0005, Stop_Timer<"Const">$0008, Stop_Timer<"Changed">$0011, Stop_Timer$0014, Stop_Timer<"Agree">$0016, Stop_Timer$0045; dropped: Event_Source_Entity, Event_Source_GUID
 When_Entity_Is_Destroyed                 'Compose'                                $0021  out(0) => Pause_Timer<"Init">$0022, Pause_Timer$0026, Pause_Timer$0027, Pause_Timer<"Change">$0029, Pause_Timer$0033, Pause_Timer<"Correct">$0035, Pause_Timer$0038; dropped: Event_Source_Entity, Event_Source_GUID, Location, Orientation, Entity_Type, Faction, Damage_Source, Owner_Entity, Custom_Variable_Component_Snapshot
 When_Entity_Is_Destroyed                 'Source'                                 $0021  out(0) => Pause_Timer<"Init">$0022, Pause_Timer$0026, Pause_Timer$0027, Pause_Timer<"Change">$0029, Pause_Timer$0033, Pause_Timer<"Correct">$0035, Pause_Timer$0038; dropped: Event_Source_Entity, Event_Source_GUID, Location, Orientation, Entity_Type, Faction, Damage_Source, Owner_Entity, Custom_Variable_Component_Snapshot
-# execution node calls
+### execution nodes
 Break_Loop                               'Compose'                                $0024  in(0) <= Pause_Timer<"Init">$0022, Pause_Timer$0026, Pause_Timer$0027, Pause_Timer<"Change">$0029, Pause_Timer$0033, Pause_Timer<"Correct">$0035, Pause_Timer$0038  out(0) => void
 Break_Loop                               'Source'                                 $0024  in(0) <= Pause_Timer<"Init">$0022, Pause_Timer$0026, Pause_Timer$0027, Pause_Timer<"Change">$0029, Pause_Timer$0033, Pause_Timer<"Correct">$0035, Pause_Timer$0038  out(0) => void
 Double_Branch                            UNUSED '<composite>Test2'                $0009  in(0) <= Print_String$0006; Condition <= In.Condition  out(Yes) => exit(Yes); out(No) => exit(No)
@@ -319,7 +336,7 @@ Stop_Timer<"Changed">                    'Source'                               
 Stop_Timer<"Const">                      '<composite>Reads'                       $0008  in(0) <= entry(5); Target_Entity = null (default); Timer_Name = "Const"  out(0) => exit(5)
 Stop_Timer<"Const">                      'Source'                                 $0008  in(0) <= When_Entity_Is_Created$0004; Target_Entity = null (default); Timer_Name = "Const"  out(0) => Settle_Stage$0007
 Stop_Timer<"Initial">                    'Source'                                 $0003  in(0) <= When_Entity_Is_Created$0004; Target_Entity = null (default); Timer_Name <= Get_Local_Variable$0002.Value  out(0) => Settle_Stage$0007
-# data node reads
+### data nodes
 _3D_Vector_Modulo_Operation__sic__Magnitude UNUSED '<composite>Test5'                $0001  _3D_Vector <= _3D_Vector_Zoom__sic__Scaling$0020  used: Result
 _3D_Vector_Zoom__sic__Scaling            UNUSED '<composite>Test5'                $0020  _3D_Vector = Vec(1, 1, 1); Zoom_Multiplier = 2.00  used: Result
 Assembly_List                            UNUSED 'Badwired'                        $0015  _0 = "Var_1"; _1 = "Var_2"  used: List
@@ -377,7 +394,7 @@ Get_Node_Graph_Variable<"Var_2">         UNUSED 'Badwired'                      
 Get_Node_Graph_Variable<"Var_2">         UNUSED 'Wired'                           $0004  Variable_Name = "Var_2"  used: Variable_Value
 
 # WARNS
-# findings
+### findings
 INFO  dynamic-reference: [1] Stop Global Timer in#1 "Timer Name" in graph 'Badwired': name is computed at runtime (wired from [2] Get Node Graph Variable; graph variable name is not static (value set by [10] Set Local Variable is not static: Get Corresponding Value From List output "Value" is computed at runtime)); cannot be resolved statically
 INFO  dynamic-reference: [2] Get Node Graph Variable in#0 "Variable Name" in graph 'Badwired': name is computed at runtime (wired from [8] Get Local Variable; value set by [10] Set Local Variable is not static: Get Corresponding Value From List output "Value" is computed at runtime); cannot be resolved statically
 INFO  dynamic-reference: [3] Stop Global Timer in#1 "Timer Name" in graph 'Badwired': name is computed at runtime (wired from [4] Get Node Graph Variable; graph variable "Var_2" may be set by an unknown Set: [11] Set Node Graph Variable sets a variable whose name is not static); cannot be resolved statically
@@ -398,7 +415,7 @@ WARN  used-but-undeclared: graph variable "G_Unknown" (Str) is referenced in gra
 WARN  used-but-undeclared: graph variable "G_Unknown" (Str) is referenced in graph 'Source' but not declared there
 INFO  custom-variable-undeclared: custom variable "E" (Str) is used in ['Custom'] but no entity, prefab or template declares it
 
-# unused resources
+### unused resources
 OBJECT (prefab) guid='1077936129' "Empty Model"
 ENTITY_NODE_GRAPH guid='1073741835' 'Badwired'
 ENTITY_NODE_GRAPH guid='1073741828' 'Chain'
@@ -408,7 +425,7 @@ ENTITY_NODE_GRAPH guid='1073741829' 'Mount_1'
 ENTITY_NODE_GRAPH guid='1073741825' 'Source'
 ENTITY_NODE_GRAPH guid='1073741833' 'Wired'
 
-# limits
+### limits
 composites: 7/1000 declared
 prefabs (OBJECT): 1/1000
 PRESET_POINT: 1/2000

@@ -29,7 +29,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -55,7 +55,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 1.98 kb (3.83%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.06%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -91,7 +91,7 @@
 | root.46 | **0** | 0.02 kb (0.05%) |   |
 | root.50 | **0** | 0.00 kb (0.01%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -129,7 +129,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -172,7 +172,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -197,7 +197,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 1.98 kb (6.89%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.11%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -218,7 +218,7 @@
 | root.11.9 | **0** | 0.00 kb (0.01%) | level settings |
 | root.14 | **0** | 0.08 kb (0.27%) |   |
 | root.15 | **12** | 11.11 kb (38.74%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 1.88 kb (6.56%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 1.88 kb (6.56%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **1** | 0.08 kb (0.29%) | cameras |
 | root.21 | **0** | 0.01 kb (0.02%) |   |
 | root.22 | **0** | 0.12 kb (0.43%) | component names |
@@ -232,7 +232,7 @@
 | root.46 | **0** | 0.05 kb (0.16%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |

@@ -1,5 +1,7 @@
 ﻿# FILE `composite_order.gia`
 
+## Graphs
+
 **GRAPH** '*Flows*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=8<br>
 **GRAPH** '<u>\<composite\></u>*C1*' ENTITY\_NODE\_GRAPH guid='`1610612737`' nodes=1 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*C2*' ENTITY\_NODE\_GRAPH guid='`1610612738`' nodes=1 role=dependency<br>
@@ -7,7 +9,10 @@
 **GRAPH** '<u>\<composite\></u>*C4*' ENTITY\_NODE\_GRAPH guid='`1610612740`' nodes=1 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*C5*' ENTITY\_NODE\_GRAPH guid='`1610612741`' nodes=1 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*C6*' ENTITY\_NODE\_GRAPH guid='`1610612742`' nodes=1 role=dependency<br>
-**GRAPH** '<u>\<composite\></u>*C7*' ENTITY\_NODE\_GRAPH guid='`1610612743`' nodes=1 role=dependency<br>
+**GRAPH** '<u>\<composite\></u>*C7*' ENTITY\_NODE\_GRAPH guid='`1610612743`' nodes=1 role=dependency
+
+## Resources
+
 **RESOURCE** "**Empty Model**" OBJECT\_ENTITY guid='`1077936129`' parent=(10005018)<br>
 MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity<br>
 **RESOURCE** "**Empty Model**" OBJECT\_ENTITY guid='`1077936130`' parent=(10005018)<br>
@@ -17,8 +22,13 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 
 # FILE `test_All_Composite.gia`
 
+## Declarations
+
 **DECL** "**Static\_2**" SIGNAL\_NODE\_DECL guid='`1610612741`' role=dependency<br>
-**DECL** "**Static\_1**" SIGNAL\_NODE\_DECL guid='`1610612737`' role=dependency<br>
+**DECL** "**Static\_1**" SIGNAL\_NODE\_DECL guid='`1610612737`' role=dependency
+
+## Graphs
+
 **GRAPH** '*All\_Composite*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=26<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node*' ENTITY\_NODE\_GRAPH guid='`1610612737`' nodes=1 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node(2)*' ENTITY\_NODE\_GRAPH guid='`1610612739`' nodes=1 role=dependency<br>
@@ -45,14 +55,22 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 **GRAPH** '<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1610612738`' nodes=1 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node(5)*' ENTITY\_NODE\_GRAPH guid='`1610612742`' nodes=1 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node(3)*' ENTITY\_NODE\_GRAPH guid='`1610612740`' nodes=1 role=dependency<br>
-**GRAPH** '<u>\<composite\></u>*Create Composite Node(7)*' ENTITY\_NODE\_GRAPH guid='`1610612744`' nodes=1 role=dependency<br>
+**GRAPH** '<u>\<composite\></u>*Create Composite Node(7)*' ENTITY\_NODE\_GRAPH guid='`1610612744`' nodes=1 role=dependency
+
+## Variables
+
 **GRAPH\_VARIABLE** '*All\_Composite*' '**Static\_Graph**' : *L\<Gid\>* = \[\]
 
 # FILE `test_composite.gia`
 
+## Graphs
+
 **GRAPH** '*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=7<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node*' ENTITY\_NODE\_GRAPH guid='`1610612900`' nodes=4 role=dependency<br>
-**GRAPH** '<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1610612901`' nodes=1 role=dependency<br>
+**GRAPH** '<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1610612901`' nodes=1 role=dependency
+
+## Resources
+
 **RESOURCE** "**test\_skill**" SKILL guid='`1098907649`' parent=\[normal\]<br>
 **RESOURCE** "**prefab\_test**" OBJECT guid='`1077936129`' parent=(entities: **1**)<br>
 **RESOURCE** "**entity\_test**" OBJECT\_ENTITY guid='`1077936131`' parent=(1077936129:"**prefab\_test**")<br>
@@ -70,14 +88,22 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 **RESOURCE** "**Network Status**" UI\_CONTROL guid='`1073741836`'<br>
 **RESOURCE** "**Struggle Button**" UI\_CONTROL guid='`1073741837`'<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL guid='`1073741838`'<br>
-**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741839`'<br>
+**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741839`'
+
+## Variables
+
 **GRAPH\_VARIABLE** '*New Node Graph*' '**Var\_1**' : *Int* = 1
 
 # FILE `test_composite.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=7<br>
 **GRAPH** /(default)/'<u>\<composite\></u>*Create Composite Node*' ENTITY\_NODE\_GRAPH guid='`1610612900`' nodes=4<br>
-**GRAPH** /(default)/'<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1610612901`' nodes=1<br>
+**GRAPH** /(default)/'<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1610612901`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -121,16 +147,23 @@ MOUNT '*Flows*' -\> OBJECT\_ENTITY "**Empty Model**" entity
 **RESOURCE** "**Network Status**" UI\_CONTROL guid='`1073741836`'<br>
 **RESOURCE** "**Struggle Button**" UI\_CONTROL guid='`1073741837`'<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL guid='`1073741838`'<br>
-**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741839`'<br>
+**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741839`'
+
+## Variables
+
 **GRAPH\_VARIABLE** '*New Node Graph*' '**Var\_1**' : *Int* = 1
 
 # FILE `test_remap.gia`
+
+## Graphs
 
 **GRAPH** '<u>\<composite\></u>*Test\_Double*' ENTITY\_NODE\_GRAPH guid='`1610612765`' nodes=3 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*Test\_Remap*' ENTITY\_NODE\_GRAPH guid='`1610612748`' nodes=2 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*Test\_Triple*' ENTITY\_NODE\_GRAPH guid='`1610612756`' nodes=3 role=dependency
 
 # FILE `var_change.gia`
+
+## Graphs
 
 **GRAPH** '*VAR\_TEST*' ENTITY\_NODE\_GRAPH guid='`1073741841`' nodes=7<br>
 **GRAPH** '<u>\<composite\></u>*VAR\_TEST\_1*' ENTITY\_NODE\_GRAPH guid='`1610612743`' nodes=1 role=dependency<br>

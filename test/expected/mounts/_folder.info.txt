@@ -8,6 +8,7 @@ mode                   beyond
 level_name             composite_folders
 node_db_version        7.3.0
 stage_id               1073741852
+## Contents
 resources              126
 graphs                 30
 nodes                  0
@@ -16,6 +17,7 @@ declarations           30
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=1 size=1.17 kb (0.90%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.03%)
 CLASS ENTITY_NODE_GRAPH class=9 count=30 size=0.67 kb (0.52%)
@@ -34,6 +36,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=3.66 kb (2.81%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.82 kb (1.40%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.04 kb (0.03%)
 CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (0.22%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.01%) description='level name'
 SECTION root.4 resources=3 size=2.32 kb (1.79%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=6.46 kb (4.97%) description='entities placed in the level, plus the stage, player and character entities'
@@ -67,6 +70,7 @@ SECTION root.43 resources=0 size=0.01 kb (0.01%) description='engine version'
 SECTION root.45 resources=0 size=0.20 kb (0.16%)
 SECTION root.46 resources=0 size=0.11 kb (0.08%)
 SECTION root.50 resources=0 size=0.00 kb (0.00%)
+## Folders
 FOLDER /(default)/ graphs=3
 FOLDER /A/ graphs=3
 FOLDER /B/ graphs=3
@@ -90,6 +94,7 @@ node_db_version        7.3.0
 stage_id               1073741848
 origin_id              1073741847
 created                2026-10-03T13:15:29Z
+## Contents
 resources              101
 graphs                 30
 nodes                  11
@@ -98,6 +103,7 @@ declarations           6
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=6 size=3.23 kb (7.42%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (8.18%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.08%)
@@ -130,6 +136,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.12%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.43%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (4.54%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.07%)
+## Sections
 SECTION root.2 resources=0 size=0.01 kb (0.03%) description='level name'
 SECTION root.4 resources=8 size=4.44 kb (10.21%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=3.19 kb (7.32%) description='entities placed in the level, plus the stage, player and character entities'
@@ -151,7 +158,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='level settings'
 SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.14 resources=0 size=0.08 kb (0.18%)
 SECTION root.15 resources=22 size=13.98 kb (32.12%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=5.76 kb (13.24%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=5.76 kb (13.24%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=1 size=0.08 kb (0.19%) description='cameras'
 SECTION root.22 resources=0 size=0.02 kb (0.06%) description='component names'
 SECTION root.23 resources=0 size=0.01 kb (0.02%)
@@ -163,6 +170,7 @@ SECTION root.38 resources=0 size=0.01 kb (0.02%)
 SECTION root.43 resources=0 size=0.01 kb (0.02%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.06%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
+## Folders
 FOLDER /(default)/ graphs=16 resources=8
 FOLDER /B/ graphs=1
 FOLDER /C/ graphs=2
@@ -197,6 +205,7 @@ engine_version         7.1.0
 mode                   beyond
 export_name            test_folders.gia
 node_db_version        7.3.0
+## Contents
 resources              61
 primary                41
 dependencies           20
@@ -207,6 +216,7 @@ declarations           6
 structs                0
 mounts                 4
 unresolved_node_types  0
+## Resources
 CLASS OBJECT_ENTITY class=3 count=4 size=2.48 kb (11.73%)
 CLASS STATIC_ENTITY class=3 count=1 size=0.46 kb (2.18%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.59 kb (17.00%)
@@ -247,6 +257,7 @@ node_db_version        7.3.0
 stage_id               1073741846
 origin_id              1073741845
 created                2026-10-01T13:49:48Z
+## Contents
 resources              77
 graphs                 25
 nodes                  14
@@ -255,6 +266,7 @@ declarations           6
 structs                0
 mounts                 4
 unresolved_node_types  0
+## Resources
 CLASS OBJECT_ENTITY class=3 count=4 size=2.26 kb (7.87%)
 CLASS STATIC_ENTITY class=3 count=1 size=0.41 kb (1.44%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (12.40%)
@@ -285,6 +297,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.18%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.65%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (6.89%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.11%)
+## Sections
 SECTION root.2 resources=0 size=0.01 kb (0.05%) description='level name'
 SECTION root.4 resources=2 size=1.21 kb (4.23%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=16 size=5.86 kb (20.42%) description='entities placed in the level, plus the stage, player and character entities'
@@ -317,6 +330,7 @@ SECTION root.38 resources=0 size=0.01 kb (0.02%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.05 kb (0.16%)
 SECTION root.50 resources=0 size=0.00 kb (0.02%)
+## Folders
 FOLDER /(default)/ graphs=12
 FOLDER /New Folder/ graphs=12
 FOLDER /My/ graphs=1
@@ -333,6 +347,7 @@ node_db_version        7.3.0
 stage_id               1073741844
 origin_id              1073741841
 created                2026-09-29T21:31:25Z
+## Contents
 resources              84
 graphs                 9
 nodes                  0
@@ -341,6 +356,7 @@ declarations           0
 structs                0
 mounts                 20
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=5 size=2.58 kb (4.63%)
 CLASS OBJECT_ENTITY class=3 count=5 size=2.78 kb (4.98%)
 CLASS STATIC_ENTITY class=3 count=3 size=1.21 kb (2.18%)
@@ -364,6 +380,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.09%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.37%)
 CLASS GIL_PLAYER_ENTITY class=- count=12 size=2.66 kb (4.77%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.06%)
+## Sections
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='level name'
 SECTION root.4 resources=13 size=7.50 kb (13.46%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=26 size=11.85 kb (21.28%) description='entities placed in the level, plus the stage, player and character entities'
@@ -382,7 +399,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='level settings'
 SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.14 resources=0 size=0.08 kb (0.14%)
 SECTION root.15 resources=12 size=25.00 kb (44.87%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=0.17 kb (0.30%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=0.17 kb (0.30%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=1 size=0.08 kb (0.15%) description='cameras'
 SECTION root.22 resources=0 size=0.04 kb (0.08%) description='component names'
 SECTION root.23 resources=0 size=0.01 kb (0.02%)
@@ -394,4 +411,5 @@ SECTION root.38 resources=0 size=0.01 kb (0.01%)
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='engine version'
 SECTION root.46 resources=0 size=0.09 kb (0.16%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
+## Folders
 FOLDER /(default)/ graphs=9 resources=7

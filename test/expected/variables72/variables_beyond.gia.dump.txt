@@ -1,3 +1,4 @@
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Custom Player Template" PLAYER_TEMPLATE guid='1086324738'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
@@ -14,6 +15,7 @@ RESOURCE "Removed" OBJECT_ENTITY guid='1077936135' parent=(1077936129:"Empty Mod
 RESOURCE "Empty Model" OBJECT_ENTITY guid='1077936136' parent=(10005018)
 RESOURCE "Basic" CREATION_ENTITY guid='1082130436' parent=(1082130433:"Basic")
 RESOURCE "Complex" CREATION_ENTITY guid='1082130438' parent=(1082130434:"Complex")
+## Variables
 VARIABLE Player 1086324737:"Default Template" 'On_Player' : Str = '1'
 VARIABLE Player 1086324738:"Custom Player Template" 'Custom_Player' : Str = '3'
 VARIABLE Character 1090519041:"Default Template(Edit Character)" 'On_Character' : Str = '2'

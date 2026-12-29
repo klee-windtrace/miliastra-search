@@ -67,6 +67,9 @@ export const STYLES = {
   jsString:   { ansi: ['yellow'],              md: 'code',   quote: '"' },  // "MyVar", "Loop_Body", "node_0002"
   jsComment:  { ansi: ['gray'],                md: 'italic' },    // // generated notes: (default), enum names, callers
   jsUserComment: { ansi: ['blue'],             md: 'italic' },    // /// the comment the author wrote on a node
+  // ---- attributes (attr) ----
+  effectName: { ansi: ['brightYellow'],        md: 'none' },      // the effect of a unit status
+  listName:   { ansi: ['green'],               md: 'none',   quote: '"' },  // a status in a Replace / Yield list
   // ---- calls ----
   callName:   { ansi: ['bold', 'brightGreen'], md: 'bold' },      // the name column: signal, composite or node
   compositeRef:{ ansi: ['yellow'],             md: 'italic', quote: "'" },  // a composite as the source or target of a wire

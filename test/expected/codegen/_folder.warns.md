@@ -28,8 +28,7 @@ prefabs (OBJECT): 1/1000
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '<u>\<status\></u>*Status*': 35/3000 nodes \[`codetest_2.gia`\]<br>
 '*New Node Graph*': 30/3000 nodes \[`codetest_1.gia`\]<br>
 '*Graph*': 27/3000 nodes \[`data_order.gia`\]<br>

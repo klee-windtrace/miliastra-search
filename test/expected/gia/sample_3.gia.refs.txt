@@ -1,3 +1,4 @@
+## struct
 struct           "Structure"                        defined guid=1077936129 fields=Add variable 1
                                                     2 field-type: Structure_1.Add variable 3; Structure_1.Add variable 4
                                                     1 modify: ['Structs']

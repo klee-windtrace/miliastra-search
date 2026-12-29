@@ -22,9 +22,9 @@ test('refs prints only its reference tables: no findings, limits or top-graphs s
 
 test('warns prints findings, limits and top graphs, and no reference tables', () => {
   const out = cli('warns', s2).stdout;
-  assert.match(out, /^# findings$/m);
+  assert.match(out, /^## findings$/m);
   assert.match(out, /^INFO {2}catch-all-listener: /m);
-  assert.match(out, /^# limits$/m);
+  assert.match(out, /^## limits$/m);
   assert.match(out, /^signals: 2\/99 declared$/m);
   assert.match(out, /^top graphs by node count/m);
   assert.doesNotMatch(out, /^signal +"Signal_1"/m);
@@ -42,8 +42,8 @@ test('a struct nothing in the graphs uses is not reported: uses of a struct outs
 
 test('warns: a file without findings says so; the limits stay', () => {
   const out = cli('warns', clean).stdout;
-  assert.match(out, /^# findings\n\(no findings\)$/m);
-  assert.match(out, /^# limits$/m);
+  assert.match(out, /^## findings\n\(no findings\)$/m);
+  assert.match(out, /^## limits$/m);
 });
 
 test('warns --top-graphs N; the option means nothing for refs', () => {
@@ -55,7 +55,7 @@ test('warns --top-graphs N; the option means nothing for refs', () => {
 
 test('warns --kind/--name keep only the matching findings (and print no limits); refs --sort-desc does not apply to warns', () => {
   const sig = cli('warns', '--kind', 'signal', s2).stdout;
-  assert.doesNotMatch(sig, /# limits/);
+  assert.doesNotMatch(sig, /## limits/);
   assert.doesNotMatch(sig, /catch-all-listener/, 'that finding is about a timer, not a signal');
   const timer = cli('warns', '--kind', 'timer', s2).stdout;
   assert.match(timer, /catch-all-listener/);
@@ -89,7 +89,7 @@ test('warns shows file names per finding when several files are scanned; grep wo
 test('--help documents info and warns first-class and scopes the options', () => {
   const h = cli('--help').stdout;
   const modes = [...h.matchAll(/^  miliastra-search (\w+) /gm)].map((m) => m[1]);
-  assert.deepEqual(modes, ['info', 'dump', 'refs', 'calls', 'warns', 'code', 'check', 'raw', 'all', 'llm']);
+  assert.deepEqual(modes, ['info', 'dump', 'attr', 'refs', 'calls', 'warns', 'code', 'check', 'raw', 'all', 'llm']);
   assert.match(h, /^warns, all:\n  --top-graphs/m);
   assert.match(h, /^info, all:\n  --short[^\n]*\n  --show-tag/m);
   assert.match(h, /^refs, all:\n  --sort-desc/m);

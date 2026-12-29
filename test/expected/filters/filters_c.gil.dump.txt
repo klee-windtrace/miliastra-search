@@ -1,3 +1,4 @@
+## Graphs
 GRAPH /(default)/'<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH guid='1082130461' nodes=1
 GRAPH /(default)/'<filter>Character Hidden' BOOLEAN_FILTER_GRAPH guid='1082130458' nodes=1
 GRAPH /(default)/'<filter>Creation Invisible' BOOLEAN_FILTER_GRAPH guid='1082130456' nodes=1
@@ -9,6 +10,7 @@ GRAPH /(default)/'<filter>Object Invisible' BOOLEAN_FILTER_GRAPH guid='108213045
 GRAPH /(default)/'<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH guid='1082130435' nodes=1
 GRAPH /(default)/'<filter>Timed_Bool' BOOLEAN_FILTER_GRAPH guid='1082130454' nodes=1
 GRAPH /(default)/'<filter>Scan_Int' INTEGER_FILTER_GRAPH guid='1082130436' nodes=1
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'

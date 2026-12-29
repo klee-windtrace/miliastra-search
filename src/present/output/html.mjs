@@ -83,8 +83,9 @@ export function makeHtmlFormatter() {
         switch (b.t) {
           case 'title': body.push(`<h1>${inline(b.spans)}</h1>`); break;
           case 'heading': {
-            const id = b.level <= 2 ? slug(b.spans) : null;
-            if (b.level === 2) toc.push({ id, spans: b.spans });
+            const listed = b.level === 2 || b.toc; // `toc`: a section heading that sits a level down (the all report)
+            const id = b.level <= 2 || listed ? slug(b.spans) : null;
+            if (listed) toc.push({ id, spans: b.spans });
             body.push(`<h${b.level}${id ? ` id="${id}"` : ''}>${inline(b.spans)}</h${b.level}>`); break;
           }
           case 'para': body.push(`<p>${inline(b.spans)}</p>`); break;

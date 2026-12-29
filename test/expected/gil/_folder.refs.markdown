@@ -11,29 +11,27 @@ Scanned 8 files:
 - `stage_7.gil`
 - `stage_9.gil`
 
-## References
-
-### `composite` (2)
+## `composite` (2)
 
 | composite | call |
 | --- | --- |
 | "**Create Composite Node**" | **4**<br>'*New Node Graph*' |
 | "**Create Composite Node(1)**" | **2**<br>'*New Node Graph*' |
 
-### `custom_variable` (1)
+## `custom_variable` (1)
 
 | custom\_variable | Type | get | set |
 | --- | --- | --- | --- |
 | "**test**" | *Int* | **2**<br>'<u>\<filter\></u>*New Filter Node Graph\_1*' | **0** |
 
-### `graph_variable` (2)
+## `graph_variable` (2)
 
 | graph\_variable | Type | Graph | get | set |
 | --- | --- | --- | --- | --- |
 | "**Graph\_Var**" | *Ety* | '*Graph*' | **1** | **0** |
 | "**Graph\_Var**" | *Ety* | '*Graph*' | **1** | **0** |
 
-### `literal_id` (4)
+## `literal_id` (4)
 
 | literal\_id | Ref |
 | --- | --- |
@@ -42,7 +40,7 @@ Scanned 8 files:
 | "**Cfg:6**" | **2**<br>'*Send*' |
 | "**Pfb:5**" | **2**<br>'*Send*' |
 
-### `signal` (3)
+## `signal` (3)
 
 | signal | listen | send |
 | --- | --- | --- |
@@ -50,7 +48,7 @@ Scanned 8 files:
 | "**Signal\_2**" | **4**<br>'*Both*'<br>'*Receive*' | **4**<br>'*Both*'<br>'*Send*' |
 | "**Signal\_3**" | **0** | **0** |
 
-### `struct` (6)
+## `struct` (6)
 
 | struct | Definition | modify | field-type | assemble | split |
 | --- | --- | --- | --- | --- | --- |
@@ -61,7 +59,7 @@ Scanned 8 files:
 | "**Structure\_1**" | guid=1077936130 fields=Add variable 1\|Add variable 2\|Add variable 3\|Add variable 4 | **1**<br>'*Structs*' |   | **1**<br>'*Structs*' | **1**<br>'*Structs*' |
 | "**Structure**" | guid=1077936129 fields= |   |   |   |   |
 
-### `timer` (1)
+## `timer` (1)
 
 | timer | listen |
 | --- | --- |

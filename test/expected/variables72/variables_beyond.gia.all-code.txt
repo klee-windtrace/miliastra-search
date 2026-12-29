@@ -1,5 +1,5 @@
 # INFO
-# FILE variables_beyond.gia
+## FILE variables_beyond.gia
 format                 gia
 detected_by            header
 file_size              13187
@@ -12,6 +12,7 @@ export_tag             909814789-1794320179-1073741873-\variables_beyond.gia
 uid                    909814789
 time                   1794320179
 file_id                1073741873
+### Contents
 resources              16
 primary                14
 dependencies           2
@@ -22,6 +23,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=1 size=0.60 kb (4.69%)
 CLASS CREATION class=2 count=2 size=1.72 kb (13.37%)
 CLASS OBJECT_ENTITY class=3 count=6 size=3.82 kb (29.69%)
@@ -31,6 +33,7 @@ CLASS PLAYER_TEMPLATE class=18 count=2 size=0.59 kb (4.61%)
 CLASS CHARACTER_TEMPLATE class=19 count=2 size=2.24 kb (17.37%)
 
 # DUMP
+### Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 RESOURCE "Custom Player Template" PLAYER_TEMPLATE class=18 guid='1086324738'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
@@ -47,6 +50,7 @@ RESOURCE "Removed" OBJECT_ENTITY class=3 guid='1077936135' parent=(1077936129:"E
 RESOURCE "Empty Model" OBJECT_ENTITY class=3 guid='1077936136' parent=(10005018)
 RESOURCE "Basic" CREATION_ENTITY class=4 guid='1082130436' parent=(1082130433:"Basic")
 RESOURCE "Complex" CREATION_ENTITY class=4 guid='1082130438' parent=(1082130434:"Complex")
+### Variables
 VARIABLE Player 1086324737:"Default Template" 'On_Player' : Str = '1'
 VARIABLE Player 1086324738:"Custom Player Template" 'Custom_Player' : Str = '3'
 VARIABLE Character 1090519041:"Default Template(Edit Character)" 'On_Character' : Str = '2'
@@ -62,28 +66,32 @@ VARIABLE_CHANGE 1077936136:"Empty Model" (10005018) 'On_Entity' add: Str = '9'
 VARIABLE_CHANGE 1082130436:"Basic" (1082130433:"Basic") 'add' add: Str = ''
 VARIABLE_CHANGE 1082130438:"Complex" (1082130434:"Complex") 'add' add: Str = ''
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 (none)
-# execution node calls
+### execution nodes
 (none)
-# data node reads
+### data nodes
 (none)
 
 # WARNS
-# findings
+### findings
 INFO  custom-variable-type-conflict: custom variable "On_Prefab" is declared with 2 different types: Str on "Empty Model", "Same", "Value", +1 more; Int on "Type"
 
-# unused resources
+### unused resources
 (no unused graphs or prefabs)
 
-# limits
+### limits
 prefabs (OBJECT): 1/1000
 dynamic entities (OBJECT_ENTITY): 6/3000
 CLASS: 1/100

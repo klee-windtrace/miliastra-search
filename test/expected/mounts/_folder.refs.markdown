@@ -8,9 +8,7 @@ Scanned 5 files:
 - `test_folders.gil`
 - `test_mount.gil`
 
-## References
-
-### `composite` (38)
+## `composite` (38)
 
 | composite | call |
 | --- | --- |
@@ -53,7 +51,7 @@ Scanned 5 files:
 | "**Tab B - 06**" | **0** |
 | "**Tab C - 05**" | **0** |
 
-### `literal_id` (5)
+## `literal_id` (5)
 
 | literal\_id | Variables |
 | --- | --- |
@@ -63,7 +61,7 @@ Scanned 5 files:
 | "**Pfb:20001849**" | **1**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**" |
 | "**Pfb:20002302**" | **1**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**" |
 
-### `mount` (10)
+## `mount` (10)
 
 | mount | entity | player | character |
 | --- | --- | --- | --- |
@@ -81,7 +79,7 @@ Scanned 5 files:
 | --- | --- |
 | '<u>\<status\></u>*Mounted\_Status*' | **1**<br>UNIT\_STATUS:"**Status\_Mounted**" |
 
-### `signal` (1)
+## `signal` (1)
 
 | signal | listen | send |
 | --- | --- | --- |

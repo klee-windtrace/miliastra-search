@@ -29,7 +29,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -47,7 +47,7 @@
 | GIL\_PLAYER\_ENTITY | - | **17** | 4.22 kb (22.59%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.17%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -110,7 +110,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -151,7 +151,7 @@
 | mounts | 1 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -175,7 +175,7 @@
 | GIL\_PLAYER\_ENTITY | - | **17** | 4.81 kb (10.61%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.07%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -213,7 +213,7 @@
 | root.50 | **0** | 0.00 kb (0.01%) |   |
 | root.54 | **2** | 0.19 kb (0.42%) | mirrored saves |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -253,7 +253,7 @@
 | mounts | 2 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -308,7 +308,7 @@
 | GIL\_PLAYER\_NOTIFICATION | - | **1** | 0.05 kb (0.06%) |
 | GIL\_RESPAWN\_POINT | - | **2** | 0.06 kb (0.09%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -335,7 +335,7 @@
 | root.12 | **2** | 0.05 kb (0.07%) | global timers |
 | root.14 | **0** | 0.16 kb (0.21%) |   |
 | root.15 | **31** | 20.14 kb (26.94%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 1.58 kb (2.11%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 1.58 kb (2.11%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.20 kb (0.27%) | cameras |
 | root.20 | **0** | 0.98 kb (1.31%) |   |
 | root.21 | **0** | 0.01 kb (0.01%) |   |
@@ -358,7 +358,7 @@
 | root.54 | **1** | 0.04 kb (0.06%) | mirrored saves |
 | root.55 | **1** | 0.05 kb (0.07%) | player notifications |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -396,7 +396,7 @@
 | mounts | 1 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -478,7 +478,7 @@
 | mounts | 2 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -533,7 +533,7 @@
 | GIL\_PLAYER\_NOTIFICATION | - | **1** | 0.05 kb (0.06%) |
 | GIL\_RESPAWN\_POINT | - | **2** | 0.06 kb (0.09%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -560,7 +560,7 @@
 | root.12 | **2** | 0.05 kb (0.07%) | global timers |
 | root.14 | **0** | 0.16 kb (0.21%) |   |
 | root.15 | **31** | 20.14 kb (26.95%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 1.58 kb (2.11%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 1.58 kb (2.11%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.20 kb (0.27%) | cameras |
 | root.20 | **0** | 0.98 kb (1.31%) |   |
 | root.22 | **0** | 0.28 kb (0.37%) | component names |
@@ -582,7 +582,7 @@
 | root.54 | **1** | 0.04 kb (0.06%) | mirrored saves |
 | root.55 | **1** | 0.05 kb (0.07%) | player notifications |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -620,7 +620,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |

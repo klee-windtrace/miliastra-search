@@ -1,5 +1,5 @@
 # INFO
-# FILE codetest_2.gia
+## FILE codetest_2.gia
 format                 gia
 detected_by            header
 file_size              6553
@@ -8,6 +8,7 @@ engine_version         7.1.0
 mode                   beyond
 export_name            codetest_2.gia
 node_db_version        7.3.0
+### Contents
 resources              21
 primary                1
 dependencies           20
@@ -18,11 +19,13 @@ declarations           10
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=10 size=2.47 kb (38.64%)
 CLASS COMPOSITE_NODE_DECL class=12 count=10 size=1.75 kb (27.35%)
 CLASS STATUS_NODE_GRAPH class=22 count=1 size=2.10 kb (32.79%)
 
 # DUMP
+### Graphs
 GRAPH '<status>Status' STATUS_NODE_GRAPH class=22 guid='1073741830' kind=21001 service=20003 nodes=17
 GRAPH '<composite>Calling Twice' ENTITY_NODE_GRAPH class=9 guid='1610612743' kind=21002 service=20000 nodes=3 role=dependency decl='1610612743'
 GRAPH '<composite>Exposed Computed' ENTITY_NODE_GRAPH class=9 guid='1610612748' kind=21002 service=20000 nodes=2 role=dependency decl='1610612748'
@@ -34,9 +37,15 @@ GRAPH '<composite>Terminal' ENTITY_NODE_GRAPH class=9 guid='1610612739' kind=210
 GRAPH '<composite>Two Exclusive Outs' ENTITY_NODE_GRAPH class=9 guid='1610612742' kind=21002 service=20000 nodes=1 role=dependency decl='1610612742'
 GRAPH '<composite>Two In One Out' ENTITY_NODE_GRAPH class=9 guid='1610612741' kind=21002 service=20000 nodes=2 role=dependency decl='1610612741'
 GRAPH '<composite>With Event' ENTITY_NODE_GRAPH class=9 guid='1610612744' kind=21002 service=20000 nodes=4 role=dependency decl='1610612744'
+### Variables
 GRAPH_VARIABLE '<status>Status' 'gvar' : Int = 1
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "Calling Twice"                    1 call: ['<status>Status']
 composite        "Exposed Computed"                 1 call: ['<status>Status']
 composite        "Exposed Local"                    1 call: ['<status>Status']
@@ -47,17 +56,20 @@ composite        "Terminal"                         1 call: ['<status>Status']
 composite        "Two Exclusive Outs"               1 call: ['<status>Status']
 composite        "Two In One Out"                   1 call: ['<status>Status']
 composite        "With Event"                       1 call: ['<status>Status']
+### custom_variable
 custom_variable  "none"                             0 get: [], 0 set: [], 1 trigger: ['<composite>With Event']
 custom_variable  "x" (Bol)                          0 get: [], 0 set: [], 1 trigger: ['<status>Status']
 custom_variable  "y" (Bol)                          0 get: [], 0 set: [], 1 trigger: ['<status>Status']
 custom_variable  "z" (Bol)                          0 get: [], 0 set: [], 1 trigger: ['<status>Status']
+### graph_variable
 graph_variable   "gvar" (Int)                       ['<status>Status']: 0 get, 1 set, 1 trigger
+### timer
 timer            "timer"                            0 start: [], 0 stop: [], 1 listen: ['<composite>With Event']
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 Calling Twice                            '<status>Status'                         $0029  in(0) <= 'Two In One Out'$0021  out(0) => 'With Event'$0036
 Exposed Computed                         '<status>Status'                         $0054  in(0) <= 'Exposed Native'$0046  out(0) => void; used: Result
 Exposed Local                            '<status>Status'                         $0042  in(0) <= void; Target_Entity = null (default)  out(0) => 'Exposed Native'$0046; used: Value
@@ -68,43 +80,15 @@ Terminal                                 '<status>Status'                       
 Two Exclusive Outs                       '<status>Status'                         $0025  in(0) <= 'Linear Flow'$0012; Condition = false  out(Yes) => 'Terminal'$0015; out(No) => 'Two In One Out'$0021 in(0)
 Two In One Out                           '<status>Status'                         $0021  in(0) <= 'Two Exclusive Outs'$0025 out(No); in(1) <= 'Linear Flow'$0012  out(0) => 'Calling Twice'$0029
 With Event                               '<status>Status'                         $0036  in(0) <= 'Calling Twice'$0029  out(0) => Set_Custom_Variable<"x">$0034
-# event nodes
-When_Timer_Is_Triggered                  '<composite>With Event'                  $0030  out(0) => Multiple_Branches$0031; used: Timer_Name; dropped: Event_Source_Entity, Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
-When_Unit_Status_Changes                 '<status>Status'                         $0001  out(0) => Multiple_Branches$0002; used: Event_Source_Entity, Unit_Status_Config_ID, Applier_Entity, Original_Status_Stacks; dropped: Event_Source_GUID, Infinite_Duration, Remaining_Status_Duration, Remaining_Status_Stacks, Slot_ID
-# execution node calls
-Add_Unit_Status                          UNUSED '<composite>Exposed Computed'     $0048  in(0) <= entry(0); Applier_Entity = null (default); Application_Target_Entity = null (default); Unit_Status_Config_ID = null (default); Applied_Stacks = 0 (default); Unit_Status_Parameter_Dictionary = {} (default)  out(0) => exit(0); used: Slot_ID; dropped: Application_Result
-Break_Loop                               '<composite>Terminal'                    $0013  in(0) <= entry(0)  out(0) => void
-Consume_Gift_Box                         UNUSED '<composite>Exposed Native'       $0044  in(0) <= entry(0); Player_Entity <= In.Player_Entity; Gift_Box_Index = 1; Consumption_Quantity = 1  out(0) => exit(0); used: Consume
-Double_Branch                            '<composite>Calling Twice'               $0001  in(0) <= Double_Branch$0019 out(No), Double_Branch$0022 out(Yes); Condition = false  out(Yes) => void; out(No) => exit(0)
-Double_Branch                            '<composite>Calling Twice'               $0019  in(0) <= entry(0); Condition = false  out(Yes) => void; out(No) => Double_Branch$0022, Double_Branch$0001
-Double_Branch                            '<composite>Calling Twice'               $0022  in(0) <= Double_Branch$0019 out(No); Condition = true  out(Yes) => Double_Branch$0001; out(No) => void
-Double_Branch                            '<composite>Two Exclusive Outs'          $0010  in(0) <= entry(0); Condition <= In.Condition  out(Yes) => exit(Yes); out(No) => exit(No)
-Forwarding_Event                         UNUSED '<composite>Exposed Local'        $0038  in(0) <= entry(0); Target_Entity <= In.Target_Entity  out(0) => exit(0)
-Multiple_Branches                        '<status>Status'                         $0002  in(0) <= When_Unit_Status_Changes$0001; Control_Expression <= When_Unit_Status_Changes$0001.Original_Status_Stacks  out(Default) => void; out(0) => Remove_Unit_Status$0003
-Multiple_Branches                        '<composite>With Event'                  $0031  in(0) <= When_Timer_Is_Triggered$0030; Control_Expression <= When_Timer_Is_Triggered$0030.Timer_Name  out(Default) => void; out(timer) => exit(0)
-Print_String                             '<composite>Two In One Out'              $0017  in(0) <= entry(0); String = "First"  out(0) => exit(0)
-Print_String                             '<composite>Two In One Out'              $0018  in(0) <= entry(1); String = "Second"  out(0) => exit(0)
-Remove_Unit_Status                       '<status>Status'                         $0003  in(0) <= Multiple_Branches$0002 out(0); Remove_Target_Entity <= When_Unit_Status_Changes$0001.Event_Source_Entity; Unit_Status_Config_ID <= When_Unit_Status_Changes$0001.Unit_Status_Config_ID; Removal_Method = Enum(All Coexisting Statuses With the Same Name); Removal_Reason = Enum(Dispelled) (default); Remover_Entity <= When_Unit_Status_Changes$0001.Applier_Entity  out(0) => Set_Node_Graph_Variable<"gvar">$0005
-Set_Custom_Variable<"none">              '<composite>With Event'                  $0032  in(0) <= entry(0); Target_Entity <= Get_Self_Entity$0033; Variable_Name = "none"; Variable_Value = undefined (default); Trigger_Event = true (default)  out(0) => void
-Set_Custom_Variable<"x">                 '<status>Status'                         $0034  in(0) <= 'With Event'$0036; Target_Entity = null (default); Variable_Name = "x"; Variable_Value <= 'Exposed Local'$0042; Trigger_Event <= 'Exposed Local'$0042  out(0) => Set_Custom_Variable<"y">$0039
-Set_Custom_Variable<"y">                 '<status>Status'                         $0039  in(0) <= Set_Custom_Variable<"x">$0034; Target_Entity = null (default); Variable_Name = "y"; Variable_Value <= 'Exposed Native'$0046; Trigger_Event <= 'Exposed Native'$0046  out(0) => Set_Custom_Variable<"z">$0040
-Set_Custom_Variable<"z">                 '<status>Status'                         $0040  in(0) <= Set_Custom_Variable<"y">$0039; Target_Entity = null (default); Variable_Name = "z"; Variable_Value <= 'Exposed Computed'$0054; Trigger_Event <= 'Exposed Computed'$0054  out(0) => void
-Set_Node_Graph_Variable<"gvar">          '<composite>Linear Flow'                 $0008  in(0) <= entry(0); Variable_Name = "gvar"; Variable_Value = 0; Trigger_Event = true  out(0) => exit(0)
-Set_Node_Graph_Variable<"gvar">          '<status>Status'                         $0005  in(0) <= Remove_Unit_Status$0003; Variable_Name = "gvar"; Variable_Value <= 'Simple Data'$0007; Trigger_Event = false  out(0) => 'Linear Flow'$0012
-# data node reads
-Get_Local_Variable                       '<composite>Exposed Local'               $0037  Initial_Value = true  used: Value; dropped: Local_Variable
-Get_Local_Variable                       '<composite>Simple Data'                 $0004  Initial_Value = 42  used: Value; dropped: Local_Variable
-Get_Self_Entity                          '<composite>With Event'                  $0033    used: Self_Entity
-Greater_Than                             '<composite>Exposed Computed'            $0047  Left_Value <= Add_Unit_Status$0048.Slot_ID; Right_Value <= Add_Unit_Status$0048.Slot_ID  used: Result
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 STATUS_NODE_GRAPH guid='1073741830' '<status>Status'
 
-# limits
+### limits
 composites: 10/1000 declared
 
 top graphs by node count:

@@ -1,10 +1,10 @@
-# findings
+## findings
 INFO  custom-variable-type-conflict: custom variable "On_Prefab" is declared with 2 different types: Str on "Empty Model", "Same", "Value", +1 more; Int on "Type"
 
-# unused resources
+## unused resources
 (no unused graphs or prefabs)
 
-# limits
+## limits
 prefabs (OBJECT): 1/1000
 dynamic entities (OBJECT_ENTITY): 6/3000
 CLASS: 1/100

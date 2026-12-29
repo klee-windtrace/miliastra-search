@@ -1,10 +1,10 @@
-# findings
+## findings
 (no findings)
 
-# unused resources
+## unused resources
 (no unused graphs or prefabs)
 
-# limits
+## limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50
 CLASS: 1/100

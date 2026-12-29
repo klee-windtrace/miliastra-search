@@ -1,3 +1,4 @@
+## composite
 composite        "Create Composite Node"            1 call: ['All_Composite']
 composite        "Create Composite Node(1)"         1 call: ['All_Composite']
 composite        "Create Composite Node(10)"        1 call: ['All_Composite']
@@ -24,9 +25,14 @@ composite        "Create Composite Node(6)"         1 call: ['All_Composite']
 composite        "Create Composite Node(7)"         1 call: ['All_Composite']
 composite        "Create Composite Node(8)"         1 call: ['All_Composite']
 composite        "Create Composite Node(9)"         1 call: ['All_Composite']
+## custom_variable
 custom_variable  "Static_Var" (Flt)                 1 get: ['All_Composite'], 1 set: ['All_Composite'], 1 trigger: ['<composite>Create Composite Node(15)'], 1 listen: ['All_Composite']
+## global_timer
 global_timer     "Static_Global"                    1 start: ['<composite>Create Composite Node(5)'], 1 stop: ['All_Composite'], 1 listen: ['All_Composite']
+## graph_variable
 graph_variable   "Static_Graph" (L<Gid>)            ['All_Composite']: 1 get, 1 set, 1 trigger, 1 listen
+## signal
 signal           "Static_1"                         1 listen: ['All_Composite'], 1 send: ['All_Composite']
 signal           "Static_2"                         1 listen: ['All_Composite'], 1 send: ['All_Composite']
+## timer
 timer            "Static_Timer" (onetime)           1 start: ['<composite>Create Composite Node(4)'], 1 stop: ['All_Composite'], 1 listen: ['All_Composite']

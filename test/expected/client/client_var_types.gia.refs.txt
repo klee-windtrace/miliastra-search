@@ -1,3 +1,4 @@
+## custom_variable
 custom_variable  "var_bool" (Bol)                   1 get: ['<skill>client_var_types'], 0 set: []
 custom_variable  "var_bool_list" (L<Bol>)           1 get: ['<skill>client_var_types'], 0 set: []
 custom_variable  "var_config" (Cfg)                 1 get: ['<skill>client_var_types'], 0 set: []

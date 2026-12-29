@@ -1,6 +1,8 @@
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=7
 GRAPH /(default)/'<composite>Create Composite Node' ENTITY_NODE_GRAPH guid='1073741826' nodes=1
 GRAPH /(default)/'<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH guid='1073741827' nodes=7
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'

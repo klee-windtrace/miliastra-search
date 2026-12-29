@@ -6,9 +6,7 @@ Scanned 3 files:
 - `filters_b.gia`
 - `filters_c.gil`
 
-## References
-
-### `mount` (29)
+## `mount` (29)
 
 | mount | filter |
 | --- | --- |

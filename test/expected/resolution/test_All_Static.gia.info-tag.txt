@@ -11,6 +11,7 @@ export_tag             909814789-1790670872-1073741839-\test_All_Static.gia
 uid                    909814789
 time                   1790670872
 file_id                1073741839
+## Contents
 resources              9
 primary                1
 dependencies           8
@@ -21,6 +22,7 @@ declarations           8
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=3.83 kb (56.86%)
 CLASS COMPOSITE_NODE_DECL class=12 count=4 size=1.52 kb (22.59%)
 CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.30 kb (19.32%)

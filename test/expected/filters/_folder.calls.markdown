@@ -12,7 +12,7 @@
 
 (none)
 
-## Execution node calls (20)
+## Execution nodes (20)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@
 | **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Tab\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
 | **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*VFX\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -55,7 +55,7 @@
 
 (none)
 
-## Execution node calls (11)
+## Execution nodes (11)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@
 | **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Timed\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
 | **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Scan\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -89,7 +89,7 @@
 
 (none)
 
-## Execution node calls (11)
+## Execution nodes (11)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -105,6 +105,6 @@
 | **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*Timed\_Bool*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
 | **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*Scan\_Int*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)

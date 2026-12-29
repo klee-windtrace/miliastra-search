@@ -18,14 +18,15 @@ const HELP = `miliastra-search - read Miliastra Wonderland .gil/.gia node graphs
 modes:
   miliastra-search info  <files|dirs...> [options]   the file itself: format, version, mode, names, how many resources of which class, level sections (with their sizes)
   miliastra-search dump  <files|dirs...> [options]   overview: one line per graph, declaration and resource (with the graphs mounted on it)
+  miliastra-search attr  <files|dirs...> [options]   attributes set in the editor: unit statuses with their settings and effects
   miliastra-search refs  <files|dirs...> [options]   reference index: what uses which variable, timer, signal, composite, struct, mounted graph, ...
   miliastra-search calls <files|dirs...> [options]   every node instance with its wires and values: tables of signal calls, composite calls, event
-                       nodes, execution node calls and data node reads
+                       nodes, execution nodes and data nodes
   miliastra-search warns <files|dirs...> [options]   findings (lint), resource/graph-size limits, the biggest graphs
   miliastra-search code  <files|dirs...> [options]   the code: every graph node by node, declarations, structs; no resource list
   miliastra-search check <files|dirs...> [options]   unknown-field census, unresolved nodes, findings
   miliastra-search raw   <file>          [options]   schema-less protobuf dump (works even if the schema is outdated)
-  miliastra-search all   <files|dirs...> [options]   info, dump (always with --details), refs, calls and warns one after the other (code too with --with-code)
+  miliastra-search all   <files|dirs...> [options]   info, dump (always with --details), attr, refs, calls (signals and composites) and warns one after the other
   miliastra-search llm   <files|dirs...>             everything for a language model to read: the all report without warns, in plain text, as short
                        pseudocode. It takes only --lang, --output and --tar (it sets --lenient --format text --short --dedup --tab --pseudocode
                        --optimize --lazy --with-code itself) and no saved report
@@ -36,11 +37,11 @@ the exit code is 1. Files with the same name (case-sensitive) are refused even f
 a saved report as input:
   miliastra-search <mode> <report.json> [options]    renders a report saved with --format json, without the game files. Only one report at a time (a
                        .json file in a directory is not picked up). The mode must be the report's own, or any part of an all report (info, dump,
-                       code, refs, calls, warns, all); check and raw cannot be rendered from a report. A warning line names the options that differ from
+                       attr, code, refs, calls, warns, all); check and raw cannot be rendered from a report. A warning line names the options that differ from
                        the ones the report was made with. --lenient reads a report that does not fit the format as far as possible.
                        The options that only change how something is shown (--details, --all-pins) work on a saved report too.
 
-grep over the output (info, dump, code, refs, calls, warns, check, raw, all):
+grep over the output (info, dump, attr, code, refs, calls, warns, check, raw, all):
   --search <text>    only print the output lines containing this text (case-insensitive; accepts two single quotes
                        as a double quote '' to simplify using on Windows; also for --match)
   --match <regexp>   only print the output lines matching this regular expression (case-insensitive, JavaScript syntax)
@@ -50,7 +51,7 @@ grep over the output (info, dump, code, refs, calls, warns, check, raw, all):
                        The search runs over the lines of the line formats (text, color, md, htm). In the document formats
                        (markdown, html) it keeps the matching table rows, list items and lines, with the headings above them
                        There is nothing to search in --format json: it cannot be combined with --search/--match
-  --no-file-prefix   with --search/--match, --key, info, dump, code, calls and all: with several files, do not prefix lines with "file:"
+  --no-file-prefix   with --search/--match, --key, info, dump, attr, code, calls and all: with several files, do not prefix lines with "file:"
 
 refs, warns, all (--name: calls too):
   --kind <k>         only this kind of reference (warns: of finding): ${KINDS.join(', ')}
@@ -68,7 +69,7 @@ info, all:
   --short            leave out the level sections and the class= terms of the resource classes
   --show-tag         also print the export tag incl. UID (and its parts); the tag is then part of the JSON report
   --key <key>        (info only) print only the value of one property of the File or Contents table (format, mode, level_name, resources, graphs, ...) or
-                       the count of one resource class (a Class name of "Resources by class"), as plain text whatever the --format;
+                       the count of one resource class (a Class name of "Resources"), as plain text whatever the --format;
                        for scripts, e.g. to sort stage files by mode or to name them after their level_name. Case-insensitive.
                        Exit code 1 when a file has no such key. With several files each value gets a "file:" prefix (see --no-file-prefix)
                        The export tag parts (export_tag, uid, time, file_id) are only there with --show-tag
@@ -101,16 +102,16 @@ code:
                        (a comment block that explains the conventions of the code opens the document)
 
 llm only:
-  --tar FILE         write FILE, a TAR archive of small text files, instead of the one text: llm.md (what is where), files.log, info/, dump/, refs/, calls/, warns/
+  --tar FILE         write FILE, a TAR archive of small text files, instead of the one text: llm.md (what is where), files.log, info/, dump/, attr/, refs/, calls/, warns/
                      (which the one text leaves out) and code/ with one file per graph. stdout lists the files with their lines and sizes. Not with --output
 
 all only:
-  --with-code        also the code view (heavy, rarely needed): after the other parts. --pseudocode, --expand, --optimize and --lazy apply to it as in code
+  --with-code        also the native node tables of calls, and the code view (heavy, rarely needed) after the other parts. --pseudocode, --expand, --optimize and --lazy apply to it as in code
 
 check only:
   --strict           exit 1 if anything is reported
 
-info, dump, code, refs, calls, warns, check, all (modes that decode a file):
+info, dump, attr, code, refs, calls, warns, check, all (modes that decode a file):
   --lang CODE        names language: CHS (or ZH), CHT, DE, EN, ES, FR, ID, IT, JP, KR, PT, RU, TH, TR, VI;
                      any case, those in the database (default EN)
   --db <nodes.json>  alternate node database
@@ -139,7 +140,7 @@ all modes:
 class UsageError extends Error {}
 
 // Modes are listed in this order; `all` is the mode made of the others.
-const MODES = ['info', 'dump', 'code', 'refs', 'calls', 'warns', 'check', 'raw'];
+const MODES = ['info', 'dump', 'attr', 'code', 'refs', 'calls', 'warns', 'check', 'raw'];
 const COMMANDS = [...MODES, 'all', 'llm'];
 // `llm` is `all` with these options and without the warns part; the language and the output file are its only options of its own
 const LLM_OPTIONS = { lenient: true, format: 'text', short: true, dedup: true, tab: true, pseudocode: true, optimize: true, lazy: true, 'with-code': true };

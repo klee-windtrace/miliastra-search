@@ -6,7 +6,7 @@
 // document formats show consecutive items of one kind as one table. The `Variables` section follows the items: a `GRAPH_VARIABLE` line per variable a graph
 // declares, a `VARIABLE` line per variable a prefab declares (and per published graph variable it sets itself, the graph in braces after the name) and a
 // `VARIABLE_CHANGE` line per way an entity differs from its prefab (three tables under one heading); variable names are 'single-quoted'.
-import { S, graph, graphLabelOf, flat, plain, sep } from './doc.mjs';
+import { S, graph, graphLabelOf, flat, plain, sep, marker } from './doc.mjs';
 import { f32, qs, valueSpans } from './values.mjs';
 import { printFileDocs } from './files.mjs';
 import { openingBlocks, unresolvedBlocks } from './notes.mjs';
@@ -33,7 +33,7 @@ function graphsBlocks(rows, details) {
     details && x.entry_slot != null ? field('entry_slot', S('metaValue', x.entry_slot)) : '', details && x.evaluation_interval != null ? field('evaluation_interval', S('metaValue', f32(x.evaluation_interval))) : '',
     x.description ? field('description', qs(x.description)) : ''];
   return [
-    { t: 'heading', level: 2, spans: `Graphs (${rows.length})`, recount: (n) => `Graphs (${n})`, text: null },
+    { t: 'heading', level: 2, spans: `Graphs (${rows.length})`, recount: (n) => `Graphs (${n})`, text: [[marker('# '), S('section', 'Graphs')]] },
     { t: 'table',
       cols: [{ title: 'Name' }, { title: 'Class' }, ...(details ? [{ title: 'Class id', align: 'right' }] : []), { title: 'Guid' }, ...(details ? [{ title: 'Kind', align: 'right' }, { title: 'Service', align: 'right' }] : []), { title: 'Nodes', align: 'right' },
         ...(withSlot ? [{ title: 'Entry slot', align: 'right' }] : []), ...(withEval ? [{ title: 'Evaluation interval', align: 'right' }] : []), ...(withDecl ? [{ title: 'Declaration' }] : []),
@@ -51,7 +51,7 @@ function declarationsBlocks(rows, details) {
   const line = (x) => [S('heading', 'DECL'), sep(), [S('declName', x.name), sep(), S('className', x.class_name), details ? field('class', x.class_id) : '', field('guid', S('guid', x.guid)), shown(x) ? field('category', x.category) : '',
     x.description ? field('description', qs(x.description)) : '', roleDep(x)]];
   return [
-    { t: 'heading', level: 2, spans: `Declarations (${rows.length})`, recount: (n) => `Declarations (${n})`, text: null },
+    { t: 'heading', level: 2, spans: `Declarations (${rows.length})`, recount: (n) => `Declarations (${n})`, text: [[marker('# '), S('section', 'Declarations')]] },
     { t: 'table',
       cols: [{ title: 'Name' }, { title: 'Class' }, ...(details ? [{ title: 'Class id', align: 'right' }] : []), { title: 'Guid' }, ...(withCat ? [{ title: 'Category' }] : []), ...(withRole ? [{ title: 'Role' }] : []), ...(withDesc ? [{ title: 'Description' }] : [])],
       rows: rows.map((x) => [S('declName', x.name), S('className', x.class_name), ...(details ? [String(x.class_id ?? '-')] : []), S('guid', x.guid), ...(withCat ? [shown(x) ? S('metaValue', x.category) : ''] : []),
@@ -90,7 +90,7 @@ function resourcesBlocks(rows, details, { dedup = false } = {}) {
     flat(parentSpans(x)).length ? field('parent', parentSpans(x)) : '', details && x.section ? field('section', x.section) : '', more ? [sep(), moreSpan(more)] : ''];
   const lines = entries.map((e) => [line(e), ...e.x.mounts.map((m) => mountLine(m, e.more))]);
   return [
-    { t: 'heading', level: 2, spans: `Resources (${rows.length})`, recount: (n) => `Resources (${n})`, text: null },
+    { t: 'heading', level: 2, spans: `Resources (${rows.length})`, recount: (n) => `Resources (${n})`, text: [[marker('# '), S('section', 'Resources')]] },
     { t: 'table', cols: [{ title: 'Name' }, { title: 'Class' }, ...(details ? [{ title: 'Class id', align: 'right' }] : []), { title: 'Guid' }, ...(details ? [{ title: 'Section' }] : []), ...(withParent ? [{ title: 'Parent' }] : []), ...(withFolders ? [{ title: 'Folder' }] : []), ...(withMounts ? [{ title: 'Mounted graphs' }] : [])],
       rows: entries.map(({ x, more }) => [S('declName', x.name), S('className', x.class_name), ...(details ? [x.class_id != null ? String(x.class_id) : '-'] : []), S('guid', x.guid), ...(details ? [x.section ? String(x.section) : ''] : []),
         ...(withParent ? [parentSpans(x)] : []), ...(withFolders ? [[folderSpan(x.folder), more ? moreSpan(more) : '']] : []), ...(withMounts ? [{ lines: x.mounts.map((m) => [S('metaValue', m.slot), ': ', mountedSpans(m)]) }] : [])]),
@@ -113,7 +113,7 @@ const changeSpans = (x) => [S('role', x.change), ':', sep(), S('typeName', x.typ
 /** The `Variables` section: the tables of what the graphs declare, what the prefabs declare and what entities change, under one heading (nothing when there are none). */
 function variablesBlocks({ graphs, prefabs, entities }) {
   if (!graphs.length && !prefabs.length && !entities.length) return [];
-  const blocks = [{ t: 'heading', level: 2, spans: 'Variables', text: null }];
+  const blocks = [{ t: 'heading', level: 2, spans: 'Variables', text: [[marker('# '), S('section', 'Variables')]] }];
   if (graphs.length) {
     blocks.push({ t: 'table', cols: [{ title: 'Graph' }, { title: 'Variable' }, { title: 'Type' }, { title: 'Value' }],
       rows: graphs.map((x) => [G(x.graph), S('variableName', x.name), [typeSpans(x), publicSpans(x)], valueSpans(x.value) ?? '']),

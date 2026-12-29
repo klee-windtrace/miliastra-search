@@ -7,7 +7,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_8<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;41<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br>
@@ -15,7 +18,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (14.62%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.30%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=0.71 kb (2.91%)<br>
@@ -33,7 +39,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.27%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.84%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.15 kb (8.82%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.22%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.19%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.19%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.27%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.49 kb (6.10%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.63 kb (14.88%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -59,7 +68,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.04%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.33%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.10%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.10%)
+
+## Folders
+
 FOLDER /Импортированные ресурсы/ graphs=2
 
 ---
@@ -73,7 +85,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Custom Tab\_1\_Save\_2<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;165<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;27<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;67<br>
@@ -81,7 +96,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;38<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS OBJECT class=1 count=5 size=2.73 kb (3.84%)<br>
 CLASS CREATION class=2 count=2 size=1.75 kb (2.47%)<br>
 CLASS OBJECT\_ENTITY class=3 count=3 size=1.73 kb (2.43%)<br>
@@ -136,7 +154,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.07%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.26%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=10 size=2.19 kb (3.09%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.05%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.41%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.41%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.03%) description='`level name`'<br>
 SECTION root.4 resources=12 size=7.57 kb (10.66%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=19 size=8.15 kb (11.49%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -160,7 +181,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='`level settings`
 SECTION root.12 resources=1 size=0.03 kb (0.04%) description='`global timers`'<br>
 SECTION root.14 resources=0 size=0.08 kb (0.11%)<br>
 SECTION root.15 resources=18 size=14.65 kb (20.64%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=1.46 kb (2.05%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=1.46 kb (2.05%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=2 size=0.16 kb (0.23%) description='`cameras`'<br>
 SECTION root.23 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.25 resources=0 size=0.16 kb (0.22%) description='`peripheral systems: score groups, achievements, leaderboards`'<br>
@@ -175,7 +196,10 @@ SECTION root.38 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='`engine version`'<br>
 SECTION root.44.1 resources=1 size=0.63 kb (0.89%) description='`scene templates, first list`'<br>
 SECTION root.44.2 resources=2 size=1.28 kb (1.80%) description='`scene templates, second list`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.03%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.03%)
+
+## Folders
+
 FOLDER /Import Assets/ graphs=25 resources=7<br>
 FOLDER /导入资产/ graphs=2
 
@@ -190,7 +214,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Custom Tab\_1\_Save<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;44<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;15<br>
@@ -198,7 +225,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (15.33%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.16%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=3 size=1.73 kb (7.45%)<br>
@@ -216,7 +246,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.23%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.81%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (8.52%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.14%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.25%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.25%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.08%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.21 kb (5.21%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.18 kb (13.70%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -244,7 +277,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.04%)<br>
 SECTION root.36 resources=0 size=0.06 kb (0.26%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.11%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.11%)
+
+## Folders
+
 FOLDER /(default)/ graphs=3
 
 ---
@@ -258,7 +294,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_3<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;48<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10<br>
@@ -266,7 +305,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (12.71%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.26%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=3 size=1.42 kb (5.05%)<br>
@@ -285,7 +327,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.23%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.73%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.15 kb (7.67%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.19%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.03%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.03%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.24%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.49 kb (5.30%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.63 kb (12.94%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -313,7 +358,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.29%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.09%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.09%)
+
+## Folders
+
 FOLDER /(default)/ graphs=3
 
 ---
@@ -327,7 +375,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_4<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;60<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br>
@@ -335,7 +386,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;18<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (11.77%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.24%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=0.84 kb (2.79%)<br>
@@ -354,7 +408,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.22%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.67%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.15 kb (7.10%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.18%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.96%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.96%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.22%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.49 kb (4.91%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.63 kb (11.98%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -382,7 +439,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.27%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.08%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.08%)
+
+## Folders
+
 FOLDER /(default)/ graphs=1
 
 ---
@@ -396,7 +456,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;classic<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_5<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;42<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4<br>
@@ -404,7 +467,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (19.88%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.40%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=0.17 kb (0.97%)<br>
@@ -420,7 +486,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.36%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (1.14%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.10 kb (11.71%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.30%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.62%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.62%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.37%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.08 kb (6.00%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.17 kb (17.68%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -446,7 +515,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.05%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.45%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.04%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.04%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.14%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.14%)
+
+## Folders
+
 FOLDER /(default)/ graphs=2
 
 ---
@@ -460,7 +532,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_6<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;46<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21<br>
@@ -468,7 +543,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (13.20%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.27%)<br>
 CLASS BOOLEAN\_FILTER\_GRAPH class=10 count=1 size=0.45 kb (1.65%)<br>
@@ -491,7 +569,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.24%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.76%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.15 kb (7.97%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.20%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.07%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.07%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.25%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.49 kb (5.51%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.63 kb (13.44%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -517,7 +598,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.30%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.09%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.09%)
+
+## Folders
+
 FOLDER /(default)/ graphs=7
 
 ---
@@ -531,7 +615,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_7<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+## Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;121<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br>
@@ -539,7 +626,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+## Resources
+
 CLASS OBJECT class=1 count=5 size=3.02 kb (5.28%)<br>
 CLASS CREATION class=2 count=2 size=2.07 kb (3.63%)<br>
 CLASS OBJECT\_ENTITY class=3 count=3 size=1.89 kb (3.31%)<br>
@@ -594,7 +684,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.11%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.36%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=10 size=2.36 kb (4.14%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.09%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.51%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.51%)
+
+## Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.12%) description='`level name`'<br>
 SECTION root.4 resources=12 size=8.76 kb (15.33%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=19 size=9.28 kb (16.24%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -616,7 +709,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='`level settings`
 SECTION root.12 resources=1 size=0.03 kb (0.05%) description='`global timers`'<br>
 SECTION root.14 resources=0 size=0.08 kb (0.14%)<br>
 SECTION root.15 resources=18 size=14.73 kb (25.78%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=1.46 kb (2.55%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=1.46 kb (2.55%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=2 size=0.19 kb (0.33%) description='`cameras`'<br>
 SECTION root.21 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.23 resources=0 size=0.01 kb (0.02%)<br>
@@ -632,5 +725,8 @@ SECTION root.38 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='`engine version`'<br>
 SECTION root.44.1 resources=1 size=0.63 kb (1.11%) description='`scene templates, first list`'<br>
 SECTION root.44.2 resources=2 size=1.28 kb (2.24%) description='`scene templates, second list`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.04%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.04%)
+
+## Folders
+
 FOLDER /(default)/ graphs=11 resources=7

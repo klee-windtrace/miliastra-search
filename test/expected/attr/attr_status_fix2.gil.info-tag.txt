@@ -1,0 +1,81 @@
+# FILE attr_status_fix2.gil
+format                 gil
+detected_by            header
+file_size              49106
+container_file_type    gil
+engine_version         7.3.0
+mode                   beyond
+level_name             attr_status
+node_db_version        7.3.0
+stage_id               1074003996
+origin_id              1074003989
+created                2026-12-25T15:35:11Z
+export_tag             null
+## Contents
+resources              104
+graphs                 10
+nodes                  9
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 1
+unresolved_node_types  0
+## Resources
+CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (7.42%)
+CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.08%)
+CLASS UNIT_STATUS class=7 count=37 size=9.10 kb (18.97%)
+CLASS SKILL class=8 count=2 size=0.99 kb (2.05%)
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=9 size=1.20 kb (2.49%)
+CLASS CAMERA class=13 count=1 size=0.08 kb (0.16%)
+CLASS UI_CONTROL class=15 count=16 size=3.59 kb (7.49%)
+CLASS CLASS class=17 count=1 size=1.66 kb (3.47%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.21 kb (0.43%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.00 kb (2.10%)
+CLASS INTERFACE_LAYOUT class=20 count=6 size=0.83 kb (1.73%)
+CLASS STATUS_NODE_GRAPH class=22 count=1 size=0.04 kb (0.08%)
+CLASS SHIELD class=39 count=1 size=0.13 kb (0.27%)
+CLASS SCAN_TAG class=45 count=1 size=0.36 kb (0.76%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.61 kb (5.44%)
+CLASS GIL_CHARACTER_ENTITY class=- count=1 size=1.02 kb (2.12%)
+CLASS GIL_CONFIG_31 class=- count=2 size=0.10 kb (0.20%)
+CLASS GIL_GROWTH_CURVE class=- count=1 size=3.83 kb (7.98%)
+CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.11%)
+CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.39%)
+CLASS GIL_PLAYER_ENTITY class=- count=17 size=3.74 kb (7.79%)
+CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.07%)
+## Sections
+SECTION root.2 resources=0 size=0.01 kb (0.03%) description='level name'
+SECTION root.4 resources=2 size=1.21 kb (2.53%) description='templates: prefabs, player and character templates, creation templates'
+SECTION root.5 resources=19 size=4.94 kb (10.31%) description='entities placed in the level, plus the stage, player and character entities'
+SECTION root.6 resources=0 size=2.51 kb (5.23%) description='folder index'
+SECTION root.7 resources=1 size=3.56 kb (7.42%) description='terrains'
+SECTION root.9 resources=22 size=4.46 kb (9.30%) description='UI: layouts and their controls'
+SECTION root.10.1 resources=10 size=1.23 kb (2.57%) description='node graphs (entity, status, class, item, skill, filter, creation graphs)'
+SECTION root.10.3 resources=0 size=0.02 kb (0.04%) description='composite palette: the folders of the composites'
+SECTION root.11.1 resources=0 size=0.06 kb (0.12%) description='level settings'
+SECTION root.11.2 resources=0 size=0.18 kb (0.37%) description='level settings'
+SECTION root.11.3 resources=1 size=0.04 kb (0.08%) description='respawn points'
+SECTION root.11.5 resources=1 size=0.04 kb (0.08%) description='preset points'
+SECTION root.11.6 resources=0 size=0.02 kb (0.05%) description='level settings'
+SECTION root.11.7 resources=0 size=0.00 kb (0.01%) description='level settings'
+SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='level settings'
+SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
+SECTION root.14 resources=0 size=0.16 kb (0.33%)
+SECTION root.15 resources=47 size=18.83 kb (39.26%) description='configs: unit statuses, classes, skills, items and the like'
+SECTION root.16 resources=0 size=10.02 kb (20.89%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
+SECTION root.18 resources=1 size=0.08 kb (0.17%) description='cameras'
+SECTION root.21 resources=0 size=0.01 kb (0.01%)
+SECTION root.23 resources=0 size=0.01 kb (0.02%)
+SECTION root.25 resources=0 size=0.17 kb (0.34%) description='peripheral systems: score groups, achievements, leaderboards'
+SECTION root.29 resources=0 size=0.06 kb (0.12%) description='editor info'
+SECTION root.35 resources=0 size=0.01 kb (0.03%)
+SECTION root.36 resources=0 size=0.07 kb (0.14%) description='multi-language texts'
+SECTION root.38 resources=0 size=0.01 kb (0.01%)
+SECTION root.43 resources=0 size=0.01 kb (0.02%) description='engine version'
+SECTION root.46 resources=0 size=0.11 kb (0.23%)
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
+## Folders
+FOLDER /(default)/ graphs=10 resources=2
+FOLDER /Properties/ resources=20
+FOLDER /Effects/ resources=14
+FOLDER /Types/ resources=3

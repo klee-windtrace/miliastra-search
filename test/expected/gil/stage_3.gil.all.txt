@@ -1,5 +1,5 @@
 # INFO
-# FILE stage_3.gil
+## FILE stage_3.gil
 format                 gil
 detected_by            header
 file_size              31043
@@ -8,6 +8,7 @@ engine_version         7.0.0
 mode                   beyond
 level_name             Настраиваемая вкладка_1_Сохранение_4
 node_db_version        7.3.0
+### Contents
 resources              60
 graphs                 1
 nodes                  7
@@ -16,6 +17,7 @@ declarations           18
 structs                2
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.57 kb (11.77%)
 CLASS PRESET_POINT class=6 count=1 size=0.07 kb (0.24%)
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.84 kb (2.79%)
@@ -35,6 +37,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.67%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=2.15 kb (7.10%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.18%)
 CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (0.96%)
+### Sections
 SECTION root.2 resources=0 size=0.07 kb (0.22%) description='level name'
 SECTION root.4 resources=2 size=1.49 kb (4.91%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=3.63 kb (11.98%) description='entities placed in the level, plus the stage, player and character entities'
@@ -63,10 +66,13 @@ SECTION root.36 resources=0 size=0.08 kb (0.27%) description='multi-language tex
 SECTION root.38 resources=0 size=0.01 kb (0.02%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.08%)
+### Folders
 FOLDER /(default)/ graphs=1
 
 # DUMP
+### Graphs
 GRAPH /(default)/'Structs' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
+### Resources
 RESOURCE "Сущность уровня" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Шаблон по умолчанию" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Шаблон по умолчанию(Редактор персонажа)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -107,7 +113,12 @@ RESOURCE "Кнопка сопротивления" UI_CONTROL class=15 guid='107
 RESOURCE "Кнопка голосового чата" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Очередь подсказок голосового чата" UI_CONTROL class=15 guid='1073741839' section=root.9
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### struct
 struct           "Structure"                        defined guid=1077936129 fields=Add variable 1
                                                     2 field-type: Structure_1.Add variable 3; Structure_1.Add variable 4
                                                     1 modify: ['Structs']
@@ -119,29 +130,19 @@ struct           "Structure_1"                      defined guid=1077936130 fiel
                                                     1 split: ['Structs']
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
-When_Entity_Is_Removed_Destroyed         'Structs'                                $0008  out(0) => Modify_Structure<"Structure">$0002; dropped: Event_Source_GUID
-# execution node calls
-Modify_Structure<"Structure">            'Structs'                                $0002  in(0) <= When_Entity_Is_Removed_Destroyed$0008; Structure <= Assemble_Structure<"Structure">$0004; Add_variable_1 = "" (default); 是否设置_Add_variable_1 <= Split_Structure<"Structure">$0006; 是否设置_Add_variable_1_2 = true  out(0) => Modify_Structure<"Structure_1">$0010
-Modify_Structure<"Structure_1">          'Structs'                                $0010  in(0) <= Modify_Structure<"Structure">$0002; Structure_1 = {} (default); Add_variable_1 = [] (default); 是否设置_Add_variable_1 <= Split_Structure<"Structure_1">$0014.Add_variable_1; Add_variable_2 = true; 是否设置_Add_variable_2 = Enum(No) (default); Add_variable_3 = false; 是否设置_Add_variable_3 <= Assemble_Structure<"Structure">$0004; Add_variable_4 = true; 是否设置_Add_variable_4 = Enum(No) (default); 是否设置_Add_variable_4_2 = false  out(0) => void
-# data node reads
-Assemble_Structure<"Structure">          'Structs'                                $0004  Add_variable_1 = "9"  used: Structure
-Assemble_Structure<"Structure_1">        'Structs'                                $0013  Add_variable_1 = [] (default); Add_variable_2 = 8; Add_variable_3 = {} (default); Add_variable_4 = [] (default)  used: Structure_1
-Split_Structure<"Structure">             'Structs'                                $0006  Structure <= Assemble_Structure<"Structure">$0004  used: Add_variable_1
-Split_Structure<"Structure_1">           'Structs'                                $0014  Structure_1 <= Assemble_Structure<"Structure_1">$0013  used: Add_variable_1; dropped: Add_variable_2, Add_variable_3, Add_variable_4
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'Structs'
 
-# limits
+### limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50
 CLASS: 1/100

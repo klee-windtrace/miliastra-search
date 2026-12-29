@@ -11,6 +11,7 @@ stage_id               1073741892
 origin_id              1073741892
 created                2026-12-11T14:29:21Z
 export_tag             null
+## Contents
 resources              44
 graphs                 1
 nodes                  0
@@ -19,6 +20,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=1 size=0.55 kb (2.33%)
 CLASS OBJECT_ENTITY class=3 count=1 size=0.63 kb (2.65%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (15.06%)
@@ -37,6 +39,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.22%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.79%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (8.37%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.14%)
+## Sections
 SECTION root.2 resources=0 size=0.03 kb (0.11%) description='level name'
 SECTION root.4 resources=3 size=1.76 kb (7.47%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=12 size=3.81 kb (16.13%) description='entities placed in the level, plus the stage, player and character entities'
@@ -67,4 +70,5 @@ SECTION root.38 resources=0 size=0.01 kb (0.03%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.10%)
 SECTION root.50 resources=0 size=0.00 kb (0.02%)
+## Folders
 FOLDER /(default)/ graphs=1 resources=1

@@ -1,5 +1,5 @@
 # INFO
-# FILE variables_save.gil
+## FILE variables_save.gil
 format                 gil
 detected_by            header
 file_size              38920
@@ -11,6 +11,7 @@ node_db_version        7.3.0
 stage_id               1073741951
 origin_id              1073741951
 created                2026-11-27T09:49:24Z
+### Contents
 resources              84
 graphs                 1
 nodes                  8
@@ -19,6 +20,7 @@ declarations           36
 structs                4
 mounts                 1
 unresolved_node_types  0
+### Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (9.36%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.10%)
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=1.37 kb (3.60%)
@@ -38,6 +40,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.14%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.49%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=6.97 kb (18.34%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.08%)
+### Sections
 SECTION root.2 resources=0 size=0.01 kb (0.04%) description='level name'
 SECTION root.4 resources=2 size=1.77 kb (4.66%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=8.18 kb (21.52%) description='entities placed in the level, plus the stage, player and character entities'
@@ -70,10 +73,13 @@ SECTION root.38 resources=0 size=0.01 kb (0.02%)
 SECTION root.43 resources=0 size=0.01 kb (0.02%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.06%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
+### Folders
 FOLDER /(default)/ graphs=1
 
 # DUMP
+### Graphs
 GRAPH /(default)/'Player' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=8
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 MOUNT 'Player' -> PLAYER_TEMPLATE "Default Template" player
@@ -118,15 +124,23 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+### Variables
 VARIABLE Player 1086324737:"Default Template" 'Norm1' : L<Struct> struct=Structure_Normal_1 = [struct{struct{'test1'}, [struct{'test2'}, struct{'test3'}]}]
 VARIABLE Player 1086324737:"Default Template" 'Norm2' : L<Struct> struct=Structure_Normal_2 = [struct{'test'}, struct{'test'}]
 VARIABLE Player 1086324737:"Default Template" '1_chip_1' : L<Struct> struct=Structure_Save_1 = []
 VARIABLE Player 1086324737:"Default Template" '1_chip_2' : L<Struct> struct=Structure_Save_2 = []
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### custom_variable
 custom_variable  "1_chip_1" (L<Struct>)             1 get: ['Player'], 0 set: []
 custom_variable  "Norm1" (L<Struct>)                1 get: ['Player'], 0 set: []
+### mount
 mount            'Player'                           1 player: PLAYER_TEMPLATE:"Default Template"
+### struct
 struct           "Structure_Normal_1"               defined guid=1077936129 fields=Add variable 1|Add variable 2
 struct           "Structure_Normal_2"               defined guid=1077936132 fields=test
                                                     2 field-type: Structure_Normal_1.Add variable 1; Structure_Normal_1.Add variable 2
@@ -139,30 +153,19 @@ struct           "Structure_Save_2"                 defined guid=1077936131 fiel
                                                     2 save-slot: In-game Save: 1_chip_2; In-game Save_1: 1_chip_2
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
-When_Entity_Is_Created                   'Player'                                 $0005  out(0) => Multiple_Branches$0004; dropped: Event_Source_Entity, Event_Source_GUID
-# execution node calls
-Multiple_Branches                        'Player'                                 $0004  in(0) <= When_Entity_Is_Created$0005; Control_Expression <= Addition$0006  out(Default) => void
-# data node reads
-Addition                                 'Player'                                 $0006  _0 <= Get_List_Length$0003; _1 <= Get_List_Length$0007  used: Result
-Get_Custom_Variable<"1_chip_1">          'Player'                                 $0001  Target_Entity <= Get_Self_Entity$0002; Variable_Name = "1_chip_1"  used: Variable_Value
-Get_Custom_Variable<"Norm1">             'Player'                                 $0008  Target_Entity <= Get_Self_Entity$0002; Variable_Name = "Norm1"  used: Variable_Value
-Get_List_Length                          'Player'                                 $0003  List <= Get_Custom_Variable<"1_chip_1">$0001  used: Length
-Get_List_Length                          'Player'                                 $0007  List <= Get_Custom_Variable<"Norm1">$0008  used: Length
-Get_Self_Entity                          'Player'                                 $0002    used: Self_Entity
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 (no unused graphs or prefabs)
 
-# limits
+### limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50
 CLASS: 1/100

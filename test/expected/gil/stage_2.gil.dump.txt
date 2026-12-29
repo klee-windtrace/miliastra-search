@@ -1,8 +1,11 @@
+## Declarations
 DECL "Signal_2" SIGNAL_NODE_DECL guid='1073741829'
 DECL "Signal_1" SIGNAL_NODE_DECL guid='1073741826'
+## Graphs
 GRAPH /(default)/'Both' ENTITY_NODE_GRAPH guid='1073741827' nodes=4
 GRAPH /(default)/'Receive' ENTITY_NODE_GRAPH guid='1073741825' nodes=3
 GRAPH /(default)/'Send' ENTITY_NODE_GRAPH guid='1073741826' nodes=3
+## Resources
 RESOURCE "Сущность уровня" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Шаблон по умолчанию" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Шаблон по умолчанию(Редактор персонажа)" CHARACTER_TEMPLATE guid='1090519041'

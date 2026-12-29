@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | **When\_Entity\_Is\_Created** | '*Graph*' | \$0001 | out(0) =\> Double\_Branch\$0004<br>used: Event\_Source\_Entity<br>dropped: Event\_Source\_GUID |
 
-## Execution node calls (3)
+## Execution nodes (3)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@
 | **Double\_Branch** | '*Graph*' | \$0004 | in(0) \<= When\_Entity\_Is\_Created\$0001<br>Condition \<= Equal\$0003 | out(Yes) =\> Print\_String\$0005<br>out(No) =\> Destroy\_Entity\$0006 |
 | **Print\_String** | '*Graph*' | \$0005 | in(0) \<= Double\_Branch\$0004 out(Yes)<br>String = "`Created`" | out(0) =\> *void* |
 
-## Data node reads (3)
+## Data nodes (3)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -78,7 +78,7 @@
 | **When\_Tab\_Is\_Selected** | '*New Node Graph*' | \$0003 | out(0) =\> Multiple\_Branches\$0009<br>used: Event\_Source\_Entity, Tab\_ID<br>dropped: Event\_Source\_GUID, Selector\_Entity, GUID |
 | **When\_Timer\_Is\_Triggered** | '*Send*' | \$0005 | out(0) =\> Send\_Signal\<"Signal\_2"\>\$0004<br>used: Event\_Source\_Entity, Event\_Source\_GUID, Timer\_Name, Timer\_Sequence\_ID<br>dropped: Number\_of\_Loops, context\_GUID |
 
-## Execution node calls (26)
+## Execution nodes (26)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -109,7 +109,7 @@
 | **Taunt\_Target** | '<u>\<creation\></u>*New Creation Skill Node Graph*' | \$0002 | in(0) \<= Node\_Graph\_Starts\$0001<br>Taunter\_Entity \<= Traverse\_Entity\_List\$0004<br>Target\_Entity = null (default) | out(0) =\> *void* |
 | **Traverse\_Entity\_List** | **UNUSED** '<u>\<creation\></u>*New Creation Skill Node Graph*' | \$0004 | in(0) \<= *void*<br>Entity\_List = \[\] (default) | out(0) =\> *void*<br>out(Execute) =\> *void*<br>used: Current\_Entity |
 
-## Data node reads (18)
+## Data nodes (18)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -154,7 +154,7 @@
 | **When\_Exiting\_Collision\_Trigger** | '<u>\<composite\></u>*Create Composite Node(1)*' | \$0008 | out(0) =\> Double\_Branch\$0011<br>dropped: Exiting\_Entity, Exiting\_Entity\_GUID, Trigger\_Entity, Trigger\_Entity\_GUID, Trigger\_ID |
 | **When\_Tab\_Is\_Selected** | '*New Node Graph*' | \$0003 | out(0) =\> Multiple\_Branches\$0009<br>used: Event\_Source\_Entity, Tab\_ID<br>dropped: Event\_Source\_GUID, Selector\_Entity, GUID |
 
-## Execution node calls (5)
+## Execution nodes (5)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -164,7 +164,7 @@
 | **Set\_Local\_Variable** | '*New Node Graph*' | \$0016 | in(0) \<= Set\_Preset\_Status\$0004<br>Local\_Variable = undefined (default)<br>Value \<= '*Create Composite Node(1)*'\$0015.X\_Component | out(0) =\> *void* |
 | **Set\_Preset\_Status** | '*New Node Graph*' | \$0004 | in(0) \<= '*Create Composite Node(1)*'\$0015 out(Yes)<br>Target\_Entity \<= When\_Tab\_Is\_Selected\$0003.Event\_Source\_Entity<br>Preset\_Status\_Index \<= '*Create Composite Node*'\$0005<br>Preset\_Status\_Value \<= '*Create Composite Node*'\$0005 | out(0) =\> Set\_Local\_Variable\$0016 |
 
-## Data node reads (4)
+## Data nodes (4)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -202,7 +202,7 @@
 | **Monitor\_Signal**\<"Signal\_2"\> | '*Receive*' | \$0005 | out(0) =\> Print\_String\$0006<br>used: Parameter\_10<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Parameter\_1, Parameter\_2, Parameter\_3, Parameter\_4, Parameter\_5, Parameter\_6, Parameter\_7, Parameter\_8, Parameter\_9 |
 | **When\_Timer\_Is\_Triggered** | '*Send*' | \$0005 | out(0) =\> Send\_Signal\<"Signal\_2"\>\$0004<br>used: Event\_Source\_Entity, Event\_Source\_GUID, Timer\_Name, Timer\_Sequence\_ID<br>dropped: Number\_of\_Loops, context\_GUID |
 
-## Execution node calls (5)
+## Execution nodes (5)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -212,7 +212,7 @@
 | **Send\_Signal**\<"Signal\_2"\> | '*Both*' | \$0006 | in(0) \<= Send\_Signal\<"Signal\_1"\>\$0004, Monitor\_Signal\<"Signal\_2"\>\$0007<br>Parameter\_1 = 0 (default)<br>Parameter\_2 = 0.00 (default)<br>Parameter\_3 = *Vec*(0, 0, 0) (default)<br>Parameter\_4 = false (default)<br>Parameter\_5 = null (default)<br>Parameter\_6 = null (default)<br>Parameter\_7 = null (default)<br>Parameter\_8 = null (default)<br>Parameter\_9 \<= Monitor\_Signal\<"Signal\_2"\>\$0007.Parameter\_9<br>Parameter\_10 = "" (default) | out(0) =\> *void* |
 | **Send\_Signal**\<"Signal\_2"\> | '*Send*' | \$0004 | in(0) \<= When\_Timer\_Is\_Triggered\$0005<br>Parameter\_1 \<= When\_Timer\_Is\_Triggered\$0005.Timer\_Sequence\_ID<br>Parameter\_2 = 4.00<br>Parameter\_3 = *Vec*(1, 2, 3)<br>Parameter\_4 = true<br>Parameter\_5 \<= When\_Timer\_Is\_Triggered\$0005.Event\_Source\_GUID<br>Parameter\_6 \<= When\_Timer\_Is\_Triggered\$0005.Event\_Source\_Entity<br>Parameter\_7 = 5<br>Parameter\_8 = 6<br>Parameter\_9 = \[\] (default)<br>Parameter\_10 \<= When\_Timer\_Is\_Triggered\$0005.Timer\_Name | out(0) =\> *void* |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -232,14 +232,14 @@
 | --- | --- | --- | --- |
 | **When\_Entity\_Is\_Removed\_Destroyed** | '*Structs*' | \$0008 | out(0) =\> Modify\_Structure\<"Structure"\>\$0002<br>dropped: Event\_Source\_GUID |
 
-## Execution node calls (2)
+## Execution nodes (2)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
 | **Modify\_Structure**\<"Structure"\> | '*Structs*' | \$0002 | in(0) \<= When\_Entity\_Is\_Removed\_Destroyed\$0008<br>Structure \<= Assemble\_Structure\<"Structure"\>\$0004<br>Add\_variable\_1 = "" (default)<br>是否设置\_Add\_variable\_1 \<= Split\_Structure\<"Structure"\>\$0006<br>是否设置\_Add\_variable\_1\_2 = true | out(0) =\> Modify\_Structure\<"Structure\_1"\>\$0010 |
 | **Modify\_Structure**\<"Structure\_1"\> | '*Structs*' | \$0010 | in(0) \<= Modify\_Structure\<"Structure"\>\$0002<br>Structure\_1 = {} (default)<br>Add\_variable\_1 = \[\] (default)<br>是否设置\_Add\_variable\_1 \<= Split\_Structure\<"Structure\_1"\>\$0014.Add\_variable\_1<br>Add\_variable\_2 = true<br>是否设置\_Add\_variable\_2 = *Enum*(No) (default)<br>Add\_variable\_3 = false<br>是否设置\_Add\_variable\_3 \<= Assemble\_Structure\<"Structure"\>\$0004<br>Add\_variable\_4 = true<br>是否设置\_Add\_variable\_4 = *Enum*(No) (default)<br>是否设置\_Add\_variable\_4\_2 = false | out(0) =\> *void* |
 
-## Data node reads (4)
+## Data nodes (4)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -265,14 +265,14 @@
 | **When\_All\_Player\_s\_Characters\_Are\_Revived** | '*New Node Graph*' | \$0001 | out(0) =\> Revive\_the\_active\_character\$0002<br>used: Player\_Entity |
 | **When\_Floating\_Interaction\_Page\_is\_Triggered** | '*New Node Graph\_1*' | \$0001 | out(0) =\> Teleport\_Player\_Classic\_Mode\$0002<br>used: Player\_Entity<br>dropped: Player\_GUID, Floating\_Interaction\_Page\_Index, Interactive\_Item\_Index, List\_Index, Selected\_List\_Item |
 
-## Execution node calls (2)
+## Execution nodes (2)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
 | **Revive\_the\_active\_character** | '*New Node Graph*' | \$0002 | in(0) \<= When\_All\_Player\_s\_Characters\_Are\_Revived\$0001<br>Player\_Entity \<= When\_All\_Player\_s\_Characters\_Are\_Revived\$0001 | out(0) =\> *void* |
 | **Teleport\_Player\_Classic\_Mode** | '*New Node Graph\_1*' | \$0002 | in(0) \<= When\_Floating\_Interaction\_Page\_is\_Triggered\$0001<br>Player\_Entity \<= When\_Floating\_Interaction\_Page\_is\_Triggered\$0001.Player\_Entity<br>Target\_Location = *Vec*(1, 1, 1)<br>Target\_Rotation = *Vec*(2, 2, 2) | out(0) =\> *void* |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -296,7 +296,7 @@
 | **Node\_Graph\_Starts** | '<u>\<skill\></u>*New Character Skill Node Graph*' | \$0001 | out(0) =\> Play\_Timed\_Effects\$0003 |
 | **Node\_Graph\_Starts** | '<u>\<creation\></u>*New Creation Skill Node Graph*' | \$0001 | out(0) =\> Taunt\_Target\$0002 |
 
-## Execution node calls (9)
+## Execution nodes (9)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -310,7 +310,7 @@
 | **Taunt\_Target** | '<u>\<creation\></u>*New Creation Skill Node Graph*' | \$0002 | in(0) \<= Node\_Graph\_Starts\$0001<br>Taunter\_Entity \<= Traverse\_Entity\_List\$0004<br>Target\_Entity = null (default) | out(0) =\> *void* |
 | **Traverse\_Entity\_List** | **UNUSED** '<u>\<creation\></u>*New Creation Skill Node Graph*' | \$0004 | in(0) \<= *void*<br>Entity\_List = \[\] (default) | out(0) =\> *void*<br>out(Execute) =\> *void*<br>used: Current\_Entity |
 
-## Data node reads (7)
+## Data nodes (7)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -342,13 +342,13 @@
 | **Node\_Graph\_Starts** | '<u>\<skill\></u>*New Character Skill Node Graph*' | \$0001 | out(0) =\> *void* |
 | **Node\_Graph\_Starts** | '<u>\<creation\></u>*New Creation Skill Node Graph*' | \$0001 | out(0) =\> *void* |
 
-## Execution node calls (2)
+## Execution nodes (2)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
 | **Node\_Graph\_End\_Boolean** | '<u>\<filter\></u>*New Filter Node Graph*' | \$0001 | Output\_Result\_Boolean = false (default)<br>Filter\_Return\_Type = *Enum*(Return Boolean) (default) |   |
 | **Node\_Graph\_End\_Integer** | '<u>\<filter\></u>*New Filter Node Graph\_1*' | \$0001 | Output\_Result\_Integer = 0 (default)<br>Filter\_Return\_Type = *Enum*(Return Integer) (default) |   |
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)

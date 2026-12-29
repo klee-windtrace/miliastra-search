@@ -1,3 +1,4 @@
+## mount
 mount            'Mounted_Everywhere'               4 entity: GIL_LEVEL_ENTITY:"Stage Entity"; OBJECT:"Prefab_Graphs"; OBJECT_ENTITY:"Entity_Graphs"; CREATION_ENTITY:"Pyro Slime", 1 player: PLAYER_TEMPLATE:"With_Both_And_Common", 1 character: CHARACTER_TEMPLATE:"With_Both_And_Common(Edit Character)"
 mount            '<class>Mounted_Class_Character'   2 character: CLASS:"Class_Character"; CLASS:"Class_Both_On_Both", 1 player: CLASS:"Class_Both_On_Both"
 mount            '<class>Mounted_Class_Player'      2 player: CLASS:"Class_Player"; CLASS:"Class_Both_On_Both", 1 character: CLASS:"Class_Both_On_Both"

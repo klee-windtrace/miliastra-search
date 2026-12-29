@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>info attr_status_fix2.gia, attr_status_fix2.gil</title>
+<style>
+:root{color-scheme:dark;--bg:#0C0C0C;--panel:#161616;--line:#2e2e2e;--fg:#CCCCCC;--muted:#767676;--accent:#61D6D6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+h1,h2,h3,h4{line-height:1.25;color:#F2F2F2}
+h1{font-size:1.7rem;margin:.2rem 0 1rem;border-bottom:1px solid var(--line);padding-bottom:.4rem;word-break:break-all}
+h2{font-size:1.25rem;margin:1.6rem 0 .6rem}
+h3{font-size:1.05rem;margin:1.2rem 0 .5rem}
+hr{border:0;border-top:1px solid var(--line);margin:1.8rem 0}
+code,pre,table,.lines{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em}
+.guid{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+code{background:#1c1c1c;border-radius:3px;padding:.05em .3em}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;overflow:auto}
+.tablewrap{margin:.5rem 0 1rem}
+table{border-collapse:collapse;min-width:50%}
+th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--panel);color:#F2F2F2;white-space:nowrap;position:sticky;top:-2px}
+tbody tr:nth-child(even){background:#111}
+tbody tr:hover{background:#1c1c1c}
+td.right,th.right{text-align:right}td.center,th.center{text-align:center}
+.lines>div{white-space:pre-wrap;word-break:break-word}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:.15rem 1rem;margin:.4rem 0 1rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+.note{border-left:3px solid var(--accent);background:var(--panel);padding:.5rem .9rem;margin:.6rem 0}.note.warn{border-color:#E74856}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem;margin:0 0 1.2rem;columns:3 20rem}
+.toc a{color:var(--accent);text-decoration:none;display:block;padding:.05rem 0;break-inside:avoid}.toc a:hover{text-decoration:underline}
+ul{padding-left:1.4rem}
+.q{color:var(--muted)}.muted{color:var(--muted)}
+pre a{text-decoration:none}pre a:hover{text-decoration:underline}[id]:target{background:#4a4a10;border-radius:2px}
+pre.lines{background:none;border:0;padding:0;margin:.3rem 0 .8rem;white-space:pre-wrap;word-break:break-word}
+.title{font-weight:700;color:#F2F2F2}
+.section{color:#61D6D6}
+.heading{font-weight:700;color:#3A96DD}
+.fileName{color:#3A96DD}
+.metaKey{color:#767676}
+.className{color:#0037DA}
+.warn{color:#E74856}
+.unused{color:#E74856}
+.info{color:#3B78FF}
+.findingType{color:#767676}
+.limitOk{color:#16C60C}
+.limitNear{color:#F9F1A5}
+.limitOver{color:#E74856}
+.graphName{color:#C19C00}
+.graphTag{color:#F9F1A5}
+.key{color:#16C60C}
+.more{color:#B4009E}
+.folderName{color:#C50F1F}
+.declName{color:#16C60C}
+.variableName{color:#C19C00}
+.varName{color:#16C60C}
+.pinName{color:#13A10E}
+.pinLabel{color:#3A96DD}
+.guid{color:#C19C00}
+.signalName{color:#C19C00}
+.structName{color:#16C60C}
+.keyword{color:#B4009E}
+.nodeIndex{color:#767676}
+.nodeName{font-weight:700}
+.nodeId{color:#767676}
+.coord{color:#767676}
+.arrow{color:#B4009E}
+.typeName{color:#B4009E}
+.flag{color:#767676}
+.string{color:#C19C00}
+.number{color:#61D6D6}
+.bool{color:#3A96DD}
+.enumValue{color:#61D6D6}
+.idValue{color:#13A10E}
+.vector{color:#3A96DD}
+.jsKeyword{color:#B4009E}
+.jsSwitch{color:#3B78FF}
+.jsError{color:#C50F1F}
+.jsCall{color:#F9F1A5}
+.jsKey{color:#13A10E}
+.jsVar{color:#E74856}
+.jsOut{color:#3A96DD}
+.jsString{color:#C19C00}
+.jsComment{color:#767676}
+.jsUserComment{color:#0037DA}
+.effectName{color:#F9F1A5}
+.listName{color:#13A10E}
+.callName{font-weight:700;color:#16C60C}
+.compositeRef{color:#C19C00}
+.subtitle{color:#C19C00}
+.flowName{color:#3A96DD}
+.callId{color:#E74856}
+.unusedRow{color:#C50F1F}
+.defaultNote{color:#767676}
+.droppedName{color:#E74856}
+.nodeRefId{color:#767676}
+.kind{color:#881798}
+.role{color:#3B78FF}
+.count{color:#F2F2F2}
+.mode{color:#767676}
+</style>
+</head>
+<body>
+<main>
+<h1>File <span class="fileName">attr_status_fix2.gia</span></h1>
+<nav class="toc"><a href="#file">File</a><a href="#contents">Contents</a><a href="#resources">Resources</a><a href="#file-2">File</a><a href="#contents-2">Contents</a><a href="#resources-2">Resources</a><a href="#sections">Sections</a><a href="#folders">Folders</a></nav>
+<h2 id="file">File</h2>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td><span class="metaKey">format</span></td><td><span class="metaValue">gia</span></td></tr><tr><td><span class="metaKey">detected_by</span></td><td><span class="metaValue">header</span></td></tr><tr><td><span class="metaKey">file_size</span></td><td><span class="metaValue">29078</span></td></tr><tr><td><span class="metaKey">container_file_type</span></td><td><span class="metaValue">gia</span></td></tr><tr><td><span class="metaKey">engine_version</span></td><td><span class="metaValue">7.3.0</span></td></tr><tr><td><span class="metaKey">mode</span></td><td><span class="metaValue">beyond</span></td></tr><tr><td><span class="metaKey">export_name</span></td><td><span class="metaValue">attr_status.gia</span></td></tr><tr><td><span class="metaKey">node_db_version</span></td><td><span class="metaValue">7.3.0</span></td></tr></tbody></table></div>
+<h2 id="contents">Contents</h2>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td><span class="metaKey">resources</span></td><td><span class="metaValue">80</span></td></tr><tr><td><span class="metaKey">primary</span></td><td><span class="metaValue">63</span></td></tr><tr><td><span class="metaKey">dependencies</span></td><td><span class="metaValue">17</span></td></tr><tr><td><span class="metaKey">graphs</span></td><td><span class="metaValue">10</span></td></tr><tr><td><span class="metaKey">nodes</span></td><td><span class="metaValue">9</span></td></tr><tr><td><span class="metaKey">composite_bodies</span></td><td><span class="metaValue">0</span></td></tr><tr><td><span class="metaKey">declarations</span></td><td><span class="metaValue">0</span></td></tr><tr><td><span class="metaKey">structs</span></td><td><span class="metaValue">0</span></td></tr><tr><td><span class="metaKey">mounts</span></td><td><span class="metaValue">1</span></td></tr><tr><td><span class="metaKey">unresolved_node_types</span></td><td><span class="metaValue">0</span></td></tr></tbody></table></div>
+<h2 id="resources">Resources</h2>
+<div class="tablewrap"><table><thead><tr><th>Class</th><th class="right">Class id</th><th class="right">Count</th><th class="right">Size</th></tr></thead><tbody><tr><td><span class="className">TERRAIN_ENTITY</span></td><td class="right">5</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">3.59 kb (12.64%)</span></td></tr><tr><td><span class="className">PRESET_POINT</span></td><td class="right">6</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.08 kb (0.26%)</span></td></tr><tr><td><span class="className">UNIT_STATUS</span></td><td class="right">7</td><td class="right"><span class="count">37</span></td><td class="right"><span class="metaValue">10.39 kb (36.59%)</span></td></tr><tr><td><span class="className">SKILL</span></td><td class="right">8</td><td class="right"><span class="count">2</span></td><td class="right"><span class="metaValue">1.05 kb (3.71%)</span></td></tr><tr><td><span class="className">BOOLEAN_FILTER_GRAPH</span></td><td class="right">10</td><td class="right"><span class="count">9</span></td><td class="right"><span class="metaValue">1.41 kb (4.95%)</span></td></tr><tr><td><span class="className">CAMERA</span></td><td class="right">13</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.11 kb (0.39%)</span></td></tr><tr><td><span class="className">UI_CONTROL</span></td><td class="right">15</td><td class="right"><span class="count">16</span></td><td class="right"><span class="metaValue">4.14 kb (14.57%)</span></td></tr><tr><td><span class="className">CLASS</span></td><td class="right">17</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">1.70 kb (5.97%)</span></td></tr><tr><td><span class="className">PLAYER_TEMPLATE</span></td><td class="right">18</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.26 kb (0.90%)</span></td></tr><tr><td><span class="className">CHARACTER_TEMPLATE</span></td><td class="right">19</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">1.07 kb (3.77%)</span></td></tr><tr><td><span class="className">INTERFACE_LAYOUT</span></td><td class="right">20</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.44 kb (1.56%)</span></td></tr><tr><td><span class="className">STATUS_NODE_GRAPH</span></td><td class="right">22</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.07 kb (0.23%)</span></td></tr><tr><td><span class="className">SHIELD</span></td><td class="right">39</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.16 kb (0.55%)</span></td></tr><tr><td><span class="className">SCAN_TAG</span></td><td class="right">45</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.40 kb (1.41%)</span></td></tr><tr><td><span class="className">ENVIRONMENT_CONFIGURATION</span></td><td class="right">49</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">2.66 kb (9.35%)</span></td></tr><tr><td><span class="className">class#59</span></td><td class="right">59</td><td class="right"><span class="count">2</span></td><td class="right"><span class="metaValue">0.17 kb (0.58%)</span></td></tr><tr><td><span class="className">class#66</span></td><td class="right">66</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.21 kb (0.73%)</span></td></tr><tr><td><span class="className">class#67</span></td><td class="right">67</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.05 kb (0.18%)</span></td></tr><tr><td><span class="className">class#68</span></td><td class="right">68</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.39 kb (1.36%)</span></td></tr></tbody></table></div>
+<hr>
+<h1>File <span class="fileName">attr_status_fix2.gil</span></h1>
+<h2 id="file-2">File</h2>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td><span class="metaKey">format</span></td><td><span class="metaValue">gil</span></td></tr><tr><td><span class="metaKey">detected_by</span></td><td><span class="metaValue">header</span></td></tr><tr><td><span class="metaKey">file_size</span></td><td><span class="metaValue">49106</span></td></tr><tr><td><span class="metaKey">container_file_type</span></td><td><span class="metaValue">gil</span></td></tr><tr><td><span class="metaKey">engine_version</span></td><td><span class="metaValue">7.3.0</span></td></tr><tr><td><span class="metaKey">mode</span></td><td><span class="metaValue">beyond</span></td></tr><tr><td><span class="metaKey">level_name</span></td><td><span class="metaValue">attr_status</span></td></tr><tr><td><span class="metaKey">node_db_version</span></td><td><span class="metaValue">7.3.0</span></td></tr><tr><td><span class="metaKey">stage_id</span></td><td><span class="metaValue">1074003996</span></td></tr><tr><td><span class="metaKey">origin_id</span></td><td><span class="metaValue">1074003989</span></td></tr><tr><td><span class="metaKey">created</span></td><td><span class="metaValue">2026-12-25T15:35:11Z</span></td></tr></tbody></table></div>
+<h2 id="contents-2">Contents</h2>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td><span class="metaKey">resources</span></td><td><span class="metaValue">104</span></td></tr><tr><td><span class="metaKey">graphs</span></td><td><span class="metaValue">10</span></td></tr><tr><td><span class="metaKey">nodes</span></td><td><span class="metaValue">9</span></td></tr><tr><td><span class="metaKey">composite_bodies</span></td><td><span class="metaValue">0</span></td></tr><tr><td><span class="metaKey">declarations</span></td><td><span class="metaValue">0</span></td></tr><tr><td><span class="metaKey">structs</span></td><td><span class="metaValue">0</span></td></tr><tr><td><span class="metaKey">mounts</span></td><td><span class="metaValue">1</span></td></tr><tr><td><span class="metaKey">unresolved_node_types</span></td><td><span class="metaValue">0</span></td></tr></tbody></table></div>
+<h2 id="resources-2">Resources</h2>
+<div class="tablewrap"><table><thead><tr><th>Class</th><th class="right">Class id</th><th class="right">Count</th><th class="right">Size</th></tr></thead><tbody><tr><td><span class="className">TERRAIN_ENTITY</span></td><td class="right">5</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">3.56 kb (7.42%)</span></td></tr><tr><td><span class="className">PRESET_POINT</span></td><td class="right">6</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.04 kb (0.08%)</span></td></tr><tr><td><span class="className">UNIT_STATUS</span></td><td class="right">7</td><td class="right"><span class="count">37</span></td><td class="right"><span class="metaValue">9.10 kb (18.97%)</span></td></tr><tr><td><span class="className">SKILL</span></td><td class="right">8</td><td class="right"><span class="count">2</span></td><td class="right"><span class="metaValue">0.99 kb (2.05%)</span></td></tr><tr><td><span class="className">BOOLEAN_FILTER_GRAPH</span></td><td class="right">10</td><td class="right"><span class="count">9</span></td><td class="right"><span class="metaValue">1.20 kb (2.49%)</span></td></tr><tr><td><span class="className">CAMERA</span></td><td class="right">13</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.08 kb (0.16%)</span></td></tr><tr><td><span class="className">UI_CONTROL</span></td><td class="right">15</td><td class="right"><span class="count">16</span></td><td class="right"><span class="metaValue">3.59 kb (7.49%)</span></td></tr><tr><td><span class="className">CLASS</span></td><td class="right">17</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">1.66 kb (3.47%)</span></td></tr><tr><td><span class="className">PLAYER_TEMPLATE</span></td><td class="right">18</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.21 kb (0.43%)</span></td></tr><tr><td><span class="className">CHARACTER_TEMPLATE</span></td><td class="right">19</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">1.00 kb (2.10%)</span></td></tr><tr><td><span class="className">INTERFACE_LAYOUT</span></td><td class="right">20</td><td class="right"><span class="count">6</span></td><td class="right"><span class="metaValue">0.83 kb (1.73%)</span></td></tr><tr><td><span class="className">STATUS_NODE_GRAPH</span></td><td class="right">22</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.04 kb (0.08%)</span></td></tr><tr><td><span class="className">SHIELD</span></td><td class="right">39</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.13 kb (0.27%)</span></td></tr><tr><td><span class="className">SCAN_TAG</span></td><td class="right">45</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.36 kb (0.76%)</span></td></tr><tr><td><span class="className">ENVIRONMENT_CONFIGURATION</span></td><td class="right">49</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">2.61 kb (5.44%)</span></td></tr><tr><td><span class="className">GIL_CHARACTER_ENTITY</span></td><td class="right">-</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">1.02 kb (2.12%)</span></td></tr><tr><td><span class="className">GIL_CONFIG_31</span></td><td class="right">-</td><td class="right"><span class="count">2</span></td><td class="right"><span class="metaValue">0.10 kb (0.20%)</span></td></tr><tr><td><span class="className">GIL_GROWTH_CURVE</span></td><td class="right">-</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">3.83 kb (7.98%)</span></td></tr><tr><td><span class="className">GIL_INVENTORY_TEMPLATE</span></td><td class="right">-</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.05 kb (0.11%)</span></td></tr><tr><td><span class="className">GIL_LEVEL_ENTITY</span></td><td class="right">-</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.19 kb (0.39%)</span></td></tr><tr><td><span class="className">GIL_PLAYER_ENTITY</span></td><td class="right">-</td><td class="right"><span class="count">17</span></td><td class="right"><span class="metaValue">3.74 kb (7.79%)</span></td></tr><tr><td><span class="className">GIL_RESPAWN_POINT</span></td><td class="right">-</td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.03 kb (0.07%)</span></td></tr></tbody></table></div>
+<h2 id="sections">Sections</h2>
+<div class="tablewrap"><table><thead><tr><th>Section</th><th class="right">Resources</th><th class="right">Size</th><th>Description</th></tr></thead><tbody><tr><td><span class="metaValue">root.2</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.01 kb (0.03%)</span></td><td>level name</td></tr><tr><td><span class="metaValue">root.4</span></td><td class="right"><span class="count">2</span></td><td class="right"><span class="metaValue">1.21 kb (2.53%)</span></td><td>templates: prefabs, player and character templates, creation templates</td></tr><tr><td><span class="metaValue">root.5</span></td><td class="right"><span class="count">19</span></td><td class="right"><span class="metaValue">4.94 kb (10.31%)</span></td><td>entities placed in the level, plus the stage, player and character entities</td></tr><tr><td><span class="metaValue">root.6</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">2.51 kb (5.23%)</span></td><td>folder index</td></tr><tr><td><span class="metaValue">root.7</span></td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">3.56 kb (7.42%)</span></td><td>terrains</td></tr><tr><td><span class="metaValue">root.9</span></td><td class="right"><span class="count">22</span></td><td class="right"><span class="metaValue">4.46 kb (9.30%)</span></td><td>UI: layouts and their controls</td></tr><tr><td><span class="metaValue">root.10.1</span></td><td class="right"><span class="count">10</span></td><td class="right"><span class="metaValue">1.23 kb (2.57%)</span></td><td>node graphs (entity, status, class, item, skill, filter, creation graphs)</td></tr><tr><td><span class="metaValue">root.10.3</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.02 kb (0.04%)</span></td><td>composite palette: the folders of the composites</td></tr><tr><td><span class="metaValue">root.11.1</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.06 kb (0.12%)</span></td><td>level settings</td></tr><tr><td><span class="metaValue">root.11.2</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.18 kb (0.37%)</span></td><td>level settings</td></tr><tr><td><span class="metaValue">root.11.3</span></td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.04 kb (0.08%)</span></td><td>respawn points</td></tr><tr><td><span class="metaValue">root.11.5</span></td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.04 kb (0.08%)</span></td><td>preset points</td></tr><tr><td><span class="metaValue">root.11.6</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.02 kb (0.05%)</span></td><td>level settings</td></tr><tr><td><span class="metaValue">root.11.7</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.00 kb (0.01%)</span></td><td>level settings</td></tr><tr><td><span class="metaValue">root.11.8</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.01 kb (0.01%)</span></td><td>level settings</td></tr><tr><td><span class="metaValue">root.11.9</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.00 kb (0.01%)</span></td><td>level settings</td></tr><tr><td><span class="metaValue">root.14</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.16 kb (0.33%)</span></td><td></td></tr><tr><td><span class="metaValue">root.15</span></td><td class="right"><span class="count">47</span></td><td class="right"><span class="metaValue">18.83 kb (39.26%)</span></td><td>configs: unit statuses, classes, skills, items and the like</td></tr><tr><td><span class="metaValue">root.16</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">10.02 kb (20.89%)</span></td><td>config drafts: the editor&#39;s working copy of configs of root.15; unsaved edits exist only here</td></tr><tr><td><span class="metaValue">root.18</span></td><td class="right"><span class="count">1</span></td><td class="right"><span class="metaValue">0.08 kb (0.17%)</span></td><td>cameras</td></tr><tr><td><span class="metaValue">root.21</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.01 kb (0.01%)</span></td><td></td></tr><tr><td><span class="metaValue">root.23</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.01 kb (0.02%)</span></td><td></td></tr><tr><td><span class="metaValue">root.25</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.17 kb (0.34%)</span></td><td>peripheral systems: score groups, achievements, leaderboards</td></tr><tr><td><span class="metaValue">root.29</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.06 kb (0.12%)</span></td><td>editor info</td></tr><tr><td><span class="metaValue">root.35</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.01 kb (0.03%)</span></td><td></td></tr><tr><td><span class="metaValue">root.36</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.07 kb (0.14%)</span></td><td>multi-language texts</td></tr><tr><td><span class="metaValue">root.38</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.01 kb (0.01%)</span></td><td></td></tr><tr><td><span class="metaValue">root.43</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.01 kb (0.02%)</span></td><td>engine version</td></tr><tr><td><span class="metaValue">root.46</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.11 kb (0.23%)</span></td><td></td></tr><tr><td><span class="metaValue">root.50</span></td><td class="right"><span class="count">0</span></td><td class="right"><span class="metaValue">0.00 kb (0.01%)</span></td><td></td></tr></tbody></table></div>
+<h2 id="folders">Folders</h2>
+<div class="tablewrap"><table><thead><tr><th>Folder</th><th class="right">Graphs</th><th class="right">Resources</th></tr></thead><tbody><tr><td>/<span class="folderName">(default)</span>/</td><td class="right"><span class="count">10</span></td><td class="right"><span class="count">2</span></td></tr><tr><td>/<span class="folderName">Properties</span>/</td><td class="right"></td><td class="right"><span class="count">20</span></td></tr><tr><td>/<span class="folderName">Effects</span>/</td><td class="right"></td><td class="right"><span class="count">14</span></td></tr><tr><td>/<span class="folderName">Types</span>/</td><td class="right"></td><td class="right"><span class="count">3</span></td></tr></tbody></table></div>
+</main>
+</body>
+</html>

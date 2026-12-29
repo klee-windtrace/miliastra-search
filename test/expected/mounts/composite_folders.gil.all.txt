@@ -1,5 +1,5 @@
 # INFO
-# FILE composite_folders.gil
+## FILE composite_folders.gil
 format                 gil
 detected_by            header
 file_size              133059
@@ -9,6 +9,7 @@ mode                   beyond
 level_name             composite_folders
 node_db_version        7.3.0
 stage_id               1073741852
+### Contents
 resources              126
 graphs                 30
 nodes                  0
@@ -17,6 +18,7 @@ declarations           30
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=1 size=1.17 kb (0.90%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.03%)
 CLASS ENTITY_NODE_GRAPH class=9 count=30 size=0.67 kb (0.52%)
@@ -35,6 +37,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=3.66 kb (2.81%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.82 kb (1.40%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.04 kb (0.03%)
 CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (0.22%)
+### Sections
 SECTION root.2 resources=0 size=0.02 kb (0.01%) description='level name'
 SECTION root.4 resources=3 size=2.32 kb (1.79%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=6.46 kb (4.97%) description='entities placed in the level, plus the stage, player and character entities'
@@ -68,6 +71,7 @@ SECTION root.43 resources=0 size=0.01 kb (0.01%) description='engine version'
 SECTION root.45 resources=0 size=0.20 kb (0.16%)
 SECTION root.46 resources=0 size=0.11 kb (0.08%)
 SECTION root.50 resources=0 size=0.00 kb (0.00%)
+### Folders
 FOLDER /(default)/ graphs=3
 FOLDER /A/ graphs=3
 FOLDER /B/ graphs=3
@@ -80,6 +84,7 @@ FOLDER /H/ graphs=3
 FOLDER /I/ graphs=3
 
 # DUMP
+### Graphs
 GRAPH /(default)/'<composite>01' ENTITY_NODE_GRAPH class=9 guid='1610612838' kind=21002 service=20000 nodes=0 decl='1610613000'
 GRAPH /(default)/'<composite>02' ENTITY_NODE_GRAPH class=9 guid='1610612862' kind=21002 service=20000 nodes=0 decl='1610613036'
 GRAPH /(default)/'<composite>03' ENTITY_NODE_GRAPH class=9 guid='1610612842' kind=21002 service=20000 nodes=0 decl='1610613004'
@@ -110,6 +115,7 @@ GRAPH /H/'<composite>H3' ENTITY_NODE_GRAPH class=9 guid='1073742048' kind=21002 
 GRAPH /I/'<composite>I1' ENTITY_NODE_GRAPH class=9 guid='1610612797' kind=21002 service=20000 nodes=0 decl='1610612942'
 GRAPH /I/'<composite>I2' ENTITY_NODE_GRAPH class=9 guid='1610612755' kind=21002 service=20000 nodes=0 decl='1610612752'
 GRAPH /I/'<composite>I3' ENTITY_NODE_GRAPH class=9 guid='1610612826' kind=21002 service=20000 nodes=0 decl='1610612982'
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Player_Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Player_Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -176,6 +182,7 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073756699' section=root.9
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073756700' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073756701' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073756702' section=root.9
+### Variables
 VARIABLE Stage 1094713345:"Stage Entity" 'Environment' : Int = 0
 VARIABLE Stage 1094713345:"Stage Entity" 'Phase' : Str = ''
 VARIABLE Stage 1094713345:"Stage Entity" 'Hunt_Weights' : Flt = 0.00
@@ -229,7 +236,12 @@ VARIABLE Stage 1094713345:"Stage Entity" 'U_Game_Mode' : L<Int> = [101027, 0, 0,
 VARIABLE Stage 1094713345:"Stage Entity" 'Debug_Entities' : Int = 0
 VARIABLE Stage 1094713345:"Stage Entity" 'UI_Prefab' : Dict<Str,Pfb> = {'Beacon': id:10005076, 'Invis': id:10005077, 'Area': id:20001849, 'Bow': id:20002302, 'Device': id:10005029}
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "01"                               0 call: []
 composite        "02"                               0 call: []
 composite        "03"                               0 call: []
@@ -260,6 +272,7 @@ composite        "H3"                               0 call: []
 composite        "I1"                               0 call: []
 composite        "I2"                               0 call: []
 composite        "I3"                               0 call: []
+### literal_id
 literal_id       "Pfb:10005029"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
 literal_id       "Pfb:10005076"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
 literal_id       "Pfb:10005077"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
@@ -267,22 +280,16 @@ literal_id       "Pfb:20001849"                     1 Variables: GIL_LEVEL_ENTIT
 literal_id       "Pfb:20002302"                     1 Variables: GIL_LEVEL_ENTITY:"Stage Entity" "UI_Prefab"
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
-(none)
-# event nodes
-(none)
-# execution node calls
-(none)
-# data node reads
+### composite calls
 (none)
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 OBJECT (prefab) guid='1077936264' "Collision_Wall"
 Composite node guid='1610612838' '<composite>01'
 Composite node guid='1610612862' '<composite>02'
@@ -315,7 +322,7 @@ Composite node guid='1610612797' '<composite>I1'
 Composite node guid='1610612755' '<composite>I2'
 Composite node guid='1610612826' '<composite>I3'
 
-# limits
+### limits
 composites: 30/1000 declared
 prefabs (OBJECT): 1/1000
 PRESET_POINT: 1/2000

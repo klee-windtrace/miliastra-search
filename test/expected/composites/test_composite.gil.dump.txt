@@ -1,6 +1,8 @@
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=7
 GRAPH /(default)/'<composite>Create Composite Node' ENTITY_NODE_GRAPH guid='1610612900' nodes=4
 GRAPH /(default)/'<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH guid='1610612901' nodes=1
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
@@ -45,4 +47,5 @@ RESOURCE "Network Status" UI_CONTROL guid='1073741836'
 RESOURCE "Struggle Button" UI_CONTROL guid='1073741837'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741838'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741839'
+## Variables
 GRAPH_VARIABLE 'New Node Graph' 'Var_1' : Int = 1

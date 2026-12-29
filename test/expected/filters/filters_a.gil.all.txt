@@ -1,5 +1,5 @@
 # INFO
-# FILE filters_a.gil
+## FILE filters_a.gil
 format                 gil
 detected_by            header
 file_size              52909
@@ -11,6 +11,7 @@ node_db_version        7.3.0
 stage_id               1073741889
 origin_id              1073741889
 created                2026-12-10T10:06:09Z
+### Contents
 resources              81
 graphs                 20
 nodes                  20
@@ -19,6 +20,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=13 size=9.71 kb (18.79%)
 CLASS OBJECT_ENTITY class=3 count=1 size=1.42 kb (2.75%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (6.89%)
@@ -40,6 +42,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.10%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.36%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (3.83%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.06%)
+### Sections
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='level name'
 SECTION root.4 resources=18 size=12.97 kb (25.10%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=12 size=4.61 kb (8.91%) description='entities placed in the level, plus the stage, player and character entities'
@@ -71,9 +74,11 @@ SECTION root.38 resources=0 size=0.01 kb (0.01%)
 SECTION root.43 resources=0 size=0.01 kb (0.02%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.05%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
+### Folders
 FOLDER /(default)/ graphs=20 resources=10
 
 # DUMP
+### Graphs
 GRAPH /(default)/'<filter>Bubble_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130439' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>CharDis_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130453' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>CreaDis_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130452' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
@@ -94,6 +99,7 @@ GRAPH /(default)/'<filter>Proj_Int' INTEGER_FILTER_GRAPH class=47 guid='10821304
 GRAPH /(default)/'<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Tab_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130434' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>VFX_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130449' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -178,7 +184,12 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### mount
 mount            '<filter>Bubble_Bool'              1 filter: OBJECT:"Bubble"
 mount            '<filter>CharDis_Bool'             1 filter: OBJECT:"Disruptor"
 mount            '<filter>CreaDis_Bool'             1 filter: OBJECT:"Disruptor"
@@ -201,41 +212,16 @@ mount            '<filter>Tab_Int'                  1 filter: OBJECT:"Tab"
 mount            '<filter>VFX_Int'                  1 filter: OBJECT:"VFX"
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
-(none)
-# event nodes
-(none)
-# execution node calls
-Node_Graph_End_Boolean                   '<filter>Bubble_Bool'                    $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>CharDis_Bool'                   $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>CreaDis_Bool'                   $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Hit_Bool'                       $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Loot_Bool'                      $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Nameplate_Bool'                 $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Proj_Bool'                      $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Scan_Bool'                      $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Tab_Bool'                       $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>VFX_Bool'                       $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Integer                   '<filter>Bubble_Int'                     $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>CharDis_Int'                    $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>CreaDis_Int'                    $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>Hit_Int'                        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>Loot_Int'                       $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>Nameplate_Int'                  $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>Proj_Int'                       $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>Scan_Int'                       $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>Tab_Int'                        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-Node_Graph_End_Integer                   '<filter>VFX_Int'                        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-# data node reads
+### composite calls
 (none)
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 OBJECT (prefab) guid='1077936129' "Tab"
 OBJECT (prefab) guid='1077936130' "Nothing"
 OBJECT (prefab) guid='1077936131' "Scan"
@@ -250,7 +236,7 @@ OBJECT (prefab) guid='1077936134' "Loot1"
 OBJECT (prefab) guid='1077936135' "Loot2"
 OBJECT (prefab) guid='1077936136' "Loot3"
 
-# limits
+### limits
 prefabs (OBJECT): 13/1000
 dynamic entities (OBJECT_ENTITY): 1/3000
 PRESET_POINT: 1/2000

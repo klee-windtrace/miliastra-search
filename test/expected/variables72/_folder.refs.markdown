@@ -9,16 +9,14 @@ Scanned 6 files:
 - `variables_ref.gil`
 - `variables_save.gil`
 
-## References
-
-### `custom_variable` (2)
+## `custom_variable` (2)
 
 | custom\_variable | Type | get | set |
 | --- | --- | --- | --- |
 | "**1\_chip\_1**" | *L\<Struct\>* | **1**<br>'*Player*' | **0** |
 | "**Norm1**" | *L\<Struct\>* | **1**<br>'*Player*' | **0** |
 
-### `graph_variable` (9)
+## `graph_variable` (9)
 
 | graph\_variable | Type | Graph | get | set |
 | --- | --- | --- | --- | --- |
@@ -32,7 +30,7 @@ Scanned 6 files:
 | "**Faction**" | *Fct* | '*Test5*' | **0** | **0** |
 | "**Status**" | *Dict* | '<u>\<status\></u>*Status*' | **0** | **0** |
 
-### `literal_id` (9)
+## `literal_id` (9)
 
 | literal\_id | Resolved | Variables |
 | --- | --- | --- |
@@ -46,7 +44,7 @@ Scanned 6 files:
 | "**Pfb:1**" |   | **18**<br>PLAYER\_TEMPLATE:"**Default Template**" "**Prefab\_Dict**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Prefab**"<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Prefab\_2**" (x2)<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" "**Prefab\_Dict**"<br>GIL\_PLAYER\_ENTITY:"**Default Template**" "**Prefab\_Dict**" (x9)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Prefab**"<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Prefab\_2**" (x2)<br>GIL\_CHARACTER\_ENTITY:"**Default Template(Edit Character)**" "**Prefab\_Dict**" |
 | "**Pfb:1077936129**" | OBJECT:"**Stone Functional Platform**" | **4**<br>'*New Node Graph*' "**Variable\_1**"<br>OBJECT\_ENTITY:"**Stone Functional Platform**" "**Add variable 1**"<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**Prefab**"<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**Dict**" |
 
-### `mount` (3)
+## `mount` (3)
 
 | mount | entity | player | character |
 | --- | --- | --- | --- |
@@ -54,7 +52,7 @@ Scanned 6 files:
 | '*Test5*' |   |   | **1**<br>CHARACTER\_TEMPLATE:"**Default Template(Edit Character)**" |
 | '*Player*' |   | **1**<br>PLAYER\_TEMPLATE:"**Default Template**" |   |
 
-### `struct` (5)
+## `struct` (5)
 
 | struct | Definition | field-type | save-slot | graph-affiliation | using-declaration | pin-value |
 | --- | --- | --- | --- | --- | --- | --- |

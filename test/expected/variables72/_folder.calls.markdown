@@ -12,11 +12,11 @@
 
 (none)
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -34,11 +34,11 @@
 
 (none)
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -56,11 +56,11 @@
 
 (none)
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -78,11 +78,11 @@
 
 (none)
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -100,11 +100,11 @@
 
 (none)
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)
 
@@ -124,13 +124,13 @@
 | --- | --- | --- | --- |
 | **When\_Entity\_Is\_Created** | '*Player*' | \$0005 | out(0) =\> Multiple\_Branches\$0004<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID |
 
-## Execution node calls (1)
+## Execution nodes (1)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
 | **Multiple\_Branches** | '*Player*' | \$0004 | in(0) \<= When\_Entity\_Is\_Created\$0005<br>Control\_Expression \<= Addition\$0006 | out(Default) =\> *void* |
 
-## Data node reads (6)
+## Data nodes (6)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |

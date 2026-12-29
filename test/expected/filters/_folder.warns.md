@@ -36,8 +36,7 @@ TERRAIN\_ENTITY: 2/1200
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '<u>\<filter\></u>*Bubble\_Bool*': 1/3000 nodes \[`filters_a.gil`\]<br>
 '<u>\<filter\></u>*CharDis\_Bool*': 1/3000 nodes \[`filters_a.gil`\]<br>
 '<u>\<filter\></u>*CreaDis\_Bool*': 1/3000 nodes \[`filters_a.gil`\]<br>

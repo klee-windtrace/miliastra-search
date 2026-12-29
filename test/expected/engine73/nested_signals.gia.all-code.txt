@@ -1,5 +1,5 @@
 # INFO
-# FILE nested_signals.gia
+## FILE nested_signals.gia
 format                 gia
 detected_by            header
 file_size              7268
@@ -12,6 +12,7 @@ export_tag             909814789-1798211571-1074331651-\nested_signals.gia
 uid                    909814789
 time                   1798211571
 file_id                1074331651
+### Contents
 resources              17
 primary                1
 dependencies           16
@@ -22,29 +23,38 @@ declarations           12
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=5 size=2.42 kb (34.03%)
 CLASS COMPOSITE_NODE_DECL class=12 count=8 size=2.88 kb (40.55%)
 CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.72 kb (24.27%)
 
 # DUMP
+### Declarations
 DECL "S_Outer" SIGNAL_NODE_DECL class=14 guid='1610612738' category=SEND_SIGNAL role=dependency
 DECL "S_Inner" SIGNAL_NODE_DECL class=14 guid='1610612742' category=SEND_SIGNAL role=dependency
+### Graphs
 GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=4
 GRAPH '<composite>Double' ENTITY_NODE_GRAPH class=9 guid='1610612739' kind=21002 service=20000 nodes=2 role=dependency decl='1610612747'
 GRAPH '<composite>Outer' ENTITY_NODE_GRAPH class=9 guid='1610612737' kind=21002 service=20000 nodes=6 role=dependency decl='1610612737'
 GRAPH '<composite>Unused' ENTITY_NODE_GRAPH class=9 guid='1610612740' kind=21002 service=20000 nodes=2 role=dependency decl='1610612748'
 GRAPH '<composite>Wrap' ENTITY_NODE_GRAPH class=9 guid='1610612738' kind=21002 service=20000 nodes=2 role=dependency decl='1610612746'
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "Double"                           1 call: ['<composite>Outer']
 composite        "Outer"                            2 call: ['Graph']
 composite        "Unused"                           1 call: ['Graph']
 composite        "Wrap"                             2 call: ['<composite>Double'; '<composite>Outer']
+### signal
 signal           "S_Inner"                          1 listen: ['Graph'], 7 send: ['Graph']
 signal           "S_Outer"                          2 listen: ['Graph'], 2 send: ['Graph']
 
 # CALLS
-# signal calls
+### signal calls
 send   S_Inner                                  'Graph' [inlined via 'Outer' -> 'Double' -> 'Wrap'] $0004$0019$0002$0002 Int2 = 0 (default); Str2 = "" (default); Cred2 = undefined (default); Bool = true
 send   S_Inner                                  'Graph' [inlined via 'Outer']            $0004$0020 Int2 <= Get_Local_Variable$0004$0001.Value; Str2 = "" (default); Cred2 = undefined (default); Bool = false
 send   S_Inner                                  'Graph' [inlined via 'Outer' -> 'Wrap']  $0004$0022$0002 Int2 = 0 (default); Str2 <= Monitor_Signal<"S_Outer">$0004$0021.Str; Cred2 = undefined (default); Bool = true
@@ -57,35 +67,35 @@ send   S_Outer                                  'Graph' [inlined via 'Outer' -> 
 send   S_Outer                                  'Graph' [inlined via 'Outer' -> 'Double'] $0005$0019$0001 Int <= Get_Local_Variable$0005$0001.Value; Str = "" (default); Cred <= 'Wrap'$0005$0022; Bool = false (default)
 listen S_Outer                                  'Graph' [inlined via 'Outer']            $0004$0021 used: Int, Str; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Cred, Bool
 listen S_Outer                                  'Graph' [inlined via 'Outer']            $0005$0021 used: Int, Str; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Cred, Bool
-# composite calls
+### composite calls
 Double                                   '<composite>Outer'                       $0019  in(0) <= Send_Signal<"S_Inner">$0020, 'Wrap'$0022; Cred <= 'Wrap'$0022; Str = "" (default); Str2 = "" (default); Int <= Get_Local_Variable$0001.Value  used: Value
 Outer                                    'Graph'                                  $0004  in(0) <= When_Entity_Is_Created$0003; Str2 = "" (default); Cred2 = undefined (default); Int2 = 0 (default)  out(0) => void; out(1) => void; used: Int, Str, Value; dropped: Cred
 Outer                                    'Graph'                                  $0005  in(0) <= void; Str2 <= 'Outer'$0004.Str; Cred2 <= 'Outer'$0004.Value; Int2 <= 'Outer'$0004.Int  out(0) => void; out(1) => void; dropped: Int, Cred, Str, Value
 Unused                                   'Graph'                                  $0013
 Wrap                                     '<composite>Double'                      $0002  in(0) <= Send_Signal<"S_Outer">$0001; Int2 = 0 (default); Str2 <= In.Str2; Cred2 = undefined (default)  out(0) => void; used: Value
 Wrap                                     '<composite>Outer'                       $0022  in(0) <= Send_Signal<"S_Inner">$0020; Int2 <= In.Int2; Str2 <= Monitor_Signal<"S_Outer">$0021.Str; Cred2 = undefined (default)  out(0) => 'Double'$0019, exit(1); used: Value
-# event nodes
+### event nodes
 Monitor_Signal<"S_Inner">                '<composite>Unused'                      $0007  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Int2, Str2, Cred2, Bool
 Monitor_Signal<"S_Outer">                '<composite>Outer'                       $0021  out(0) => Print_String$0004, Send_Signal<"S_Inner">$0020, exit(0); used: Int, Str, Cred; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity, Bool
 When_Entity_Is_Created                   'Graph'                                  $0003  out(0) => 'Outer'$0004; dropped: Event_Source_Entity, Event_Source_GUID
-# execution node calls
+### execution nodes
 Print_String                             '<composite>Outer'                       $0004  in(0) <= Monitor_Signal<"S_Outer">$0021, entry(0); String <= Monitor_Signal<"S_Outer">$0021.Str  out(0) => Send_Signal<"S_Inner">$0020
 Send_Signal<"S_Inner">                   '<composite>Outer'                       $0020  in(0) <= Print_String$0004, Monitor_Signal<"S_Outer">$0021; Int2 <= Get_Local_Variable$0001.Value; Str2 <= In.Str2; Cred2 <= In.Cred2; Bool = false  out(0) => 'Wrap'$0022, 'Double'$0019
 Send_Signal<"S_Inner">                   UNUSED '<composite>Unused'               $0010  in(0) <= void; Int2 = 0 (default); Str2 = "" (default); Cred2 = undefined (default); Bool = false (default)  out(0) => void
 Send_Signal<"S_Inner">                   '<composite>Wrap'                        $0002  in(0) <= entry(0); Int2 <= In.Int2; Str2 <= In.Str2; Cred2 <= In.Cred2; Bool = true  out(0) => exit(0)
 Send_Signal<"S_Outer">                   '<composite>Double'                      $0001  in(0) <= entry(0); Int <= In.Int; Str <= In.Str; Cred <= In.Cred; Bool = false (default)  out(0) => 'Wrap'$0002
-# data node reads
+### data nodes
 Get_Local_Variable                       '<composite>Outer'                       $0001  Initial_Value <= Monitor_Signal<"S_Outer">$0021.Int  used: Value; dropped: Local_Variable
 Get_Local_Variable                       '<composite>Wrap'                        $0001  Initial_Value <= In.Cred2  used: Value; dropped: Local_Variable
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'Graph'
 
-# limits
+### limits
 composites: 4/1000 declared
 signals: 2/99 declared
 

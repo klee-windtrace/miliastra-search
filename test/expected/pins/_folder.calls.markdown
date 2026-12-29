@@ -16,7 +16,7 @@
 | **Execute\_only\_by\_sequence** | '<u>\<creation\></u>*New Creation Status Node Graph*' | \$0001 |   |
 | **Node\_Graph\_Starts** | '<u>\<skill\></u>*New Character Skill Node Graph*' | \$0001 | out(0) =\> *void* |
 
-## Execution node calls (17)
+## Execution nodes (17)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@
 | **Taunt\_Target** | **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' | \$0013 | in(0) \<= *void*<br>Taunter\_Entity = null (default)<br>Target\_Entity = null (default) | out(0) =\> *void* |
 | **Taunt\_Target** | **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' | \$0014 | in(0) \<= *void*<br>Taunter\_Entity \<= Get\_Self\_Entity\$0015<br>Target\_Entity \<= Get\_Self\_Entity\$0016 | out(0) =\> *void* |
 
-## Data node reads (43)
+## Data nodes (43)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |

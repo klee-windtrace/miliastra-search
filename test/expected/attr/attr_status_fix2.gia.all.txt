@@ -1,0 +1,228 @@
+# INFO
+## FILE attr_status_fix2.gia
+format                 gia
+detected_by            header
+file_size              29078
+container_file_type    gia
+engine_version         7.3.0
+mode                   beyond
+export_name            attr_status.gia
+node_db_version        7.3.0
+### Contents
+resources              80
+primary                63
+dependencies           17
+graphs                 10
+nodes                  9
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 1
+unresolved_node_types  0
+### Resources
+CLASS TERRAIN_ENTITY class=5 count=1 size=3.59 kb (12.64%)
+CLASS PRESET_POINT class=6 count=1 size=0.08 kb (0.26%)
+CLASS UNIT_STATUS class=7 count=37 size=10.39 kb (36.59%)
+CLASS SKILL class=8 count=2 size=1.05 kb (3.71%)
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=9 size=1.41 kb (4.95%)
+CLASS CAMERA class=13 count=1 size=0.11 kb (0.39%)
+CLASS UI_CONTROL class=15 count=16 size=4.14 kb (14.57%)
+CLASS CLASS class=17 count=1 size=1.70 kb (5.97%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.26 kb (0.90%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.07 kb (3.77%)
+CLASS INTERFACE_LAYOUT class=20 count=1 size=0.44 kb (1.56%)
+CLASS STATUS_NODE_GRAPH class=22 count=1 size=0.07 kb (0.23%)
+CLASS SHIELD class=39 count=1 size=0.16 kb (0.55%)
+CLASS SCAN_TAG class=45 count=1 size=0.40 kb (1.41%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.66 kb (9.35%)
+CLASS class#59 class=59 count=2 size=0.17 kb (0.58%)
+CLASS class#66 class=66 count=1 size=0.21 kb (0.73%)
+CLASS class#67 class=67 count=1 size=0.05 kb (0.18%)
+CLASS class#68 class=68 count=1 size=0.39 kb (1.36%)
+
+# DUMP
+### Graphs
+GRAPH '<status>Status Graph' STATUS_NODE_GRAPH class=22 guid='1073741825' kind=21001 service=20003 nodes=0
+GRAPH '<filter>F1' BOOLEAN_FILTER_GRAPH class=10 guid='1082130433' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F2' BOOLEAN_FILTER_GRAPH class=10 guid='1082130434' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F3' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F4' BOOLEAN_FILTER_GRAPH class=10 guid='1082130436' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F5' BOOLEAN_FILTER_GRAPH class=10 guid='1082130437' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F6' BOOLEAN_FILTER_GRAPH class=10 guid='1082130438' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F7' BOOLEAN_FILTER_GRAPH class=10 guid='1082130439' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F8' BOOLEAN_FILTER_GRAPH class=10 guid='1082130440' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+GRAPH '<filter>F9' BOOLEAN_FILTER_GRAPH class=10 guid='1082130441' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
+### Resources
+RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
+RESOURCE "Custom Class" CLASS class=17 guid='1090519041'
+RESOURCE "Custom Skill" SKILL class=8 guid='1098907649' parent=[normal]
+RESOURCE "Custom Skill_1" SKILL class=8 guid='1098907650' parent=[instant]
+RESOURCE "0:Default" UNIT_STATUS class=7 guid='1077936129'
+RESOURCE "1:0+Maximun Stack = 2" UNIT_STATUS class=7 guid='1077936130'
+RESOURCE "2:0+Overlapping Update = false" UNIT_STATUS class=7 guid='1077936131'
+RESOURCE "3:0+Infinite Duration = true" UNIT_STATUS class=7 guid='1077936132'
+RESOURCE "4:0+Runtime Duration = 2.00" UNIT_STATUS class=7 guid='1077936133'
+RESOURCE "5:0+Shared Duration = true" UNIT_STATUS class=7 guid='1077936134'
+RESOURCE "6:5+Extended Duration = 1.00" UNIT_STATUS class=7 guid='1077936135'
+RESOURCE "7:6+Maximum Limit = true" UNIT_STATUS class=7 guid='1077936136'
+RESOURCE "8:7+Maximum Duration = 2.0" UNIT_STATUS class=7 guid='1077936137'
+RESOURCE "9:0+Sources Stack = false" UNIT_STATUS class=7 guid='1077936138'
+RESOURCE "10:9+Coexistence Limit = 2" UNIT_STATUS class=7 guid='1077936140'
+RESOURCE "11:9+Update = Minimum Time" UNIT_STATUS class=7 guid='1077936141'
+RESOURCE "12:9+Update = Earliest Update" UNIT_STATUS class=7 guid='1077936142'
+RESOURCE "13:9+Update = Earliest Appl" UNIT_STATUS class=7 guid='1077936143'
+RESOURCE "14:0+Record Applier = false" UNIT_STATUS class=7 guid='1077936144'
+RESOURCE "15:0+Yielding 1" UNIT_STATUS class=7 guid='1077936145'
+RESOURCE "16:15+Yielding 2" UNIT_STATUS class=7 guid='1077936146'
+RESOURCE "17:0+Replacement 3+10+5" UNIT_STATUS class=7 guid='1077936147'
+RESOURCE "18:Everything(+1.11)" UNIT_STATUS class=7 guid='1077936148'
+RESOURCE "A" UNIT_STATUS class=7 guid='1077936149'
+RESOURCE "B" UNIT_STATUS class=7 guid='1077936150'
+MOUNT '<filter>F9' -> UNIT_STATUS "B" filter
+RESOURCE "C" UNIT_STATUS class=7 guid='1077936151'
+MOUNT '<filter>F1' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F2' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F3' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F4' -> UNIT_STATUS "C" filter
+RESOURCE "D" UNIT_STATUS class=7 guid='1077936152'
+MOUNT '<filter>F5' -> UNIT_STATUS "D" filter
+MOUNT '<filter>F6' -> UNIT_STATUS "D" filter
+MOUNT '<filter>F7' -> UNIT_STATUS "D" filter
+RESOURCE "E" UNIT_STATUS class=7 guid='1077936153'
+MOUNT '<filter>F8' -> UNIT_STATUS "E" filter
+RESOURCE "F" UNIT_STATUS class=7 guid='1077936154'
+RESOURCE "A_Def" UNIT_STATUS class=7 guid='1077936155'
+RESOURCE "B_Def" UNIT_STATUS class=7 guid='1077936156'
+RESOURCE "C_Def" UNIT_STATUS class=7 guid='1077936157'
+RESOURCE "E_Def" UNIT_STATUS class=7 guid='1077936158'
+RESOURCE "F_Def" UNIT_STATUS class=7 guid='1077936159'
+RESOURCE "Dyn_1" UNIT_STATUS class=7 guid='1077936160'
+RESOURCE "Dyn_2" UNIT_STATUS class=7 guid='1077936161'
+RESOURCE "D_Def" UNIT_STATUS class=7 guid='1077936162'
+RESOURCE "19:0+Status Graph" UNIT_STATUS class=7 guid='1077936163'
+MOUNT '<status>Status Graph' -> UNIT_STATUS "19:0+Status Graph" status
+RESOURCE "G" UNIT_STATUS class=7 guid='1077936164'
+RESOURCE "H" UNIT_STATUS class=7 guid='1077936165'
+RESOURCE "I" UNIT_STATUS class=7 guid='1077936166'
+RESOURCE "Scan Tag Template" SCAN_TAG class=45 guid='1161822209'
+RESOURCE "Custom Camera" CAMERA class=13 guid='1073741825'
+RESOURCE "Terrain01" TERRAIN_ENTITY class=5 guid='1073741825'
+RESOURCE "Default Layout" INTERFACE_LAYOUT class=20 guid='1073741825'
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION class=49 guid='1186988033'
+RESOURCE "Shield" SHIELD class=39 guid='1157627905'
+RESOURCE "Create Preset Point" PRESET_POINT class=6 guid='1073741825'
+RESOURCE "Attribute Group" class#59 class=59 guid='1203765249'
+RESOURCE "Attribute Group_1" class#59 class=59 guid='1203765250'
+RESOURCE "Manage Peripheral System" class#66 class=66 guid='1073741825'
+RESOURCE "Manage Background Music" class#67 class=67 guid='1073741825'
+RESOURCE "Stage Settings" class#68 class=68 guid='1073741825'
+RESOURCE "Mini-Map" UI_CONTROL class=15 guid='1073741826'
+RESOURCE "Skill Area" UI_CONTROL class=15 guid='1073741827'
+RESOURCE "Team Information" UI_CONTROL class=15 guid='1073741828'
+RESOURCE "Character HP Bar" UI_CONTROL class=15 guid='1073741829'
+RESOURCE "Joystick" UI_CONTROL class=15 guid='1073741830'
+RESOURCE "Creation HP Bar" UI_CONTROL class=15 guid='1073741831'
+RESOURCE "Exit Button" UI_CONTROL class=15 guid='1073741832'
+RESOURCE "Voice-Over" UI_CONTROL class=15 guid='1073741833'
+RESOURCE "Tab" UI_CONTROL class=15 guid='1073741834'
+RESOURCE "Chat Button" UI_CONTROL class=15 guid='1073741835'
+RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836'
+RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837'
+RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838'
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839'
+RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840'
+RESOURCE "Status Display Area" UI_CONTROL class=15 guid='1073741846'
+
+# ATTR
+### Statuses
+1077936129 "0:Default"                      -                               1.00s -                                                                                                                                                                      -                                            -
+1077936130 "1:0+Maximun Stack = 2"          -                               1.00s -                                                                                                                                                                      stack=2                                      -
+1077936131 "2:0+Overlapping Update = false" -                               1.00s -                                                                                                                                                                      no-upd                                       -
+1077936132 "3:0+Infinite Duration = true"   -                               Inf   -                                                                                                                                                                      -                                            -
+1077936133 "4:0+Runtime Duration = 2.00"    -                               2.00s -                                                                                                                                                                      -                                            -
+1077936134 "5:0+Shared Duration = true"     -                               1.00s -                                                                                                                                                                      shared(ext=0.00)                             -
+1077936135 "6:5+Extended Duration = 1.00"   -                               1.00s -                                                                                                                                                                      shared(ext=1.00)                             -
+1077936136 "7:6+Maximum Limit = true"       -                               1.00s -                                                                                                                                                                      shared(ext=1.00,max=1.00)                    -
+1077936137 "8:7+Maximum Duration = 2.0"     -                               1.00s -                                                                                                                                                                      shared(ext=1.00,max=2.00)                    -
+1077936138 "9:0+Sources Stack = false"      -                               1.00s -                                                                                                                                                                      no-mix(limit=1,no-update)                    -
+1077936140 "10:9+Coexistence Limit = 2"     -                               1.00s -                                                                                                                                                                      no-mix(limit=2,no-update)                    -
+1077936141 "11:9+Update = Minimum Time"     -                               1.00s -                                                                                                                                                                      no-mix(limit=1,min-time)                     -
+1077936142 "12:9+Update = Earliest Update"  -                               1.00s -                                                                                                                                                                      no-mix(limit=1,oldest-update)                -
+1077936143 "13:9+Update = Earliest Appl"    -                               1.00s -                                                                                                                                                                      no-mix(limit=1,oldest-apply)                 -
+1077936144 "14:0+Record Applier = false"    -                               1.00s -                                                                                                                                                                      no-record                                    -
+1077936145 "15:0+Yielding 1"                -                               1.00s Yield: "1:0+Maximun Stack = 2"                                                                                                                                         -                                            -
+1077936146 "16:15+Yielding 2"               -                               1.00s Yield: "1:0+Maximun Stack = 2", "2:0+Overlapping Update = false"                                                                                                       -                                            -
+1077936147 "17:0+Replacement 3+10+5"        -                               1.00s Replace: "3:0+Infinite Duration = true", "10:9+Coexistence Limit = 2", "5:0+Shared Duration = true"                                                                    -                                            -
+1077936148 "18:Everything(+1.11)"           -                               Inf   Replace: "3:0+Infinite Duration = true", "10:9+Coexistence Limit = 2", "5:0+Shared Duration = true"; Yield: "1:0+Maximun Stack = 2", "2:0+Overlapping Update = false"  stack=3 no-upd no-mix(limit=3,oldest-apply)  -
+1077936149 "A"                              -                               1.00s -                                                                                                                                                                      -                                            Interrupt Intake Multiplier (1000); Fall Efficiency Change Value (9000); Fall DMG Adjustment Rate (9900); Max HP Adjustment Rate (900); Max HP Correction Value (9.99); Movement SPD Adjustment Rate (40); Attack SPD Adjustment Rate (Not Active) (60); Knockback Efficiency Adjustment Rate (500); Stamina Consumption Adjustment Rate (1000); Shield Power Adjustment Rate (999); Stamina Recovery Adjustment Rate (888); DEF Adjustment Rate (444); DEF Correction Value (9999.00); ATK Adjustment Rate (700); ATK Correction Value (9999.99); CRIT Hit Trigger Change Value (300); CRIT Hit RES Trigger Change Value (100); CRIT DMG Change Value (400); Attack DMG Boost Adjustment Rate (-90)
+1077936150 "B"                              Filters: 'F9'                   1.00s -                                                                                                                                                                      -                                            Damage Reduction Adjustment Rate (-150); Recovery Effect Adjustment Rate (-80); Healing Effect Adjustment Rate (-88); Elemental Mastery Correction Value (-3000); DEF Ignore Adjustment Rate (66); DEF Ignore Correction Value (8888.00); Skill Cooldown Efficiency Change Value (-500); Aggro Multiplier Adjustment Rate (-22); Threat Multiplier Correction Value (-9999.00); Super Jump (xz=3.33, y=4.44); Monitor Movement Rate (speed <= 1.23, trigger_cd=4.56); Character Hidden (filter='F9', mute_audio=true, hide_vfx=true)
+1077936151 "C"                              Filters: 'F1', 'F2', 'F3', 'F4' 1.00s -                                                                                                                                                                      -                                            Creation Invisible (filter='F1'); Add Status to Status Display Area (control=1073741846 "Status Display Area"); Mount Special Effects (10020158, filter='F2'); Special Status: HP Cannot Drop Below Specified Value (1); Monitor Elemental Reactions (target=Owner, Wet+Shatter); Shield (1157627905 "Shield"); Enable Outline Effect (color=1, filter='F3'); Enable Transparency Effect (color=15, filter='F4'); Creation Levitation (Complex Creations Only); Creation Movement Lock; Immobilize; Immune to Taunt; Creation Silenced
+1077936152 "D"                              Filters: 'F5', 'F6', 'F7'       1.00s -                                                                                                                                                                      -                                            Object Invisible (filter='F5'); Control Motion Device Auto Advance (Manual); Control Motion Device's Movement Parameters; Attack DMG Adjustment (tags="Tag1", filter='F6'); DMG Taken Adjustment (tags="Tag2"+"Tag3", filter='F7'); Always Animate; Elemental Effects (Anemo, 777)
+1077936153 "E"                              Filters: 'F8'                   1.00s -                                                                                                                                                                      -                                            Trigger Skill on Timer (skill=1098907649 "Custom Skill", interval=1.00 key="tag", slot=Skill 1: E, check_key=true, filter='F8'); Adjust Animation Speed (group=1203765249 "Attribute Group", speed=5.55 key="t1"); Adjust Cooldown (group=1203765250 "Attribute Group_1", cooldown=6.66 key="t2"); Click to Release Skill (slot=Skill 2: Q, skill=1098907650 "Custom Skill_1"); Special Status: Sitting ("High", target="entity1", point="attach2")
+1077936154 "F"                              -                               1.00s -                                                                                                                                                                      -                                            Hide Entity's Mini-Map Markers; Keep hurtbox active during sprint; Disable Struggle Button; Hide Nameplate; Disable Climbing; Disable Gliding; Sprint Disabled; Jump Disabled; Prevent Elemental Attack Application; Special Status: Cannot recover HP; Special Status: Struggle; Special Status: HP Locked; Special Status: Cannot be Locked; Special Status: Invincible; Disable Movement Input; Overwrite Scan Tag Data (1161822209 "Scan Tag Template"); Fix Mini-Map Orientation (Setting, angle=359)
+1077936155 "A_Def"                          -                               1.00s -                                                                                                                                                                      -                                            Interrupt Intake Multiplier (0); Fall Efficiency Change Value (0); Fall DMG Adjustment Rate (0); Max HP Adjustment Rate (0); Max HP Correction Value (0.00); Movement SPD Adjustment Rate (0); Attack SPD Adjustment Rate (Not Active) (0); Knockback Efficiency Adjustment Rate (0); Stamina Consumption Adjustment Rate (0); Shield Power Adjustment Rate (0); Stamina Recovery Adjustment Rate (0); DEF Adjustment Rate (0); DEF Correction Value (0.00); ATK Adjustment Rate (0); ATK Correction Value (0.00); CRIT Hit Trigger Change Value (0); CRIT Hit RES Trigger Change Value (0); CRIT DMG Change Value (0); Attack DMG Boost Adjustment Rate (0)
+1077936156 "B_Def"                          -                               1.00s -                                                                                                                                                                      -                                            Damage Reduction Adjustment Rate (0); Recovery Effect Adjustment Rate (0); Healing Effect Adjustment Rate (0); Elemental Mastery Correction Value (0); DEF Ignore Adjustment Rate (0); DEF Ignore Correction Value (0.00); Skill Cooldown Efficiency Change Value (0); Aggro Multiplier Adjustment Rate (0); Threat Multiplier Correction Value (0.00); Super Jump (xz=0.00, y=0.00); Monitor Movement Rate (speed > 0.00, trigger_cd=1.00); Character Hidden (mute_audio=false, hide_vfx=false)
+1077936157 "C_Def"                          -                               1.00s -                                                                                                                                                                      -                                            Creation Invisible; Add Status to Status Display Area (control=none); Mount Special Effects (none); Special Status: HP Cannot Drop Below Specified Value (0); Monitor Elemental Reactions (target=Self, none); Shield (none); Enable Outline Effect (faction color); Enable Transparency Effect (faction color); Creation Levitation (Complex Creations Only); Creation Movement Lock; Immobilize; Immune to Taunt; Creation Silenced
+1077936158 "E_Def"                          -                               1.00s -                                                                                                                                                                      -                                            Trigger Skill on Timer (skill=none, interval=0.00, slot=Normal Attack, check_key=false); Adjust Animation Speed (group=none, speed=0.00); Adjust Cooldown (group=none, cooldown=0.00); Click to Release Skill (slot=Normal Attack, skill=none); Special Status: Sitting ("Regular", target="", point="")
+1077936159 "F_Def"                          -                               1.00s -                                                                                                                                                                      -                                            Hide Entity's Mini-Map Markers; Keep hurtbox active during sprint; Disable Struggle Button; Hide Nameplate; Disable Climbing; Disable Gliding; Sprint Disabled; Jump Disabled; Prevent Elemental Attack Application; Special Status: Cannot recover HP; Special Status: Struggle; Special Status: HP Locked; Special Status: Cannot be Locked; Special Status: Invincible; Disable Movement Input; Overwrite Scan Tag Data (none); Fix Mini-Map Orientation (to View)
+1077936160 "Dyn_1"                          -                               1.00s -                                                                                                                                                                      -                                            Movement SPD Adjustment Rate (0.01 key="d1"); Stamina Consumption Adjustment Rate (0.02 key="d2"); Stamina Recovery Adjustment Rate (0.03 key="d3"); Interrupt Intake Multiplier (0.04 key="d4"); Fall Efficiency Change Value (0.05 key="d5"); Fall DMG Adjustment Rate (0.06 key="d6"); Max HP Adjustment Rate (0.07 key="d7"); Max HP Correction Value (0.08 key="d8"); DEF Adjustment Rate (0.09 key="d9"); DEF Correction Value (0.10 key="d10"); ATK Adjustment Rate (0.11 key="d11"); ATK Correction Value (0.12 key="d12"); CRIT Hit Trigger Change Value (0.13 key="d13"); CRIT Hit RES Trigger Change Value (0.14 key="d14"); CRIT DMG Change Value (0.15 key="d15"); Attack DMG Boost Adjustment Rate (0.16 key="d16"); Damage Reduction Adjustment Rate (0.17 key="d17"); Recovery Effect Adjustment Rate (0.18 key="d18"); Healing Effect Adjustment Rate (0.19 key="d19"); Elemental DMG Bonus Adjustment Rate (Physical, 0.20 key="d20")
+1077936161 "Dyn_2"                          -                               1.00s -                                                                                                                                                                      -                                            Elemental RES Adjustment Rate (Physical, 0.21 key="d21"); Transformative Reaction DMG Bonus Adjustment Rate (Swirl: Pyro, 0.22 key="d22"); Amplifying Reaction DMG Bonus Adjustment Rate (Vaporize, 0.23 key="d23"); DEF Ignore Adjustment Rate (0.24 key="d24"); DEF Ignore Correction Value (0.25 key="d25"); Skill Cooldown Efficiency Change Value (0.26 key="d26"); Aggro Multiplier Adjustment Rate (0.27 key="d27"); Threat Multiplier Correction Value (0.28 key="d28"); Elemental Mastery Correction Value (0.29 key="d29"); Bloom Reaction RES Adjustment Rate (Bloom, 0.30 key="d30")
+1077936162 "D_Def"                          -                               1.00s -                                                                                                                                                                      -                                            Object Invisible; Control Motion Device Auto Advance (Forward); Control Motion Device's Movement Parameters; Attack DMG Adjustment; DMG Taken Adjustment; Always Animate; Elemental Effects (Pyro, 0)
+1077936163 "19:0+Status Graph"              'Status Graph'                  1.00s -                                                                                                                                                                      -                                            -
+1077936164 "G"                              -                               1.00s -                                                                                                                                                                      -                                            Bloom Reaction RES Adjustment Rate (Bloom, 0); Bloom Reaction RES Adjustment Rate (Burgeon, 1); Bloom Reaction RES Adjustment Rate (Hyperbloom, 2); Elemental DMG Bonus Adjustment Rate (Physical, 0); Elemental DMG Bonus Adjustment Rate (Pyro, 1); Elemental DMG Bonus Adjustment Rate (Hydro, 2); Elemental DMG Bonus Adjustment Rate (Dendro, 3); Elemental DMG Bonus Adjustment Rate (Electro, 4); Elemental DMG Bonus Adjustment Rate (Cryo, 5); Elemental DMG Bonus Adjustment Rate (Anemo, 6); Elemental DMG Bonus Adjustment Rate (Geo, 7); Elemental RES Adjustment Rate (Physical, 0); Elemental RES Adjustment Rate (Pyro, 1); Elemental RES Adjustment Rate (Hydro, 2); Elemental RES Adjustment Rate (Dendro, 3); Elemental RES Adjustment Rate (Electro, 4); Elemental RES Adjustment Rate (Cryo, 5); Elemental RES Adjustment Rate (Anemo, 6); Elemental RES Adjustment Rate (Geo, 7); Move to designated location (Walk, x=0.00, z=0.00, radius=0.00)
+1077936165 "H"                              -                               1.00s -                                                                                                                                                                      -                                            Transformative Reaction DMG Bonus Adjustment Rate (Swirl: Pyro, 0); Transformative Reaction DMG Bonus Adjustment Rate (Swirl: Cryo, 1); Transformative Reaction DMG Bonus Adjustment Rate (Swirl: Hydro, 2); Transformative Reaction DMG Bonus Adjustment Rate (Swirl: Electro, 3); Transformative Reaction DMG Bonus Adjustment Rate (Superconduct, 4); Transformative Reaction DMG Bonus Adjustment Rate (Electro-Charged, 5); Transformative Reaction DMG Bonus Adjustment Rate (Burning, 6); Transformative Reaction DMG Bonus Adjustment Rate (Overloaded, 7); Transformative Reaction DMG Bonus Adjustment Rate (Shatter, 8); Transformative Reaction DMG Bonus Adjustment Rate (Bloom, 9); Transformative Reaction DMG Bonus Adjustment Rate (Burgeon, 10); Transformative Reaction DMG Bonus Adjustment Rate (Hyperbloom, 11); Elemental DMG Immunity (Physical, immune=true); Elemental DMG Immunity (Pyro, immune=true); Elemental DMG Immunity (Hydro, immune=true); Elemental DMG Immunity (Dendro, immune=true); Elemental DMG Immunity (Electro, immune=true); Elemental DMG Immunity (Cryo, immune=true); Elemental DMG Immunity (Anemo, immune=true); Elemental DMG Immunity (Geo, immune=true)
+1077936166 "I"                              -                               1.00s -                                                                                                                                                                      -                                            Catalyze Reaction DMG Bonus Adjustment Rate (Aggravate, 0); Catalyze Reaction DMG Bonus Adjustment Rate (Spread, 1); Move to designated location (Walk, x=1.11 key="Tag_X", z=2.22 key="Tag_Z", radius=3.33 key="Tag_R"); Elemental Effects (Geo, 11); Character Hidden (mute_audio=false, hide_vfx=true); Monitor Movement Rate (speed > 0.00, trigger_cd=0.00); Monitor Elemental Reactions (target=Stage, Overloaded+Vaporize+Burning+Wet+Bloom+Melt+Frozen+Electro-Charged+Superconduct+Swirl: Pyro+Swirl: Hydro+Swirl: Electro+Swirl: Cryo+Crystallize: Pyro+Crystallize: Hydro+Crystallize: Electro+Crystallize: Cryo+Shatter+Catalyze+Aggravate+Spread+Burgeon+Hyperbloom+Lunar-Charged+Lunar-Bloom+Lunar-Crystallize+Stellar-Conduct+Stellar Swirl)
+#### notes
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+stack=N                  Maximum Stack Layers (default 1)
+no-upd                   a stack over the maximum is discarded (no Overlapping Data Update)
+shared(ext=S,max=M)      Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)
+no-record                first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+# REFS
+### mount
+mount            '<status>Status Graph'             1 status: UNIT_STATUS:"19:0+Status Graph"
+mount            '<filter>F1'                       1 filter: UNIT_STATUS:"C"
+mount            '<filter>F2'                       1 filter: UNIT_STATUS:"C"
+mount            '<filter>F3'                       1 filter: UNIT_STATUS:"C"
+mount            '<filter>F4'                       1 filter: UNIT_STATUS:"C"
+mount            '<filter>F5'                       1 filter: UNIT_STATUS:"D"
+mount            '<filter>F6'                       1 filter: UNIT_STATUS:"D"
+mount            '<filter>F7'                       1 filter: UNIT_STATUS:"D"
+mount            '<filter>F8'                       1 filter: UNIT_STATUS:"E"
+mount            '<filter>F9'                       1 filter: UNIT_STATUS:"B"
+
+# CALLS
+### signal calls
+(none)
+### composite calls
+(none)
+
+# WARNS
+### findings
+(no findings)
+
+### unused resources
+(no unused graphs or prefabs)
+
+### limits
+PRESET_POINT: 1/2000
+ENVIRONMENT_CONFIGURATION: 1/50
+CLASS: 1/100
+UNIT_STATUS: 37/1000
+SKILL: 2/100
+TERRAIN_ENTITY: 1/1200
+
+top graphs by node count:
+'<filter>F1': 1/3000 nodes
+'<filter>F2': 1/3000 nodes
+'<filter>F3': 1/3000 nodes
+'<filter>F4': 1/3000 nodes
+'<filter>F5': 1/3000 nodes
+'<filter>F6': 1/3000 nodes
+'<filter>F7': 1/3000 nodes
+'<filter>F8': 1/3000 nodes
+'<filter>F9': 1/3000 nodes
+'<status>Status Graph': 0/3000 nodes

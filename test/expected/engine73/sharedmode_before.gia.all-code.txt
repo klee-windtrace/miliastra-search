@@ -1,5 +1,5 @@
 # INFO
-# FILE sharedmode_before.gia
+## FILE sharedmode_before.gia
 format                 gia
 detected_by            header
 file_size              50230
@@ -12,6 +12,7 @@ export_tag             909814789-1797681550-1073741915-\sharedmode_before.gia
 uid                    909814789
 time                   1797681550
 file_id                1073741915
+### Contents
 resources              112
 primary                69
 dependencies           43
@@ -22,6 +23,7 @@ declarations           9
 structs                1
 mounts                 1
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=4 size=2.72 kb (5.55%)
 CLASS CREATION class=2 count=1 size=0.89 kb (1.81%)
 CLASS OBJECT_ENTITY class=3 count=7 size=5.18 kb (10.56%)
@@ -68,7 +70,9 @@ CLASS class#72 class=72 count=1 size=0.06 kb (0.12%)
 CLASS class#73 class=73 count=1 size=0.08 kb (0.16%)
 
 # DUMP
+### Graphs
 GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+### Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 MOUNT 'Graph' -> PLAYER_TEMPLATE "Default Template" player
 RESOURCE "Custom Player Template" PLAYER_TEMPLATE class=18 guid='1086324738'
@@ -172,33 +176,47 @@ RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741861'
 RESOURCE "Interactive Button" UI_CONTROL class=15 guid='1073741870'
 RESOURCE "Image" UI_CONTROL class=15 guid='1073741869'
 
+# ATTR
+### Statuses
+1077936129 "New Status"   - 1.00s -  -  Move to designated location (Run, x=0.00, z=0.00, radius=0.00)
+1077936130 "New Status_1" - 1.00s -  -  Special Status: Sitting ("High", target="", point="")
+#### notes
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+stack=N                  Maximum Stack Layers (default 1)
+no-upd                   a stack over the maximum is discarded (no Overlapping Data Update)
+shared(ext=S,max=M)      Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)
+no-record                first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
 # REFS
+### mount
 mount            'Graph'                            1 player: PLAYER_TEMPLATE:"Default Template"
+### struct
 struct           "Structure"                        defined guid=1077936129 fields=
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 (none)
-# execution node calls
+### execution nodes
 (none)
-# data node reads
+### data nodes
 (none)
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 OBJECT (prefab) guid='1077936130' "Cuboid"
 OBJECT (prefab) guid='1077936131' "Teen Male"
 OBJECT (prefab) guid='1077936132' "Challenge Coin Loot"
 OBJECT (prefab) guid='1077936133' "Prefab Group"
 
-# limits
+### limits
 prefabs (OBJECT): 4/1000
 dynamic entities (OBJECT_ENTITY): 7/3000
 ENTITY_DEPLOYMENT_GROUP: 2/500

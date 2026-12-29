@@ -1,7 +1,7 @@
-# findings
+## findings
 (no findings)
 
-# unused resources
+## unused resources
 OBJECT (prefab) guid='1077936131' "B in 1st - 01"
 OBJECT (prefab) guid='1077936134' "A in 1st - 02"
 OBJECT (prefab) guid='1077936133' "A in 2nd - 03"
@@ -35,7 +35,7 @@ Composite node guid='1610612741' '<composite>Tab A - 04'
 Composite node guid='1610612740' '<composite>Tab C - 05'
 Composite node guid='1610612737' '<composite>Tab B - 06'
 
-# limits
+## limits
 composites: 6/1000 declared
 prefabs (OBJECT): 6/1000
 PRESET_POINT: 1/2000

@@ -32,12 +32,13 @@ export function infoValue(info, key, { showTag = false } = {}) {
 
 /**
  * The info document of one file. Line formats: `# FILE`, the File and Contents tables as `key  value` lines (one column of keys, padded, one of values),
- * then CLASS / SECTION (with a description) / FOLDER lines. The document formats show the same tables as real tables.
- * `short` (a rendering option) leaves out the level sections and the class ids.
+ * then CLASS / SECTION (with a description) / FOLDER lines, each table but the first under a heading. The document formats show the same tables as real tables.
+ * `short` (a rendering option) leaves out the level sections (`Sections`) and the class ids.
  */
 export function infoBlocks(info, { showTag = false, short = false } = {}) {
   const blocks = [];
   const kw = (t) => S('keyword', t);
+  const section = (name) => ({ t: 'heading', level: 2, spans: name, text: [[marker('# '), S('section', name)]] });
   const kv = (k, v) => [S('metaKey', k), '=', S('metaValue', v)];
   // bytes as "X.XX kb (Y.YY%)", the share being of the whole file (of all the files of a shared stage)
   const share = (bytes) => `${(bytes / 1024).toFixed(2)} kb (${(100 * bytes / info.file_size).toFixed(2)}%)`;
@@ -49,21 +50,21 @@ export function infoBlocks(info, { showTag = false, short = false } = {}) {
   blocks.push({ t: 'heading', level: 2, spans: 'File', text: null });
   blocks.push(table(file));
   for (const w of info.container_warnings) blocks.push({ t: 'note', level: 'warn', spans: ['Container warning: ', w], text: [[marker('# '), S('warn', 'CONTAINER WARNING:'), sep(), w]] });
-  blocks.push({ t: 'heading', level: 2, spans: 'Contents', text: null });
+  blocks.push(section('Contents'));
   blocks.push(table(contents));
-  blocks.push({ t: 'heading', level: 3, spans: 'Resources by class', text: null });
+  blocks.push(section('Resources'));
   blocks.push({ t: 'table', cols: [{ title: 'Class' }, ...(short ? [] : [{ title: 'Class id', align: 'right' }]), { title: 'Count', align: 'right' }, { title: 'Size', align: 'right' }],
     rows: info.classes.map((c) => [S('className', c.class_name), ...(short ? [] : [c.class_id != null ? String(c.class_id) : '-']), S('count', c.count), S('metaValue', share(c.size))]),
     text: info.classes.map((c) => [kw('CLASS'), sep(), S('className', c.class_name), short ? '' : [sep(), ...kv('class', c.class_id ?? '-')], sep(), ...kv('count', c.count), sep(), ...kv('size', share(c.size))]) });
   if (info.sections && !short) {
-    blocks.push({ t: 'heading', level: 3, spans: 'Level sections', text: null });
+    blocks.push(section('Sections'));
     blocks.push({ t: 'table', cols: [{ title: 'Section' }, { title: 'Resources', align: 'right' }, { title: 'Size', align: 'right' }, { title: 'Description' }], rows: info.sections.map((s) => [S('metaValue', s.section), S('count', s.count), S('metaValue', share(s.size)), s.description ?? '']),
       text: info.sections.map((s) => [kw('SECTION'), sep(), S('metaValue', s.section), sep(), ...kv('resources', s.count), sep(), ...kv('size', share(s.size)), s.description ? [sep(), S('metaKey', 'description'), '=', S('string', s.description)] : '']) });
   }
   const sc = info.shared_creation;
   // section files without a resource are left out of the listing (the JSON report has them all)
   const parts = sc?.parts.filter((p) => p.kind !== 'gis' || p.resources !== 0) ?? [];
-  if (parts.length) {    blocks.push({ t: 'heading', level: 3, spans: 'Shared creation files', text: null });
+  if (parts.length) {    blocks.push(section('Shared creation files'));
     blocks.push({ t: 'table', cols: [{ title: 'File' }, { title: 'Kind' }, { title: 'Section', align: 'right' }, { title: 'Resources', align: 'right' }],
       rows: parts.map((p) => [S('fileName', p.file), p.kind, p.section != null ? S('count', p.section) : '', p.resources != null ? S('count', p.resources) : '']),
       text: parts.map((p) => [kw('PART'), sep(), S('fileName', p.file), sep(), ...kv('kind', p.kind), p.section != null ? [sep(), ...kv('section', p.section)] : '', p.resources != null ? [sep(), ...kv('resources', p.resources)] : '']) });
@@ -72,7 +73,7 @@ export function infoBlocks(info, { showTag = false, short = false } = {}) {
     // the sections that hold something (resources, used, flags set or being edited); the settings name all 64
     const shown = sc.sections.filter((x) => x.resources || x.used || x.ownership || x.category || x.section === sc.editing_section);
     if (shown.length) {
-      blocks.push({ t: 'heading', level: 3, spans: 'Shared creation sections', text: null });
+      blocks.push(section('Shared creation sections'));
       const cell = (v) => (v == null ? '-' : String(v));
       blocks.push({ t: 'table', cols: [{ title: 'Section', align: 'right' }, { title: 'Name' }, { title: 'Used' }, { title: 'Ownership', align: 'right' }, { title: 'Category', align: 'right' }, { title: 'Resources', align: 'right' }, { title: 'Editing' }],
         rows: shown.map((x) => [S('metaValue', x.section), x.name ?? '', cell(x.used), cell(x.ownership), cell(x.category), cell(x.resources), x.section === sc.editing_section ? 'yes' : '']),
@@ -82,7 +83,7 @@ export function infoBlocks(info, { showTag = false, short = false } = {}) {
   }
   if (info.folders?.length) {
     // graphs first, then the other resources; a zero is left out
-    blocks.push({ t: 'heading', level: 3, spans: 'Resource folders', text: null });
+    blocks.push(section('Folders'));
     blocks.push({ t: 'table', cols: [{ title: 'Folder' }, { title: 'Graphs', align: 'right' }, { title: 'Resources', align: 'right' }],
       rows: info.folders.map((f) => [S('folderName', f.name), f.graphs ? S('count', f.graphs) : '', f.resources ? S('count', f.resources) : '']),
       text: info.folders.map((f) => [kw('FOLDER'), sep(), S('folderName', f.name), f.graphs ? [sep(), ...kv('graphs', f.graphs)] : '', f.resources ? [sep(), ...kv('resources', f.resources)] : '']) });

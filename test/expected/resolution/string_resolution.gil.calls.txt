@@ -1,6 +1,6 @@
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 Gets                                     'Compose'                                $0010    used: Variable_Value, Variable_Value_2, Variable_Value_3, Variable_Value_4, Variable_Value_5, Variable_Value_6, Variable_Value_7
 Reads<"Initial">                         'Compose'                                $0011  in(0) <= When_Entity_Is_Created$0004; in(1) <= When_Entity_Is_Created$0004; in(2) <= When_Entity_Is_Created$0004; in(3) <= When_Entity_Is_Created$0004; in(4) <= When_Entity_Is_Created$0004; in(5) <= When_Entity_Is_Created$0004; in(6) <= When_Entity_Is_Created$0004; Timer_Name <= Get_Local_Variable$0002.Value; Timer_Name_2 <= Get_Local_Variable$0006.Value; Timer_Name_3 <= Get_Local_Variable$0009.Value; Timer_Name_4 <= Get_Local_Variable$0017.Value; Timer_Name_5 <= Get_Local_Variable$0012.Value; Timer_Name_6 <= Get_Local_Variable$0044.Value  out(0) => Settle_Stage$0007; out(1) => Settle_Stage$0007; out(2) => Settle_Stage$0007; out(3) => Settle_Stage$0007; out(4) => Settle_Stage$0007; out(5) => Settle_Stage$0007; out(6) => Settle_Stage$0007
 Sets                                     UNUSED 'Compose'                         $0008  Local_Variable <= Get_Local_Variable$0012.Local_Variable; Local_Variable_2 <= Get_Local_Variable$0009.Local_Variable; Local_Variable_3 <= Get_Local_Variable$0017.Local_Variable; Local_Variable_4 <= Get_Local_Variable$0017.Local_Variable; Local_Variable_5 <= Get_Local_Variable$0044.Local_Variable; Local_Variable_6 <= Get_Local_Variable$0044.Local_Variable
@@ -8,13 +8,13 @@ Test1<"A">                               'Custom'                               
 Test2<"C">                               UNUSED 'Custom'                          $0011  in(0) <= void; Condition = true; String = "C"  out(Yes) => Send_Signal$0013; out(No) => void
 Test4<"D">                               UNUSED 'Custom'                          $0019  in(0) <= Set_Node_Graph_Variable<"Var">$0015; String <= Get_Node_Graph_Variable<"Var">$0016  out(0) => Send_Signal$0013
 Test5<"E">                               UNUSED 'Custom'                          $0025  in(0) <= void; Target_Entity = null (default); Variable_Name = "E"; Variable_Value = "F"  out(0) => Send_Signal$0013
-# event nodes
+## event nodes
 Monitor_Signal                           '<composite>Test1'                       $0004  out(0) => exit(0); dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 When_Entity_Is_Created                   'Compose'                                $0004  out(0) => 'Reads'<"Initial">$0011 in(0), 'Reads'<"Initial">$0011 in(1), 'Reads'<"Initial">$0011 in(2), 'Reads'<"Initial">$0011 in(3), 'Reads'<"Initial">$0011 in(4), 'Reads'<"Initial">$0011 in(5), 'Reads'<"Initial">$0011 in(6); dropped: Event_Source_Entity, Event_Source_GUID
 When_Entity_Is_Created                   'Source'                                 $0004  out(0) => Stop_Timer<"Initial">$0003, Stop_Timer$0005, Stop_Timer<"Const">$0008, Stop_Timer<"Changed">$0011, Stop_Timer$0014, Stop_Timer<"Agree">$0016, Stop_Timer$0045; dropped: Event_Source_Entity, Event_Source_GUID
 When_Entity_Is_Destroyed                 'Compose'                                $0021  out(0) => Pause_Timer<"Init">$0022, Pause_Timer$0026, Pause_Timer$0027, Pause_Timer<"Change">$0029, Pause_Timer$0033, Pause_Timer<"Correct">$0035, Pause_Timer$0038; dropped: Event_Source_Entity, Event_Source_GUID, Location, Orientation, Entity_Type, Faction, Damage_Source, Owner_Entity, Custom_Variable_Component_Snapshot
 When_Entity_Is_Destroyed                 'Source'                                 $0021  out(0) => Pause_Timer<"Init">$0022, Pause_Timer$0026, Pause_Timer$0027, Pause_Timer<"Change">$0029, Pause_Timer$0033, Pause_Timer<"Correct">$0035, Pause_Timer$0038; dropped: Event_Source_Entity, Event_Source_GUID, Location, Orientation, Entity_Type, Faction, Damage_Source, Owner_Entity, Custom_Variable_Component_Snapshot
-# execution node calls
+## execution nodes
 Break_Loop                               'Compose'                                $0024  in(0) <= Pause_Timer<"Init">$0022, Pause_Timer$0026, Pause_Timer$0027, Pause_Timer<"Change">$0029, Pause_Timer$0033, Pause_Timer<"Correct">$0035, Pause_Timer$0038  out(0) => void
 Break_Loop                               'Source'                                 $0024  in(0) <= Pause_Timer<"Init">$0022, Pause_Timer$0026, Pause_Timer$0027, Pause_Timer<"Change">$0029, Pause_Timer$0033, Pause_Timer<"Correct">$0035, Pause_Timer$0038  out(0) => void
 Double_Branch                            UNUSED '<composite>Test2'                $0009  in(0) <= Print_String$0006; Condition <= In.Condition  out(Yes) => exit(Yes); out(No) => exit(No)
@@ -100,7 +100,7 @@ Stop_Timer<"Changed">                    'Source'                               
 Stop_Timer<"Const">                      '<composite>Reads'                       $0008  in(0) <= entry(5); Target_Entity = null (default); Timer_Name = "Const"  out(0) => exit(5)
 Stop_Timer<"Const">                      'Source'                                 $0008  in(0) <= When_Entity_Is_Created$0004; Target_Entity = null (default); Timer_Name = "Const"  out(0) => Settle_Stage$0007
 Stop_Timer<"Initial">                    'Source'                                 $0003  in(0) <= When_Entity_Is_Created$0004; Target_Entity = null (default); Timer_Name <= Get_Local_Variable$0002.Value  out(0) => Settle_Stage$0007
-# data node reads
+## data nodes
 _3D_Vector_Modulo_Operation__sic__Magnitude UNUSED '<composite>Test5'                $0001  _3D_Vector <= _3D_Vector_Zoom__sic__Scaling$0020  used: Result
 _3D_Vector_Zoom__sic__Scaling            UNUSED '<composite>Test5'                $0020  _3D_Vector = Vec(1, 1, 1); Zoom_Multiplier = 2.00  used: Result
 Assembly_List                            UNUSED 'Badwired'                        $0015  _0 = "Var_1"; _1 = "Var_2"  used: List

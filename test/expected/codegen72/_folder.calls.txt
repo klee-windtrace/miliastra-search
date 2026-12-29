@@ -1,6 +1,6 @@
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 Naive execution delay<"1">               'Composite with event'                   $0007  in(0) <= When_Entity_Is_Created$0008; Delay = 1.00; Timer_Name = "1"  out(0) => 'Wrapped (Custom Variable)'<"X">$0018
 Naive execution delay<"2">               'Composite with event'                   $0010  in(0) <= 'Wrapped (Custom Variable)'<"Y">$0019; Delay = 2.00; Timer_Name = "2"  out(0) => void
 Naive execution delay<"3">               'Composite with event'                   $0012  in(0) <= Double_Branch$0013 out(Yes); Delay = 3.00; Timer_Name = "3"  out(0) => 'Wrapped (Custom Variable)'<"Z">$0020
@@ -19,13 +19,13 @@ Wrapped (Custom Variable)<"B">           UNUSED 'Cycle with no entry'           
 Wrapped (Custom Variable)<"X">           'Composite with event'                   $0018  in(0) <= 'Naive execution delay'<"1">$0007; Target_Entity = null (default); Variable_Name = "X"; Variable_Value = 0; Trigger_Event = true  out(0) => void; dropped: Variable_Value
 Wrapped (Custom Variable)<"Y">           UNUSED 'Composite with event'            $0019  in(0) <= void; Target_Entity = null (default); Variable_Name = "Y"; Variable_Value = 0; Trigger_Event = true  out(0) => 'Naive execution delay'<"2">$0010; dropped: Variable_Value
 Wrapped (Custom Variable)<"Z">           'Composite with event'                   $0020  in(0) <= 'Naive execution delay'<"3">$0012, Double_Branch$0013 out(No); Target_Entity = null (default); Variable_Name = "Z"; Variable_Value = 0; Trigger_Event = true  out(0) => void; dropped: Variable_Value
-# event nodes
+## event nodes
 When_Entity_Is_Created                   'Composite with event'                   $0008  out(0) => 'Naive execution delay'<"1">$0007; dropped: Event_Source_Entity, Event_Source_GUID
 When_Entity_Is_Created                   'Cycle with no entry'                    $0001  out(0) => Finite_Loop$0003 in(0); dropped: Event_Source_Entity, Event_Source_GUID
 When_Entity_Is_Created                   'Dead composite'                         $0004  out(0) => 'Wrapped (Custom Variable)'<"1">$0003; used: Event_Source_Entity; dropped: Event_Source_GUID
 When_Entity_Is_Created                   'Nested event'                           $0007  out(0) => 'Test Delay Print'$0008; dropped: Event_Source_Entity, Event_Source_GUID
 When_Timer_Is_Triggered                  '<composite>Naive execution delay'       $0001  out(0) => Double_Branch$0002; used: Timer_Name; dropped: Event_Source_Entity, Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
-# execution node calls
+## execution nodes
 Break_Loop                               'Cycle with no entry'                    $0005  in(0) <= Multiple_Branches$0004 out(3)  out(0) => Finite_Loop$0003 in(Break_Loop)
 Break_Loop                               UNUSED 'Cycle with no entry'             $0014  in(0) <= Multiple_Branches$0015 out(3)  out(0) => Finite_Loop$0016 in(Break_Loop)
 Clear_List                               UNUSED 'Cycle with no entry'             $0007  in(0) <= void; List = undefined (default)  out(0) => Finite_Loop$0016 in(0)
@@ -44,7 +44,7 @@ Set_Custom_Variable                      '<composite>Wrapped (Custom Variable)' 
 Settle_Stage                             'Cycle with no entry'                    $0006  in(0) <= Finite_Loop$0003 out(Loop_Complete); Success = false (default)  out(0) => void
 Settle_Stage                             UNUSED 'Cycle with no entry'             $0013  in(0) <= Finite_Loop$0016 out(Loop_Complete); Success = false (default)  out(0) => void
 Start_Timer                              '<composite>Naive execution delay'       $0004  in(0) <= entry(0); Target_Entity <= Get_Self_Entity$0006; Timer_Name <= In.Timer_Name; Loop = false; Timer_Sequence <= Assembly_List$0005  out(0) => void
-# data node reads
+## data nodes
 Assembly_List                            '<composite>Naive execution delay'       $0005  _0 <= In.Delay  used: List
 Data_Type_Conversion                     'Dead composite'                         $0007  Input <= 'Wrapped (Custom Variable)'<"2">$0008  used: Output
 Equal                                    '<composite>Naive execution delay'       $0003  Input_1 <= When_Timer_Is_Triggered$0001.Timer_Name; Input_2 <= In.Timer_Name  used: Result

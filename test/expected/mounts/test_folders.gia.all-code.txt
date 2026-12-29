@@ -1,5 +1,5 @@
 # INFO
-# FILE test_folders.gia
+## FILE test_folders.gia
 format                 gia
 detected_by            header
 file_size              21619
@@ -12,6 +12,7 @@ export_tag             909814789-1790864953-1073741846-\test_folders.gia
 uid                    909814789
 time                   1790864953
 file_id                1073741846
+### Contents
 resources              61
 primary                41
 dependencies           20
@@ -22,6 +23,7 @@ declarations           6
 structs                0
 mounts                 4
 unresolved_node_types  0
+### Resources
 CLASS OBJECT_ENTITY class=3 count=4 size=2.48 kb (11.73%)
 CLASS STATIC_ENTITY class=3 count=1 size=0.46 kb (2.18%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.59 kb (17.00%)
@@ -51,7 +53,9 @@ CLASS class#67 class=67 count=1 size=0.05 kb (0.24%)
 CLASS class#68 class=68 count=1 size=0.38 kb (1.82%)
 
 # DUMP
+### Declarations
 DECL "Signal_Name" SIGNAL_NODE_DECL class=14 guid='1610613129' category=SEND_SIGNAL
+### Graphs
 GRAPH 'Saved to custom (New Folder)' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=0
 GRAPH 'Saved to default (Uncategorized Tab)' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
 GRAPH 'Saved to folder (My)' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=0
@@ -77,6 +81,7 @@ GRAPH '<filter>Boolean filter, custom' BOOLEAN_FILTER_GRAPH class=10 guid='10821
 GRAPH '<filter>Boolean filter, default' BOOLEAN_FILTER_GRAPH class=10 guid='1082130443' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Integer filter, custom' INTEGER_FILTER_GRAPH class=47 guid='1082130446' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Integer filter, default' INTEGER_FILTER_GRAPH class=47 guid='1082130445' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+### Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
 RESOURCE "Custom Class" CLASS class=17 guid='1090519041'
@@ -112,18 +117,25 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837'
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839'
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "Composite in custom"              0 call: []
 composite        "Composite in default"             0 call: []
+### mount
 mount            'Saved to folder (My)'             4 entity: OBJECT_ENTITY:"Wireframe Cuboid" (x3); OBJECT_ENTITY:"Wireframe Cube"
+### signal
 signal           "Signal_Name"                      0 listen: [], 0 send: []
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 Execute_only_by_sequence                 '<creation>Creation decision, custom'    $0001
 Execute_only_by_sequence                 '<creation>Creation decision, default'   $0001
 Execute_only_by_sequence                 '<creation>Creation status, custom'      $0001
@@ -134,19 +146,19 @@ Node_Graph_Starts                        '<skill>Character skill, custom'       
 Node_Graph_Starts                        '<skill>Character skill, default'        $0001  out(0) => void
 Node_Graph_Starts                        '<creation>Creation skill, custom'       $0001  out(0) => void
 Node_Graph_Starts                        '<creation>Creation skill, default'      $0001  out(0) => void
-# execution node calls
+### execution nodes
 Node_Graph_End_Boolean                   '<filter>Boolean filter, custom'         $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
 Node_Graph_End_Boolean                   '<filter>Boolean filter, default'        $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
 Node_Graph_End_Integer                   '<filter>Integer filter, custom'         $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
 Node_Graph_End_Integer                   '<filter>Integer filter, default'        $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-# data node reads
+### data nodes
 (none)
 
 # WARNS
-# findings
+### findings
 INFO  signal-never-used: signal "Signal_Name" is declared but never sent or listened to in the scanned graphs
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741827' 'Saved to custom (New Folder)'
 ENTITY_NODE_GRAPH guid='1073741825' 'Saved to default (Uncategorized Tab)'
 STATUS_NODE_GRAPH guid='1073741830' '<status>Status, saved to custom (New Folder)'
@@ -168,7 +180,7 @@ INTEGER_FILTER_GRAPH guid='1082130445' '<filter>Integer filter, default'
 Composite node guid='1610612738' '<composite>Composite in custom'
 Composite node guid='1610612737' '<composite>Composite in default'
 
-# limits
+### limits
 composites: 2/1000 declared
 signals: 1/99 declared
 dynamic entities (OBJECT_ENTITY): 4/3000

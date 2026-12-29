@@ -1,5 +1,7 @@
 ﻿# Reference index
 
+## `custom_variable`
+
 `custom_variable`  "**var\_bool**" (*Bol*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** get: \['<u>\<skill\></u>*client\_var\_types*'\], **0** set: \[\]<br>
 `custom_variable`  "**var\_bool\_list**" (*L\<Bol\>*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** get: \['<u>\<skill\></u>*client\_var\_types*'\], **0** set: \[\]<br>
 `custom_variable`  "**var\_config**" (*Cfg*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** get: \['<u>\<skill\></u>*client\_var\_types*'\], **0** set: \[\]<br>

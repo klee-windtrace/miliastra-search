@@ -1,5 +1,7 @@
 # FILE 1073741918.gilh+gis
+## Graphs
 GRAPH /(default)/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Graph' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
@@ -151,7 +153,9 @@ RESOURCE "Asset Group" UI_CONTROL class=15 guid='1073741867' section=root.9
 RESOURCE "Image" UI_CONTROL class=15 guid='1073741866' section=root.9
 RESOURCE "PresetButton" UI_CONTROL class=15 guid='1073741864' section=root.9
 # FILE 1073741919.gil
+## Graphs
 GRAPH /(default)/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Graph' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
@@ -310,7 +314,9 @@ RESOURCE "Asset Group" UI_CONTROL class=15 guid='1073741867' section=root.9
 RESOURCE "Image" UI_CONTROL class=15 guid='1073741866' section=root.9
 RESOURCE "PresetButton" UI_CONTROL class=15 guid='1073741864' section=root.9
 # FILE 1073741919.gilh+gis
+## Graphs
 GRAPH /(default)/'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Graph' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
@@ -469,6 +475,7 @@ RESOURCE "Asset Group" UI_CONTROL class=15 guid='1073741867' section=root.9
 RESOURCE "Image" UI_CONTROL class=15 guid='1073741866' section=root.9
 RESOURCE "PresetButton" UI_CONTROL class=15 guid='1073741864' section=root.9
 # FILE 1074331650.gil
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -521,8 +528,10 @@ RESOURCE "Elemental Sight" UI_CONTROL class=15 guid='1073741840' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741841' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741842' section=root.9
 RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741843' section=root.9
+## Variables
 VARIABLE Player 1086324737:"Default Template" 'Creds' : L<Cred> = [null]
 # FILE 1074331650.gilh+gis
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -575,4 +584,5 @@ RESOURCE "Elemental Sight" UI_CONTROL class=15 guid='1073741840' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741841' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741842' section=root.9
 RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741843' section=root.9
+## Variables
 VARIABLE Player 1086324737:"Default Template" 'Creds' : L<Cred> = [null]

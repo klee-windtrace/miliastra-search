@@ -1,7 +1,7 @@
-# findings
+## findings
 (no findings)
 
-# unused resources
+## unused resources
 OBJECT (prefab) guid='1077936264' "Collision_Wall"
 Composite node guid='1610612838' '<composite>01'
 Composite node guid='1610612862' '<composite>02'
@@ -34,7 +34,7 @@ Composite node guid='1610612797' '<composite>I1'
 Composite node guid='1610612755' '<composite>I2'
 Composite node guid='1610612826' '<composite>I3'
 
-# limits
+## limits
 composites: 30/1000 declared
 prefabs (OBJECT): 1/1000
 PRESET_POINT: 1/2000

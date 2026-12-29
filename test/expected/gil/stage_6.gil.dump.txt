@@ -1,5 +1,7 @@
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=2
 GRAPH /(default)/'New Node Graph_1' ITEM_NODE_GRAPH guid='1073741826' nodes=2
+## Resources
 RESOURCE "Сущность уровня" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Шаблон по умолчанию" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Шаблон по умолчанию(Редактор персонажа)" CHARACTER_TEMPLATE guid='1090519041'

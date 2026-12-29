@@ -1,3 +1,4 @@
+## Graphs
 GRAPH '<skill>New Character Skill Node Graph' SKILL_NODE_GRAPH guid='1082130433' nodes=5
 GRAPH '<creation>New Creation Skill Node Graph' CREATION_SKILL_GRAPH guid='1082130434' nodes=3
 GRAPH '<creation>New Creation Status Node Graph' CREATION_STATUS_GRAPH guid='1082130435' nodes=2

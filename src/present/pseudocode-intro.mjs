@@ -7,8 +7,7 @@ export const PSEUDOCODE_INTRO = [
   'Fct (faction), Cred (player credential), Enum (enumeration), Struct (structure), Loc (local variable), Any (generic/unset), Lxxx (list of [xxx], e.g. LInt), Dict(k,v,expr) - treat expr as a dictionary of {k:v}.',
   'Each top-level node_xxxx case is an execution node, a chain starts on event_xxxx nodes; global state $ also holds cached output values of execution/event nodes.',
   'Data nodes that provide pin values are re-evaluated per execution node call, expressed here as full copies (the $xxxx suffix of a name is the node id, only for convenience to refer nodes in the editor);',
-  'however, for composite nodes (Comp_xxxx) and local variables (Var_xxxx) the node id matters for the logic: each one is an instance with a state of its own.',
-  'A `const Var_xxxx` at the top of a function is a local variable with a constant initial value, read where its .Value / .Local_Variable is used.',
+  'however, for composite nodes (Comp_xxxx) and local variables (Var_xxxx, often moved to the top) the node id matters for the logic: each one is an instance with a state of its own.',
   '`/// text` is a comment the author wrote on the node below it; `// text` comments are generated notes.',
   "A case with `throw 'unreachable'` does not come from any event and can't execute; `case 'orphaned'` holds unused data nodes.",
 ];

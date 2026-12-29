@@ -1,4 +1,5 @@
 # FILE string_resolution.gil
+## Graphs
 GRAPH /(default)/'Badwired' ENTITY_NODE_GRAPH class=9 guid='1073741835' kind=21001 service=20000 nodes=15
 GRAPH /(default)/'Chain' ENTITY_NODE_GRAPH class=9 guid='1073741828' kind=21001 service=20000 nodes=8
 GRAPH /(default)/'Compose' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=20
@@ -15,6 +16,7 @@ GRAPH /(default)/'<composite>Test1' ENTITY_NODE_GRAPH class=9 guid='1610612740' 
 GRAPH /(default)/'<composite>Test2' ENTITY_NODE_GRAPH class=9 guid='1610612741' kind=21002 service=20000 nodes=2 decl='1610612741'
 GRAPH /(default)/'<composite>Test4' ENTITY_NODE_GRAPH class=9 guid='1610612742' kind=21002 service=20000 nodes=1 decl='1610612742'
 GRAPH /(default)/'<composite>Test5' ENTITY_NODE_GRAPH class=9 guid='1610612743' kind=21002 service=20000 nodes=4 decl='1610612743'
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Mount_2' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
@@ -70,6 +72,7 @@ RESOURCE "Elemental Sight" UI_CONTROL class=15 guid='1073741840' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741841' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741842' section=root.9
 RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741843' section=root.9
+## Variables
 GRAPH_VARIABLE 'Badwired' 'Var_1' : Str = 'Correct_1'
 GRAPH_VARIABLE 'Badwired' 'Var_2' : Str = ''
 GRAPH_VARIABLE 'Compose' 'G_Const' : Str = 'Init'
@@ -94,16 +97,21 @@ VARIABLE Stage 1094713345:"Stage Entity" 'G_Over' {'Mount_2'} : Str = 'Newer'
 VARIABLE Player 1086324737:"Default Template" 'G_Over' {'Mount_3'} : Str = 'Player'
 VARIABLE 1077936129:"Empty Model" 'G_Over' {'Mount_3'} : Str = 'Prefab'
 # FILE test_All_Static.gia
+## Declarations
 DECL "Static_1" SIGNAL_NODE_DECL class=14 guid='1610612737' category=SEND_SIGNAL role=dependency
 DECL "Static_2" SIGNAL_NODE_DECL class=14 guid='1610612741' category=SEND_SIGNAL role=dependency
+## Graphs
 GRAPH 'All_Static' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=26
+## Variables
 GRAPH_VARIABLE 'All_Static' 'Static_Graph' : L<Gid> = []
 # FILE test_resolution.gia
+## Graphs
 GRAPH 'Dynamic' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=30
 GRAPH 'Indirect' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=10
 GRAPH 'Static' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=28
 GRAPH '<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1610612737' kind=21002 service=20000 nodes=2 role=dependency decl='1610612737'
 GRAPH '<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1610612738' kind=21002 service=20000 nodes=1 role=dependency decl='1610612738'
+## Variables
 GRAPH_VARIABLE 'Dynamic' 'name' : Str = 'gvar3'
 GRAPH_VARIABLE 'Indirect' 'test2' : Str = 'test4'
 GRAPH_VARIABLE 'Static' 'name' : Str = 'gvar3'

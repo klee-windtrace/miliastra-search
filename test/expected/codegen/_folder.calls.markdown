@@ -15,7 +15,7 @@
 | **Execute\_only\_by\_sequence** | '<u>\<creation\></u>*New Creation Status Decision Node Graph*' | \$0001 | out(1) =\> Switch\_to\_self\_execution\_status\$0002<br>out(2) =\> Double\_Branch\$0003<br>out(3) =\> Double\_Branch\$0003 |
 | **When\_Entity\_Is\_Created** | '*New Node Graph*' | \$0001 | out(0) =\> Set\_Custom\_Variable\<"Var1"\>\$0002<br>used: Event\_Source\_Entity, Event\_Source\_GUID |
 
-## Execution node calls (16)
+## Execution nodes (16)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@
 | **Set\_Preset\_Status** | '*New Node Graph*' | \$0005 | in(0) \<= Set\_Custom\_Variable\<"Var1"\>\$0002<br>Target\_Entity \<= Get\_Self\_Entity\$0006<br>Preset\_Status\_Index = 1<br>Preset\_Status\_Value = 2 | out(0) =\> Double\_Branch\$0009 |
 | **Switch\_to\_self\_execution\_status** | '<u>\<creation\></u>*New Creation Status Decision Node Graph*' | \$0002 | in(0) \<= Execute\_only\_by\_sequence\$0001 out(1)<br>Execute = true (default)<br>Status\_Node\_Graph\_Configuration\_ID = null (default)<br>Autonomous\_Logic\_Parameter\_ID = 0 (default) | out(Failed\_Execution) =\> *void* |
 
-## Data node reads (21)
+## Data nodes (21)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -90,7 +90,7 @@
 | **When\_Timer\_Is\_Triggered** | '<u>\<composite\></u>*With Event*' | \$0030 | out(0) =\> Multiple\_Branches\$0031<br>used: Timer\_Name<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Timer\_Sequence\_ID, Number\_of\_Loops, context\_GUID |
 | **When\_Unit\_Status\_Changes** | '<u>\<status\></u>*Status*' | \$0001 | out(0) =\> Multiple\_Branches\$0002<br>used: Event\_Source\_Entity, Unit\_Status\_Config\_ID, Applier\_Entity, Original\_Status\_Stacks<br>dropped: Event\_Source\_GUID, Infinite\_Duration, Remaining\_Status\_Duration, Remaining\_Status\_Stacks, Slot\_ID |
 
-## Execution node calls (19)
+## Execution nodes (19)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -114,7 +114,7 @@
 | **Set\_Node\_Graph\_Variable**\<"gvar"\> | '<u>\<composite\></u>*Linear Flow*' | \$0008 | in(0) \<= entry(0)<br>Variable\_Name = "`gvar`"<br>Variable\_Value = 0<br>Trigger\_Event = true | out(0) =\> exit(0) |
 | **Set\_Node\_Graph\_Variable**\<"gvar"\> | '<u>\<status\></u>*Status*' | \$0005 | in(0) \<= Remove\_Unit\_Status\$0003<br>Variable\_Name = "`gvar`"<br>Variable\_Value \<= '*Simple Data*'\$0007<br>Trigger\_Event = false | out(0) =\> '*Linear Flow*'\$0012 |
 
-## Data node reads (4)
+## Data nodes (4)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -143,7 +143,7 @@
 | **Monitor\_Signal** | '*Graph*' | \$0003 | out(0) =\> *void*<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity |
 | **When\_Custom\_Variable\_Changes** | '*Graph*' | \$0002 | out(0) =\> *void*<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Variable\_Name, Pre\_Change\_Value, Post\_Change\_Value |
 
-## Execution node calls (4)
+## Execution nodes (4)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -152,7 +152,7 @@
 | **Set\_Player\_Revive\_Time** | **UNUSED** '<u>\<composite\></u>*Composite\_exec*' | \$0029 | in(0) \<= entry(0)<br>Player\_Entity \<= In.Player\_Entity<br>Duration = 0 (default) | out(0) =\> *void* |
 | **Start\_Timer** | **UNUSED** '*Graph*' | \$0019 | in(0) \<= *void*<br>Target\_Entity = null (default)<br>Timer\_Name = "" (default)<br>Loop = false (default)<br>Timer\_Sequence = undefined (default) | out(0) =\> *void* |
 
-## Data node reads (19)
+## Data nodes (19)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |

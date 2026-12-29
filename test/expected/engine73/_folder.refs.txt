@@ -1,18 +1,24 @@
+## composite
 composite        "Double"                           1 call: ['<composite>Outer']
 composite        "Outer"                            2 call: ['Graph']
 composite        "Unused"                           1 call: ['Graph']
 composite        "Wrap"                             2 call: ['<composite>Double'; '<composite>Outer']
+## custom_variable
 custom_variable  "2_mirror_1" (Struct)              0 get: [], 1 set: ['New Node Graph']
+## graph_variable
 graph_variable   "PlayerCred" (Cred)                ['New Node Graph']: 1 get, 1 set
 graph_variable   "PlayerCredList" (L<Cred>)         ['New Node Graph']: 1 get, 1 set
+## mount
 mount            'New Node Graph'                   1 player: PLAYER_TEMPLATE:"Default Template"
 mount            'Graph'                            2 entity: GIL_LEVEL_ENTITY:"Stage Entity" (x2), 3 player: PLAYER_TEMPLATE:"Default Template" (x3)
 mount            '<filter>0'                        1 filter: VFX_TOOL:"VFX Tool"
 mount            '<filter>1'                        1 filter: UNIT_STATUS:"Ref_filtered"
 mount            '<filter>2'                        1 filter: UNIT_STATUS:"Ref_filtered"
 mount            '<filter>3'                        1 filter: UNIT_STATUS:"Ref_filtered"
+## signal
 signal           "S_Inner"                          1 listen: ['Graph'], 7 send: ['Graph']
 signal           "S_Outer"                          2 listen: ['Graph'], 2 send: ['Graph']
+## struct
 struct           "Mirrored Save"                    defined guid=1077936130 fields=Primary Key|Data Content
                                                     1 mirrored-save: Mirrored Save: 2_mirror_1
                                                     4 graph-affiliation: ['New Node Graph']

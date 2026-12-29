@@ -50,9 +50,9 @@ test('llm --tar: every line of the one text of llm is in some file, and the file
     const { files } = archive(...inputs);
     const have = new Map();
     for (const [name, text] of files) if (name !== 'llm.md' && name !== 'files.log') for (const l of lines(text)) have.set(l, (have.get(l) ?? 0) + 1);
-    // left aside: blank lines, the headings of the parts, the end mark, and the FILE lines, which the archive places once per file
+    // left aside: blank lines, the headings (a file of the archive is named for what it holds) and the end mark
     const missing = lines(cli(['llm', ...inputs]).out).filter((l) => {
-      if (l === '' || /^# (INFO|DUMP|REFS|CALLS|CODE|END|FILE\t.*)$/.test(l)) return false;
+      if (l === '' || /^#{1,4} |^# END$/.test(l)) return false;
       const n = have.get(l) ?? 0;
       have.set(l, n - 1);
       return n <= 0;
@@ -60,7 +60,7 @@ test('llm --tar: every line of the one text of llm is in some file, and the file
     assert.deepEqual(missing, [], input.join(' '));
     const warns = cli(['warns', ...inputs, '--lenient', '--tab']);
     const sections = ['findings', 'unused', 'limits'].map((n) => files.get(`warns/${n}.txt`)).join('');
-    assert.deepEqual(lines(sections), lines(warns.out).filter((l) => l !== ''));
+    assert.deepEqual(lines(sections), lines(warns.out).filter((l) => l !== '' && !/^## /.test(l)));
   }
 });
 
@@ -111,4 +111,13 @@ test('names that differ in case or only after sanitizing get a number', () => {
   const name = fileNames();
   assert.deepEqual(['Graph', 'graph', 'GRAPH (2)', 'a*', 'a?', 'y'.repeat(90), 'y'.repeat(95)].map(name),
     ['Graph', 'graph (2)', 'GRAPH (2) (2)', 'a_', 'a_ (2)', 'y'.repeat(80), 'y'.repeat(80) + ' (2)']);
+});
+
+test('llm --tar leaves out the section headings, apart from the notes of attr', () => {
+  const { files } = archive(fixture('attr/attr_status_fix2.gil'));
+  for (const [name, text] of files) {
+    if (name.startsWith('code/') || name === 'llm.md' || name === 'files.log') continue;
+    const heads = text.split('\n').filter((l) => /^##+ |^# (?!FILE\t)/.test(l)); // the line naming the input file is its title
+    assert.deepEqual(heads, name.startsWith('attr/') ? ['# notes'] : [], name);
+  }
 });

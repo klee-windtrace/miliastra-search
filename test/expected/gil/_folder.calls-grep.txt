@@ -1,5 +1,5 @@
-stage_0.gil:# signal calls
-stage_012379.gil:# signal calls
+stage_0.gil:## signal calls
+stage_012379.gil:## signal calls
 stage_012379.gil:send   Signal_1                                 'Both'                                   $0004
 stage_012379.gil:send   Signal_1                                 UNUSED 'Send'                            $0002
 stage_012379.gil:listen Signal_1                                 'Both'                                   $0002  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
@@ -18,8 +18,8 @@ stage_012379.gil:Send_Signal<"Signal_1">                  'Both'                
 stage_012379.gil:Send_Signal<"Signal_1">                  UNUSED 'Send'                            $0002  in(0) <= void  out(0) => void
 stage_012379.gil:Send_Signal<"Signal_2">                  'Both'                                   $0006  in(0) <= Send_Signal<"Signal_1">$0004, Monitor_Signal<"Signal_2">$0007; Parameter_1 = 0 (default); Parameter_2 = 0.00 (default); Parameter_3 = Vec(0, 0, 0) (default); Parameter_4 = false (default); Parameter_5 = null (default); Parameter_6 = null (default); Parameter_7 = null (default); Parameter_8 = null (default); Parameter_9 <= Monitor_Signal<"Signal_2">$0007.Parameter_9; Parameter_10 = "" (default)  out(0) => void
 stage_012379.gil:Send_Signal<"Signal_2">                  'Send'                                   $0004  in(0) <= When_Timer_Is_Triggered$0005; Parameter_1 <= When_Timer_Is_Triggered$0005.Timer_Sequence_ID; Parameter_2 = 4.00; Parameter_3 = Vec(1, 2, 3); Parameter_4 = true; Parameter_5 <= When_Timer_Is_Triggered$0005.Event_Source_GUID; Parameter_6 <= When_Timer_Is_Triggered$0005.Event_Source_Entity; Parameter_7 = 5; Parameter_8 = 6; Parameter_9 = [] (default); Parameter_10 <= When_Timer_Is_Triggered$0005.Timer_Name  out(0) => void
-stage_1.gil:# signal calls
-stage_2.gil:# signal calls
+stage_1.gil:## signal calls
+stage_2.gil:## signal calls
 stage_2.gil:send   Signal_1                                 'Both'                                   $0004
 stage_2.gil:send   Signal_1                                 UNUSED 'Send'                            $0002
 stage_2.gil:listen Signal_1                                 'Both'                                   $0002  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
@@ -38,7 +38,7 @@ stage_2.gil:Send_Signal<"Signal_1">                  'Both'                     
 stage_2.gil:Send_Signal<"Signal_1">                  UNUSED 'Send'                            $0002  in(0) <= void  out(0) => void
 stage_2.gil:Send_Signal<"Signal_2">                  'Both'                                   $0006  in(0) <= Send_Signal<"Signal_1">$0004, Monitor_Signal<"Signal_2">$0007; Parameter_1 = 0 (default); Parameter_2 = 0.00 (default); Parameter_3 = Vec(0, 0, 0) (default); Parameter_4 = false (default); Parameter_5 = null (default); Parameter_6 = null (default); Parameter_7 = null (default); Parameter_8 = null (default); Parameter_9 <= Monitor_Signal<"Signal_2">$0007.Parameter_9; Parameter_10 = "" (default)  out(0) => void
 stage_2.gil:Send_Signal<"Signal_2">                  'Send'                                   $0004  in(0) <= When_Timer_Is_Triggered$0005; Parameter_1 <= When_Timer_Is_Triggered$0005.Timer_Sequence_ID; Parameter_2 = 4.00; Parameter_3 = Vec(1, 2, 3); Parameter_4 = true; Parameter_5 <= When_Timer_Is_Triggered$0005.Event_Source_GUID; Parameter_6 <= When_Timer_Is_Triggered$0005.Event_Source_Entity; Parameter_7 = 5; Parameter_8 = 6; Parameter_9 = [] (default); Parameter_10 <= When_Timer_Is_Triggered$0005.Timer_Name  out(0) => void
-stage_3.gil:# signal calls
-stage_6.gil:# signal calls
-stage_7.gil:# signal calls
-stage_9.gil:# signal calls
+stage_3.gil:## signal calls
+stage_6.gil:## signal calls
+stage_7.gil:## signal calls
+stage_9.gil:## signal calls

@@ -6,9 +6,7 @@ Scanned 3 files:
 - `test_All_Static.gia`
 - `test_resolution.gia`
 
-## References
-
-### `composite` (9)
+## `composite` (9)
 
 | composite | call |
 | --- | --- |
@@ -22,7 +20,7 @@ Scanned 3 files:
 | "**Test4**" | **1**<br>'*Custom*' |
 | "**Test5**" | **1**<br>'*Custom*' |
 
-### `custom_variable` (8)
+## `custom_variable` (8)
 
 | custom\_variable | Type | get | set | trigger | listen |
 | --- | --- | --- | --- | --- | --- |
@@ -35,7 +33,7 @@ Scanned 3 files:
 | "**var2**" |   | **0** | **0** |   | **2**<br>'*Dynamic*'<br>'*Static*' |
 | "**var3**" |   | **0** | **0** |   | **2**<br>'*Dynamic*'<br>'*Static*' |
 
-### `global_timer` (6)
+## `global_timer` (6)
 
 | global\_timer | start | stop | get-time | listen |
 | --- | --- | --- | --- | --- |
@@ -46,7 +44,7 @@ Scanned 3 files:
 | "**Static\_Global**" | **1**<br>'*All\_Static*' | **1**<br>'*All\_Static*' |   | **1**<br>'*All\_Static*' |
 | "**test3**" |   |   | **1**<br>'*Indirect*' |   |
 
-### `graph_variable` (32)
+## `graph_variable` (32)
 
 | graph\_variable | Type | Graph | get | set | trigger | listen |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -83,21 +81,21 @@ Scanned 3 files:
 | "**name**" | *Str* | '*Dynamic*' | **1** | **0** |   |   |
 | "**test2**" | *Str* | '*Indirect*' | **2** | **0** |   |   |
 
-### `mount` (2)
+## `mount` (2)
 
 | mount | entity | player |
 | --- | --- | --- |
 | '*Mount\_2*' | **1**<br>GIL\_LEVEL\_ENTITY:"**Stage Entity**" |   |
 | '*Mount\_3*' | **1**<br>OBJECT:"**Empty Model**" | **1**<br>PLAYER\_TEMPLATE:"**Default Template**" |
 
-### `signal` (2)
+## `signal` (2)
 
 | signal | listen | send |
 | --- | --- | --- |
 | "**Static\_1**" | **1**<br>'*All\_Static*' | **1**<br>'*All\_Static*' |
 | "**Static\_2**" | **1**<br>'*All\_Static*' | **1**<br>'*All\_Static*' |
 
-### `timer` (15)
+## `timer` (15)
 
 | timer | Type | start | stop | pause | resume | listen |
 | --- | --- | --- | --- | --- | --- | --- |

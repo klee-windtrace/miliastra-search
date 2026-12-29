@@ -1,5 +1,5 @@
 # INFO
-# FILE stage_1.gil
+## FILE stage_1.gil
 format                 gil
 detected_by            header
 file_size              23760
@@ -8,6 +8,7 @@ engine_version         7.0.0
 mode                   beyond
 level_name             Custom Tab_1_Save
 node_db_version        7.3.0
+### Contents
 resources              44
 graphs                 3
 nodes                  15
@@ -16,6 +17,7 @@ declarations           2
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (15.33%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.16%)
 CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.73 kb (7.45%)
@@ -34,6 +36,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.81%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (8.52%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.14%)
 CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (1.25%)
+### Sections
 SECTION root.2 resources=0 size=0.02 kb (0.08%) description='level name'
 SECTION root.4 resources=2 size=1.21 kb (5.21%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=3.18 kb (13.70%) description='entities placed in the level, plus the stage, player and character entities'
@@ -62,12 +65,15 @@ SECTION root.36 resources=0 size=0.06 kb (0.26%) description='multi-language tex
 SECTION root.38 resources=0 size=0.01 kb (0.03%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.11%)
+### Folders
 FOLDER /(default)/ graphs=3
 
 # DUMP
+### Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH /(default)/'<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21002 service=20000 nodes=1 decl='1073741825'
 GRAPH /(default)/'<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21002 service=20000 nodes=7 decl='1073741826'
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -108,41 +114,31 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "Create Composite Node"            2 call: ['New Node Graph']
 composite        "Create Composite Node(1)"         1 call: ['New Node Graph']
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 Create Composite Node                    'New Node Graph'                         $0001    used: Value
 Create Composite Node                    'New Node Graph'                         $0005    used: Value
 Create Composite Node(1)                 'New Node Graph'                         $0015  in(0) <= Multiple_Branches$0009 out(1); Input <= 'Create Composite Node'$0001; _3D_Vector = Vec(1, 2, 3)  out(Yes) => Set_Preset_Status$0004; out(No) => void; used: X_Component; dropped: Z_Component
-# event nodes
-When_Entering_Collision_Trigger          '<composite>Create Composite Node(1)'    $0006  out(0) => Print_String$0001; used: Trigger_ID; dropped: Entering_Entity, Entering_Entity_GUID, Trigger_Entity, Trigger_Entity_GUID
-When_Exiting_Collision_Trigger           '<composite>Create Composite Node(1)'    $0008  out(0) => Double_Branch$0011; dropped: Exiting_Entity, Exiting_Entity_GUID, Trigger_Entity, Trigger_Entity_GUID, Trigger_ID
-When_Tab_Is_Selected                     'New Node Graph'                         $0003  out(0) => Multiple_Branches$0009; used: Event_Source_Entity, Tab_ID; dropped: Event_Source_GUID, Selector_Entity, GUID
-# execution node calls
-Double_Branch                            '<composite>Create Composite Node(1)'    $0011  in(0) <= When_Exiting_Collision_Trigger$0008, entry(0); Condition <= Equal$0010  out(Yes) => exit(Yes); out(No) => exit(No)
-Multiple_Branches                        'New Node Graph'                         $0009  in(0) <= When_Tab_Is_Selected$0003; Control_Expression <= When_Tab_Is_Selected$0003.Tab_ID  out(Default) => void; out(1) => 'Create Composite Node(1)'$0015
-Print_String                             '<composite>Create Composite Node(1)'    $0001  in(0) <= When_Entering_Collision_Trigger$0006, entry(0); String <= Data_Type_Conversion$0002  out(0) => exit(Yes)
-Set_Local_Variable                       'New Node Graph'                         $0016  in(0) <= Set_Preset_Status$0004; Local_Variable = undefined (default); Value <= 'Create Composite Node(1)'$0015.X_Component  out(0) => void
-Set_Preset_Status                        'New Node Graph'                         $0004  in(0) <= 'Create Composite Node(1)'$0015 out(Yes); Target_Entity <= When_Tab_Is_Selected$0003.Event_Source_Entity; Preset_Status_Index <= 'Create Composite Node'$0005; Preset_Status_Value <= 'Create Composite Node'$0005  out(0) => Set_Local_Variable$0016
-# data node reads
-Data_Type_Conversion                     '<composite>Create Composite Node(1)'    $0002  Input <= In.Input  used: Output
-Equal                                    '<composite>Create Composite Node(1)'    $0010  Input_1 <= When_Entering_Collision_Trigger$0006.Trigger_ID; Input_2 <= In.Input  used: Result
-Get_Local_Variable                       '<composite>Create Composite Node'       $0001  Initial_Value = 42  used: Value; dropped: Local_Variable
-Split_3D_Vector                          '<composite>Create Composite Node(1)'    $0021  _3D_Vector <= In._3D_Vector  used: X_Component, Z_Component; dropped: Y_Component
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'New Node Graph'
 
-# limits
+### limits
 composites: 2/1000 declared
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50

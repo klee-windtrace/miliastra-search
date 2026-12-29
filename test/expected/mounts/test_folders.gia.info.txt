@@ -7,6 +7,7 @@ engine_version         7.1.0
 mode                   beyond
 export_name            test_folders.gia
 node_db_version        7.3.0
+## Contents
 resources              61
 primary                41
 dependencies           20
@@ -17,6 +18,7 @@ declarations           6
 structs                0
 mounts                 4
 unresolved_node_types  0
+## Resources
 CLASS OBJECT_ENTITY class=3 count=4 size=2.48 kb (11.73%)
 CLASS STATIC_ENTITY class=3 count=1 size=0.46 kb (2.18%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.59 kb (17.00%)

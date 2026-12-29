@@ -1,7 +1,7 @@
-# findings
+## findings
 (no findings)
 
-# unused resources
+## unused resources
 OBJECT (prefab) guid='1077936129' "Tab"
 OBJECT (prefab) guid='1077936130' "Nothing"
 OBJECT (prefab) guid='1077936131' "Scan"
@@ -16,7 +16,7 @@ OBJECT (prefab) guid='1077936134' "Loot1"
 OBJECT (prefab) guid='1077936135' "Loot2"
 OBJECT (prefab) guid='1077936136' "Loot3"
 
-# limits
+## limits
 prefabs (OBJECT): 13/1000
 dynamic entities (OBJECT_ENTITY): 1/3000
 PRESET_POINT: 1/2000

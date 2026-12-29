@@ -1,5 +1,5 @@
 # INFO
-# FILE variables_graph.gia
+## FILE variables_graph.gia
 format                 gia
 detected_by            header
 file_size              7731
@@ -8,6 +8,7 @@ engine_version         7.2.0
 mode                   beyond
 export_name            variables_graph.gia
 node_db_version        7.3.0
+### Contents
 resources              13
 primary                12
 dependencies           1
@@ -18,6 +19,7 @@ declarations           0
 structs                0
 mounts                 9
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=3 size=1.92 kb (25.37%)
 CLASS OBJECT_ENTITY class=3 count=5 size=3.47 kb (45.98%)
 CLASS ENTITY_NODE_GRAPH class=9 count=2 size=0.38 kb (5.08%)
@@ -26,9 +28,11 @@ CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.19 kb (15.74%)
 CLASS STATUS_NODE_GRAPH class=22 count=1 size=0.19 kb (2.48%)
 
 # DUMP
+### Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
 GRAPH 'Test5' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=0
 GRAPH '<status>Status' STATUS_NODE_GRAPH class=22 guid='1073741827' kind=21001 service=20003 nodes=0
+### Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 MOUNT 'New Node Graph' -> PLAYER_TEMPLATE "Default Template" player
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
@@ -48,6 +52,7 @@ RESOURCE "Prefab_edited" OBJECT_ENTITY class=3 guid='1077936138' parent=(1077936
 MOUNT 'New Node Graph' -> OBJECT_ENTITY "Prefab_edited" entity
 RESOURCE "Entity_edited" OBJECT_ENTITY class=3 guid='1077936139' parent=(1077936131:"Prefab_edited")
 MOUNT 'New Node Graph' -> OBJECT_ENTITY "Entity_edited" entity
+### Variables
 GRAPH_VARIABLE 'New Node Graph' 'String' : Str (public) = 'graph'
 GRAPH_VARIABLE 'New Node Graph' 'Integer' : Int (public) = 0
 GRAPH_VARIABLE 'New Node Graph' 'Faction' : Fct (public) = id:1
@@ -72,7 +77,12 @@ VARIABLE_CHANGE 1077936139:"Entity_edited" (1077936131:"Prefab_edited") 'Integer
 VARIABLE_CHANGE 1077936139:"Entity_edited" (1077936131:"Prefab_edited") 'Faction' {'New Node Graph'} edit: Fct = id:200
 VARIABLE_CHANGE 1077936139:"Entity_edited" (1077936131:"Prefab_edited") 'Float' {'New Node Graph'} edit: Flt = 0.00
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### graph_variable
 graph_variable   "Entity" (Ety)                     ['New Node Graph']: 0 get, 0 set
 graph_variable   "Faction" (Fct)                    ['New Node Graph']: 0 get, 0 set
 graph_variable   "Float" (Flt)                      ['New Node Graph']: 0 get, 0 set
@@ -81,26 +91,22 @@ graph_variable   "Private" (Bol)                    ['New Node Graph']: 0 get, 0
 graph_variable   "String" (Str)                     ['New Node Graph']: 0 get, 0 set
 graph_variable   "Faction" (Fct)                    ['Test5']: 0 get, 0 set
 graph_variable   "Status" (Dict)                    ['<status>Status']: 0 get, 0 set
+### literal_id
 literal_id       "Fct:1"                            1 Variables: 'New Node Graph' "Faction"
 literal_id       "Fct:200"                          1 Variables: OBJECT_ENTITY:"Entity_edited" "Faction" {'New Node Graph'}
 literal_id       "Fct:5"                            2 Variables: CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction" {'New Node Graph'}; CHARACTER_TEMPLATE:"Default Template(Edit Character)" "Faction" {'Test5'}
+### mount
 mount            'New Node Graph'                   1 player: PLAYER_TEMPLATE:"Default Template", 1 character: CHARACTER_TEMPLATE:"Default Template(Edit Character)", 6 entity: OBJECT:"Prefab_no_edits"; OBJECT:"Prefab_edited"; OBJECT_ENTITY:"Entity_no_edits"; OBJECT_ENTITY:"Prefab_no_graph"; OBJECT_ENTITY:"Prefab_edited"; OBJECT_ENTITY:"Entity_edited"
 mount            'Test5'                            1 character: CHARACTER_TEMPLATE:"Default Template(Edit Character)"
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
-(none)
-# event nodes
-(none)
-# execution node calls
-(none)
-# data node reads
+### composite calls
 (none)
 
 # WARNS
-# findings
+### findings
 INFO  declared-but-unused: graph variable "String" (Str) in graph 'New Node Graph' is declared but no node references it by literal name
 INFO  declared-but-unused: graph variable "Integer" (Int) in graph 'New Node Graph' is declared but no node references it by literal name
 INFO  declared-but-unused: graph variable "Faction" (Fct) in graph 'New Node Graph' is declared but no node references it by literal name
@@ -110,11 +116,11 @@ INFO  declared-but-unused: graph variable "Private" (Bol) in graph 'New Node Gra
 INFO  declared-but-unused: graph variable "Faction" (Fct) in graph 'Test5' is declared but no node references it by literal name
 INFO  declared-but-unused: graph variable "Status" (Dict) in graph '<status>Status' is declared but no node references it by literal name
 
-# unused resources
+### unused resources
 OBJECT (prefab) guid='1077936129' "Prefab_no_edits"
 STATUS_NODE_GRAPH guid='1073741827' '<status>Status'
 
-# limits
+### limits
 prefabs (OBJECT): 3/1000
 dynamic entities (OBJECT_ENTITY): 5/3000
 

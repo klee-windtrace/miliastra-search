@@ -1,6 +1,11 @@
 ﻿# FILE `1073741918.gilh+gis`
 
-**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
+## Graphs
+
+**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 MOUNT '*Graph*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
@@ -154,7 +159,12 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 # FILE `1073741919.gil`
 
-**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
+## Graphs
+
+**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 MOUNT '*Graph*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
@@ -315,7 +325,12 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 # FILE `1073741919.gilh+gis`
 
-**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
+## Graphs
+
+**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 MOUNT '*Graph*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
@@ -476,6 +491,8 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 # FILE `1074331650.gil`
 
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -527,11 +544,16 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 **RESOURCE** "**Elemental Sight**" UI\_CONTROL guid='`1073741840`'<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL guid='`1073741841`'<br>
 **RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741842`'<br>
-**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741843`'<br>
+**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741843`'
+
+## Variables
+
 **VARIABLE** Player 1086324737:"**Default Template**" '**Creds**' : *L\<Cred\>* = \[null\]
 
 # FILE `1074331650.gilh+gis`
 
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -583,5 +605,8 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 **RESOURCE** "**Elemental Sight**" UI\_CONTROL guid='`1073741840`'<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL guid='`1073741841`'<br>
 **RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741842`'<br>
-**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741843`'<br>
+**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741843`'
+
+## Variables
+
 **VARIABLE** Player 1086324737:"**Default Template**" '**Creds**' : *L\<Cred\>* = \[null\]

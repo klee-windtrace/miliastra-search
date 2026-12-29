@@ -1,5 +1,5 @@
 # INFO
-# FILE sample_8.gia
+## FILE sample_8.gia
 format                 gia
 detected_by            header
 file_size              831
@@ -12,6 +12,7 @@ export_tag             658181221-1789915479-1073742390-\sample_8.gia
 uid                    658181221
 time                   1789915479
 file_id                1073742390
+### Contents
 resources              1
 primary                1
 dependencies           0
@@ -22,39 +23,47 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=0.74 kb (90.61%)
 
 # DUMP
+### Graphs
 GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741832' kind=21001 service=20000 nodes=7
+### Variables
 GRAPH_VARIABLE 'Graph' 'Graph_Var' : Ety = null
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### graph_variable
 graph_variable   "Graph_Var" (Ety)                  ['Graph']: 1 get, 0 set
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 When_Entity_Is_Created                   'Graph'                                  $0001  out(0) => Double_Branch$0004; used: Event_Source_Entity; dropped: Event_Source_GUID
-# execution node calls
+### execution nodes
 Destroy_Entity                           'Graph'                                  $0006  in(0) <= Double_Branch$0004 out(No); Target_Entity <= Get_Node_Graph_Variable<"Graph_Var">$0008  out(0) => void
 Double_Branch                            'Graph'                                  $0004  in(0) <= When_Entity_Is_Created$0001; Condition <= Equal$0003  out(Yes) => Print_String$0005; out(No) => Destroy_Entity$0006
 Print_String                             'Graph'                                  $0005  in(0) <= Double_Branch$0004 out(Yes); String = "Created"  out(0) => void
-# data node reads
+### data nodes
 Equal                                    'Graph'                                  $0003  Input_1 <= Get_Self_Entity$0002; Input_2 <= When_Entity_Is_Created$0001.Event_Source_Entity  used: Result
 Get_Node_Graph_Variable<"Graph_Var">     'Graph'                                  $0008  Variable_Name = "Graph_Var"  used: Variable_Value
 Get_Self_Entity                          'Graph'                                  $0002    used: Self_Entity
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741832' 'Graph'
 
-# limits
+### limits
 
 top graphs by node count:
 'Graph': 7/3000 nodes

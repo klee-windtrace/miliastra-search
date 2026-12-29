@@ -14,7 +14,7 @@
 **Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph*' \$0001<br>
 **Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0001  out(0) =\> *void*
 
-## execution node calls
+## execution nodes
 
 **Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0004  in(0) \<= *void*; Condition = false (default)&nbsp;&nbsp;out(Yes) =\> *void*; out(No) =\> Tactic\_Ground\_Escape\$0003<br>
 **Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0005  in(0) \<= Tactic\_Ground\_Escape\$0003; Condition = false (default)&nbsp;&nbsp;out(Yes) =\> *void*; out(No) =\> *void*<br>
@@ -34,7 +34,7 @@
 **Taunt\_Target**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0013  in(0) \<= *void*; Taunter\_Entity = null (default); Target\_Entity = null (default)&nbsp;&nbsp;out(0) =\> *void*<br>
 **Taunt\_Target**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<skill\></u>*New Character Skill Node Graph*' \$0014  in(0) \<= *void*; Taunter\_Entity \<= Get\_Self\_Entity\$0015; Target\_Entity \<= Get\_Self\_Entity\$0016&nbsp;&nbsp;out(0) =\> *void*
 
-## data node reads
+## data nodes
 
 **Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0008  \_1 = 0.00 (default); \_2 = 0.00 (default)&nbsp;&nbsp;used: Result<br>
 **Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Status Node Graph*' \$0009  \_1 = 0.00 (default); \_2 = 0.00 (default)&nbsp;&nbsp;used: Result<br>

@@ -1,6 +1,9 @@
+## custom_variable
 custom_variable  "1_chip_1" (L<Struct>)             1 get: ['Player'], 0 set: []
 custom_variable  "Norm1" (L<Struct>)                1 get: ['Player'], 0 set: []
+## mount
 mount            'Player'                           1 player: PLAYER_TEMPLATE:"Default Template"
+## struct
 struct           "Structure_Save_1"                 defined guid=1077936130 fields=Add variable 1
                                                     2 save-slot: In-game Save: 1_chip_1; In-game Save_1: 1_chip_1
                                                     2 graph-affiliation: ['Player']

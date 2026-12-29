@@ -14,11 +14,11 @@
 | --- | --- | --- | --- |
 | **Node\_Graph\_Starts** | '<u>\<skill\></u>*client\_var\_types*' | \$0001 | out(0) =\> *void* |
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (22)
+## Data nodes (22)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |

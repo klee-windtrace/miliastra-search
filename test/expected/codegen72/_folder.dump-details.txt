@@ -1,3 +1,4 @@
+## Graphs
 GRAPH 'Composite with event' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=9
 GRAPH 'Cycle with no entry' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=12
 GRAPH 'Dead composite' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=10

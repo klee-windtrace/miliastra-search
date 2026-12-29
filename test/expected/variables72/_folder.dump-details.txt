@@ -1,5 +1,7 @@
 # FILE refs_variable.gil
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -43,9 +45,11 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+## Variables
 GRAPH_VARIABLE 'New Node Graph' 'Variable_1' : Pfb = id:1077936129 {OBJECT:"Stone Functional Platform"}
 VARIABLE_CHANGE 1077936131:"Stone Functional Platform" (20001274) 'Add variable 1' add: Pfb = id:1077936129 {OBJECT:"Stone Functional Platform"}
 # FILE variables_beyond.gia
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 RESOURCE "Custom Player Template" PLAYER_TEMPLATE class=18 guid='1086324738'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
@@ -62,6 +66,7 @@ RESOURCE "Removed" OBJECT_ENTITY class=3 guid='1077936135' parent=(1077936129:"E
 RESOURCE "Empty Model" OBJECT_ENTITY class=3 guid='1077936136' parent=(10005018)
 RESOURCE "Basic" CREATION_ENTITY class=4 guid='1082130436' parent=(1082130433:"Basic")
 RESOURCE "Complex" CREATION_ENTITY class=4 guid='1082130438' parent=(1082130434:"Complex")
+## Variables
 VARIABLE Player 1086324737:"Default Template" 'On_Player' : Str = '1'
 VARIABLE Player 1086324738:"Custom Player Template" 'Custom_Player' : Str = '3'
 VARIABLE Character 1090519041:"Default Template(Edit Character)" 'On_Character' : Str = '2'
@@ -77,6 +82,7 @@ VARIABLE_CHANGE 1077936136:"Empty Model" (10005018) 'On_Entity' add: Str = '9'
 VARIABLE_CHANGE 1082130436:"Basic" (1082130433:"Basic") 'add' add: Str = ''
 VARIABLE_CHANGE 1082130438:"Complex" (1082130434:"Complex") 'add' add: Str = ''
 # FILE variables_classic.gil
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -119,6 +125,7 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741839' section=root.9
 RESOURCE "Elemental Sight" UI_CONTROL class=15 guid='1073741840' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741841' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741842' section=root.9
+## Variables
 VARIABLE Stage 1094713345:"Stage Entity" 'On_Stage' : Str = '0'
 VARIABLE Stage 1094713345:"Stage Entity" 'String' : Dict<Str,Str> = {'1': '1', '2': '2', '3': '3'}
 VARIABLE Stage 1094713345:"Stage Entity" 'String_List' : Dict<Str,L<Str>> = {'1': ['1.1', '1.2', '1.3'], '2': ['2.1', '2.2', '2.3'], '3': ['3.1', '3.2', '3.3']}
@@ -205,9 +212,11 @@ VARIABLE Character 1090519041:"Default Template(Edit Character)" 'Prefab_Dict' :
 VARIABLE Character 1090519041:"Default Template(Edit Character)" 'Faction_Dict' : Dict<Fct,Str> = {id:1: '1'}
 VARIABLE Character 1090519041:"Default Template(Edit Character)" 'Entity_Dict' : Dict<Ety,Str> = {}
 # FILE variables_graph.gia
+## Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
 GRAPH 'Test5' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=0
 GRAPH '<status>Status' STATUS_NODE_GRAPH class=22 guid='1073741827' kind=21001 service=20003 nodes=0
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 MOUNT 'New Node Graph' -> PLAYER_TEMPLATE "Default Template" player
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
@@ -227,6 +236,7 @@ RESOURCE "Prefab_edited" OBJECT_ENTITY class=3 guid='1077936138' parent=(1077936
 MOUNT 'New Node Graph' -> OBJECT_ENTITY "Prefab_edited" entity
 RESOURCE "Entity_edited" OBJECT_ENTITY class=3 guid='1077936139' parent=(1077936131:"Prefab_edited")
 MOUNT 'New Node Graph' -> OBJECT_ENTITY "Entity_edited" entity
+## Variables
 GRAPH_VARIABLE 'New Node Graph' 'String' : Str (public) = 'graph'
 GRAPH_VARIABLE 'New Node Graph' 'Integer' : Int (public) = 0
 GRAPH_VARIABLE 'New Node Graph' 'Faction' : Fct (public) = id:1
@@ -251,6 +261,7 @@ VARIABLE_CHANGE 1077936139:"Entity_edited" (1077936131:"Prefab_edited") 'Integer
 VARIABLE_CHANGE 1077936139:"Entity_edited" (1077936131:"Prefab_edited") 'Faction' {'New Node Graph'} edit: Fct = id:200
 VARIABLE_CHANGE 1077936139:"Entity_edited" (1077936131:"Prefab_edited") 'Float' {'New Node Graph'} edit: Flt = 0.00
 # FILE variables_ref.gil
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -293,6 +304,7 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+## Variables
 VARIABLE Stage 1094713345:"Stage Entity" 'Sky' : Int = 1186988033 {ENVIRONMENT_CONFIGURATION:"Environment Configuration"}
 VARIABLE Stage 1094713345:"Stage Entity" 'UI' : Int = 1073741825 {INTERFACE_LAYOUT:"Default Layout"}
 VARIABLE Stage 1094713345:"Stage Entity" 'List' : L<Int> = [1186988033 {ENVIRONMENT_CONFIGURATION:"Environment Configuration"}, 1073741825 {INTERFACE_LAYOUT:"Default Layout"}]
@@ -302,7 +314,9 @@ VARIABLE Stage 1094713345:"Stage Entity" 'Prefab' : Pfb = id:1077936129 {OBJECT:
 VARIABLE Stage 1094713345:"Stage Entity" 'Dict' : Dict<Gid,Pfb> = {id:1094713345 {GIL_LEVEL_ENTITY:"Stage Entity"}: id:1077936129 {OBJECT:"Empty Model"}}
 VARIABLE Stage 1094713345:"Stage Entity" 'Entity' : Ety = null
 # FILE variables_save.gil
+## Graphs
 GRAPH /(default)/'Player' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=8
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 MOUNT 'Player' -> PLAYER_TEMPLATE "Default Template" player
@@ -347,6 +361,7 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+## Variables
 VARIABLE Player 1086324737:"Default Template" 'Norm1' : L<Struct> struct=Structure_Normal_1 = [struct{struct{'test1'}, [struct{'test2'}, struct{'test3'}]}]
 VARIABLE Player 1086324737:"Default Template" 'Norm2' : L<Struct> struct=Structure_Normal_2 = [struct{'test'}, struct{'test'}]
 VARIABLE Player 1086324737:"Default Template" '1_chip_1' : L<Struct> struct=Structure_Save_1 = []

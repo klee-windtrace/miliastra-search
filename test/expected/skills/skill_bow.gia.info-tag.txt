@@ -11,6 +11,7 @@ export_tag             658181221-1796739271-1073742501-\skill_bow.gia
 uid                    658181221
 time                   1796739271
 file_id                1073742501
+## Contents
 resources              17
 primary                2
 dependencies           15
@@ -21,5 +22,6 @@ declarations           0
 structs                0
 mounts                 21
 unresolved_node_types  0
+## Resources
 CLASS SKILL class=8 count=2 size=4.12 kb (24.35%)
 CLASS SKILL_NODE_GRAPH class=11 count=15 size=12.71 kb (75.19%)

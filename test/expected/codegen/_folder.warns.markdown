@@ -40,7 +40,7 @@ Scanned 3 files:
 
 ---
 
-## Top graphs by node count
+### Top graphs by node count
 
 | Graph | Effective nodes | File |
 | --- | ---: | --- |

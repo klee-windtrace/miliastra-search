@@ -1,5 +1,5 @@
 # INFO
-# FILE codetest_1.gia
+## FILE codetest_1.gia
 format                 gia
 detected_by            header
 file_size              13891
@@ -12,6 +12,7 @@ export_tag             909814789-1792332439-1073741856-\codetest_1.gia
 uid                    909814789
 time                   1792332439
 file_id                1073741856
+### Contents
 resources              4
 primary                4
 dependencies           0
@@ -22,34 +23,43 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=1 size=0.57 kb (4.17%)
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=11.51 kb (84.85%)
 CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.78 kb (5.74%)
 CLASS CREATION_STATUS_DECISION_GRAPH class=51 count=1 size=0.63 kb (4.66%)
 
 # DUMP
+### Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741829' kind=21001 service=20000 nodes=30
 GRAPH '<creation>New Creation Status Decision Node Graph' CREATION_STATUS_DECISION_GRAPH class=51 guid='1082130435' kind=21001 service=20007 nodes=4 entry_slot=1
 GRAPH '<filter>New Filter Node Graph' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=5 entry_slot=1 evaluation_interval=0.3
+### Resources
 RESOURCE "Empty Model" OBJECT class=1 guid='1077936129' parent=(entities: 0)
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### custom_variable
 custom_variable  "list" (Dict)                      1 get: ['<filter>New Filter Node Graph'], 0 set: []
 custom_variable  "MyList" (L<Int>)                  1 get: ['New Node Graph'], 0 set: []
 custom_variable  "test" (Bol)                       1 get: ['<creation>New Creation Status Decision Node Graph'], 0 set: []
 custom_variable  "Test" (Dict)                      0 get: [], 1 set: ['New Node Graph']
 custom_variable  "Var1" (Ety)                       0 get: [], 1 set: ['New Node Graph']
+### literal_id
 literal_id       "Pfb:1077936129" (OBJECT:"Empty Model") 1 Ref: ['New Node Graph']
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 Execute_only_by_sequence                 '<creation>New Creation Status Decision Node Graph' $0001  out(1) => Switch_to_self_execution_status$0002; out(2) => Double_Branch$0003; out(3) => Double_Branch$0003
 When_Entity_Is_Created                   'New Node Graph'                         $0001  out(0) => Set_Custom_Variable<"Var1">$0002; used: Event_Source_Entity, Event_Source_GUID
-# execution node calls
+### execution nodes
 Create_Prefab                            'New Node Graph'                         $0024  in(0) <= Finite_Loop$0015 out(Loop_Complete); Prefab_ID = 1077936129 {OBJECT:"Empty Model"}; Location <= Get_Entity_Location_and_Rotation$0025.Location; Rotate <= Get_Entity_Location_and_Rotation$0025.Rotate; Owner_Entity <= Get_Local_Variable$0026.Value; Follow_Target = null (default); Overwrite_Level = true; Level <= Get_List_Length$0027; Unit_Tag_Index_List <= Assembly_List$0028  out(0) => Set_Custom_Variable<"Test">$0029; used: Created_Entity
 Destroy_Entity                           'New Node Graph'                         $0033  in(0) <= Double_Branch$0031 out(Yes), Print_String$0032; Target_Entity <= Query_Entity_by_GUID$0034  out(0) => void
 Double_Branch                            '<creation>New Creation Status Decision Node Graph' $0003  in(0) <= Execute_only_by_sequence$0001 out(2), Execute_only_by_sequence$0001 out(3); Condition <= Get_Custom_Variable<"test">$0004  out(Yes) => void; out(No) => void
@@ -66,7 +76,7 @@ Set_Local_Variable                       'New Node Graph'                       
 Set_Local_Variable                       'New Node Graph'                         $0012  in(0) <= Double_Branch$0009 out(No); Local_Variable <= Get_Local_Variable$0011.Local_Variable; Value = 2  out(0) => Print_String$0013
 Set_Preset_Status                        'New Node Graph'                         $0005  in(0) <= Set_Custom_Variable<"Var1">$0002; Target_Entity <= Get_Self_Entity$0006; Preset_Status_Index = 1; Preset_Status_Value = 2  out(0) => Double_Branch$0009
 Switch_to_self_execution_status          '<creation>New Creation Status Decision Node Graph' $0002  in(0) <= Execute_only_by_sequence$0001 out(1); Execute = true (default); Status_Node_Graph_Configuration_ID = null (default); Autonomous_Logic_Parameter_ID = 0 (default)  out(Failed_Execution) => void
-# data node reads
+### data nodes
 Assembly_Dictionary                      'New Node Graph'                         $0030  Key_0 <= Create_Prefab$0024; Value_0 <= Get_Local_Variable$0026.Value  used: Dictionary
 Assembly_List                            'New Node Graph'                         $0028  _0 = 0 (default)  used: List
 Data_Type_Conversion                     'New Node Graph'                         $0014  Input <= Get_Local_Variable$0011.Value  used: Output
@@ -90,18 +100,18 @@ Multiplication                           'New Node Graph'                       
 Query_Entity_by_GUID                     'New Node Graph'                         $0034  GUID <= When_Entity_Is_Created$0001.Event_Source_GUID  used: Entity
 
 # WARNS
-# findings
+### findings
 INFO  custom-variable-undeclared: custom variable "Var1" (Ety) is used in ['New Node Graph'] but no entity, prefab or template declares it
 INFO  custom-variable-undeclared: custom variable "MyList" (L<Int>) is used in ['New Node Graph'] but no entity, prefab or template declares it
 INFO  custom-variable-undeclared: custom variable "Test" (Dict) is used in ['New Node Graph'] but no entity, prefab or template declares it
 INFO  custom-variable-undeclared: custom variable "test" (Bol) is used in ['<creation>New Creation Status Decision Node Graph'] but no entity, prefab or template declares it
 INFO  custom-variable-undeclared: custom variable "list" (Dict) is used in ['<filter>New Filter Node Graph'] but no entity, prefab or template declares it
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741829' 'New Node Graph'
 INTEGER_FILTER_GRAPH guid='1082130436' '<filter>New Filter Node Graph'
 
-# limits
+### limits
 prefabs (OBJECT): 1/1000
 
 top graphs by node count:

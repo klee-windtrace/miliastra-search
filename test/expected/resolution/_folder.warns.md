@@ -61,8 +61,7 @@ TERRAIN\_ENTITY: 1/1200
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '*Compose*': 46/3000 nodes \[`string_resolution.gil`\]<br>
 '*Source*': 43/3000 nodes \[`string_resolution.gil`\]<br>
 '*Dynamic*': 37/3000 nodes \[`test_resolution.gia`\]<br>

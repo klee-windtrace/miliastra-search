@@ -1,10 +1,15 @@
 ﻿# File `assembly_pins.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=14<br>
 **GRAPH** /(default)/'<u>\<status\></u>*New Node Graph\_1*' STATUS\_NODE\_GRAPH guid='`1073741826`' nodes=11<br>
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Skill Node Graph*' SKILL\_NODE\_GRAPH guid='`1082130433`' nodes=15<br>
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Node Graph*' CREATION\_STATUS\_GRAPH guid='`1082130435`' nodes=17<br>
-**GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Decision Node Graph*' CREATION\_STATUS\_DECISION\_GRAPH guid='`1082130434`' nodes=6<br>
+**GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Decision Node Graph*' CREATION\_STATUS\_DECISION\_GRAPH guid='`1082130434`' nodes=6
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>

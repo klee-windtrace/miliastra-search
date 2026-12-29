@@ -103,7 +103,7 @@ Scanned 8 files:
 
 ---
 
-## Top graphs by node count
+### Top graphs by node count
 
 | Graph | Effective nodes | File |
 | --- | ---: | --- |

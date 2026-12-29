@@ -936,7 +936,7 @@ message GilFile {
   GilGlobalTimers global_timers = 12;
   bytes  opaque_14        = 14;
   GilConfigs configs      = 15; // skills, statuses, items, classes, shields, environments, ...
-  bytes  opaque_16        = 16; // skill event tracks (keyed by the same guids as 15)
+  bytes  opaque_16        = 16; // config drafts: the editor's working copy of configs of 15 (same guids); read raw by nothing
   bytes  opaque_17        = 17;
   GilCameras cameras      = 18;
   bytes  opaque_19        = 19;

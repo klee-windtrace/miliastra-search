@@ -7,6 +7,7 @@ engine_version         7.0.0
 mode                   beyond
 level_name             Настраиваемая вкладка_1_Сохранение_7
 node_db_version        7.3.0
+## Contents
 resources              121
 graphs                 11
 nodes                  7
@@ -15,6 +16,7 @@ declarations           12
 structs                1
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=5 size=3.02 kb (5.28%)
 CLASS CREATION class=2 count=2 size=2.07 kb (3.63%)
 CLASS OBJECT_ENTITY class=3 count=3 size=1.89 kb (3.31%)
@@ -70,6 +72,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.36%)
 CLASS GIL_PLAYER_ENTITY class=- count=10 size=2.36 kb (4.14%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.05 kb (0.09%)
 CLASS GIL_UI_UNNAMED class=- count=3 size=0.29 kb (0.51%)
+## Sections
 SECTION root.2 resources=0 size=0.07 kb (0.12%) description='level name'
 SECTION root.4 resources=12 size=8.76 kb (15.33%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=19 size=9.28 kb (16.24%) description='entities placed in the level, plus the stage, player and character entities'
@@ -91,7 +94,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.12 resources=1 size=0.03 kb (0.05%) description='global timers'
 SECTION root.14 resources=0 size=0.08 kb (0.14%)
 SECTION root.15 resources=18 size=14.73 kb (25.78%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=1.46 kb (2.55%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=1.46 kb (2.55%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=2 size=0.19 kb (0.33%) description='cameras'
 SECTION root.21 resources=0 size=0.01 kb (0.01%)
 SECTION root.23 resources=0 size=0.01 kb (0.02%)
@@ -108,4 +111,5 @@ SECTION root.43 resources=0 size=0.01 kb (0.01%) description='engine version'
 SECTION root.44.1 resources=1 size=0.63 kb (1.11%) description='scene templates, first list'
 SECTION root.44.2 resources=2 size=1.28 kb (2.24%) description='scene templates, second list'
 SECTION root.46 resources=0 size=0.02 kb (0.04%)
+## Folders
 FOLDER /(default)/ graphs=11 resources=7

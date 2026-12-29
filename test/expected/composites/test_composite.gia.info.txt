@@ -7,6 +7,7 @@ engine_version         7.1.0
 mode                   beyond
 export_name            test_composite.gia
 node_db_version        7.3.0
+## Contents
 resources              23
 primary                7
 dependencies           16
@@ -17,6 +18,7 @@ declarations           2
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=1 size=0.57 kb (8.64%)
 CLASS OBJECT_ENTITY class=3 count=1 size=0.61 kb (9.34%)
 CLASS SKILL class=8 count=1 size=0.56 kb (8.59%)

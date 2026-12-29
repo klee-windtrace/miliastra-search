@@ -1,11 +1,11 @@
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 (none)
-# event nodes
+## event nodes
 When_Entity_Is_Created                   'New Node Graph'                         $0001  out(0) => Set_Node_Graph_Variable<"PlayerCred">$0017; used: Event_Source_Entity; dropped: Event_Source_GUID
 When_Mirrored_Save_Is_Retrieved          'New Node Graph'                         $0005  out(0) => Multiple_Branches$0006; used: Mirrored_Save_Request_Event_Name, Mirrored_Save_Request_Result, Mirrored_Save_Dictionary
-# execution node calls
+## execution nodes
 Double_Branch                            'New Node Graph'                         $0008  in(0) <= Multiple_Branches$0006 out(req); Condition <= Enumerations_Equal$0007  out(Yes) => Set_Custom_Variable<"2_mirror_1">$0009; out(No) => void
 Multiple_Branches                        'New Node Graph'                         $0006  in(0) <= When_Mirrored_Save_Is_Retrieved$0005; Control_Expression <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Request_Event_Name  out(Default) => void; out(req) => Double_Branch$0008
 Print_String                             'New Node Graph'                         $0016  in(0) <= Set_Custom_Variable<"2_mirror_1">$0009; String <= Split_Structure<"Structure">$0015.Add_variable_1  out(0) => void
@@ -13,7 +13,7 @@ Request_Specified_Player_Mirrored_Save   'New Node Graph'                       
 Set_Custom_Variable<"2_mirror_1">        'New Node Graph'                         $0009  in(0) <= Double_Branch$0008 out(Yes); Target_Entity <= Get_Self_Entity$0010; Variable_Name = "2_mirror_1"; Variable_Value <= Get_Corresponding_Value_From_List$0012; Trigger_Event = false  out(0) => Print_String$0016
 Set_Node_Graph_Variable<"PlayerCred">    'New Node Graph'                         $0017  in(0) <= When_Entity_Is_Created$0001; Variable_Name = "PlayerCred"; Variable_Value <= Get_Target_Player_Credential$0004; Trigger_Event = false  out(0) => Set_Node_Graph_Variable<"PlayerCredList">$0018
 Set_Node_Graph_Variable<"PlayerCredList"> 'New Node Graph'                         $0018  in(0) <= Set_Node_Graph_Variable<"PlayerCred">$0017; Variable_Name = "PlayerCredList"; Variable_Value <= Assembly_List$0003; Trigger_Event = false  out(0) => Request_Specified_Player_Mirrored_Save$0002
-# data node reads
+## data nodes
 Assembly_List                            'New Node Graph'                         $0003  _0 <= Get_Node_Graph_Variable<"PlayerCred">$0019  used: List
 Enumerations_Equal                       'New Node Graph'                         $0007  Enumeration_1 <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Request_Result; Enumeration_2 = Enum(Success)  used: Result
 Get_Corresponding_Value_From_List        'New Node Graph'                         $0012  List <= Get_List_of_Values_From_Dictionary$0011; ID = 0  used: Value

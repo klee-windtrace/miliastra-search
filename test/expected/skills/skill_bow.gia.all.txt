@@ -1,5 +1,5 @@
 # INFO
-# FILE skill_bow.gia
+## FILE skill_bow.gia
 format                 gia
 detected_by            header
 file_size              17310
@@ -8,6 +8,7 @@ engine_version         7.2.0
 mode                   beyond
 export_name            skill_bow.gia
 node_db_version        7.3.0
+### Contents
 resources              17
 primary                2
 dependencies           15
@@ -18,10 +19,12 @@ declarations           0
 structs                0
 mounts                 21
 unresolved_node_types  0
+### Resources
 CLASS SKILL class=8 count=2 size=4.12 kb (24.35%)
 CLASS SKILL_NODE_GRAPH class=11 count=15 size=12.71 kb (75.19%)
 
 # DUMP
+### Graphs
 GRAPH '<skill>1' SKILL_NODE_GRAPH class=11 guid='1082130433' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
 GRAPH '<skill>2' SKILL_NODE_GRAPH class=11 guid='1082130437' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
 GRAPH '<skill>3' SKILL_NODE_GRAPH class=11 guid='1082130435' kind=21001 service=20002 nodes=1 role=dependency entry_slot=1
@@ -37,6 +40,7 @@ GRAPH '<skill>Bow Rapid Shot 03' SKILL_NODE_GRAPH class=11 guid='1082130447' kin
 GRAPH '<skill>Charge Effect_Pyro 01' SKILL_NODE_GRAPH class=11 guid='1082130449' kind=21001 service=20002 nodes=4 role=dependency entry_slot=1 evaluation_interval=0.3
 GRAPH '<skill>Charge Effect_Pyro 02' SKILL_NODE_GRAPH class=11 guid='1082130450' kind=21001 service=20002 nodes=4 role=dependency entry_slot=1 evaluation_interval=0.3
 GRAPH '<skill>Charge Effect_Pyro 03' SKILL_NODE_GRAPH class=11 guid='1082130451' kind=21001 service=20002 nodes=4 role=dependency entry_slot=1 evaluation_interval=0.3
+### Resources
 RESOURCE "Bow Combo" SKILL class=8 guid='1098907656' parent=[combo]
 MOUNT '<skill>1' -> SKILL "Bow Combo" skill
 MOUNT '<skill>2' -> SKILL "Bow Combo" skill
@@ -61,7 +65,12 @@ MOUNT '<skill>Charge Effect_Pyro 03' -> SKILL "Bow Aiming" skill
 MOUNT '<skill>Bow Charged Rapid Shot 01' -> SKILL "Bow Aiming" skill
 MOUNT '<skill>Bow Charged Rapid Shot 02' -> SKILL "Bow Aiming" skill
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### literal_id
 literal_id       "Cfg:10002007"                     1 Ref: ['<skill>Charge Effect_Pyro 01']
 literal_id       "Cfg:10002008"                     1 Ref: ['<skill>Charge Effect_Pyro 02']
 literal_id       "Cfg:10002009"                     1 Ref: ['<skill>Charge Effect_Pyro 03']
@@ -69,6 +78,7 @@ literal_id       "Pfb:1077936129"                   3 Ref: ['<skill>Bow Rapid Sh
 literal_id       "Pfb:1077936130"                   3 Ref: ['<skill>Bow Rapid Shot 01'; '<skill>Bow Rapid Shot 02'; '<skill>Bow Rapid Shot 03']
 literal_id       "Pfb:1077936131"                   1 Ref: ['<skill>Bow Charged Rapid Shot 02']
 literal_id       "Pfb:1077936132"                   1 Ref: ['<skill>Bow Charged Rapid Shot 01']
+### mount
 mount            '<skill>1'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
 mount            '<skill>2'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
 mount            '<skill>3'                         2 skill: SKILL:"Bow Combo"; SKILL:"Bow Aiming"
@@ -86,98 +96,13 @@ mount            '<skill>Charge Effect_Pyro 02'     1 skill: SKILL:"Bow Aiming"
 mount            '<skill>Charge Effect_Pyro 03'     1 skill: SKILL:"Bow Aiming"
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
-Node_Graph_Starts                        '<skill>1'                               $0001  out(0) => void
-Node_Graph_Starts                        '<skill>2'                               $0001  out(0) => void
-Node_Graph_Starts                        '<skill>3'                               $0001  out(0) => void
-Node_Graph_Starts                        '<skill>4'                               $0001  out(0) => void
-Node_Graph_Starts                        '<skill>5'                               $0001  out(0) => void
-Node_Graph_Starts                        '<skill>6'                               $0001  out(0) => void
-Node_Graph_Starts                        '<skill>Bow Charged Rapid Shot 01'       $0001  out(0) => Camera_Orientation_Detection_Data$0003
-Node_Graph_Starts                        '<skill>Bow Charged Rapid Shot 02'       $0001  out(0) => Camera_Orientation_Detection_Data$0003
-Node_Graph_Starts                        '<skill>Bow Combo: Turn Towards Target'  $0001  out(0) => Double_Branch$0009
-Node_Graph_Starts                        '<skill>Bow Rapid Shot 01'               $0001  out(0) => Double_Branch$0009
-Node_Graph_Starts                        '<skill>Bow Rapid Shot 02'               $0001  out(0) => Double_Branch$0009
-Node_Graph_Starts                        '<skill>Bow Rapid Shot 03'               $0001  out(0) => Double_Branch$0009
-Node_Graph_Starts                        '<skill>Charge Effect_Pyro 01'           $0001  out(0) => Play_Timed_Effects$0002
-Node_Graph_Starts                        '<skill>Charge Effect_Pyro 02'           $0001  out(0) => Play_Timed_Effects$0002
-Node_Graph_Starts                        '<skill>Charge Effect_Pyro 03'           $0001  out(0) => Play_Timed_Effects$0002
-# execution node calls
-Camera_Orientation_Detection_Data        '<skill>Bow Charged Rapid Shot 01'       $0003  in(0) <= Node_Graph_Starts$0001; Target_Type = Enum(All Except Self); Launch_Location <= Get_Target_Attachment_Point_Location$0005; Nearest_Distance = 0.00; Furthest_Distance = 1000.00  out(0) => Fixed_Point_Projectile_Launch$0002; used: Target_Rotation; dropped: Target_Location
-Camera_Orientation_Detection_Data        '<skill>Bow Charged Rapid Shot 02'       $0003  in(0) <= Node_Graph_Starts$0001; Target_Type = Enum(All Except Self); Launch_Location <= Get_Target_Attachment_Point_Location$0005; Nearest_Distance = 0.00; Furthest_Distance = 1000.00  out(0) => Fixed_Point_Projectile_Launch$0002; used: Target_Rotation; dropped: Target_Location
-Double_Branch                            '<skill>Bow Combo: Turn Towards Target'  $0009  in(0) <= Node_Graph_Starts$0001; Condition <= Query_If_Entity_Is_on_the_Field$0012  out(Yes) => Double_Branch$0014; out(No) => Player_Turning$0013
-Double_Branch                            '<skill>Bow Combo: Turn Towards Target'  $0014  in(0) <= Double_Branch$0009 out(Yes); Condition <= Less_Than$0002  out(Yes) => Player_Turning$0016; out(No) => Player_Turning$0017
-Double_Branch                            '<skill>Bow Rapid Shot 01'               $0009  in(0) <= Node_Graph_Starts$0001; Condition <= Query_If_Entity_Is_on_the_Field$0008  out(Yes) => Player_Turning$0012; out(No) => Fixed_Point_Projectile_Launch$0002
-Double_Branch                            '<skill>Bow Rapid Shot 02'               $0009  in(0) <= Node_Graph_Starts$0001; Condition <= Query_If_Entity_Is_on_the_Field$0008  out(Yes) => Player_Turning$0012; out(No) => Fixed_Point_Projectile_Launch$0007
-Double_Branch                            '<skill>Bow Rapid Shot 03'               $0009  in(0) <= Node_Graph_Starts$0001; Condition <= Query_If_Entity_Is_on_the_Field$0008  out(Yes) => Player_Turning$0012; out(No) => Fixed_Point_Projectile_Launch$0007
-Fixed_Point_Projectile_Launch            '<skill>Bow Charged Rapid Shot 01'       $0002  in(0) <= Camera_Orientation_Detection_Data$0003; Projectile_s_Prefab_ID = 1077936132; Create_Location <= Get_Target_Attachment_Point_Location$0005; Create_Rotation <= Camera_Orientation_Detection_Data$0003.Target_Rotation; Track_Target = null (default); Projectile_Faction <= Query_Entity_Faction$0006  out(0) => void
-Fixed_Point_Projectile_Launch            '<skill>Bow Charged Rapid Shot 02'       $0002  in(0) <= Camera_Orientation_Detection_Data$0003; Projectile_s_Prefab_ID = 1077936131; Create_Location <= Get_Target_Attachment_Point_Location$0005; Create_Rotation <= Camera_Orientation_Detection_Data$0003.Target_Rotation; Track_Target = null (default); Projectile_Faction <= Query_Entity_Faction$0006  out(0) => void
-Fixed_Point_Projectile_Launch            '<skill>Bow Rapid Shot 01'               $0002  in(0) <= Double_Branch$0009 out(No); Projectile_s_Prefab_ID = 1077936130; Create_Location <= Get_Target_Attachment_Point_Location$0005; Create_Rotation <= Get_Target_Attachment_Point_Rotation$0003; Track_Target = null (default); Projectile_Faction <= Query_Entity_Faction$0006  out(0) => void
-Fixed_Point_Projectile_Launch            '<skill>Bow Rapid Shot 01'               $0010  in(0) <= Player_Turning$0012; Projectile_s_Prefab_ID = 1077936129; Create_Location <= Get_Target_Attachment_Point_Location$0005; Create_Rotation <= Get_Target_Attachment_Point_Rotation$0003; Track_Target <= Get_Unit_Attack_Target$0007; Projectile_Faction <= Query_Entity_Faction$0011  out(0) => void
-Fixed_Point_Projectile_Launch            '<skill>Bow Rapid Shot 02'               $0007  in(0) <= Double_Branch$0009 out(No); Projectile_s_Prefab_ID = 1077936130; Create_Location <= Get_Target_Attachment_Point_Location$0004; Create_Rotation <= Get_Target_Attachment_Point_Rotation$0006; Track_Target = null (default); Projectile_Faction <= Query_Entity_Faction$0003  out(0) => void
-Fixed_Point_Projectile_Launch            '<skill>Bow Rapid Shot 02'               $0010  in(0) <= Player_Turning$0012; Projectile_s_Prefab_ID = 1077936129; Create_Location <= Get_Target_Attachment_Point_Location$0004; Create_Rotation <= Get_Target_Attachment_Point_Rotation$0006; Track_Target <= Get_Unit_Attack_Target$0002; Projectile_Faction <= Query_Entity_Faction$0011  out(0) => void
-Fixed_Point_Projectile_Launch            '<skill>Bow Rapid Shot 03'               $0007  in(0) <= Double_Branch$0009 out(No); Projectile_s_Prefab_ID = 1077936130; Create_Location <= Get_Target_Attachment_Point_Location$0004; Create_Rotation <= Get_Target_Attachment_Point_Rotation$0006; Track_Target = null (default); Projectile_Faction <= Query_Entity_Faction$0003  out(0) => void
-Fixed_Point_Projectile_Launch            '<skill>Bow Rapid Shot 03'               $0010  in(0) <= Player_Turning$0012; Projectile_s_Prefab_ID = 1077936129; Create_Location <= Get_Target_Attachment_Point_Location$0004; Create_Rotation <= Get_Target_Attachment_Point_Rotation$0006; Track_Target <= Get_Unit_Attack_Target$0002; Projectile_Faction <= Query_Entity_Faction$0011  out(0) => void
-Play_Timed_Effects                       '<skill>Charge Effect_Pyro 01'           $0002  in(0) <= Node_Graph_Starts$0001; Special_Effects_Asset_Configuration_ID = 10002007; Location <= Get_Target_Attachment_Point_Location$0005; Rotate = Vec(0, 0, 0); Zoom_Multiplier = 1.00; Special_Effects_Asset = 0 (default); Play_Default_Sound_Effect = true (default)  out(0) => void
-Play_Timed_Effects                       '<skill>Charge Effect_Pyro 02'           $0002  in(0) <= Node_Graph_Starts$0001; Special_Effects_Asset_Configuration_ID = 10002008; Location <= Get_Target_Attachment_Point_Location$0005; Rotate = Vec(0, 0, 0); Zoom_Multiplier = 1.00; Special_Effects_Asset = 0 (default); Play_Default_Sound_Effect = true (default)  out(0) => void
-Play_Timed_Effects                       '<skill>Charge Effect_Pyro 03'           $0002  in(0) <= Node_Graph_Starts$0001; Special_Effects_Asset_Configuration_ID = 10002009; Location <= Get_Target_Attachment_Point_Location$0005; Rotate = Vec(0, 0, 0); Zoom_Multiplier = 1.00; Special_Effects_Asset = 0 (default); Play_Default_Sound_Effect = true (default)  out(0) => void
-Player_Turning                           '<skill>Bow Combo: Turn Towards Target'  $0013  in(0) <= Double_Branch$0009 out(No); Turning_Mode = Enum(Input First, Then Target)  out(0) => void
-Player_Turning                           '<skill>Bow Combo: Turn Towards Target'  $0016  in(0) <= Double_Branch$0014 out(Yes); Turning_Mode = Enum(Target Orientation)  out(0) => void
-Player_Turning                           '<skill>Bow Combo: Turn Towards Target'  $0017  in(0) <= Double_Branch$0014 out(No); Turning_Mode = Enum(Input First, Then Target)  out(0) => void
-Player_Turning                           '<skill>Bow Rapid Shot 01'               $0012  in(0) <= Double_Branch$0009 out(Yes); Turning_Mode = Enum(Target Orientation)  out(0) => Fixed_Point_Projectile_Launch$0010
-Player_Turning                           '<skill>Bow Rapid Shot 02'               $0012  in(0) <= Double_Branch$0009 out(Yes); Turning_Mode = Enum(Target Orientation)  out(0) => Fixed_Point_Projectile_Launch$0010
-Player_Turning                           '<skill>Bow Rapid Shot 03'               $0012  in(0) <= Double_Branch$0009 out(Yes); Turning_Mode = Enum(Target Orientation)  out(0) => Fixed_Point_Projectile_Launch$0010
-# data node reads
-_3D_Vector_Modulo_Operation__sic__Magnitude '<skill>Bow Combo: Turn Towards Target'  $0003  _3D_Vector <= Create_3D_Vector$0004  used: Result
-_3D_Vector_Subtraction                   '<skill>Bow Combo: Turn Towards Target'  $0006  _3D_Vector_1 <= Get_Entity_Location$0008; _3D_Vector_2 <= Get_Entity_Location$0007  used: Calculation_Result
-Create_3D_Vector                         '<skill>Bow Combo: Turn Towards Target'  $0004  X_Component <= Split_3D_Vector$0005.X_Component; Y_Component = 0.00; Z_Component <= Split_3D_Vector$0005.Z_Component  used: _3D_Vector
-Get_Entity_Location                      '<skill>Bow Combo: Turn Towards Target'  $0007  Entity <= Get_Self_Entity$0010  used: Location
-Get_Entity_Location                      '<skill>Bow Combo: Turn Towards Target'  $0008  Entity <= Get_Unit_Attack_Target$0011  used: Location
-Get_Self_Entity                          '<skill>Bow Charged Rapid Shot 01'       $0004    used: Self_Entity
-Get_Self_Entity                          '<skill>Bow Charged Rapid Shot 02'       $0004    used: Self_Entity
-Get_Self_Entity                          '<skill>Bow Combo: Turn Towards Target'  $0010    used: Self_Entity
-Get_Self_Entity                          '<skill>Bow Rapid Shot 01'               $0004    used: Self_Entity
-Get_Self_Entity                          '<skill>Bow Rapid Shot 02'               $0005    used: Self_Entity
-Get_Self_Entity                          '<skill>Bow Rapid Shot 03'               $0005    used: Self_Entity
-Get_Self_Entity                          '<skill>Charge Effect_Pyro 01'           $0003    used: Self_Entity
-Get_Self_Entity                          '<skill>Charge Effect_Pyro 02'           $0003    used: Self_Entity
-Get_Self_Entity                          '<skill>Charge Effect_Pyro 03'           $0003    used: Self_Entity
-Get_Target_Attachment_Point_Location     '<skill>Bow Charged Rapid Shot 01'       $0005  Target_Entity <= Get_Self_Entity$0004; Attachment_Point_Name = "GI_FocusAnchor"  used: Attachment_Point_Location
-Get_Target_Attachment_Point_Location     '<skill>Bow Charged Rapid Shot 02'       $0005  Target_Entity <= Get_Self_Entity$0004; Attachment_Point_Name = "GI_FocusAnchor"  used: Attachment_Point_Location
-Get_Target_Attachment_Point_Location     '<skill>Bow Rapid Shot 01'               $0005  Target_Entity <= Get_Self_Entity$0004; Attachment_Point_Name = "GI_FocusAnchor"  used: Attachment_Point_Location
-Get_Target_Attachment_Point_Location     '<skill>Bow Rapid Shot 02'               $0004  Target_Entity <= Get_Self_Entity$0005; Attachment_Point_Name = "GI_FocusAnchor"  used: Attachment_Point_Location
-Get_Target_Attachment_Point_Location     '<skill>Bow Rapid Shot 03'               $0004  Target_Entity <= Get_Self_Entity$0005; Attachment_Point_Name = "GI_FocusAnchor"  used: Attachment_Point_Location
-Get_Target_Attachment_Point_Location     '<skill>Charge Effect_Pyro 01'           $0005  Target_Entity <= Get_Self_Entity$0003; Attachment_Point_Name = "GI_HandL"  used: Attachment_Point_Location
-Get_Target_Attachment_Point_Location     '<skill>Charge Effect_Pyro 02'           $0005  Target_Entity <= Get_Self_Entity$0003; Attachment_Point_Name = "GI_HandL"  used: Attachment_Point_Location
-Get_Target_Attachment_Point_Location     '<skill>Charge Effect_Pyro 03'           $0005  Target_Entity <= Get_Self_Entity$0003; Attachment_Point_Name = "GI_HandL"  used: Attachment_Point_Location
-Get_Target_Attachment_Point_Rotation     '<skill>Bow Rapid Shot 01'               $0003  Target_Entity <= Get_Self_Entity$0004; Attachment_Point_Name = "GI_FocusAnchor"  used: Attachment_Point_Rotation
-Get_Target_Attachment_Point_Rotation     '<skill>Bow Rapid Shot 02'               $0006  Target_Entity <= Get_Self_Entity$0005; Attachment_Point_Name = "GI_FocusAnchor"  used: Attachment_Point_Rotation
-Get_Target_Attachment_Point_Rotation     '<skill>Bow Rapid Shot 03'               $0006  Target_Entity <= Get_Self_Entity$0005; Attachment_Point_Name = "GI_FocusAnchor"  used: Attachment_Point_Rotation
-Get_Unit_Attack_Target                   '<skill>Bow Combo: Turn Towards Target'  $0011  Unit_Entity <= Get_Self_Entity$0010  used: Attack_Target_Entity
-Get_Unit_Attack_Target                   '<skill>Bow Rapid Shot 01'               $0007  Unit_Entity <= Get_Self_Entity$0004  used: Attack_Target_Entity
-Get_Unit_Attack_Target                   '<skill>Bow Rapid Shot 02'               $0002  Unit_Entity <= Get_Self_Entity$0005  used: Attack_Target_Entity
-Get_Unit_Attack_Target                   '<skill>Bow Rapid Shot 03'               $0002  Unit_Entity <= Get_Self_Entity$0005  used: Attack_Target_Entity
-Less_Than                                '<skill>Bow Combo: Turn Towards Target'  $0002  _1 <= _3D_Vector_Modulo_Operation__sic__Magnitude$0003; _2 = 15.00  used: Result
-Query_Entity_Faction                     '<skill>Bow Charged Rapid Shot 01'       $0006  Target_Entity <= Get_Self_Entity$0004  used: Faction
-Query_Entity_Faction                     '<skill>Bow Charged Rapid Shot 02'       $0006  Target_Entity <= Get_Self_Entity$0004  used: Faction
-Query_Entity_Faction                     '<skill>Bow Rapid Shot 01'               $0006  Target_Entity <= Get_Self_Entity$0004  used: Faction
-Query_Entity_Faction                     '<skill>Bow Rapid Shot 01'               $0011  Target_Entity <= Get_Self_Entity$0004  used: Faction
-Query_Entity_Faction                     '<skill>Bow Rapid Shot 02'               $0003  Target_Entity <= Get_Self_Entity$0005  used: Faction
-Query_Entity_Faction                     '<skill>Bow Rapid Shot 02'               $0011  Target_Entity <= Get_Self_Entity$0005  used: Faction
-Query_Entity_Faction                     '<skill>Bow Rapid Shot 03'               $0003  Target_Entity <= Get_Self_Entity$0005  used: Faction
-Query_Entity_Faction                     '<skill>Bow Rapid Shot 03'               $0011  Target_Entity <= Get_Self_Entity$0005  used: Faction
-Query_If_Entity_Is_on_the_Field          '<skill>Bow Combo: Turn Towards Target'  $0012  Target_Entity <= Get_Unit_Attack_Target$0011  used: On_the_Field
-Query_If_Entity_Is_on_the_Field          '<skill>Bow Rapid Shot 01'               $0008  Target_Entity <= Get_Unit_Attack_Target$0007  used: On_the_Field
-Query_If_Entity_Is_on_the_Field          '<skill>Bow Rapid Shot 02'               $0008  Target_Entity <= Get_Unit_Attack_Target$0002  used: On_the_Field
-Query_If_Entity_Is_on_the_Field          '<skill>Bow Rapid Shot 03'               $0008  Target_Entity <= Get_Unit_Attack_Target$0002  used: On_the_Field
-Split_3D_Vector                          '<skill>Bow Combo: Turn Towards Target'  $0005  _3D_Vector <= _3D_Vector_Subtraction$0006  used: X_Component, Z_Component; dropped: Y_Component
 
 # WARNS
-# findings
+### findings
 WARN  missing-prefab-reference: [2] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Charged Rapid Shot 01' holds the prefab id 1077936132 (id type: Object (prefab)), which no resource of this file has
 WARN  missing-prefab-reference: [2] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Charged Rapid Shot 02' holds the prefab id 1077936131 (id type: Object (prefab)), which no resource of this file has
 WARN  missing-prefab-reference: [2] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 01' holds the prefab id 1077936130 (id type: Object (prefab)), which no resource of this file has
@@ -187,10 +112,10 @@ WARN  missing-prefab-reference: [10] Fixed-Point Projectile Launch in#0 "Project
 WARN  missing-prefab-reference: [7] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 03' holds the prefab id 1077936130 (id type: Object (prefab)), which no resource of this file has
 WARN  missing-prefab-reference: [10] Fixed-Point Projectile Launch in#0 "Projectile's Prefab ID" in graph '<skill>Bow Rapid Shot 03' holds the prefab id 1077936129 (id type: Object (prefab)), which no resource of this file has
 
-# unused resources
+### unused resources
 (no unused graphs or prefabs)
 
-# limits
+### limits
 SKILL: 2/100
 
 top graphs by node count:

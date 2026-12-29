@@ -1,5 +1,5 @@
 # INFO
-# FILE test_mount.gil
+## FILE test_mount.gil
 format                 gil
 detected_by            header
 file_size              57042
@@ -11,6 +11,7 @@ node_db_version        7.3.0
 stage_id               1073741844
 origin_id              1073741841
 created                2026-09-29T21:31:25Z
+### Contents
 resources              84
 graphs                 9
 nodes                  0
@@ -19,6 +20,7 @@ declarations           0
 structs                0
 mounts                 20
 unresolved_node_types  0
+### Resources
 CLASS OBJECT class=1 count=5 size=2.58 kb (4.63%)
 CLASS OBJECT_ENTITY class=3 count=5 size=2.78 kb (4.98%)
 CLASS STATIC_ENTITY class=3 count=3 size=1.21 kb (2.18%)
@@ -42,6 +44,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.09%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.37%)
 CLASS GIL_PLAYER_ENTITY class=- count=12 size=2.66 kb (4.77%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.06%)
+### Sections
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='level name'
 SECTION root.4 resources=13 size=7.50 kb (13.46%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=26 size=11.85 kb (21.28%) description='entities placed in the level, plus the stage, player and character entities'
@@ -60,7 +63,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='level settings'
 SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.14 resources=0 size=0.08 kb (0.14%)
 SECTION root.15 resources=12 size=25.00 kb (44.87%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=0.17 kb (0.30%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=0.17 kb (0.30%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=1 size=0.08 kb (0.15%) description='cameras'
 SECTION root.22 resources=0 size=0.04 kb (0.08%) description='component names'
 SECTION root.23 resources=0 size=0.01 kb (0.02%)
@@ -72,9 +75,11 @@ SECTION root.38 resources=0 size=0.01 kb (0.01%)
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='engine version'
 SECTION root.46 resources=0 size=0.09 kb (0.16%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
+### Folders
 FOLDER /(default)/ graphs=9 resources=7
 
 # DUMP
+### Graphs
 GRAPH /(default)/'Mounted_Character' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=0
 GRAPH /(default)/'Mounted_Creation' ENTITY_NODE_GRAPH class=9 guid='1073741830' kind=21001 service=20000 nodes=0
 GRAPH /(default)/'Mounted_Entity' ENTITY_NODE_GRAPH class=9 guid='1073741828' kind=21001 service=20000 nodes=0
@@ -84,6 +89,7 @@ GRAPH /(default)/'Mounted_Prefab' ENTITY_NODE_GRAPH class=9 guid='1073741827' ki
 GRAPH /(default)/'<status>Mounted_Status' STATUS_NODE_GRAPH class=22 guid='1073741831' kind=21001 service=20003 nodes=0
 GRAPH /(default)/'<class>Mounted_Class_Character' CLASS_NODE_GRAPH class=23 guid='1073741833' kind=21001 service=20004 nodes=0
 GRAPH /(default)/'<class>Mounted_Class_Player' CLASS_NODE_GRAPH class=23 guid='1073741834' kind=21001 service=20004 nodes=0
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Mounted_Everywhere' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "No_Graphs" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
@@ -180,7 +186,20 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 
+# ATTR
+### Statuses
+1077936129 /(default)/"Status_Empty"   -                1.00s -  -  -
+1077936130 /(default)/"Status_Mounted" 'Mounted_Status' 1.00s -  -  -
+#### notes
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+stack=N                  Maximum Stack Layers (default 1)
+no-upd                   a stack over the maximum is discarded (no Overlapping Data Update)
+shared(ext=S,max=M)      Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)
+no-record                first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
 # REFS
+### mount
 mount            'Mounted_Character'                2 character: CHARACTER_TEMPLATE:"With_CharacterGraph(Edit Character)"; CHARACTER_TEMPLATE:"With_Both_And_Common(Edit Character)"
 mount            'Mounted_Creation'                 1 entity: CREATION_ENTITY:"Pyro Slime"
 mount            'Mounted_Entity'                   1 entity: OBJECT_ENTITY:"Entity_Graphs"
@@ -192,26 +211,20 @@ mount            '<class>Mounted_Class_Character'   2 character: CLASS:"Class_Ch
 mount            '<class>Mounted_Class_Player'      2 player: CLASS:"Class_Player"; CLASS:"Class_Both_On_Both", 1 character: CLASS:"Class_Both_On_Both"
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
-(none)
-# event nodes
-(none)
-# execution node calls
-(none)
-# data node reads
+### composite calls
 (none)
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 OBJECT (prefab) guid='1077936131' "Prefab_NotPlaced"
 OBJECT (prefab) guid='1077936132' "Prefab_Placed"
 
-# limits
+### limits
 prefabs (OBJECT): 5/1000
 dynamic entities (OBJECT_ENTITY): 5/3000
 PRESET_POINT: 1/2000

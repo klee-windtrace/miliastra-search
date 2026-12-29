@@ -7,6 +7,7 @@ engine_version         7.0.0
 mode                   beyond
 export_name            sample_0.gia
 node_db_version        7.3.0
+## Contents
 resources              80
 primary                54
 dependencies           26
@@ -17,6 +18,7 @@ declarations           12
 structs                1
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=5 size=2.91 kb (9.31%)
 CLASS CREATION class=2 count=2 size=1.83 kb (5.85%)
 CLASS OBJECT_ENTITY class=3 count=3 size=1.90 kb (6.06%)

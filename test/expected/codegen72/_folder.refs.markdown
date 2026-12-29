@@ -4,9 +4,7 @@ Scanned 1 file:
 
 - `codetest_3.gia`
 
-## References
-
-### `composite` (3)
+## `composite` (3)
 
 | composite | call |
 | --- | --- |
@@ -14,7 +12,7 @@ Scanned 1 file:
 | "**Test Delay Print**" | **3**<br>'*Nested event*' |
 | "**Wrapped (Custom Variable)**" | **10**<br>'*Composite with event*'<br>'*Cycle with no entry*'<br>'*Dead composite*' |
 
-### `custom_variable` (10)
+## `custom_variable` (10)
 
 | custom\_variable | Type | get | set | trigger |
 | --- | --- | --- | --- | --- |
@@ -29,7 +27,7 @@ Scanned 1 file:
 | "**Y**" | *Int* | **1**<br>'*Composite with event*' | **0** | **1**<br>'*Composite with event*' |
 | "**Z**" | *Int* | **1**<br>'*Composite with event*' | **0** | **1**<br>'*Composite with event*' |
 
-### `timer` (5)
+## `timer` (5)
 
 | timer | Type | start | stop | listen |
 | --- | --- | --- | --- | --- |

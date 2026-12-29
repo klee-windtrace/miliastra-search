@@ -45,7 +45,8 @@ The first word says what to print:
 | `warns` | Likely problems, unused prefabs and graphs, editor limits and the largest graphs. |
 | `dump` | An overview of everything in the stage. |
 | `info` | The file itself: format, game version, name, counts. |
-| `all` | `info`, `dump`, `refs`, `calls` and `warns` in one report. |
+| `attr` | Settings made in the editor that the graphs do not show: unit statuses and their effects. |
+| `all` | `info`, `dump`, `attr`, `refs`, `calls` and `warns` in one report. |
 | `llm` | Everything a language model needs to read your stage, as one plain text or as a TAR archive of small files. |
 | `check`, `raw` | Diagnostics, for when the game has changed and something is not understood. |
 

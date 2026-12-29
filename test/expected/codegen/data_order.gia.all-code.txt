@@ -1,5 +1,5 @@
 # INFO
-# FILE data_order.gia
+## FILE data_order.gia
 format                 gia
 detected_by            header
 file_size              2445
@@ -12,6 +12,7 @@ export_tag             909814789-1795594143-1073741886-\data_order.gia
 uid                    909814789
 time                   1795594143
 file_id                1073741886
+### Contents
 resources              5
 primary                1
 dependencies           4
@@ -22,35 +23,44 @@ declarations           2
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=3 size=1.90 kb (79.75%)
 CLASS COMPOSITE_NODE_DECL class=12 count=2 size=0.41 kb (16.97%)
 
 # DUMP
+### Graphs
 GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=23
 GRAPH '<composite>Composite_data' ENTITY_NODE_GRAPH class=9 guid='1610612737' kind=21002 service=20000 nodes=2 role=dependency decl='1610612737'
 GRAPH '<composite>Composite_exec' ENTITY_NODE_GRAPH class=9 guid='1610612738' kind=21002 service=20000 nodes=2 role=dependency decl='1610612738'
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### composite
 composite        "Composite_data"                   1 call: ['Graph']
 composite        "Composite_exec"                   1 call: ['Graph']
+### custom_variable
 custom_variable  "<dynamic>" (Int)                  1 get: ['Graph'], 0 set: []
+### timer
 timer            "<unset>"                          1 start: ['Graph'], 0 stop: []
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 Composite_data                           UNUSED 'Graph'                           $0025  Player_Entity <= Get_Self_Entity$0021; Target_Entity <= Get_Self_Entity$0024
 Composite_exec                           UNUSED 'Graph'                           $0032  in(0) <= void; Player_Entity <= Get_Self_Entity$0027; Target_Entity <= Get_Self_Entity$0026
-# event nodes
+### event nodes
 Monitor_Signal                           'Graph'                                  $0003  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 When_Custom_Variable_Changes             'Graph'                                  $0002  out(0) => void; dropped: Event_Source_Entity, Event_Source_GUID, Variable_Name, Pre_Change_Value, Post_Change_Value
-# execution node calls
+### execution nodes
 Set_Local_Variable                       UNUSED 'Graph'                           $0012  in(0) <= void; Local_Variable <= Get_Local_Variable$0011.Local_Variable; Value = undefined (default)  out(0) => void
 Set_Player_Revive_Time                   UNUSED '<composite>Composite_data'       $0020  in(0) <= void; Player_Entity <= In.Player_Entity; Duration = 0 (default)  out(0) => void
 Set_Player_Revive_Time                   UNUSED '<composite>Composite_exec'       $0029  in(0) <= entry(0); Player_Entity <= In.Player_Entity; Duration = 0 (default)  out(0) => void
 Start_Timer                              UNUSED 'Graph'                           $0019  in(0) <= void; Target_Entity = null (default); Timer_Name = "" (default); Loop = false (default); Timer_Sequence = undefined (default)  out(0) => void
-# data node reads
+### data nodes
 _3D_Vector_Normalization                 UNUSED 'Graph'                           $0018  _3D_Vector = Vec(0, 0, 0) (default)  used: Result
 Assembly_Dictionary                      UNUSED 'Graph'                           $0005  Key_0 = undefined (default); Value_0 = undefined (default)  dropped: Dictionary
 Assembly_List                            UNUSED 'Graph'                           $0004  _0 = undefined (default)  dropped: List
@@ -72,14 +82,14 @@ Split_3D_Vector                          UNUSED 'Graph'                         
 Take_Larger_Value                        UNUSED 'Graph'                           $0015  Input_1 <= Sign_Operation$0017; Input_2 <= Split_3D_Vector$0016.X_Component  dropped: Larger_Value
 
 # WARNS
-# findings
+### findings
 INFO  listener-no-handlers: [2] When Custom Variable Changes in graph 'Graph' has no name switch and no code after it: it reacts to nothing
 INFO  dynamic-reference: [6] Get Custom Variable in#1 "Variable Name" in graph 'Graph': name is computed at runtime (wired from [7] Query Dictionary Value by Key; Query Dictionary Value by Key output "Value" is computed at runtime); cannot be resolved statically
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'Graph'
 
-# limits
+### limits
 composites: 2/1000 declared
 
 top graphs by node count:

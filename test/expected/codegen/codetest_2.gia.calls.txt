@@ -1,6 +1,6 @@
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 Calling Twice                            '<status>Status'                         $0029  in(0) <= 'Two In One Out'$0021  out(0) => 'With Event'$0036
 Exposed Computed                         '<status>Status'                         $0054  in(0) <= 'Exposed Native'$0046  out(0) => void; used: Result
 Exposed Local                            '<status>Status'                         $0042  in(0) <= void; Target_Entity = null (default)  out(0) => 'Exposed Native'$0046; used: Value
@@ -11,10 +11,10 @@ Terminal                                 '<status>Status'                       
 Two Exclusive Outs                       '<status>Status'                         $0025  in(0) <= 'Linear Flow'$0012; Condition = false  out(Yes) => 'Terminal'$0015; out(No) => 'Two In One Out'$0021 in(0)
 Two In One Out                           '<status>Status'                         $0021  in(0) <= 'Two Exclusive Outs'$0025 out(No); in(1) <= 'Linear Flow'$0012  out(0) => 'Calling Twice'$0029
 With Event                               '<status>Status'                         $0036  in(0) <= 'Calling Twice'$0029  out(0) => Set_Custom_Variable<"x">$0034
-# event nodes
+## event nodes
 When_Timer_Is_Triggered                  '<composite>With Event'                  $0030  out(0) => Multiple_Branches$0031; used: Timer_Name; dropped: Event_Source_Entity, Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
 When_Unit_Status_Changes                 '<status>Status'                         $0001  out(0) => Multiple_Branches$0002; used: Event_Source_Entity, Unit_Status_Config_ID, Applier_Entity, Original_Status_Stacks; dropped: Event_Source_GUID, Infinite_Duration, Remaining_Status_Duration, Remaining_Status_Stacks, Slot_ID
-# execution node calls
+## execution nodes
 Add_Unit_Status                          UNUSED '<composite>Exposed Computed'     $0048  in(0) <= entry(0); Applier_Entity = null (default); Application_Target_Entity = null (default); Unit_Status_Config_ID = null (default); Applied_Stacks = 0 (default); Unit_Status_Parameter_Dictionary = {} (default)  out(0) => exit(0); used: Slot_ID; dropped: Application_Result
 Break_Loop                               '<composite>Terminal'                    $0013  in(0) <= entry(0)  out(0) => void
 Consume_Gift_Box                         UNUSED '<composite>Exposed Native'       $0044  in(0) <= entry(0); Player_Entity <= In.Player_Entity; Gift_Box_Index = 1; Consumption_Quantity = 1  out(0) => exit(0); used: Consume
@@ -34,7 +34,7 @@ Set_Custom_Variable<"y">                 '<status>Status'                       
 Set_Custom_Variable<"z">                 '<status>Status'                         $0040  in(0) <= Set_Custom_Variable<"y">$0039; Target_Entity = null (default); Variable_Name = "z"; Variable_Value <= 'Exposed Computed'$0054; Trigger_Event <= 'Exposed Computed'$0054  out(0) => void
 Set_Node_Graph_Variable<"gvar">          '<composite>Linear Flow'                 $0008  in(0) <= entry(0); Variable_Name = "gvar"; Variable_Value = 0; Trigger_Event = true  out(0) => exit(0)
 Set_Node_Graph_Variable<"gvar">          '<status>Status'                         $0005  in(0) <= Remove_Unit_Status$0003; Variable_Name = "gvar"; Variable_Value <= 'Simple Data'$0007; Trigger_Event = false  out(0) => 'Linear Flow'$0012
-# data node reads
+## data nodes
 Get_Local_Variable                       '<composite>Exposed Local'               $0037  Initial_Value = true  used: Value; dropped: Local_Variable
 Get_Local_Variable                       '<composite>Simple Data'                 $0004  Initial_Value = 42  used: Value; dropped: Local_Variable
 Get_Self_Entity                          '<composite>With Event'                  $0033    used: Self_Entity

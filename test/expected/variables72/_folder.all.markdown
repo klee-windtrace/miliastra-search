@@ -2,7 +2,7 @@
 
 ## File `refs_variable.gil`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -18,7 +18,7 @@
 | origin\_id | 1073741892 |
 | created | 2026-12-11T14:29:21Z |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -31,7 +31,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -54,7 +54,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 1.98 kb (8.37%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.14%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -89,7 +89,7 @@
 | root.46 | **0** | 0.02 kb (0.10%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -99,7 +99,7 @@
 
 ## File `variables_beyond.gia`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -112,7 +112,7 @@
 | export\_name | variables\_beyond.gia |
 | node\_db\_version | 7.3.0 |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -127,7 +127,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -143,7 +143,7 @@
 
 ## File `variables_classic.gil`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -159,7 +159,7 @@
 | origin\_id | 1073741875 |
 | created | 2026-11-10T14:16:49Z |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -172,7 +172,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -192,7 +192,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 25.01 kb (48.43%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.06%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -232,7 +232,7 @@
 
 ## File `variables_graph.gia`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -245,7 +245,7 @@
 | export\_name | variables\_graph.gia |
 | node\_db\_version | 7.3.0 |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -260,7 +260,7 @@
 | mounts | 9 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -275,7 +275,7 @@
 
 ## File `variables_ref.gil`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -291,7 +291,7 @@
 | origin\_id | 1073741877 |
 | created | 2026-11-11T12:48:30Z |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -304,7 +304,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -325,7 +325,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 1.98 kb (8.74%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.14%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -358,7 +358,7 @@
 | root.46 | **0** | 0.02 kb (0.11%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -368,7 +368,7 @@
 
 ## File `variables_save.gil`
 
-## File
+### File
 
 | Property | Value |
 | --- | --- |
@@ -384,7 +384,7 @@
 | origin\_id | 1073741951 |
 | created | 2026-11-27T09:49:24Z |
 
-## Contents
+### Contents
 
 | Property | Value |
 | --- | --- |
@@ -397,7 +397,7 @@
 | mounts | 1 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+### Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -421,7 +421,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 6.97 kb (18.34%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.08%) |
 
-### Level sections
+### Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -458,7 +458,7 @@
 | root.46 | **0** | 0.02 kb (0.06%) |   |
 | root.50 | **0** | 0.00 kb (0.01%) |   |
 
-### Resource folders
+### Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -470,13 +470,13 @@
 
 ## File `refs_variable.gil`
 
-## Graphs (1)
+### Graphs (1)
 
 | Name | Class | Class id | Guid | Kind | Service | Nodes | Folder |
 | --- | --- | ---: | --- | ---: | ---: | ---: | --- |
 | '*New Node Graph*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **0** | /(default)/ |
 
-## Resources (43)
+### Resources (43)
 
 | Name | Class | Class id | Guid | Section | Parent | Folder |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -524,7 +524,7 @@
 | "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741838`' | root.9 |   |   |
 | "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741839`' | root.9 |   |   |
 
-## Variables
+### Variables
 
 | Graph | Variable | Type | Value |
 | --- | --- | --- | --- |
@@ -536,7 +536,7 @@
 
 ## File `variables_beyond.gia`
 
-## Resources (16)
+### Resources (16)
 
 | Name | Class | Class id | Guid | Section | Parent |
 | --- | --- | ---: | --- | --- | --- |
@@ -557,7 +557,7 @@
 | "**Basic**" | CREATION\_ENTITY | 4 | '`1082130436`' |   | (1082130433:"**Basic**") |
 | "**Complex**" | CREATION\_ENTITY | 4 | '`1082130438`' |   | (1082130434:"**Complex**") |
 
-## Variables
+### Variables
 
 | Prefab | Variable | Type | Value |
 | --- | --- | --- | --- |
@@ -581,7 +581,7 @@
 
 ## File `variables_classic.gil`
 
-## Resources (42)
+### Resources (42)
 
 | Name | Class | Class id | Guid | Section |
 | --- | --- | ---: | --- | --- |
@@ -628,7 +628,7 @@
 | "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741841`' | root.9 |
 | "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741842`' | root.9 |
 
-## Variables
+### Variables
 
 | Prefab | Variable | Type | Value |
 | --- | --- | --- | --- |
@@ -720,7 +720,7 @@
 
 ## File `variables_graph.gia`
 
-## Graphs (3)
+### Graphs (3)
 
 | Name | Class | Class id | Guid | Kind | Service | Nodes |
 | --- | --- | ---: | --- | ---: | ---: | ---: |
@@ -728,7 +728,7 @@
 | '*Test5*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741826`' | 21001 | 20000 | **0** |
 | '<u>\<status\></u>*Status*' | STATUS\_NODE\_GRAPH | 22 | '`1073741827`' | 21001 | 20003 | **0** |
 
-## Resources (10)
+### Resources (10)
 
 | Name | Class | Class id | Guid | Section | Parent | Mounted graphs |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -743,7 +743,7 @@
 | "**Prefab\_edited**" | OBJECT\_ENTITY | 3 | '`1077936138`' |   | (1077936131:"**Prefab\_edited**") | entity: '*New Node Graph*' |
 | "**Entity\_edited**" | OBJECT\_ENTITY | 3 | '`1077936139`' |   | (1077936131:"**Prefab\_edited**") | entity: '*New Node Graph*' |
 
-## Variables
+### Variables
 
 | Graph | Variable | Type | Value |
 | --- | --- | --- | --- |
@@ -779,7 +779,7 @@
 
 ## File `variables_ref.gil`
 
-## Resources (42)
+### Resources (42)
 
 | Name | Class | Class id | Guid | Section | Parent | Folder |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -826,7 +826,7 @@
 | "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741838`' | root.9 |   |   |
 | "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741839`' | root.9 |   |   |
 
-## Variables
+### Variables
 
 | Prefab | Variable | Type | Value |
 | --- | --- | --- | --- |
@@ -841,13 +841,13 @@
 
 ## File `variables_save.gil`
 
-## Graphs (1)
+### Graphs (1)
 
 | Name | Class | Class id | Guid | Kind | Service | Nodes | Folder |
 | --- | --- | ---: | --- | ---: | ---: | ---: | --- |
 | '*Player*' | ENTITY\_NODE\_GRAPH | 9 | '`1073741825`' | 21001 | 20000 | **8** | /(default)/ |
 
-## Resources (43)
+### Resources (43)
 
 | Name | Class | Class id | Guid | Section | Mounted graphs |
 | --- | --- | ---: | --- | --- | --- |
@@ -895,7 +895,7 @@
 | "**Voice Chat Button**" | UI\_CONTROL | 15 | '`1073741838`' | root.9 |   |
 | "**Voice Chat Hint Queue**" | UI\_CONTROL | 15 | '`1073741839`' | root.9 |   |
 
-## Variables
+### Variables
 
 | Prefab | Variable | Type | Value |
 | --- | --- | --- | --- |
@@ -906,9 +906,57 @@
 
 ---
 
-# Refs
+# Attr
 
-## Reference index
+## File `refs_variable.gil`
+
+### Statuses (0)
+
+(none)
+
+---
+
+## File `variables_beyond.gia`
+
+### Statuses (0)
+
+(none)
+
+---
+
+## File `variables_classic.gil`
+
+### Statuses (0)
+
+(none)
+
+---
+
+## File `variables_graph.gia`
+
+### Statuses (0)
+
+(none)
+
+---
+
+## File `variables_ref.gil`
+
+### Statuses (0)
+
+(none)
+
+---
+
+## File `variables_save.gil`
+
+### Statuses (0)
+
+(none)
+
+---
+
+# Refs
 
 Scanned 6 files:
 
@@ -918,8 +966,6 @@ Scanned 6 files:
 - `variables_graph.gia`
 - `variables_ref.gil`
 - `variables_save.gil`
-
-## References
 
 ### `custom_variable` (2)
 
@@ -980,23 +1026,11 @@ Scanned 6 files:
 
 ## File `refs_variable.gil`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -1004,23 +1038,11 @@ Scanned 6 files:
 
 ## File `variables_beyond.gia`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -1028,23 +1050,11 @@ Scanned 6 files:
 
 ## File `variables_classic.gil`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -1052,23 +1062,11 @@ Scanned 6 files:
 
 ## File `variables_graph.gia`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -1076,23 +1074,11 @@ Scanned 6 files:
 
 ## File `variables_ref.gil`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
-
-(none)
-
-## Event nodes (0)
-
-(none)
-
-## Execution node calls (0)
-
-(none)
-
-## Data node reads (0)
+### Composite calls (0)
 
 (none)
 
@@ -1100,42 +1086,17 @@ Scanned 6 files:
 
 ## File `variables_save.gil`
 
-## Signal calls (0)
+### Signal calls (0)
 
 (none)
 
-## Composite calls (0)
+### Composite calls (0)
 
 (none)
-
-## Event nodes (1)
-
-| Node | Graph | Node ID | Outputs |
-| --- | --- | --- | --- |
-| **When\_Entity\_Is\_Created** | '*Player*' | \$0005 | out(0) =\> Multiple\_Branches\$0004<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID |
-
-## Execution node calls (1)
-
-| Node | Graph | Node ID | Inputs | Outputs |
-| --- | --- | --- | --- | --- |
-| **Multiple\_Branches** | '*Player*' | \$0004 | in(0) \<= When\_Entity\_Is\_Created\$0005<br>Control\_Expression \<= Addition\$0006 | out(Default) =\> *void* |
-
-## Data node reads (6)
-
-| Node | Graph | Node ID | Inputs | Outputs |
-| --- | --- | --- | --- | --- |
-| **Addition** | '*Player*' | \$0006 | \_0 \<= Get\_List\_Length\$0003<br>\_1 \<= Get\_List\_Length\$0007 | used: Result |
-| **Get\_Custom\_Variable**\<"1\_chip\_1"\> | '*Player*' | \$0001 | Target\_Entity \<= Get\_Self\_Entity\$0002<br>Variable\_Name = "`1_chip_1`" | used: Variable\_Value |
-| **Get\_Custom\_Variable**\<"Norm1"\> | '*Player*' | \$0008 | Target\_Entity \<= Get\_Self\_Entity\$0002<br>Variable\_Name = "`Norm1`" | used: Variable\_Value |
-| **Get\_List\_Length** | '*Player*' | \$0003 | List \<= Get\_Custom\_Variable\<"1\_chip\_1"\>\$0001 | used: Length |
-| **Get\_List\_Length** | '*Player*' | \$0007 | List \<= Get\_Custom\_Variable\<"Norm1"\>\$0008 | used: Length |
-| **Get\_Self\_Entity** | '*Player*' | \$0002 |   | used: Self\_Entity |
 
 ---
 
 # Warns
-
-## Warnings and limits
 
 Scanned 6 files:
 
@@ -1146,7 +1107,7 @@ Scanned 6 files:
 - `variables_ref.gil`
 - `variables_save.gil`
 
-## Findings
+### Findings
 
 | Level | Type | Message | File |
 | --- | --- | --- | --- |
@@ -1165,7 +1126,7 @@ Scanned 6 files:
 
 ---
 
-## Unused resources
+### Unused resources
 
 | Resource | Guid | Name | File |
 | --- | --- | --- | --- |
@@ -1175,7 +1136,7 @@ Scanned 6 files:
 
 ---
 
-## Limits
+### Limits
 
 | Resource | Used / max |
 | --- | ---: |
@@ -1188,7 +1149,7 @@ Scanned 6 files:
 
 ---
 
-## Top graphs by node count
+#### Top graphs by node count
 
 | Graph | Effective nodes | File |
 | --- | ---: | --- |

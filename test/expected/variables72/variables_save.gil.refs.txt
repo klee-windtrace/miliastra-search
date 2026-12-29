@@ -1,6 +1,9 @@
+## custom_variable
 custom_variable  "1_chip_1" (L<Struct>)             1 get: ['Player'], 0 set: []
 custom_variable  "Norm1" (L<Struct>)                1 get: ['Player'], 0 set: []
+## mount
 mount            'Player'                           1 player: PLAYER_TEMPLATE:"Default Template"
+## struct
 struct           "Structure_Normal_1"               defined guid=1077936129 fields=Add variable 1|Add variable 2
 struct           "Structure_Normal_2"               defined guid=1077936132 fields=test
                                                     2 field-type: Structure_Normal_1.Add variable 1; Structure_Normal_1.Add variable 2

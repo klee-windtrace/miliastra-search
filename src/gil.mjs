@@ -135,11 +135,12 @@ function listOpaque(g, raw) {
     const name = componentName(c.components);
     const info = raw.configs.get(c.guid);
     let mounts = [];
-    if (c.config_type === CONFIG_TYPE_STATUS && info?.statusGraph) mounts = [{ slot: 'status', graph: info.statusGraph.guid, service: info.statusGraph.service, edits: [] }];
+    const status = c.config_type === CONFIG_TYPE_STATUS ? info?.status ?? null : null;
+    if (status?.graph) mounts = [{ slot: 'status', graph: status.graph.guid, service: status.graph.service, edits: [] }];
     if (c.config_type === CONFIG_TYPE_CLASS) mounts = graphMounts(info, (r) => CLASS_SLOT_BY_LABEL[r.label] || 'entity');
     const family = SKILL_BY_CONFIG_TYPE.get(c.config_type);
     if (family && info?.skill) mounts = info.skill.graphs.map((guid) => ({ slot: 'skill', graph: guid, service: family.service, edits: [] }));
-    if (CONFIG_CLASS[c.config_type]) add('root.15', CONFIG_CLASS[c.config_type], null, c.guid, name, { mounts, filters: info?.filters ?? [], skillType: info?.skill?.type });
+    if (CONFIG_CLASS[c.config_type]) add('root.15', CONFIG_CLASS[c.config_type], null, c.guid, name, { mounts, filters: info?.filters ?? [], skillType: info?.skill?.type, status });
     else add('root.15', null, CONFIG_EXTRA[c.config_type] || `GIL_CONFIG_${c.config_type}`, c.guid, name, { mounts, filters: info?.filters ?? [] });
   }
   for (const c of each(g.cameras?.entries)) add('root.18', 13, null, c.guid, c.info?.name);
@@ -158,7 +159,7 @@ function listOpaque(g, raw) {
 
 /**
  * Decode a .gil payload. Returns an AssetBundle-shaped object (`resources` only, no `dependencies`: a level has no
- * primary/dependency split) plus `level` metadata. Every entry carries `_gil` = { section, folder?, folderRank?, folderPos?, mounts?, filters?, dynamic?, parent?, variables?, skillType? }, and
+ * primary/dependency split) plus `level` metadata. Every entry carries `_gil` = { section, folder?, folderRank?, folderPos?, mounts?, filters?, dynamic?, parent?, variables?, skillType?, status? }, and
  * { classId, className } when the class is not the plain numeric `resource_class`.
  */
 export function decodeGil(payload, root, census) {
@@ -203,7 +204,7 @@ export function decodeGil(payload, root, census) {
   for (const o of listOpaque(g, raw)) {
     const where = FOLDER_BY_CLASS[o.classId];
     resources.push({ identity: { asset_guid: o.guid ?? undefined }, internal_name: o.name, resource_class: o.classId ?? 0,
-      _gil: { section: o.section, size: o.size, className: o.className, classId: o.classId, mounts: o.mounts || [], filters: o.filters || [], dynamic: o.dynamic, parent: o.parent ?? null, variables: o.variables ?? null, skillType: o.skillType ?? null, structRefs: o.structRefs ?? [],
+      _gil: { section: o.section, size: o.size, className: o.className, classId: o.classId, mounts: o.mounts || [], filters: o.filters || [], dynamic: o.dynamic, parent: o.parent ?? null, variables: o.variables ?? null, skillType: o.skillType ?? null, status: o.status ?? null, structRefs: o.structRefs ?? [],
         ...(where && o.guid != null ? folderOf(raw, folderKey(where, o.guid)) : {}) } });
   }
   return {

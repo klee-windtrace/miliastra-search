@@ -1,3 +1,4 @@
+## Graphs
 GRAPH /(default)/'A - 01' ENTITY_NODE_GRAPH guid='1073741826' nodes=0
 GRAPH /(default)/'B - 02' ENTITY_NODE_GRAPH guid='1073741827' nodes=0
 GRAPH /(default)/'C - 03' ENTITY_NODE_GRAPH guid='1073741825' nodes=0
@@ -28,6 +29,7 @@ GRAPH /Creation Decision Graph Tab/'<creation>New Creation Status Decision Node 
 GRAPH /(default)/'<skill>New Character Control Skill Node Graph' CHARACTER_CONTROL_SKILL_GRAPH guid='1082130437' nodes=1
 GRAPH /(default)/'<filter>New Filter Node Graph Bool' BOOLEAN_FILTER_GRAPH guid='1082130438' nodes=1
 GRAPH /(default)/'<filter>New Filter Node Graph Int' INTEGER_FILTER_GRAPH guid='1082130439' nodes=1
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'

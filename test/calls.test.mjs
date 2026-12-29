@@ -13,7 +13,7 @@ const lines = (...args) => run(['calls', ...args]).split('\n').filter(Boolean);
 
 const TABLES = ['signals', 'composites', 'event_nodes', 'exec_nodes', 'data_nodes'];
 const section = (out, title) => {
-  const from = out.indexOf(`# ${title}`), to = out.findIndex((l, i) => i > from && l.startsWith('# '));
+  const from = out.indexOf(`## ${title}`), to = out.findIndex((l, i) => i > from && l.startsWith('## '));
   return out.slice(from + 1, to < 0 ? out.length : to);
 };
 
@@ -32,7 +32,7 @@ test('calls lists every node of every graph once in the four node listings, and 
 
 test('calls text: sections, signal roles, wires, values, flow sources and targets, used / dropped outputs', () => {
   const out = lines(stage);
-  assert.deepEqual(out.filter((l) => l.startsWith('# ')), ['# signal calls', '# composite calls', '# event nodes', '# execution node calls', '# data node reads']);
+  assert.deepEqual(out.filter((l) => l.startsWith('## ')), ['## signal calls', '## composite calls', '## event nodes', '## execution nodes', '## data nodes']);
   const has = (re) => assert.ok(out.some((l) => re.test(l)), String(re));
   has(/^send +Signal_2 +'Send' +\$0004 +Parameter_1 <= When_Timer_Is_Triggered\$0005\.Timer_Sequence_ID; Parameter_2 = 4\.00; Parameter_3 = Vec\(1, 2, 3\); Parameter_4 = true;/);
   has(/^listen +Signal_2 +'Receive' +\$0005 +used: Parameter_10; dropped: Event_Source_Entity, /);
@@ -83,7 +83,7 @@ test('llm --tar writes the five tables of calls per input file', () => {
     run(['llm', stage, '--tar', file]);
     const files = new Map([...readTar(readFileSync(file))].map(([name, data]) => [name, data.toString('utf8')]));
     for (const t of TABLES) assert.ok(files.has(`calls/${t}.stage_012379.txt`), t);
-    assert.match(files.get('calls/signals.stage_012379.txt'), /^# signal calls\nsend\tSignal_1\t'Both'\t\$0004\n/);
+    assert.match(files.get('calls/signals.stage_012379.txt'), /^send\tSignal_1\t'Both'\t\$0004\n/);
     assert.match(files.get('llm.md'), /- \/calls\/data_nodes\.stage_012379\.txt/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

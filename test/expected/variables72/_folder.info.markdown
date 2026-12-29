@@ -29,7 +29,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -52,7 +52,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 1.98 kb (8.37%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.14%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -87,7 +87,7 @@
 | root.46 | **0** | 0.02 kb (0.10%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -125,7 +125,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -170,7 +170,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -190,7 +190,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 25.01 kb (48.43%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.06%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -258,7 +258,7 @@
 | mounts | 9 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -302,7 +302,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -323,7 +323,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 1.98 kb (8.74%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.14%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -356,7 +356,7 @@
 | root.46 | **0** | 0.02 kb (0.11%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -395,7 +395,7 @@
 | mounts | 1 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -419,7 +419,7 @@
 | GIL\_PLAYER\_ENTITY | - | **9** | 6.97 kb (18.34%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.08%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -456,7 +456,7 @@
 | root.46 | **0** | 0.02 kb (0.06%) |   |
 | root.50 | **0** | 0.00 kb (0.01%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |

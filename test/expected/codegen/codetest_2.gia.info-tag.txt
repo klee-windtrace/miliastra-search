@@ -11,6 +11,7 @@ export_tag             909814789-1792332451-1073741856-\codetest_2.gia
 uid                    909814789
 time                   1792332451
 file_id                1073741856
+## Contents
 resources              21
 primary                1
 dependencies           20
@@ -21,6 +22,7 @@ declarations           10
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=10 size=2.47 kb (38.64%)
 CLASS COMPOSITE_NODE_DECL class=12 count=10 size=1.75 kb (27.35%)
 CLASS STATUS_NODE_GRAPH class=22 count=1 size=2.10 kb (32.79%)

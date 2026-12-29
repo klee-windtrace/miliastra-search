@@ -28,7 +28,7 @@
 | **Node\_Graph\_Starts** | '<u>\<skill\></u>*Charge Effect\_Pyro 02*' | \$0001 | out(0) =\> Play\_Timed\_Effects\$0002 |
 | **Node\_Graph\_Starts** | '<u>\<skill\></u>*Charge Effect\_Pyro 03*' | \$0001 | out(0) =\> Play\_Timed\_Effects\$0002 |
 
-## Execution node calls (24)
+## Execution nodes (24)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@
 | **Player\_Turning** | '<u>\<skill\></u>*Bow Rapid Shot 02*' | \$0012 | in(0) \<= Double\_Branch\$0009 out(Yes)<br>Turning\_Mode = *Enum*(Target Orientation) | out(0) =\> Fixed\_Point\_Projectile\_Launch\$0010 |
 | **Player\_Turning** | '<u>\<skill\></u>*Bow Rapid Shot 03*' | \$0012 | in(0) \<= Double\_Branch\$0009 out(Yes)<br>Turning\_Mode = *Enum*(Target Orientation) | out(0) =\> Fixed\_Point\_Projectile\_Launch\$0010 |
 
-## Data node reads (43)
+## Data nodes (43)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -132,10 +132,10 @@
 | **Node\_Graph\_Starts** | '<u>\<creation\></u>*Creation2*' | \$0001 | out(0) =\> *void* |
 | **Node\_Graph\_Starts** | '<u>\<creation\></u>*Creation3*' | \$0001 | out(0) =\> *void* |
 
-## Execution node calls (0)
+## Execution nodes (0)
 
 (none)
 
-## Data node reads (0)
+## Data nodes (0)
 
 (none)

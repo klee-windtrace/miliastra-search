@@ -1,0 +1,116 @@
+## Graphs
+GRAPH /(default)/'<status>Status Graph' STATUS_NODE_GRAPH guid='1073741825' nodes=0
+GRAPH /(default)/'<filter>F1' BOOLEAN_FILTER_GRAPH guid='1082130433' nodes=1
+GRAPH /(default)/'<filter>F2' BOOLEAN_FILTER_GRAPH guid='1082130434' nodes=1
+GRAPH /(default)/'<filter>F3' BOOLEAN_FILTER_GRAPH guid='1082130435' nodes=1
+GRAPH /(default)/'<filter>F4' BOOLEAN_FILTER_GRAPH guid='1082130436' nodes=1
+GRAPH /(default)/'<filter>F5' BOOLEAN_FILTER_GRAPH guid='1082130437' nodes=1
+GRAPH /(default)/'<filter>F6' BOOLEAN_FILTER_GRAPH guid='1082130438' nodes=1
+GRAPH /(default)/'<filter>F7' BOOLEAN_FILTER_GRAPH guid='1082130439' nodes=1
+GRAPH /(default)/'<filter>F8' BOOLEAN_FILTER_GRAPH guid='1082130440' nodes=1
+GRAPH /(default)/'<filter>F9' BOOLEAN_FILTER_GRAPH guid='1082130441' nodes=1
+## Resources
+RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
+RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
+RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
+RESOURCE "Custom Class" CLASS guid='1090519041'
+RESOURCE /(default)/"Custom Skill" SKILL guid='1098907649' parent=[normal]
+RESOURCE /(default)/"Custom Skill_1" SKILL guid='1098907650' parent=[instant]
+RESOURCE /Properties/"0:Default" UNIT_STATUS guid='1077936129'
+RESOURCE /Properties/"1:0+Maximun Stack = 2" UNIT_STATUS guid='1077936130'
+RESOURCE /Properties/"2:0+Overlapping Update = false" UNIT_STATUS guid='1077936131'
+RESOURCE /Properties/"3:0+Infinite Duration = true" UNIT_STATUS guid='1077936132'
+RESOURCE /Properties/"4:0+Runtime Duration = 2.00" UNIT_STATUS guid='1077936133'
+RESOURCE /Properties/"5:0+Shared Duration = true" UNIT_STATUS guid='1077936134'
+RESOURCE /Properties/"6:5+Extended Duration = 1.00" UNIT_STATUS guid='1077936135'
+RESOURCE /Properties/"7:6+Maximum Limit = true" UNIT_STATUS guid='1077936136'
+RESOURCE /Properties/"8:7+Maximum Duration = 2.0" UNIT_STATUS guid='1077936137'
+RESOURCE /Properties/"9:0+Sources Stack = false" UNIT_STATUS guid='1077936138'
+RESOURCE /Properties/"10:9+Coexistence Limit = 2" UNIT_STATUS guid='1077936140'
+RESOURCE /Properties/"11:9+Update = Minimum Time" UNIT_STATUS guid='1077936141'
+RESOURCE /Properties/"12:9+Update = Earliest Update" UNIT_STATUS guid='1077936142'
+RESOURCE /Properties/"13:9+Update = Earliest Appl" UNIT_STATUS guid='1077936143'
+RESOURCE /Properties/"14:0+Record Applier = false" UNIT_STATUS guid='1077936144'
+RESOURCE /Properties/"15:0+Yielding 1" UNIT_STATUS guid='1077936145'
+RESOURCE /Properties/"16:15+Yielding 2" UNIT_STATUS guid='1077936146'
+RESOURCE /Properties/"17:0+Replacement 3+10+5" UNIT_STATUS guid='1077936147'
+RESOURCE /Properties/"18:Everything(+1.11)" UNIT_STATUS guid='1077936148'
+RESOURCE /Properties/"19:0+Status Graph" UNIT_STATUS guid='1077936163'
+MOUNT '<status>Status Graph' -> UNIT_STATUS "19:0+Status Graph" status
+RESOURCE /Effects/"A" UNIT_STATUS guid='1077936149'
+RESOURCE /Effects/"B" UNIT_STATUS guid='1077936150'
+MOUNT '<filter>F9' -> UNIT_STATUS "B" filter
+RESOURCE /Effects/"C" UNIT_STATUS guid='1077936151'
+MOUNT '<filter>F1' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F2' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F3' -> UNIT_STATUS "C" filter
+MOUNT '<filter>F4' -> UNIT_STATUS "C" filter
+RESOURCE /Effects/"D" UNIT_STATUS guid='1077936152'
+MOUNT '<filter>F5' -> UNIT_STATUS "D" filter
+MOUNT '<filter>F6' -> UNIT_STATUS "D" filter
+MOUNT '<filter>F7' -> UNIT_STATUS "D" filter
+RESOURCE /Effects/"E" UNIT_STATUS guid='1077936153'
+MOUNT '<filter>F8' -> UNIT_STATUS "E" filter
+RESOURCE /Effects/"F" UNIT_STATUS guid='1077936154'
+RESOURCE /Effects/"A_Def" UNIT_STATUS guid='1077936155'
+RESOURCE /Effects/"B_Def" UNIT_STATUS guid='1077936156'
+RESOURCE /Effects/"C_Def" UNIT_STATUS guid='1077936157'
+RESOURCE /Effects/"E_Def" UNIT_STATUS guid='1077936158'
+RESOURCE /Effects/"F_Def" UNIT_STATUS guid='1077936159'
+RESOURCE /Effects/"Dyn_1" UNIT_STATUS guid='1077936160'
+RESOURCE /Effects/"Dyn_2" UNIT_STATUS guid='1077936161'
+RESOURCE /Effects/"D_Def" UNIT_STATUS guid='1077936162'
+RESOURCE /Types/"G" UNIT_STATUS guid='1077936164'
+RESOURCE /Types/"H" UNIT_STATUS guid='1077936165'
+RESOURCE /Types/"I" UNIT_STATUS guid='1077936166'
+RESOURCE "Inventory Template" GIL_INVENTORY_TEMPLATE guid='1119879169'
+RESOURCE "Scan Tag Template" SCAN_TAG guid='1161822209'
+RESOURCE "Custom Camera" CAMERA guid='1073741825'
+RESOURCE "Terrain01" TERRAIN_ENTITY guid='1073741825'
+RESOURCE "Default Layout" INTERFACE_LAYOUT guid='1073741825'
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT guid='1073741841'
+RESOURCE "HierarchyRoot" INTERFACE_LAYOUT guid='1073741842'
+RESOURCE "ExclusiveEleGroupHierarchyRoot" INTERFACE_LAYOUT guid='1073741843'
+RESOURCE "ClientUIRootHierarchyRoot" INTERFACE_LAYOUT guid='1073741844'
+RESOURCE "ClientUIPrototypeHierarchyRoot" INTERFACE_LAYOUT guid='1073741845'
+RESOURCE "Environment Configuration" ENVIRONMENT_CONFIGURATION guid='1186988033'
+RESOURCE "Shield" SHIELD guid='1157627905'
+RESOURCE "Create Preset Point" PRESET_POINT guid='1073741825'
+RESOURCE "Spawn Point1" GIL_RESPAWN_POINT guid='1073741825'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324737'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324738'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324739'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324740'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324741'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324742'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324743'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324744'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324745'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324746'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324747'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324748'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324749'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324750'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324751'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324752'
+RESOURCE "Default Template" GIL_PLAYER_ENTITY guid='1086324753'
+RESOURCE "Default Template(Edit Character)" GIL_CHARACTER_ENTITY guid='1090519041'
+RESOURCE "Custom Growth Curve" GIL_GROWTH_CURVE guid='1094713345'
+RESOURCE "Attribute Group" GIL_CONFIG_31 guid='1203765249'
+RESOURCE "Attribute Group_1" GIL_CONFIG_31 guid='1203765250'
+RESOURCE "Mini-Map" UI_CONTROL guid='1073741826'
+RESOURCE "Skill Area" UI_CONTROL guid='1073741827'
+RESOURCE "Team Information" UI_CONTROL guid='1073741828'
+RESOURCE "Character HP Bar" UI_CONTROL guid='1073741829'
+RESOURCE "Joystick" UI_CONTROL guid='1073741830'
+RESOURCE "Creation HP Bar" UI_CONTROL guid='1073741831'
+RESOURCE "Exit Button" UI_CONTROL guid='1073741832'
+RESOURCE "Voice-Over" UI_CONTROL guid='1073741833'
+RESOURCE "Tab" UI_CONTROL guid='1073741834'
+RESOURCE "Chat Button" UI_CONTROL guid='1073741835'
+RESOURCE "Network Status" UI_CONTROL guid='1073741836'
+RESOURCE "Struggle Button" UI_CONTROL guid='1073741837'
+RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741838'
+RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741839'
+RESOURCE "Function Button Area" UI_CONTROL guid='1073741840'
+RESOURCE "Status Display Area" UI_CONTROL guid='1073741846'

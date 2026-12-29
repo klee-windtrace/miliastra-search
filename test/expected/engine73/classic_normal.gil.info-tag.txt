@@ -11,6 +11,7 @@ stage_id               1074331649
 origin_id              1074331649
 created                2026-12-19T12:14:32Z
 export_tag             null
+## Contents
 resources              51
 graphs                 0
 nodes                  0
@@ -19,6 +20,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (19.06%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.19%)
 CLASS CAMERA class=13 count=1 size=0.08 kb (0.44%)
@@ -32,6 +34,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.28%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (1.00%)
 CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.22 kb (22.59%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.17%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.08%) description='level name'
 SECTION root.4 resources=2 size=0.93 kb (4.97%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=19 size=5.11 kb (27.37%) description='entities placed in the level, plus the stage, player and character entities'

@@ -4,6 +4,7 @@ import { createPrinter, makeGrep, GrepError } from './emit.mjs';
 import { resolveFormat, FORMAT_NAMES } from './output/index.mjs';
 import { printInfo } from './info.mjs';
 import { printDump } from './dump.mjs';
+import { printAttr } from './attr.mjs';
 import { printCode } from './code.mjs';
 import { printAll } from './all.mjs';
 import { partOf } from './parts.mjs';
@@ -16,7 +17,7 @@ import { printRaw } from './raw.mjs';
 export { createPrinter, makeGrep, GrepError, resolveFormat, FORMAT_NAMES, checkFailed, partOf };
 
 
-const PRINTERS = { info: printInfo, dump: printDump, code: printCode, refs: printRefs, calls: printCalls, warns: printWarns, check: printCheck, raw: printRaw, all: printAll };
+const PRINTERS = { info: printInfo, dump: printDump, attr: printAttr, code: printCode, refs: printRefs, calls: printCalls, warns: printWarns, check: printCheck, raw: printRaw, all: printAll };
 
 /** The modes a report can be of. */
 export const RENDERABLE_MODES = Object.keys(PRINTERS);

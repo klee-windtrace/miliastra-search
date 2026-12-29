@@ -1,5 +1,5 @@
 # INFO
-# FILE save_mirror.gil
+## FILE save_mirror.gil
 format                 gil
 detected_by            header
 file_size              46479
@@ -12,6 +12,7 @@ stage_id               1073741912
 origin_id              1073741912
 created                2026-12-19T07:18:16Z
 export_tag             null
+### Contents
 resources              105
 graphs                 1
 nodes                  20
@@ -20,6 +21,7 @@ declarations           45
 structs                5
 mounts                 1
 unresolved_node_types  0
+### Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (7.84%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.08%)
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=7.44 kb (16.38%)
@@ -39,6 +41,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.12%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.41%)
 CLASS GIL_PLAYER_ENTITY class=- count=17 size=4.81 kb (10.61%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.07%)
+### Sections
 SECTION root.2 resources=0 size=0.01 kb (0.03%) description='level name'
 SECTION root.4 resources=2 size=1.28 kb (2.82%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=19 size=6.02 kb (13.27%) description='entities placed in the level, plus the stage, player and character entities'
@@ -72,10 +75,13 @@ SECTION root.43 resources=0 size=0.01 kb (0.02%) description='engine version'
 SECTION root.46 resources=0 size=0.07 kb (0.15%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 SECTION root.54 resources=2 size=0.19 kb (0.42%) description='mirrored saves'
+### Folders
 FOLDER /(default)/ graphs=1
 
 # DUMP
+### Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=20
+### Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 MOUNT 'New Node Graph' -> PLAYER_TEMPLATE "Default Template" player
@@ -131,6 +137,7 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 RESOURCE "Function Button Area" UI_CONTROL class=15 guid='1073741840' section=root.9
+### Variables
 GRAPH_VARIABLE 'New Node Graph' 'PlayerCred' : Cred = null
 GRAPH_VARIABLE 'New Node Graph' 'PlayerCredList' : L<Cred> = []
 VARIABLE Player 1086324737:"Default Template" 'cred_list' : L<Cred> = [null, null, null, null, null, null, null, null, null, null]
@@ -173,11 +180,19 @@ VARIABLE_CHANGE 1086324752:"Default Template" (1086324737:"Default Template") '2
 VARIABLE_CHANGE 1086324753:"Default Template" (1086324737:"Default Template") '1_chip_1' newtype: L<Struct> struct=Structure_1 = []
 VARIABLE_CHANGE 1086324753:"Default Template" (1086324737:"Default Template") '2_mirror_1' newtype: Struct struct=Mirrored Save_1 = struct{}
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### custom_variable
 custom_variable  "2_mirror_1" (Struct)              0 get: [], 1 set: ['New Node Graph']
+### graph_variable
 graph_variable   "PlayerCred" (Cred)                ['New Node Graph']: 1 get, 1 set
 graph_variable   "PlayerCredList" (L<Cred>)         ['New Node Graph']: 1 get, 1 set
+### mount
 mount            'New Node Graph'                   1 player: PLAYER_TEMPLATE:"Default Template"
+### struct
 struct           "Mirrored Save"                    defined guid=1077936130 fields=Primary Key|Data Content
                                                     1 mirrored-save: Mirrored Save: 2_mirror_1
                                                     4 graph-affiliation: ['New Node Graph']
@@ -201,14 +216,14 @@ struct           "Structure_1"                      defined guid=1077936132 fiel
 struct           "Structure_2"                      defined guid=1077936133 fields=Add variable 1
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 When_Entity_Is_Created                   'New Node Graph'                         $0001  out(0) => Set_Node_Graph_Variable<"PlayerCred">$0017; used: Event_Source_Entity; dropped: Event_Source_GUID
 When_Mirrored_Save_Is_Retrieved          'New Node Graph'                         $0005  out(0) => Multiple_Branches$0006; used: Mirrored_Save_Request_Event_Name, Mirrored_Save_Request_Result, Mirrored_Save_Dictionary
-# execution node calls
+### execution nodes
 Double_Branch                            'New Node Graph'                         $0008  in(0) <= Multiple_Branches$0006 out(req); Condition <= Enumerations_Equal$0007  out(Yes) => Set_Custom_Variable<"2_mirror_1">$0009; out(No) => void
 Multiple_Branches                        'New Node Graph'                         $0006  in(0) <= When_Mirrored_Save_Is_Retrieved$0005; Control_Expression <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Request_Event_Name  out(Default) => void; out(req) => Double_Branch$0008
 Print_String                             'New Node Graph'                         $0016  in(0) <= Set_Custom_Variable<"2_mirror_1">$0009; String <= Split_Structure<"Structure">$0015.Add_variable_1  out(0) => void
@@ -216,7 +231,7 @@ Request_Specified_Player_Mirrored_Save   'New Node Graph'                       
 Set_Custom_Variable<"2_mirror_1">        'New Node Graph'                         $0009  in(0) <= Double_Branch$0008 out(Yes); Target_Entity <= Get_Self_Entity$0010; Variable_Name = "2_mirror_1"; Variable_Value <= Get_Corresponding_Value_From_List$0012; Trigger_Event = false  out(0) => Print_String$0016
 Set_Node_Graph_Variable<"PlayerCred">    'New Node Graph'                         $0017  in(0) <= When_Entity_Is_Created$0001; Variable_Name = "PlayerCred"; Variable_Value <= Get_Target_Player_Credential$0004; Trigger_Event = false  out(0) => Set_Node_Graph_Variable<"PlayerCredList">$0018
 Set_Node_Graph_Variable<"PlayerCredList"> 'New Node Graph'                         $0018  in(0) <= Set_Node_Graph_Variable<"PlayerCred">$0017; Variable_Name = "PlayerCredList"; Variable_Value <= Assembly_List$0003; Trigger_Event = false  out(0) => Request_Specified_Player_Mirrored_Save$0002
-# data node reads
+### data nodes
 Assembly_List                            'New Node Graph'                         $0003  _0 <= Get_Node_Graph_Variable<"PlayerCred">$0019  used: List
 Enumerations_Equal                       'New Node Graph'                         $0007  Enumeration_1 <= When_Mirrored_Save_Is_Retrieved$0005.Mirrored_Save_Request_Result; Enumeration_2 = Enum(Success)  used: Result
 Get_Corresponding_Value_From_List        'New Node Graph'                         $0012  List <= Get_List_of_Values_From_Dictionary$0011; ID = 0  used: Value
@@ -230,14 +245,14 @@ Split_Structure<"Mirrored Save">         'New Node Graph'                       
 Split_Structure<"Structure">             'New Node Graph'                         $0015  Structure <= Get_Corresponding_Value_From_List$0014  used: Add_variable_1; dropped: Add_variable_2, Add_variable_3, Add_variable_4
 
 # WARNS
-# findings
+### findings
 INFO  custom-variable-type-conflict: custom variable "1_chip_1" is declared with 2 different types: L<Struct> struct=Structure on "Default Template"; L<Struct> struct=Structure_1 on "Default Template"
 INFO  custom-variable-type-conflict: custom variable "2_mirror_1" is declared with 2 different types: Struct struct=Mirrored Save on "Default Template"; Struct struct=Mirrored Save_1 on "Default Template"
 
-# unused resources
+### unused resources
 (no unused graphs or prefabs)
 
-# limits
+### limits
 PRESET_POINT: 1/2000
 ENVIRONMENT_CONFIGURATION: 1/50
 CLASS: 1/100

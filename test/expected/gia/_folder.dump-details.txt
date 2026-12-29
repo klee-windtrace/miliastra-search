@@ -1,28 +1,39 @@
 # FILE sample_0_main.gia
+## Graphs
 GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073742366' kind=21001 service=20000 nodes=7
 GRAPH '<status>Empty' STATUS_NODE_GRAPH class=22 guid='1073742384' kind=21001 service=20003 nodes=0
+## Variables
 GRAPH_VARIABLE 'Graph' 'Graph_Var' : Ety = null
 # FILE sample_1.gia
+## Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH '<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1610612737' kind=21002 service=20000 nodes=1 role=dependency decl='1610612737'
 GRAPH '<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1610612738' kind=21002 service=20000 nodes=7 role=dependency decl='1610612738'
 # FILE sample_2.gia
+## Declarations
 DECL "Signal_1" SIGNAL_NODE_DECL class=14 guid='1610612739' category=SEND_SIGNAL
 DECL "Signal_2" SIGNAL_NODE_DECL class=14 guid='1610612742' category=SEND_SIGNAL
+## Graphs
 GRAPH 'Both' ENTITY_NODE_GRAPH class=9 guid='1073741828' kind=21001 service=20000 nodes=4
 GRAPH 'Receive' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=3
 GRAPH 'Send' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=3
 # FILE sample_3.gia
+## Graphs
 GRAPH 'Structs' ENTITY_NODE_GRAPH class=9 guid='1073741829' kind=21001 service=20000 nodes=7
 # FILE sample_4.gia
+## Graphs
 GRAPH 'Lists' ENTITY_NODE_GRAPH class=9 guid='1073741830' kind=21001 service=20000 nodes=14
 # FILE sample_5.gia
+## Graphs
 GRAPH 'Variables' ENTITY_NODE_GRAPH class=9 guid='1073741831' kind=21001 service=20000 nodes=10
+## Variables
 GRAPH_VARIABLE 'Variables' 'Variable_1' : Bol = false
 # FILE sample_6.gia
+## Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=2
 GRAPH 'New Node Graph_1' ITEM_NODE_GRAPH class=46 guid='1073741828' kind=21001 service=20005 nodes=2
 # FILE sample_7.gia
+## Graphs
 GRAPH '<skill>New Character Skill Node Graph' SKILL_NODE_GRAPH class=11 guid='1082130433' kind=21001 service=20002 nodes=5 entry_slot=1
 GRAPH '<creation>New Creation Skill Node Graph' CREATION_SKILL_GRAPH class=52 guid='1082130434' kind=21001 service=20008 nodes=3 entry_slot=1
 GRAPH '<creation>New Creation Status Node Graph' CREATION_STATUS_GRAPH class=53 guid='1082130435' kind=21001 service=20009 nodes=2 entry_slot=1
@@ -31,10 +42,14 @@ GRAPH '<skill>New Character Control Skill Node Graph' CHARACTER_CONTROL_SKILL_GR
 GRAPH '<filter>New Filter Node Graph' BOOLEAN_FILTER_GRAPH class=10 guid='1082130438' kind=21001 service=20001 nodes=3 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>New Filter Node Graph_1' INTEGER_FILTER_GRAPH class=47 guid='1082130439' kind=21001 service=20006 nodes=3 entry_slot=1 evaluation_interval=0.1
 # FILE sample_8.gia
+## Graphs
 GRAPH 'Graph' ENTITY_NODE_GRAPH class=9 guid='1073741832' kind=21001 service=20000 nodes=7
+## Variables
 GRAPH_VARIABLE 'Graph' 'Graph_Var' : Ety = null
 # FILE sample_9.gia
+## Declarations
 DECL "Signal_1" SIGNAL_NODE_DECL class=14 guid='1610612781' category=SEND_SIGNAL
+## Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
 GRAPH '<status>New Node Graph_1' STATUS_NODE_GRAPH class=22 guid='1073741826' kind=21001 service=20003 nodes=0
 GRAPH '<class>New Node Graph_2' CLASS_NODE_GRAPH class=23 guid='1073741827' kind=21001 service=20004 nodes=0
@@ -46,6 +61,7 @@ GRAPH '<creation>New Creation Status Decision Node Graph' CREATION_STATUS_DECISI
 GRAPH '<skill>New Character Control Skill Node Graph' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130437' kind=21001 service=20010 nodes=1 entry_slot=1
 GRAPH '<filter>New Filter Node Graph' BOOLEAN_FILTER_GRAPH class=10 guid='1082130438' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>New Filter Node Graph_1' INTEGER_FILTER_GRAPH class=47 guid='1082130439' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
 RESOURCE "Custom Class" CLASS class=17 guid='1090519041'

@@ -37,7 +37,7 @@
 | **When\_Entity\_Is\_Created** | '*Nested event*' | \$0007 | out(0) =\> '*Test Delay Print*'\$0008<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID |
 | **When\_Timer\_Is\_Triggered** | '<u>\<composite\></u>*Naive execution delay*' | \$0001 | out(0) =\> Double\_Branch\$0002<br>used: Timer\_Name<br>dropped: Event\_Source\_Entity, Event\_Source\_GUID, Timer\_Sequence\_ID, Number\_of\_Loops, context\_GUID |
 
-## Execution node calls (18)
+## Execution nodes (18)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@
 | **Settle\_Stage** | **UNUSED** '*Cycle with no entry*' | \$0013 | in(0) \<= Finite\_Loop\$0016 out(Loop\_Complete)<br>Success = false (default) | out(0) =\> *void* |
 | **Start\_Timer** | '<u>\<composite\></u>*Naive execution delay*' | \$0004 | in(0) \<= entry(0)<br>Target\_Entity \<= Get\_Self\_Entity\$0006<br>Timer\_Name \<= In.Timer\_Name<br>Loop = false<br>Timer\_Sequence \<= Assembly\_List\$0005 | out(0) =\> *void* |
 
-## Data node reads (5)
+## Data nodes (5)
 
 | Node | Graph | Node ID | Inputs | Outputs |
 | --- | --- | --- | --- | --- |

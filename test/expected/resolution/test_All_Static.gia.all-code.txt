@@ -1,5 +1,5 @@
 # INFO
-# FILE test_All_Static.gia
+## FILE test_All_Static.gia
 format                 gia
 detected_by            header
 file_size              6905
@@ -12,6 +12,7 @@ export_tag             909814789-1790670872-1073741839-\test_All_Static.gia
 uid                    909814789
 time                   1790670872
 file_id                1073741839
+### Contents
 resources              9
 primary                1
 dependencies           8
@@ -22,40 +23,53 @@ declarations           8
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=3.83 kb (56.86%)
 CLASS COMPOSITE_NODE_DECL class=12 count=4 size=1.52 kb (22.59%)
 CLASS SIGNAL_NODE_DECL class=14 count=4 size=1.30 kb (19.32%)
 
 # DUMP
+### Declarations
 DECL "Static_1" SIGNAL_NODE_DECL class=14 guid='1610612737' category=SEND_SIGNAL role=dependency
 DECL "Static_2" SIGNAL_NODE_DECL class=14 guid='1610612741' category=SEND_SIGNAL role=dependency
+### Graphs
 GRAPH 'All_Static' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=26
+### Variables
 GRAPH_VARIABLE 'All_Static' 'Static_Graph' : L<Gid> = []
 
+# ATTR
+### Statuses
+(none)
+
 # REFS
+### custom_variable
 custom_variable  "Static_Var" (Flt)                 1 get: ['All_Static'], 1 set: ['All_Static'], 1 trigger: ['All_Static'], 1 listen: ['All_Static']
+### global_timer
 global_timer     "Static_Global"                    1 start: ['All_Static'], 1 stop: ['All_Static'], 1 listen: ['All_Static']
+### graph_variable
 graph_variable   "Static_Graph" (L<Gid>)            ['All_Static']: 1 get, 1 set, 1 trigger, 1 listen
+### signal
 signal           "Static_1"                         1 listen: ['All_Static'], 1 send: ['All_Static']
 signal           "Static_2"                         1 listen: ['All_Static'], 1 send: ['All_Static']
+### timer
 timer            "Static_Timer" (onetime)           1 start: ['All_Static'], 1 stop: ['All_Static'], 1 listen: ['All_Static']
 
 # CALLS
-# signal calls
+### signal calls
 send   Static_1                                 'All_Static'                             $0030
 listen Static_1                                 'All_Static'                             $0027  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 send   Static_2                                 'All_Static'                             $0029
 listen Static_2                                 'All_Static'                             $0028  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
-# composite calls
+### composite calls
 (none)
-# event nodes
+### event nodes
 Monitor_Signal<"Static_1">               'All_Static'                             $0027  out(0) => Send_Signal<"Static_2">$0029; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 Monitor_Signal<"Static_2">               'All_Static'                             $0028  out(0) => Send_Signal<"Static_1">$0030; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 When_Custom_Variable_Changes             'All_Static'                             $0001  out(0) => Multiple_Branches$0002; used: Event_Source_Entity, Variable_Name; dropped: Event_Source_GUID, Pre_Change_Value, Post_Change_Value
 When_Global_Timer_Is_Triggered           'All_Static'                             $0014  out(0) => Multiple_Branches$0011; used: Event_Source_Entity, Timer_Name; dropped: Event_Source_GUID
 When_Node_Graph_Variable_Changes         'All_Static'                             $0004  out(0) => Multiple_Branches$0007; used: Variable_Name; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value, Post_Change_Value
 When_Timer_Is_Triggered                  'All_Static'                             $0006  out(0) => Multiple_Branches$0010; used: Event_Source_Entity, Timer_Name; dropped: Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
-# execution node calls
+### execution nodes
 Multiple_Branches                        'All_Static'                             $0002  in(0) <= When_Custom_Variable_Changes$0001; Control_Expression <= When_Custom_Variable_Changes$0001.Variable_Name  out(Default) => void; out(Static_Var) => Set_Custom_Variable<"Static_Var">$0037
 Multiple_Branches                        'All_Static'                             $0007  in(0) <= When_Node_Graph_Variable_Changes$0004; Control_Expression <= When_Node_Graph_Variable_Changes$0004.Variable_Name  out(Default) => void; out(Static_Graph) => Set_Node_Graph_Variable<"Static_Graph">$0041
 Multiple_Branches                        'All_Static'                             $0010  in(0) <= When_Timer_Is_Triggered$0006; Control_Expression <= When_Timer_Is_Triggered$0006.Timer_Name  out(Default) => void; out(Static_Timer) => Start_Timer<"Static_Timer">$0034
@@ -70,7 +84,7 @@ Start_Global_Timer<"Static_Global">      'All_Static'                           
 Start_Timer<"Static_Timer">              'All_Static'                             $0034  in(0) <= Multiple_Branches$0010 out(Static_Timer); Target_Entity <= When_Timer_Is_Triggered$0006.Event_Source_Entity; Timer_Name = "Static_Timer"; Loop = false; Timer_Sequence = undefined (default)  out(0) => Stop_Timer<"Static_Timer">$0035
 Stop_Global_Timer<"Static_Global">       'All_Static'                             $0032  in(0) <= Start_Global_Timer<"Static_Global">$0031; Target_Entity <= When_Global_Timer_Is_Triggered$0014.Event_Source_Entity; Timer_Name <= Get_Local_Variable$0033.Value  out(0) => void
 Stop_Timer<"Static_Timer">               'All_Static'                             $0035  in(0) <= Start_Timer<"Static_Timer">$0034; Target_Entity <= When_Timer_Is_Triggered$0006.Event_Source_Entity; Timer_Name <= Get_Local_Variable$0036.Value  out(0) => void
-# data node reads
+### data nodes
 Get_Custom_Variable<"Static_Var">        'All_Static'                             $0040  Target_Entity <= When_Custom_Variable_Changes$0001.Event_Source_Entity; Variable_Name <= Get_Local_Variable$0039.Value  used: Variable_Value
 Get_Local_Variable                       'All_Static'                             $0033  Initial_Value = "Static_Global"  used: Value; dropped: Local_Variable
 Get_Local_Variable                       'All_Static'                             $0036  Initial_Value = "Static_Timer"  used: Value; dropped: Local_Variable
@@ -79,13 +93,13 @@ Get_Local_Variable                       'All_Static'                           
 Get_Node_Graph_Variable<"Static_Graph">  'All_Static'                             $0044  Variable_Name <= Get_Local_Variable$0043.Value  used: Variable_Value
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'All_Static'
 
-# limits
+### limits
 signals: 2/99 declared
 
 top graphs by node count:

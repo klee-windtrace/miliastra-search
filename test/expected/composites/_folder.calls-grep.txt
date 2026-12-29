@@ -1,12 +1,12 @@
-composite_order.gia:# signal calls
-test_All_Composite.gia:# signal calls
+composite_order.gia:## signal calls
+test_All_Composite.gia:## signal calls
 test_All_Composite.gia:listen Static_1                                 'All_Composite' [inlined via 'Create Composite Node(20)'] $0023$0027 dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 test_All_Composite.gia:listen Static_2                                 'All_Composite' [inlined via 'Create Composite Node(25)'] $0028$0028 dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 test_All_Composite.gia:Monitor_Signal<"Static_1">               '<composite>Create Composite Node(20)'   $0027  out(0) => exit(0); dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 test_All_Composite.gia:Monitor_Signal<"Static_2">               '<composite>Create Composite Node(25)'   $0028  out(0) => exit(0); dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 test_All_Composite.gia:Send_Signal<"Static_1">                  '<composite>Create Composite Node(24)'   $0030  in(0) <= entry(0)  out(0) => void
 test_All_Composite.gia:Send_Signal<"Static_2">                  '<composite>Create Composite Node(19)'   $0029  in(0) <= entry(0)  out(0) => void
-test_composite.gia:# signal calls
-test_composite.gil:# signal calls
-test_remap.gia:# signal calls
-var_change.gia:# signal calls
+test_composite.gia:## signal calls
+test_composite.gil:## signal calls
+test_remap.gia:## signal calls
+var_change.gia:## signal calls

@@ -1,3 +1,4 @@
+## Graphs
 GRAPH /(default)/'<filter>Bubble_Bool' BOOLEAN_FILTER_GRAPH guid='1082130439' nodes=1
 GRAPH /(default)/'<filter>CharDis_Bool' BOOLEAN_FILTER_GRAPH guid='1082130453' nodes=1
 GRAPH /(default)/'<filter>CreaDis_Bool' BOOLEAN_FILTER_GRAPH guid='1082130452' nodes=1
@@ -18,6 +19,7 @@ GRAPH /(default)/'<filter>Proj_Int' INTEGER_FILTER_GRAPH guid='1082130446' nodes
 GRAPH /(default)/'<filter>Scan_Int' INTEGER_FILTER_GRAPH guid='1082130436' nodes=1
 GRAPH /(default)/'<filter>Tab_Int' INTEGER_FILTER_GRAPH guid='1082130434' nodes=1
 GRAPH /(default)/'<filter>VFX_Int' INTEGER_FILTER_GRAPH guid='1082130449' nodes=1
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'

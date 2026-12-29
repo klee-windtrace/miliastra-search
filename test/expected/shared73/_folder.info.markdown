@@ -30,7 +30,7 @@
 | mounts | 2 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -85,7 +85,7 @@
 | GIL\_PLAYER\_NOTIFICATION | - | **1** | 0.05 kb (0.06%) |
 | GIL\_RESPAWN\_POINT | - | **2** | 0.06 kb (0.08%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -112,7 +112,7 @@
 | root.12 | **2** | 0.05 kb (0.07%) | global timers |
 | root.14 | **0** | 0.16 kb (0.20%) |   |
 | root.15 | **31** | 20.14 kb (26.08%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 1.58 kb (2.04%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 1.58 kb (2.04%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.20 kb (0.26%) | cameras |
 | root.20 | **0** | 0.98 kb (1.27%) |   |
 | root.21 | **0** | 0.01 kb (0.01%) |   |
@@ -135,7 +135,7 @@
 | root.54 | **1** | 0.04 kb (0.05%) | mirrored saves |
 | root.55 | **1** | 0.05 kb (0.06%) | player notifications |
 
-### Shared creation files
+## Shared creation files
 
 | File | Kind | Section | Resources |
 | --- | --- | ---: | ---: |
@@ -143,13 +143,13 @@
 | `1073741918_1.gis` | gis | **1** | **165** |
 | `local_setting.gils` | gils |   |   |
 
-### Shared creation sections
+## Shared creation sections
 
 | Section | Name | Used | Ownership | Category | Resources | Editing |
 | ---: | --- | --- | ---: | ---: | ---: | --- |
 | 1 | Shared Creation Section\_1 | true | 0 | 10 | 165 | yes |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -189,7 +189,7 @@
 | mounts | 2 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -244,7 +244,7 @@
 | GIL\_PLAYER\_NOTIFICATION | - | **1** | 0.05 kb (0.06%) |
 | GIL\_RESPAWN\_POINT | - | **2** | 0.06 kb (0.08%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -271,7 +271,7 @@
 | root.12 | **2** | 0.05 kb (0.06%) | global timers |
 | root.14 | **0** | 0.16 kb (0.19%) |   |
 | root.15 | **35** | 26.24 kb (31.02%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 2.18 kb (2.58%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 2.18 kb (2.58%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.20 kb (0.24%) | cameras |
 | root.20 | **0** | 1.69 kb (1.99%) |   |
 | root.21 | **0** | 0.01 kb (0.01%) |   |
@@ -294,7 +294,7 @@
 | root.54 | **1** | 0.04 kb (0.05%) | mirrored saves |
 | root.55 | **1** | 0.05 kb (0.06%) | player notifications |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -334,7 +334,7 @@
 | mounts | 2 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -389,7 +389,7 @@
 | GIL\_PLAYER\_NOTIFICATION | - | **1** | 0.05 kb (0.05%) |
 | GIL\_RESPAWN\_POINT | - | **2** | 0.06 kb (0.07%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -416,7 +416,7 @@
 | root.12 | **2** | 0.05 kb (0.06%) | global timers |
 | root.14 | **0** | 0.16 kb (0.17%) |   |
 | root.15 | **35** | 26.24 kb (27.60%) | configs: unit statuses, classes, skills, items and the like |
-| root.16 | **0** | 2.18 kb (2.29%) | skill timelines: a second copy of the timeline of each skill in root.15 |
+| root.16 | **0** | 2.18 kb (2.29%) | config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here |
 | root.18 | **2** | 0.20 kb (0.21%) | cameras |
 | root.20 | **0** | 1.69 kb (1.77%) |   |
 | root.21 | **0** | 0.01 kb (0.01%) |   |
@@ -439,7 +439,7 @@
 | root.54 | **1** | 0.04 kb (0.04%) | mirrored saves |
 | root.55 | **1** | 0.05 kb (0.05%) | player notifications |
 
-### Shared creation files
+## Shared creation files
 
 | File | Kind | Section | Resources |
 | --- | --- | ---: | ---: |
@@ -448,14 +448,14 @@
 | `1073741919_10.gis` | gis | **10** | **7** |
 | `local_setting.gils` | gils |   |   |
 
-### Shared creation sections
+## Shared creation sections
 
 | Section | Name | Used | Ownership | Category | Resources | Editing |
 | ---: | --- | --- | ---: | ---: | ---: | --- |
 | 1 | Shared Creation Section\_1 | true | 0 | 10 | 165 |   |
 | 10 | Shared Creation Section\_10 | true | 1 | 1 | 7 | yes |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -495,7 +495,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -514,7 +514,7 @@
 | GIL\_PLAYER\_ENTITY | - | **17** | 4.22 kb (20.47%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.16%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -548,7 +548,7 @@
 | root.46 | **0** | 0.02 kb (0.12%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |
@@ -588,7 +588,7 @@
 | mounts | 0 |
 | unresolved\_node\_types | 0 |
 
-### Resources by class
+## Resources
 
 | Class | Class id | Count | Size |
 | --- | ---: | ---: | ---: |
@@ -607,7 +607,7 @@
 | GIL\_PLAYER\_ENTITY | - | **17** | 4.22 kb (14.68%) |
 | GIL\_RESPAWN\_POINT | - | **1** | 0.03 kb (0.11%) |
 
-### Level sections
+## Sections
 
 | Section | Resources | Size | Description |
 | --- | ---: | ---: | --- |
@@ -641,20 +641,20 @@
 | root.46 | **0** | 0.02 kb (0.08%) |   |
 | root.50 | **0** | 0.00 kb (0.02%) |   |
 
-### Shared creation files
+## Shared creation files
 
 | File | Kind | Section | Resources |
 | --- | --- | ---: | ---: |
 | `1074331650.gilh` | gilh |   | **1** |
 | `1074331650_1.gis` | gis | **1** | **51** |
 
-### Shared creation sections
+## Shared creation sections
 
 | Section | Name | Used | Ownership | Category | Resources | Editing |
 | ---: | --- | --- | ---: | ---: | ---: | --- |
 | 1 |   | - | - | - | 51 |   |
 
-### Resource folders
+## Folders
 
 | Folder | Graphs | Resources |
 | --- | ---: | ---: |

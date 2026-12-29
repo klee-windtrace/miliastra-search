@@ -42,8 +42,8 @@ test('grep works in every mode: code, refs (overview and --name), check, raw', (
   assert.equal(cli('raw', '--search', 'No_Graphs', f).status, 0);
 });
 test('--match on warns greps the printed lines (the limits section here)', () => {
-  const r = cli('warns', '--match', '^limits$|^# limits', f);
-  assert.equal(r.status, 0); assert.match(r.stdout, /# limits/);
+  const r = cli('warns', '--match', '^limits$|^## limits', f);
+  assert.equal(r.status, 0); assert.match(r.stdout, /## limits/);
 });
 test('usage errors: bad regexp, json with grep, removed search mode, --regex and --json', () => {
   assert.match(cli('refs', '--match', '(', f).stderr, /bad --match regexp/);

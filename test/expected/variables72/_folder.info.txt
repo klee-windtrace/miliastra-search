@@ -10,6 +10,7 @@ node_db_version        7.3.0
 stage_id               1073741892
 origin_id              1073741892
 created                2026-12-11T14:29:21Z
+## Contents
 resources              44
 graphs                 1
 nodes                  0
@@ -18,6 +19,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=1 size=0.55 kb (2.33%)
 CLASS OBJECT_ENTITY class=3 count=1 size=0.63 kb (2.65%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (15.06%)
@@ -36,6 +38,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.22%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.79%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (8.37%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.14%)
+## Sections
 SECTION root.2 resources=0 size=0.03 kb (0.11%) description='level name'
 SECTION root.4 resources=3 size=1.76 kb (7.47%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=12 size=3.81 kb (16.13%) description='entities placed in the level, plus the stage, player and character entities'
@@ -66,6 +69,7 @@ SECTION root.38 resources=0 size=0.01 kb (0.03%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.10%)
 SECTION root.50 resources=0 size=0.00 kb (0.02%)
+## Folders
 FOLDER /(default)/ graphs=1 resources=1
 
 # FILE variables_beyond.gia
@@ -77,6 +81,7 @@ engine_version         7.2.0
 mode                   beyond
 export_name            variables_beyond.gia
 node_db_version        7.3.0
+## Contents
 resources              16
 primary                14
 dependencies           2
@@ -87,6 +92,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=1 size=0.60 kb (4.69%)
 CLASS CREATION class=2 count=2 size=1.72 kb (13.37%)
 CLASS OBJECT_ENTITY class=3 count=6 size=3.82 kb (29.69%)
@@ -107,6 +113,7 @@ node_db_version        7.3.0
 stage_id               1073741894
 origin_id              1073741875
 created                2026-11-10T14:16:49Z
+## Contents
 resources              52
 graphs                 0
 nodes                  0
@@ -115,6 +122,7 @@ declarations           9
 structs                1
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (6.89%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.07%)
 CLASS COMPOSITE_NODE_DECL class=12 count=9 size=2.80 kb (5.42%)
@@ -130,6 +138,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.10%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=1.47 kb (2.84%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=25.01 kb (48.43%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.06%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.04%) description='level name'
 SECTION root.4 resources=2 size=6.17 kb (11.94%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=29.90 kb (57.88%) description='entities placed in the level, plus the stage, player and character entities'
@@ -171,6 +180,7 @@ engine_version         7.2.0
 mode                   beyond
 export_name            variables_graph.gia
 node_db_version        7.3.0
+## Contents
 resources              13
 primary                12
 dependencies           1
@@ -181,6 +191,7 @@ declarations           0
 structs                0
 mounts                 9
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=3 size=1.92 kb (25.37%)
 CLASS OBJECT_ENTITY class=3 count=5 size=3.47 kb (45.98%)
 CLASS ENTITY_NODE_GRAPH class=9 count=2 size=0.38 kb (5.08%)
@@ -200,6 +211,7 @@ node_db_version        7.3.0
 stage_id               1073741878
 origin_id              1073741877
 created                2026-11-11T12:48:30Z
+## Contents
 resources              42
 graphs                 0
 nodes                  0
@@ -208,6 +220,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=1 size=0.53 kb (2.36%)
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (15.72%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.18%)
@@ -224,6 +237,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.23%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.54 kb (2.40%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=1.98 kb (8.74%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.14%)
+## Sections
 SECTION root.2 resources=0 size=0.01 kb (0.06%) description='level name'
 SECTION root.4 resources=3 size=1.75 kb (7.72%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=3.54 kb (15.65%) description='entities placed in the level, plus the stage, player and character entities'
@@ -252,6 +266,7 @@ SECTION root.38 resources=0 size=0.01 kb (0.03%)
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.11%)
 SECTION root.50 resources=0 size=0.00 kb (0.02%)
+## Folders
 FOLDER /(default)/ resources=1
 
 # FILE variables_save.gil
@@ -266,6 +281,7 @@ node_db_version        7.3.0
 stage_id               1073741951
 origin_id              1073741951
 created                2026-11-27T09:49:24Z
+## Contents
 resources              84
 graphs                 1
 nodes                  8
@@ -274,6 +290,7 @@ declarations           36
 structs                4
 mounts                 1
 unresolved_node_types  0
+## Resources
 CLASS TERRAIN_ENTITY class=5 count=1 size=3.56 kb (9.36%)
 CLASS PRESET_POINT class=6 count=1 size=0.04 kb (0.10%)
 CLASS ENTITY_NODE_GRAPH class=9 count=1 size=1.37 kb (3.60%)
@@ -293,6 +310,7 @@ CLASS GIL_INVENTORY_TEMPLATE class=- count=1 size=0.05 kb (0.14%)
 CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.19 kb (0.49%)
 CLASS GIL_PLAYER_ENTITY class=- count=9 size=6.97 kb (18.34%)
 CLASS GIL_RESPAWN_POINT class=- count=1 size=0.03 kb (0.08%)
+## Sections
 SECTION root.2 resources=0 size=0.01 kb (0.04%) description='level name'
 SECTION root.4 resources=2 size=1.77 kb (4.66%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=11 size=8.18 kb (21.52%) description='entities placed in the level, plus the stage, player and character entities'
@@ -325,4 +343,5 @@ SECTION root.38 resources=0 size=0.01 kb (0.02%)
 SECTION root.43 resources=0 size=0.01 kb (0.02%) description='engine version'
 SECTION root.46 resources=0 size=0.02 kb (0.06%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
+## Folders
 FOLDER /(default)/ graphs=1

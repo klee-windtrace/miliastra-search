@@ -1,4 +1,6 @@
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
@@ -42,5 +44,6 @@ RESOURCE "Network Status" UI_CONTROL guid='1073741836'
 RESOURCE "Struggle Button" UI_CONTROL guid='1073741837'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741838'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741839'
+## Variables
 GRAPH_VARIABLE 'New Node Graph' 'Variable_1' : Pfb = id:1077936129 {OBJECT:"Stone Functional Platform"}
 VARIABLE_CHANGE 1077936131:"Stone Functional Platform" (20001274) 'Add variable 1' add: Pfb = id:1077936129 {OBJECT:"Stone Functional Platform"}

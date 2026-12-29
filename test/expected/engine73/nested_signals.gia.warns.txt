@@ -1,10 +1,10 @@
-# findings
+## findings
 (no findings)
 
-# unused resources
+## unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'Graph'
 
-# limits
+## limits
 composites: 4/1000 declared
 signals: 2/99 declared
 

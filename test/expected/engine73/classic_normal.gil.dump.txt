@@ -1,3 +1,4 @@
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
@@ -49,4 +50,5 @@ RESOURCE "Elemental Sight" UI_CONTROL guid='1073741840'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741841'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741842'
 RESOURCE "Function Button Area" UI_CONTROL guid='1073741843'
+## Variables
 VARIABLE Player 1086324737:"Default Template" 'Creds' : L<Cred> = [null]

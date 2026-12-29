@@ -11,6 +11,7 @@ stage_id               1073741918
 origin_id              1073741917
 created                2026-12-19T11:59:44Z
 shared_creation        gil
+## Contents
 resources              169
 graphs                 1
 nodes                  0
@@ -19,6 +20,7 @@ declarations           18
 structs                2
 mounts                 2
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=4 size=2.57 kb (3.43%)
 CLASS CREATION class=2 count=1 size=0.85 kb (1.14%)
 CLASS OBJECT_ENTITY class=3 count=7 size=4.83 kb (6.46%)
@@ -69,6 +71,7 @@ CLASS GIL_LEVEL_ENTITY class=- count=1 size=0.20 kb (0.27%)
 CLASS GIL_PLAYER_ENTITY class=- count=18 size=4.15 kb (5.55%)
 CLASS GIL_PLAYER_NOTIFICATION class=- count=1 size=0.05 kb (0.06%)
 CLASS GIL_RESPAWN_POINT class=- count=2 size=0.06 kb (0.09%)
+## Sections
 SECTION root.2 resources=0 size=0.02 kb (0.02%) description='level name'
 SECTION root.4 resources=10 size=6.82 kb (9.13%) description='templates: prefabs, player and character templates, creation templates'
 SECTION root.5 resources=33 size=14.39 kb (19.26%) description='entities placed in the level, plus the stage, player and character entities'
@@ -92,7 +95,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='level settings'
 SECTION root.12 resources=2 size=0.05 kb (0.07%) description='global timers'
 SECTION root.14 resources=0 size=0.16 kb (0.21%)
 SECTION root.15 resources=31 size=20.14 kb (26.94%) description='configs: unit statuses, classes, skills, items and the like'
-SECTION root.16 resources=0 size=1.58 kb (2.11%) description='skill timelines: a second copy of the timeline of each skill in root.15'
+SECTION root.16 resources=0 size=1.58 kb (2.11%) description='config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here'
 SECTION root.18 resources=2 size=0.20 kb (0.27%) description='cameras'
 SECTION root.20 resources=0 size=0.98 kb (1.31%)
 SECTION root.21 resources=0 size=0.01 kb (0.01%)
@@ -114,4 +117,5 @@ SECTION root.46 resources=0 size=0.07 kb (0.09%)
 SECTION root.50 resources=0 size=0.00 kb (0.01%)
 SECTION root.54 resources=1 size=0.04 kb (0.06%) description='mirrored saves'
 SECTION root.55 resources=1 size=0.05 kb (0.07%) description='player notifications'
+## Folders
 FOLDER /(default)/ graphs=1 resources=6

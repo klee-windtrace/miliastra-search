@@ -1,7 +1,9 @@
+## Graphs
 GRAPH '<filter>0' BOOLEAN_FILTER_GRAPH guid='1082130437' nodes=1
 GRAPH '<filter>1' BOOLEAN_FILTER_GRAPH guid='1082130434' nodes=1
 GRAPH '<filter>2' BOOLEAN_FILTER_GRAPH guid='1082130435' nodes=1
 GRAPH '<filter>3' BOOLEAN_FILTER_GRAPH guid='1082130436' nodes=1
+## Resources
 RESOURCE "Custom Skill" SKILL guid='1098907649' parent=[instant]
 RESOURCE "Ref_bare" UNIT_STATUS guid='1077936129'
 RESOURCE "Ref_filtered" UNIT_STATUS guid='1077936130'

@@ -1,5 +1,7 @@
 ﻿# FILE `classic_normal.gil`
 
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE guid='`1090519041`'<br>
@@ -50,13 +52,21 @@
 **RESOURCE** "**Elemental Sight**" UI\_CONTROL guid='`1073741840`'<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL guid='`1073741841`'<br>
 **RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741842`'<br>
-**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741843`'<br>
+**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741843`'
+
+## Variables
+
 **VARIABLE** Player 1086324737:"**Default Template**" '**Creds**' : *L\<Cred\>* = \[null\]
 
 # FILE `nested_signals.gia`
 
+## Declarations
+
 **DECL** "**S\_Outer**" SIGNAL\_NODE\_DECL guid='`1610612738`' role=dependency<br>
-**DECL** "**S\_Inner**" SIGNAL\_NODE\_DECL guid='`1610612742`' role=dependency<br>
+**DECL** "**S\_Inner**" SIGNAL\_NODE\_DECL guid='`1610612742`' role=dependency
+
+## Graphs
+
 **GRAPH** '*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=4<br>
 **GRAPH** '<u>\<composite\></u>*Double*' ENTITY\_NODE\_GRAPH guid='`1610612739`' nodes=2 role=dependency<br>
 **GRAPH** '<u>\<composite\></u>*Outer*' ENTITY\_NODE\_GRAPH guid='`1610612737`' nodes=6 role=dependency<br>
@@ -65,7 +75,12 @@
 
 # FILE `save_mirror.gil`
 
-**GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=20<br>
+## Graphs
+
+**GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=20
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 MOUNT '*New Node Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
@@ -120,7 +135,10 @@ MOUNT '*New Node Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 **RESOURCE** "**Struggle Button**" UI\_CONTROL guid='`1073741837`'<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL guid='`1073741838`'<br>
 **RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741839`'<br>
-**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741840`'<br>
+**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741840`'
+
+## Variables
+
 **GRAPH\_VARIABLE** '*New Node Graph*' '**PlayerCred**' : *Cred* = null<br>
 **GRAPH\_VARIABLE** '*New Node Graph*' '**PlayerCredList**' : *L\<Cred\>* = \[\]<br>
 **VARIABLE** Player 1086324737:"**Default Template**" '**cred\_list**' : *L\<Cred\>* = \[null, null, null, null, null, null, null, null, null, null\]<br>
@@ -165,7 +183,12 @@ MOUNT '*New Node Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 # FILE `sharedmode_after.gil`
 
-**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
+## Graphs
+
+**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 MOUNT '*Graph*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
@@ -319,7 +342,12 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 # FILE `sharedmode_before.gia`
 
-**GRAPH** '*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
+## Graphs
+
+**GRAPH** '*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0
+
+## Resources
+
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
 MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 **RESOURCE** "**Custom Player Template**" PLAYER\_TEMPLATE guid='`1086324738`'<br>
@@ -425,7 +453,12 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 # FILE `sharedmode_before.gil`
 
-**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0<br>
+## Graphs
+
+**GRAPH** /(default)/'*Graph*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=0
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 MOUNT '*Graph*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
@@ -579,10 +612,15 @@ MOUNT '*Graph*' -\> PLAYER\_TEMPLATE "**Default Template**" player<br>
 
 # FILE `status_vfx.gia`
 
+## Graphs
+
 **GRAPH** '<u>\<filter\></u>*0*' BOOLEAN\_FILTER\_GRAPH guid='`1082130437`' nodes=1<br>
 **GRAPH** '<u>\<filter\></u>*1*' BOOLEAN\_FILTER\_GRAPH guid='`1082130434`' nodes=1<br>
 **GRAPH** '<u>\<filter\></u>*2*' BOOLEAN\_FILTER\_GRAPH guid='`1082130435`' nodes=1<br>
-**GRAPH** '<u>\<filter\></u>*3*' BOOLEAN\_FILTER\_GRAPH guid='`1082130436`' nodes=1<br>
+**GRAPH** '<u>\<filter\></u>*3*' BOOLEAN\_FILTER\_GRAPH guid='`1082130436`' nodes=1
+
+## Resources
+
 **RESOURCE** "**Custom Skill**" SKILL guid='`1098907649`' parent=\[instant\]<br>
 **RESOURCE** "**Ref\_bare**" UNIT\_STATUS guid='`1077936129`'<br>
 **RESOURCE** "**Ref\_filtered**" UNIT\_STATUS guid='`1077936130`'<br>

@@ -1,4 +1,6 @@
+## Declarations
 DECL "Signal_1" SIGNAL_NODE_DECL guid='1610612781'
+## Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=0
 GRAPH '<status>New Node Graph_1' STATUS_NODE_GRAPH guid='1073741826' nodes=0
 GRAPH '<class>New Node Graph_2' CLASS_NODE_GRAPH guid='1073741827' nodes=0
@@ -10,6 +12,7 @@ GRAPH '<creation>New Creation Status Decision Node Graph' CREATION_STATUS_DECISI
 GRAPH '<skill>New Character Control Skill Node Graph' CHARACTER_CONTROL_SKILL_GRAPH guid='1082130437' nodes=1
 GRAPH '<filter>New Filter Node Graph' BOOLEAN_FILTER_GRAPH guid='1082130438' nodes=1
 GRAPH '<filter>New Filter Node Graph_1' INTEGER_FILTER_GRAPH guid='1082130439' nodes=1
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
 RESOURCE "Custom Class" CLASS guid='1090519041'

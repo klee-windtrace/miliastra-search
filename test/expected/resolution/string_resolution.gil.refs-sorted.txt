@@ -1,3 +1,4 @@
+## composite
 composite        "Gets"                             1 call: ['Compose']
 composite        "Reads"                            1 call: ['Compose']
 composite        "Sets"                             1 call: ['Compose']
@@ -5,10 +6,13 @@ composite        "Test1"                            1 call: ['Custom']
 composite        "Test2"                            1 call: ['Custom']
 composite        "Test4"                            1 call: ['Custom']
 composite        "Test5"                            1 call: ['Custom']
+## custom_variable
 custom_variable  "E" (Str)                          0 get: [], 0 set: [], 1 trigger: ['Custom']
+## global_timer
 global_timer     "<dynamic>"                        2 stop: ['Badwired']
 global_timer     "Correct_1"                        1 stop: ['Wired']
 global_timer     "Correct_2"                        1 stop: ['Wired']
+## graph_variable
 graph_variable   "G_Diff" (Str)                     ['Source']: 1 get, 2 set
 graph_variable   "G_Same" (Str)                     ['Source']: 1 get, 2 set
 graph_variable   "G_Diff" (Str)                     ['Compose']: 1 get, 2 set
@@ -32,8 +36,10 @@ graph_variable   "Var_2" (Str)                      ['Badwired']: 1 get, 0 set
 graph_variable   "G_Unknown" (Str)                  ['Source']: 1 get, 0 set
 graph_variable   "G_Unknown" (Str)                  ['Compose']: 1 get, 0 set
 graph_variable   "Var_1" (Str)                      ['Badwired']: 0 get, 0 set
+## mount
 mount            'Mount_3'                          1 player: PLAYER_TEMPLATE:"Default Template", 1 entity: OBJECT:"Empty Model"
 mount            'Mount_2'                          1 entity: GIL_LEVEL_ENTITY:"Stage Entity"
+## timer
 timer            "<dynamic>"                        0 start: [], 4 stop: ['Source'; 'Compose'], 6 pause: ['Compose'; 'Source'], 1 resume: ['Mount_3']
 timer            "<unset>"                          0 start: [], 2 stop: ['Source'; 'Compose'], 2 pause: ['Compose'; 'Source']
 timer            "Agree"                            0 start: [], 2 stop: ['Source'; 'Compose']

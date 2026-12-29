@@ -1,18 +1,18 @@
-# signal calls
+## signal calls
 send   Static_1                                 'All_Static'                             $0030
 listen Static_1                                 'All_Static'                             $0027  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 send   Static_2                                 'All_Static'                             $0029
 listen Static_2                                 'All_Static'                             $0028  dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
-# composite calls
+## composite calls
 (none)
-# event nodes
+## event nodes
 Monitor_Signal<"Static_1">               'All_Static'                             $0027  out(0) => Send_Signal<"Static_2">$0029; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 Monitor_Signal<"Static_2">               'All_Static'                             $0028  out(0) => Send_Signal<"Static_1">$0030; dropped: Event_Source_Entity, Event_Source_GUID, Signal_Source_Entity
 When_Custom_Variable_Changes             'All_Static'                             $0001  out(0) => Multiple_Branches$0002; used: Event_Source_Entity, Variable_Name; dropped: Event_Source_GUID, Pre_Change_Value, Post_Change_Value
 When_Global_Timer_Is_Triggered           'All_Static'                             $0014  out(0) => Multiple_Branches$0011; used: Event_Source_Entity, Timer_Name; dropped: Event_Source_GUID
 When_Node_Graph_Variable_Changes         'All_Static'                             $0004  out(0) => Multiple_Branches$0007; used: Variable_Name; dropped: Event_Source_Entity, Event_Source_GUID, Pre_Change_Value, Post_Change_Value
 When_Timer_Is_Triggered                  'All_Static'                             $0006  out(0) => Multiple_Branches$0010; used: Event_Source_Entity, Timer_Name; dropped: Event_Source_GUID, Timer_Sequence_ID, Number_of_Loops, context_GUID
-# execution node calls
+## execution nodes
 Multiple_Branches                        'All_Static'                             $0002  in(0) <= When_Custom_Variable_Changes$0001; Control_Expression <= When_Custom_Variable_Changes$0001.Variable_Name  out(Default) => void; out(Static_Var) => Set_Custom_Variable<"Static_Var">$0037
 Multiple_Branches                        'All_Static'                             $0007  in(0) <= When_Node_Graph_Variable_Changes$0004; Control_Expression <= When_Node_Graph_Variable_Changes$0004.Variable_Name  out(Default) => void; out(Static_Graph) => Set_Node_Graph_Variable<"Static_Graph">$0041
 Multiple_Branches                        'All_Static'                             $0010  in(0) <= When_Timer_Is_Triggered$0006; Control_Expression <= When_Timer_Is_Triggered$0006.Timer_Name  out(Default) => void; out(Static_Timer) => Start_Timer<"Static_Timer">$0034
@@ -27,7 +27,7 @@ Start_Global_Timer<"Static_Global">      'All_Static'                           
 Start_Timer<"Static_Timer">              'All_Static'                             $0034  in(0) <= Multiple_Branches$0010 out(Static_Timer); Target_Entity <= When_Timer_Is_Triggered$0006.Event_Source_Entity; Timer_Name = "Static_Timer"; Loop = false; Timer_Sequence = undefined (default)  out(0) => Stop_Timer<"Static_Timer">$0035
 Stop_Global_Timer<"Static_Global">       'All_Static'                             $0032  in(0) <= Start_Global_Timer<"Static_Global">$0031; Target_Entity <= When_Global_Timer_Is_Triggered$0014.Event_Source_Entity; Timer_Name <= Get_Local_Variable$0033.Value  out(0) => void
 Stop_Timer<"Static_Timer">               'All_Static'                             $0035  in(0) <= Start_Timer<"Static_Timer">$0034; Target_Entity <= When_Timer_Is_Triggered$0006.Event_Source_Entity; Timer_Name <= Get_Local_Variable$0036.Value  out(0) => void
-# data node reads
+## data nodes
 Get_Custom_Variable<"Static_Var">        'All_Static'                             $0040  Target_Entity <= When_Custom_Variable_Changes$0001.Event_Source_Entity; Variable_Name <= Get_Local_Variable$0039.Value  used: Variable_Value
 Get_Local_Variable                       'All_Static'                             $0033  Initial_Value = "Static_Global"  used: Value; dropped: Local_Variable
 Get_Local_Variable                       'All_Static'                             $0036  Initial_Value = "Static_Timer"  used: Value; dropped: Local_Variable

@@ -1,6 +1,8 @@
+## composite
 composite        "Double"                           1 call: ['<composite>Outer']
 composite        "Outer"                            2 call: ['Graph']
 composite        "Unused"                           1 call: ['Graph']
 composite        "Wrap"                             2 call: ['<composite>Double'; '<composite>Outer']
+## signal
 signal           "S_Inner"                          1 listen: ['Graph'], 7 send: ['Graph']
 signal           "S_Outer"                          2 listen: ['Graph'], 2 send: ['Graph']

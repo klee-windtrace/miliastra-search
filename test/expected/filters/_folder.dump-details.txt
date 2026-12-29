@@ -1,4 +1,5 @@
 # FILE filters_a.gil
+## Graphs
 GRAPH /(default)/'<filter>Bubble_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130439' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>CharDis_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130453' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>CreaDis_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130452' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
@@ -19,6 +20,7 @@ GRAPH /(default)/'<filter>Proj_Int' INTEGER_FILTER_GRAPH class=47 guid='10821304
 GRAPH /(default)/'<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Tab_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130434' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>VFX_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130449' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -103,6 +105,7 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 # FILE filters_b.gia
+## Graphs
 GRAPH '<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH class=10 guid='1082130461' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Character Hidden' BOOLEAN_FILTER_GRAPH class=10 guid='1082130458' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Creation Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130456' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
@@ -114,6 +117,7 @@ GRAPH '<filter>Object Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130457'
 GRAPH '<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Timed_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130454' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Status_Crea" UNIT_STATUS class=7 guid='1077936129'
 MOUNT '<filter>Creation Invisible' -> UNIT_STATUS "Status_Crea" filter
 MOUNT '<filter>Enable Outline Effect' -> UNIT_STATUS "Status_Crea" filter
@@ -134,6 +138,7 @@ MOUNT '<filter>Timed_Bool' -> VFX_TOOL "Tool_Timed" filter
 RESOURCE "Tool_Looped" VFX_TOOL class=58 guid='1199570946'
 MOUNT '<filter>Looped_Bool' -> VFX_TOOL "Tool_Looped" filter
 # FILE filters_c.gil
+## Graphs
 GRAPH /(default)/'<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH class=10 guid='1082130461' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Character Hidden' BOOLEAN_FILTER_GRAPH class=10 guid='1082130458' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Creation Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130456' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
@@ -145,6 +150,7 @@ GRAPH /(default)/'<filter>Object Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='
 GRAPH /(default)/'<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Timed_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130454' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4

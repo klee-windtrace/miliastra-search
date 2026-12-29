@@ -1,4 +1,5 @@
 # FILE composite_folders.gil
+## Graphs
 GRAPH /(default)/'<composite>01' ENTITY_NODE_GRAPH class=9 guid='1610612838' kind=21002 service=20000 nodes=0 decl='1610613000'
 GRAPH /(default)/'<composite>02' ENTITY_NODE_GRAPH class=9 guid='1610612862' kind=21002 service=20000 nodes=0 decl='1610613036'
 GRAPH /(default)/'<composite>03' ENTITY_NODE_GRAPH class=9 guid='1610612842' kind=21002 service=20000 nodes=0 decl='1610613004'
@@ -29,6 +30,7 @@ GRAPH /H/'<composite>H3' ENTITY_NODE_GRAPH class=9 guid='1073742048' kind=21002 
 GRAPH /I/'<composite>I1' ENTITY_NODE_GRAPH class=9 guid='1610612797' kind=21002 service=20000 nodes=0 decl='1610612942'
 GRAPH /I/'<composite>I2' ENTITY_NODE_GRAPH class=9 guid='1610612755' kind=21002 service=20000 nodes=0 decl='1610612752'
 GRAPH /I/'<composite>I3' ENTITY_NODE_GRAPH class=9 guid='1610612826' kind=21002 service=20000 nodes=0 decl='1610612982'
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Player_Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Player_Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -95,6 +97,7 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073756699' section=root.9
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073756700' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073756701' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073756702' section=root.9
+## Variables
 VARIABLE Stage 1094713345:"Stage Entity" 'Environment' : Int = 0
 VARIABLE Stage 1094713345:"Stage Entity" 'Phase' : Str = ''
 VARIABLE Stage 1094713345:"Stage Entity" 'Hunt_Weights' : Flt = 0.00
@@ -148,6 +151,7 @@ VARIABLE Stage 1094713345:"Stage Entity" 'U_Game_Mode' : L<Int> = [101027, 0, 0,
 VARIABLE Stage 1094713345:"Stage Entity" 'Debug_Entities' : Int = 0
 VARIABLE Stage 1094713345:"Stage Entity" 'UI_Prefab' : Dict<Str,Pfb> = {'Beacon': id:10005076, 'Invis': id:10005077, 'Area': id:20001849, 'Bow': id:20002302, 'Device': id:10005029}
 # FILE graph_folders.gil
+## Graphs
 GRAPH /(default)/'A - 01' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=0
 GRAPH /(default)/'B - 02' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=0
 GRAPH /(default)/'C - 03' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
@@ -178,6 +182,7 @@ GRAPH /Creation Decision Graph Tab/'<creation>New Creation Status Decision Node 
 GRAPH /(default)/'<skill>New Character Control Skill Node Graph' CHARACTER_CONTROL_SKILL_GRAPH class=64 guid='1082130437' kind=21001 service=20010 nodes=1 entry_slot=1
 GRAPH /(default)/'<filter>New Filter Node Graph Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130438' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>New Filter Node Graph Int' INTEGER_FILTER_GRAPH class=47 guid='1082130439' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -244,7 +249,9 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 # FILE test_folders.gia
+## Declarations
 DECL "Signal_Name" SIGNAL_NODE_DECL class=14 guid='1610613129' category=SEND_SIGNAL
+## Graphs
 GRAPH 'Saved to custom (New Folder)' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=0
 GRAPH 'Saved to default (Uncategorized Tab)' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
 GRAPH 'Saved to folder (My)' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=0
@@ -270,6 +277,7 @@ GRAPH '<filter>Boolean filter, custom' BOOLEAN_FILTER_GRAPH class=10 guid='10821
 GRAPH '<filter>Boolean filter, default' BOOLEAN_FILTER_GRAPH class=10 guid='1082130443' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Integer filter, custom' INTEGER_FILTER_GRAPH class=47 guid='1082130446' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Integer filter, default' INTEGER_FILTER_GRAPH class=47 guid='1082130445' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041'
 RESOURCE "Custom Class" CLASS class=17 guid='1090519041'
@@ -305,7 +313,9 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837'
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839'
 # FILE test_folders.gil
+## Declarations
 DECL "Signal_Name" SIGNAL_NODE_DECL class=14 guid='1610613129' category=SEND_SIGNAL
+## Graphs
 GRAPH /(default)/'Saved to default (Uncategorized Tab)' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=0
 GRAPH /New Folder/'Saved to custom (New Folder)' ENTITY_NODE_GRAPH class=9 guid='1073741827' kind=21001 service=20000 nodes=0
 GRAPH /My/'Saved to folder (My)' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=0
@@ -331,6 +341,7 @@ GRAPH /(default)/'<filter>Boolean filter, default' BOOLEAN_FILTER_GRAPH class=10
 GRAPH /New Folder/'<filter>Boolean filter, custom' BOOLEAN_FILTER_GRAPH class=10 guid='1082130444' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /(default)/'<filter>Integer filter, default' INTEGER_FILTER_GRAPH class=47 guid='1082130445' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH /New Folder/'<filter>Integer filter, custom' INTEGER_FILTER_GRAPH class=47 guid='1082130446' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -382,6 +393,7 @@ RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
 # FILE test_mount.gil
+## Graphs
 GRAPH /(default)/'Mounted_Character' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=0
 GRAPH /(default)/'Mounted_Creation' ENTITY_NODE_GRAPH class=9 guid='1073741830' kind=21001 service=20000 nodes=0
 GRAPH /(default)/'Mounted_Entity' ENTITY_NODE_GRAPH class=9 guid='1073741828' kind=21001 service=20000 nodes=0
@@ -391,6 +403,7 @@ GRAPH /(default)/'Mounted_Prefab' ENTITY_NODE_GRAPH class=9 guid='1073741827' ki
 GRAPH /(default)/'<status>Mounted_Status' STATUS_NODE_GRAPH class=22 guid='1073741831' kind=21001 service=20003 nodes=0
 GRAPH /(default)/'<class>Mounted_Class_Character' CLASS_NODE_GRAPH class=23 guid='1073741833' kind=21001 service=20004 nodes=0
 GRAPH /(default)/'<class>Mounted_Class_Player' CLASS_NODE_GRAPH class=23 guid='1073741834' kind=21001 service=20004 nodes=0
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 MOUNT 'Mounted_Everywhere' -> GIL_LEVEL_ENTITY "Stage Entity" entity
 RESOURCE "No_Graphs" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4

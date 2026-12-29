@@ -10,7 +10,10 @@ engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.1.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;composite\_folders<br>
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
-stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741852<br>
+stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741852
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;126<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;30<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
@@ -18,7 +21,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;30<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;30<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=1 size=1.17 kb (0.90%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.03%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=30 size=0.67 kb (0.52%)<br>
@@ -36,7 +42,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=26 size=99.60 kb (76.65%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=3.66 kb (2.81%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.82 kb (1.40%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.04 kb (0.03%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.22%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.22%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.01%) description='`level name`'<br>
 SECTION root.4 resources=3 size=2.32 kb (1.79%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=6.46 kb (4.97%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -69,7 +78,10 @@ SECTION root.38 resources=0 size=0.00 kb (0.00%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='`engine version`'<br>
 SECTION root.45 resources=0 size=0.20 kb (0.16%)<br>
 SECTION root.46 resources=0 size=0.11 kb (0.08%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.00%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.00%)
+
+### Folders
+
 FOLDER /(default)/ graphs=3<br>
 FOLDER /A/ graphs=3<br>
 FOLDER /B/ graphs=3<br>
@@ -95,7 +107,10 @@ level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741848<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741847<br>
-created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-03T13:15:29Z<br>
+created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-03T13:15:29Z
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;101<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;30<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11<br>
@@ -103,7 +118,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=6 size=3.23 kb (7.42%)<br>
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (8.18%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.08%)<br>
@@ -135,7 +153,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=1 size=3.83 kb (8.80%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.12%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.43%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (4.54%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.07%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.07%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.01 kb (0.03%) description='`level name`'<br>
 SECTION root.4 resources=8 size=4.44 kb (10.21%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.19 kb (7.32%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -157,7 +178,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='`level settings`
 SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='`level settings`'<br>
 SECTION root.14 resources=0 size=0.08 kb (0.18%)<br>
 SECTION root.15 resources=22 size=13.98 kb (32.12%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=5.76 kb (13.24%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=5.76 kb (13.24%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=1 size=0.08 kb (0.19%) description='`cameras`'<br>
 SECTION root.22 resources=0 size=0.02 kb (0.06%) description='`component names`'<br>
 SECTION root.23 resources=0 size=0.01 kb (0.02%)<br>
@@ -168,7 +189,10 @@ SECTION root.36 resources=0 size=0.06 kb (0.14%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.02%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.02 kb (0.06%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.01%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
+
+### Folders
+
 FOLDER /(default)/ graphs=16 resources=8<br>
 FOLDER /B/ graphs=1<br>
 FOLDER /C/ graphs=2<br>
@@ -205,7 +229,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gia<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.1.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 export\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test\_folders.gia<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;61<br>
 primary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;41<br>
 dependencies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20<br>
@@ -215,7 +242,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT\_ENTITY class=3 count=4 size=2.48 kb (11.73%)<br>
 CLASS STATIC\_ENTITY class=3 count=1 size=0.46 kb (2.18%)<br>
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.59 kb (17.00%)<br>
@@ -258,7 +288,10 @@ level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741846<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741845<br>
-created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-01T13:49:48Z<br>
+created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-10-01T13:49:48Z
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;77<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;25<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;14<br>
@@ -266,7 +299,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT\_ENTITY class=3 count=4 size=2.26 kb (7.87%)<br>
 CLASS STATIC\_ENTITY class=3 count=1 size=0.41 kb (1.44%)<br>
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (12.40%)<br>
@@ -296,7 +332,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=1 size=3.83 kb (13.34%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.18%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.65%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (6.89%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.11%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.11%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.01 kb (0.05%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.21 kb (4.23%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=16 size=5.86 kb (20.42%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -328,7 +367,10 @@ SECTION root.36 resources=0 size=0.06 kb (0.21%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.05 kb (0.16%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.02%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.02%)
+
+### Folders
+
 FOLDER /(default)/ graphs=12<br>
 FOLDER /New Folder/ graphs=12<br>
 FOLDER /My/ graphs=1
@@ -347,7 +389,10 @@ level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
 stage\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741844<br>
 origin\_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1073741841<br>
-created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-09-29T21:31:25Z<br>
+created&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-09-29T21:31:25Z
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;84<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
@@ -355,7 +400,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=5 size=2.58 kb (4.63%)<br>
 CLASS OBJECT\_ENTITY class=3 count=5 size=2.78 kb (4.98%)<br>
 CLASS STATIC\_ENTITY class=3 count=3 size=1.21 kb (2.18%)<br>
@@ -378,7 +426,10 @@ CLASS GIL\_GROWTH\_CURVE class=- count=4 size=15.32 kb (27.50%)<br>
 CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.09%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.37%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=12 size=2.66 kb (4.77%)<br>
-CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.06%)<br>
+CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.06%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.01 kb (0.02%) description='`level name`'<br>
 SECTION root.4 resources=13 size=7.50 kb (13.46%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=26 size=11.85 kb (21.28%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -397,7 +448,7 @@ SECTION root.11.8 resources=0 size=0.01 kb (0.01%) description='`level settings`
 SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='`level settings`'<br>
 SECTION root.14 resources=0 size=0.08 kb (0.14%)<br>
 SECTION root.15 resources=12 size=25.00 kb (44.87%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=0.17 kb (0.30%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=0.17 kb (0.30%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=1 size=0.08 kb (0.15%) description='`cameras`'<br>
 SECTION root.22 resources=0 size=0.04 kb (0.08%) description='`component names`'<br>
 SECTION root.23 resources=0 size=0.01 kb (0.02%)<br>
@@ -408,7 +459,10 @@ SECTION root.36 resources=0 size=0.06 kb (0.11%) description='`multi-language te
 SECTION root.38 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='`engine version`'<br>
 SECTION root.46 resources=0 size=0.09 kb (0.16%)<br>
-SECTION root.50 resources=0 size=0.00 kb (0.01%)<br>
+SECTION root.50 resources=0 size=0.00 kb (0.01%)
+
+### Folders
+
 FOLDER /(default)/ graphs=9 resources=7
 
 ---
@@ -416,6 +470,8 @@ FOLDER /(default)/ graphs=9 resources=7
 # DUMP
 
 ## FILE `composite_folders.gil`
+
+### Graphs
 
 **GRAPH** /(default)/'<u>\<composite\></u>*01*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612838`' kind=21002 service=20000 nodes=0 decl='`1610613000`'<br>
 **GRAPH** /(default)/'<u>\<composite\></u>*02*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612862`' kind=21002 service=20000 nodes=0 decl='`1610613036`'<br>
@@ -446,7 +502,10 @@ FOLDER /(default)/ graphs=9 resources=7
 **GRAPH** /H/'<u>\<composite\></u>*H3*' ENTITY\_NODE\_GRAPH class=9 guid='`1073742048`' kind=21002 service=20000 nodes=0 decl='`1073741974`'<br>
 **GRAPH** /I/'<u>\<composite\></u>*I1*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612797`' kind=21002 service=20000 nodes=0 decl='`1610612942`'<br>
 **GRAPH** /I/'<u>\<composite\></u>*I2*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612755`' kind=21002 service=20000 nodes=0 decl='`1610612752`'<br>
-**GRAPH** /I/'<u>\<composite\></u>*I3*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612826`' kind=21002 service=20000 nodes=0 decl='`1610612982`'<br>
+**GRAPH** /I/'<u>\<composite\></u>*I3*' ENTITY\_NODE\_GRAPH class=9 guid='`1610612826`' kind=21002 service=20000 nodes=0 decl='`1610612982`'
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Player\_Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Player\_Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -512,7 +571,10 @@ FOLDER /(default)/ graphs=9 resources=7
 **RESOURCE** "**Network Status**" UI\_CONTROL class=15 guid='`1073756699`' section=root.9<br>
 **RESOURCE** "**Struggle Button**" UI\_CONTROL class=15 guid='`1073756700`' section=root.9<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL class=15 guid='`1073756701`' section=root.9<br>
-**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL class=15 guid='`1073756702`' section=root.9<br>
+**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL class=15 guid='`1073756702`' section=root.9
+
+### Variables
+
 **VARIABLE** Stage 1094713345:"**Stage Entity**" '**Environment**' : *Int* = 0<br>
 **VARIABLE** Stage 1094713345:"**Stage Entity**" '**Phase**' : *Str* = ''<br>
 **VARIABLE** Stage 1094713345:"**Stage Entity**" '**Hunt\_Weights**' : *Flt* = 0.00<br>
@@ -568,6 +630,8 @@ FOLDER /(default)/ graphs=9 resources=7
 
 ## FILE `graph_folders.gil`
 
+### Graphs
+
 **GRAPH** /(default)/'*A - 01*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741826`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** /(default)/'*B - 02*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741827`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** /(default)/'*C - 03*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0<br>
@@ -597,7 +661,10 @@ FOLDER /(default)/ graphs=9 resources=7
 **GRAPH** /Creation Decision Graph Tab/'<u>\<creation\></u>*New Creation Status Decision Node Graph - 21*' CREATION\_STATUS\_DECISION\_GRAPH class=51 guid='`1082130444`' kind=21001 service=20007 nodes=1 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Control Skill Node Graph*' CHARACTER\_CONTROL\_SKILL\_GRAPH class=64 guid='`1082130437`' kind=21001 service=20010 nodes=1 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph Bool*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130438`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130439`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph Int*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130439`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -666,7 +733,12 @@ FOLDER /(default)/ graphs=9 resources=7
 
 ## FILE `test_folders.gia`
 
-**DECL** "**Signal\_Name**" SIGNAL\_NODE\_DECL class=14 guid='`1610613129`' category=SEND\_SIGNAL<br>
+### Declarations
+
+**DECL** "**Signal\_Name**" SIGNAL\_NODE\_DECL class=14 guid='`1610613129`' category=SEND\_SIGNAL
+
+### Graphs
+
 **GRAPH** '*Saved to custom (New Folder)*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741827`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** '*Saved to default (Uncategorized Tab)*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** '*Saved to folder (My)*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741826`' kind=21001 service=20000 nodes=0<br>
@@ -691,7 +763,10 @@ FOLDER /(default)/ graphs=9 resources=7
 **GRAPH** '<u>\<filter\></u>*Boolean filter, custom*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130444`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** '<u>\<filter\></u>*Boolean filter, default*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130443`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** '<u>\<filter\></u>*Integer filter, custom*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130446`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
-**GRAPH** '<u>\<filter\></u>*Integer filter, default*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130445`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
+**GRAPH** '<u>\<filter\></u>*Integer filter, default*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130445`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3
+
+### Resources
+
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`'<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`'<br>
 **RESOURCE** "**Custom Class**" CLASS class=17 guid='`1090519041`'<br>
@@ -729,7 +804,12 @@ MOUNT '*Saved to folder (My)*' -\> OBJECT\_ENTITY "**Wireframe Cube**" entity<br
 
 ## FILE `test_folders.gil`
 
-**DECL** "**Signal\_Name**" SIGNAL\_NODE\_DECL class=14 guid='`1610613129`' category=SEND\_SIGNAL<br>
+### Declarations
+
+**DECL** "**Signal\_Name**" SIGNAL\_NODE\_DECL class=14 guid='`1610613129`' category=SEND\_SIGNAL
+
+### Graphs
+
 **GRAPH** /(default)/'*Saved to default (Uncategorized Tab)*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** /New Folder/'*Saved to custom (New Folder)*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741827`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** /My/'*Saved to folder (My)*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741826`' kind=21001 service=20000 nodes=0<br>
@@ -754,7 +834,10 @@ MOUNT '*Saved to folder (My)*' -\> OBJECT\_ENTITY "**Wireframe Cube**" entity<br
 **GRAPH** /(default)/'<u>\<filter\></u>*Boolean filter, default*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130443`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /New Folder/'<u>\<filter\></u>*Boolean filter, custom*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130444`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*Integer filter, default*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130445`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
-**GRAPH** /New Folder/'<u>\<filter\></u>*Integer filter, custom*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130446`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
+**GRAPH** /New Folder/'<u>\<filter\></u>*Integer filter, custom*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130446`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -808,6 +891,8 @@ MOUNT '*Saved to folder (My)*' -\> OBJECT\_ENTITY "**Wireframe Cube**" entity<br
 
 ## FILE `test_mount.gil`
 
+### Graphs
+
 **GRAPH** /(default)/'*Mounted\_Character*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741826`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** /(default)/'*Mounted\_Creation*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741830`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** /(default)/'*Mounted\_Entity*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741828`' kind=21001 service=20000 nodes=0<br>
@@ -816,7 +901,10 @@ MOUNT '*Saved to folder (My)*' -\> OBJECT\_ENTITY "**Wireframe Cube**" entity<br
 **GRAPH** /(default)/'*Mounted\_Prefab*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741827`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** /(default)/'<u>\<status\></u>*Mounted\_Status*' STATUS\_NODE\_GRAPH class=22 guid='`1073741831`' kind=21001 service=20003 nodes=0<br>
 **GRAPH** /(default)/'<u>\<class\></u>*Mounted\_Class\_Character*' CLASS\_NODE\_GRAPH class=23 guid='`1073741833`' kind=21001 service=20004 nodes=0<br>
-**GRAPH** /(default)/'<u>\<class\></u>*Mounted\_Class\_Player*' CLASS\_NODE\_GRAPH class=23 guid='`1073741834`' kind=21001 service=20004 nodes=0<br>
+**GRAPH** /(default)/'<u>\<class\></u>*Mounted\_Class\_Player*' CLASS\_NODE\_GRAPH class=23 guid='`1073741834`' kind=21001 service=20004 nodes=0
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 MOUNT '*Mounted\_Everywhere*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**No\_Graphs**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
@@ -915,7 +1003,75 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 
 ---
 
+# ATTR
+
+## FILE `composite_folders.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `graph_folders.gil`
+
+### Statuses
+
+1077936129 /First status tab/"**B in 1st - 01**"  *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*<br>
+1077936132 /First status tab/"**A in 1st - 02**"  *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*<br>
+1077936133 /Second status tab/"**B in 2nd - 03**" *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*<br>
+1077936131 /Second status tab/"**A in 2nd - 04**" *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*<br>
+1077936134 /(default)/"**A in def - 05**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*<br>
+1077936130 /(default)/"**B in def - 06**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values<br>
+stack=N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Maximum Stack Layers (default 1)<br>
+no-upd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a stack over the maximum is discarded (no Overlapping Data Update)<br>
+shared(ext=S,max=M)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on<br>
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)<br>
+no-record&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+---
+
+## FILE `test_folders.gia`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `test_folders.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `test_mount.gil`
+
+### Statuses
+
+1077936129 /(default)/"**Status\_Empty**"&nbsp;&nbsp; *-*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*<br>
+1077936130 /(default)/"**Status\_Mounted**" '*Mounted\_Status*' 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values<br>
+stack=N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Maximum Stack Layers (default 1)<br>
+no-upd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a stack over the maximum is discarded (no Overlapping Data Update)<br>
+shared(ext=S,max=M)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on<br>
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)<br>
+no-record&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+---
+
 # REFS
+
+### `composite`
 
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**01**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** call: \[\]<br>
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**02**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** call: \[\]<br>
@@ -954,12 +1110,18 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**I3**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** call: \[\]<br>
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Tab A - 04**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** call: \[\]<br>
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Tab B - 06**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** call: \[\]<br>
-`composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Tab C - 05**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** call: \[\]<br>
+`composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Tab C - 05**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** call: \[\]
+
+### `literal_id`
+
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:10005029**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Variables: GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**"<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:10005076**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Variables: GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**"<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:10005077**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Variables: GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**"<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:20001849**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Variables: GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**"<br>
-`literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:20002302**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Variables: GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**"<br>
+`literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:20002302**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Variables: GIL\_LEVEL\_ENTITY:"**Stage Entity**" "**UI\_Prefab**"
+
+### `mount`
+
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Saved to folder (My)*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **8** entity: OBJECT\_ENTITY:"**Wireframe Cuboid**" (x6); OBJECT\_ENTITY:"**Wireframe Cube**" (x2)<br>
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Mounted\_Character*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** character: CHARACTER\_TEMPLATE:"**With\_CharacterGraph(Edit Character)**"; CHARACTER\_TEMPLATE:"**With\_Both\_And\_Common(Edit Character)**"<br>
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Mounted\_Creation*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** entity: CREATION\_ENTITY:"**Pyro Slime**"<br>
@@ -969,7 +1131,10 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Mounted\_Prefab*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** entity: OBJECT:"**Prefab\_Graphs**"<br>
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<status\></u>*Mounted\_Status*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** status: UNIT\_STATUS:"**Status\_Mounted**"<br>
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<class\></u>*Mounted\_Class\_Character*'&nbsp;&nbsp; **2** character: CLASS:"**Class\_Character**"; CLASS:"**Class\_Both\_On\_Both**", **1** player: CLASS:"**Class\_Both\_On\_Both**"<br>
-`mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<class\></u>*Mounted\_Class\_Player*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** player: CLASS:"**Class\_Player**"; CLASS:"**Class\_Both\_On\_Both**", **1** character: CLASS:"**Class\_Both\_On\_Both**"<br>
+`mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<class\></u>*Mounted\_Class\_Player*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** player: CLASS:"**Class\_Player**"; CLASS:"**Class\_Both\_On\_Both**", **1** character: CLASS:"**Class\_Both\_On\_Both**"
+
+### `signal`
+
 `signal`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Signal\_Name**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** listen: \[\], **0** send: \[\]
 
 ---
@@ -978,23 +1143,11 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 
 ## FILE `composite_folders.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-(none)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1002,32 +1155,11 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 
 ## FILE `graph_folders.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph - 20*' \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph - 21*' \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph - 18*' \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph - 19*' \$0001<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Control Skill Node Graph*' \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph - 14*' \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph - 15*' \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Skill Node Graph - 16*' \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Skill Node Graph - 17*' \$0001  out(0) =\> *void*
-
-## execution node calls
-
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph Bool*'&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph Int*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1035,35 +1167,11 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 
 ## FILE `test_folders.gia`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation decision, custom*'&nbsp;&nbsp;&nbsp; \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation decision, default*'&nbsp;&nbsp; \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation status, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation status, default*'&nbsp;&nbsp;&nbsp;&nbsp; \$0001<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Character control, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Character control, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Character skill, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Character skill, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation skill, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation skill, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*
-
-## execution node calls
-
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Boolean filter, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Boolean filter, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Integer filter, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Integer filter, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1071,35 +1179,11 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 
 ## FILE `test_folders.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation decision, custom*'&nbsp;&nbsp;&nbsp; \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation decision, default*'&nbsp;&nbsp; \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation status, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation status, default*'&nbsp;&nbsp;&nbsp;&nbsp; \$0001<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Character control, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Character control, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Character skill, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*Character skill, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation skill, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*Creation skill, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> *void*
-
-## execution node calls
-
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Boolean filter, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Boolean filter, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Integer filter, custom*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*Integer filter, default*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1107,23 +1191,11 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 
 ## FILE `test_mount.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-(none)
-
-## execution node calls
-
-(none)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1131,7 +1203,7 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 
 # WARNS
 
-## findings
+### findings
 
 *INFO*  signal-never-used: signal "**Signal\_Name**" is declared but never sent or listened to in the scanned graphs \[`test_folders.gia`\]<br>
 *INFO*  signal-never-used: signal "**Signal\_Name**" is declared but never sent or listened to in the scanned graphs \[`test_folders.gil`\]<br>
@@ -1140,7 +1212,7 @@ MOUNT '*Mounted\_Creation*' -\> CREATION\_ENTITY "**Pyro Slime**" entity<br>
 
 ---
 
-## unused resources
+### unused resources
 
 OBJECT (prefab) guid='`1077936264`' "**Collision\_Wall**" \[`composite_folders.gil`\]<br>
 OBJECT (prefab) guid='`1077936131`' "**B in 1st - 01**" \[`graph_folders.gil`\]<br>
@@ -1250,7 +1322,7 @@ Composite node guid='`1610612738`' '<u>\<composite\></u>*Composite in custom*' \
 
 ---
 
-## limits
+### limits
 
 composites: 40/1000 declared<br>
 signals: 1/99 declared<br>
@@ -1266,8 +1338,7 @@ static entities: **5**
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '<u>\<skill\></u>*New Character Skill Node Graph - 14*': 1/3000 nodes \[`graph_folders.gil`\]<br>
 '<u>\<skill\></u>*New Character Skill Node Graph - 15*': 1/3000 nodes \[`graph_folders.gil`\]<br>
 '<u>\<creation\></u>*New Creation Skill Node Graph - 16*': 1/3000 nodes \[`graph_folders.gil`\]<br>

@@ -23,8 +23,7 @@ TERRAIN\_ENTITY: 1/1200
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '<u>\<creation\></u>*New Creation Status Node Graph*': 17/3000 nodes<br>
 '<u>\<skill\></u>*New Character Skill Node Graph*': 15/3000 nodes<br>
 '*New Node Graph*': 14/3000 nodes<br>

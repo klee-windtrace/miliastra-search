@@ -9,7 +9,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_8<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;41<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br>
@@ -17,7 +20,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (14.62%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.30%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=0.71 kb (2.91%)<br>
@@ -35,7 +41,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.27%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.84%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.15 kb (8.82%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.22%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.19%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.19%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.27%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.49 kb (6.10%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.63 kb (14.88%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -61,7 +70,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.04%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.33%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.10%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.10%)
+
+### Folders
+
 FOLDER /Импортированные ресурсы/ graphs=2
 
 ---
@@ -75,7 +87,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Custom Tab\_1\_Save\_2<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;165<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;27<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;67<br>
@@ -83,7 +98,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;38<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=5 size=2.73 kb (3.84%)<br>
 CLASS CREATION class=2 count=2 size=1.75 kb (2.47%)<br>
 CLASS OBJECT\_ENTITY class=3 count=3 size=1.73 kb (2.43%)<br>
@@ -138,7 +156,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.07%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.26%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=10 size=2.19 kb (3.09%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.05%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.41%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.41%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.03%) description='`level name`'<br>
 SECTION root.4 resources=12 size=7.57 kb (10.66%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=19 size=8.15 kb (11.49%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -162,7 +183,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='`level settings`
 SECTION root.12 resources=1 size=0.03 kb (0.04%) description='`global timers`'<br>
 SECTION root.14 resources=0 size=0.08 kb (0.11%)<br>
 SECTION root.15 resources=18 size=14.65 kb (20.64%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=1.46 kb (2.05%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=1.46 kb (2.05%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=2 size=0.16 kb (0.23%) description='`cameras`'<br>
 SECTION root.23 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.25 resources=0 size=0.16 kb (0.22%) description='`peripheral systems: score groups, achievements, leaderboards`'<br>
@@ -177,7 +198,10 @@ SECTION root.38 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='`engine version`'<br>
 SECTION root.44.1 resources=1 size=0.63 kb (0.89%) description='`scene templates, first list`'<br>
 SECTION root.44.2 resources=2 size=1.28 kb (1.80%) description='`scene templates, second list`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.03%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.03%)
+
+### Folders
+
 FOLDER /Import Assets/ graphs=25 resources=7<br>
 FOLDER /导入资产/ graphs=2
 
@@ -192,7 +216,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Custom Tab\_1\_Save<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;44<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;15<br>
@@ -200,7 +227,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.56 kb (15.33%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.04 kb (0.16%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=3 size=1.73 kb (7.45%)<br>
@@ -218,7 +248,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.05 kb (0.23%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.19 kb (0.81%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=1.98 kb (8.52%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.03 kb (0.14%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.25%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.25%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.02 kb (0.08%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.21 kb (5.21%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.18 kb (13.70%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -246,7 +279,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.04%)<br>
 SECTION root.36 resources=0 size=0.06 kb (0.26%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.11%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.11%)
+
+### Folders
+
 FOLDER /(default)/ graphs=3
 
 ---
@@ -260,7 +296,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_3<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;48<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10<br>
@@ -268,7 +307,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (12.71%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.26%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=3 size=1.42 kb (5.05%)<br>
@@ -287,7 +329,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.23%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.73%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.15 kb (7.67%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.19%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.03%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.03%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.24%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.49 kb (5.30%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.63 kb (12.94%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -315,7 +360,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.29%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.09%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.09%)
+
+### Folders
+
 FOLDER /(default)/ graphs=3
 
 ---
@@ -329,7 +377,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_4<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;60<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br>
@@ -337,7 +388,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;18<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (11.77%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.24%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=0.84 kb (2.79%)<br>
@@ -356,7 +410,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.22%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.67%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.15 kb (7.10%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.18%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.96%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.96%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.22%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.49 kb (4.91%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.63 kb (11.98%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -384,7 +441,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.27%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.02%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.08%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.08%)
+
+### Folders
+
 FOLDER /(default)/ graphs=1
 
 ---
@@ -398,7 +458,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;classic<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_5<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;42<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4<br>
@@ -406,7 +469,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (19.88%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.40%)<br>
 CLASS ENTITY\_NODE\_GRAPH class=9 count=1 size=0.17 kb (0.97%)<br>
@@ -422,7 +488,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.36%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (1.14%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.10 kb (11.71%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.30%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.62%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.62%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.37%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.08 kb (6.00%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.17 kb (17.68%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -448,7 +517,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.05%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.45%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.04%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.04%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.14%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.14%)
+
+### Folders
+
 FOLDER /(default)/ graphs=2
 
 ---
@@ -462,7 +534,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_6<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;46<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21<br>
@@ -470,7 +545,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS TERRAIN\_ENTITY class=5 count=1 size=3.57 kb (13.20%)<br>
 CLASS PRESET\_POINT class=6 count=1 size=0.07 kb (0.27%)<br>
 CLASS BOOLEAN\_FILTER\_GRAPH class=10 count=1 size=0.45 kb (1.65%)<br>
@@ -493,7 +571,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.24%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.76%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=9 size=2.15 kb (7.97%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.20%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.07%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (1.07%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.25%) description='`level name`'<br>
 SECTION root.4 resources=2 size=1.49 kb (5.51%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=11 size=3.63 kb (13.44%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -519,7 +600,10 @@ SECTION root.35 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.36 resources=0 size=0.08 kb (0.30%) description='`multi-language texts`'<br>
 SECTION root.38 resources=0 size=0.01 kb (0.03%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.03%) description='`engine version`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.09%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.09%)
+
+### Folders
+
 FOLDER /(default)/ graphs=7
 
 ---
@@ -533,7 +617,10 @@ container\_file\_type&nbsp;&nbsp;&nbsp;&nbsp;gil<br>
 engine\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.0.0<br>
 mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beyond<br>
 level\_name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Настраиваемая вкладка\_1\_Сохранение\_7<br>
-node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0<br>
+node\_db\_version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.3.0
+
+### Contents
+
 resources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;121<br>
 graphs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11<br>
 nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br>
@@ -541,7 +628,10 @@ composite\_bodies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
 declarations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12<br>
 structs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
 mounts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<br>
-unresolved\_node\_types&nbsp;&nbsp;0<br>
+unresolved\_node\_types&nbsp;&nbsp;0
+
+### Resources
+
 CLASS OBJECT class=1 count=5 size=3.02 kb (5.28%)<br>
 CLASS CREATION class=2 count=2 size=2.07 kb (3.63%)<br>
 CLASS OBJECT\_ENTITY class=3 count=3 size=1.89 kb (3.31%)<br>
@@ -596,7 +686,10 @@ CLASS GIL\_INVENTORY\_TEMPLATE class=- count=1 size=0.07 kb (0.11%)<br>
 CLASS GIL\_LEVEL\_ENTITY class=- count=1 size=0.20 kb (0.36%)<br>
 CLASS GIL\_PLAYER\_ENTITY class=- count=10 size=2.36 kb (4.14%)<br>
 CLASS GIL\_RESPAWN\_POINT class=- count=1 size=0.05 kb (0.09%)<br>
-CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.51%)<br>
+CLASS GIL\_UI\_UNNAMED class=- count=3 size=0.29 kb (0.51%)
+
+### Sections
+
 SECTION root.2 resources=0 size=0.07 kb (0.12%) description='`level name`'<br>
 SECTION root.4 resources=12 size=8.76 kb (15.33%) description='`templates: prefabs, player and character templates, creation templates`'<br>
 SECTION root.5 resources=19 size=9.28 kb (16.24%) description='`entities placed in the level, plus the stage, player and character entities`'<br>
@@ -618,7 +711,7 @@ SECTION root.11.9 resources=0 size=0.00 kb (0.01%) description='`level settings`
 SECTION root.12 resources=1 size=0.03 kb (0.05%) description='`global timers`'<br>
 SECTION root.14 resources=0 size=0.08 kb (0.14%)<br>
 SECTION root.15 resources=18 size=14.73 kb (25.78%) description='`configs: unit statuses, classes, skills, items and the like`'<br>
-SECTION root.16 resources=0 size=1.46 kb (2.55%) description='`skill timelines: a second copy of the timeline of each skill in root.15`'<br>
+SECTION root.16 resources=0 size=1.46 kb (2.55%) description='`config drafts: the editor's working copy of configs of root.15; unsaved edits exist only here`'<br>
 SECTION root.18 resources=2 size=0.19 kb (0.33%) description='`cameras`'<br>
 SECTION root.21 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.23 resources=0 size=0.01 kb (0.02%)<br>
@@ -634,7 +727,10 @@ SECTION root.38 resources=0 size=0.01 kb (0.01%)<br>
 SECTION root.43 resources=0 size=0.01 kb (0.01%) description='`engine version`'<br>
 SECTION root.44.1 resources=1 size=0.63 kb (1.11%) description='`scene templates, first list`'<br>
 SECTION root.44.2 resources=2 size=1.28 kb (2.24%) description='`scene templates, second list`'<br>
-SECTION root.46 resources=0 size=0.02 kb (0.04%)<br>
+SECTION root.46 resources=0 size=0.02 kb (0.04%)
+
+### Folders
+
 FOLDER /(default)/ graphs=11 resources=7
 
 ---
@@ -643,8 +739,13 @@ FOLDER /(default)/ graphs=11 resources=7
 
 ## FILE `stage_0.gil`
 
+### Graphs
+
 **GRAPH** /Импортированные ресурсы/'*Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=7<br>
-**GRAPH** /Импортированные ресурсы/'<u>\<status\></u>*Empty*' STATUS\_NODE\_GRAPH class=22 guid='`1073741826`' kind=21001 service=20003 nodes=0<br>
+**GRAPH** /Импортированные ресурсы/'<u>\<status\></u>*Empty*' STATUS\_NODE\_GRAPH class=22 guid='`1073741826`' kind=21001 service=20003 nodes=0
+
+### Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -683,14 +784,22 @@ FOLDER /(default)/ graphs=11 resources=7
 **RESOURCE** "**Статус сети**" UI\_CONTROL class=15 guid='`1073741836`' section=root.9<br>
 **RESOURCE** "**Кнопка сопротивления**" UI\_CONTROL class=15 guid='`1073741837`' section=root.9<br>
 **RESOURCE** "**Кнопка голосового чата**" UI\_CONTROL class=15 guid='`1073741838`' section=root.9<br>
-**RESOURCE** "**Очередь подсказок голосового чата**" UI\_CONTROL class=15 guid='`1073741839`' section=root.9<br>
+**RESOURCE** "**Очередь подсказок голосового чата**" UI\_CONTROL class=15 guid='`1073741839`' section=root.9
+
+### Variables
+
 **GRAPH\_VARIABLE** '*Graph*' '**Graph\_Var**' : *Ety* = null
 
 ## FILE `stage_012379.gil`
 
+### Declarations
+
 **DECL** "**Signal\_2**" SIGNAL\_NODE\_DECL class=14 guid='`1073741831`' category=SEND\_SIGNAL<br>
 **DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL class=14 guid='`1073741828`' category=SEND\_SIGNAL<br>
-**DECL** "**Signal\_3**" SIGNAL\_NODE\_DECL class=14 guid='`1073741851`' category=SEND\_SIGNAL<br>
+**DECL** "**Signal\_3**" SIGNAL\_NODE\_DECL class=14 guid='`1073741851`' category=SEND\_SIGNAL
+
+### Graphs
+
 **GRAPH** /Import Assets/'*Both*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741832`' kind=21001 service=20000 nodes=4<br>
 **GRAPH** /Import Assets/'*Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=7<br>
 **GRAPH** /Import Assets/'*New Node Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741827`' kind=21001 service=20000 nodes=7<br>
@@ -717,7 +826,10 @@ FOLDER /(default)/ graphs=11 resources=7
 **GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130433`' kind=21001 service=20001 nodes=3 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph\_2*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130440`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
 **GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130434`' kind=21001 service=20006 nodes=3 entry\_slot=1 evaluation\_interval=0.1<br>
-**GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph\_1\_1*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130441`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
+**GRAPH** /Import Assets/'<u>\<filter\></u>*New Filter Node Graph\_1\_1*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130441`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template\_1**" PLAYER\_TEMPLATE class=18 guid='`1086324738`' section=root.4<br>
@@ -814,14 +926,22 @@ FOLDER /(default)/ graphs=11 resources=7
 **RESOURCE** "**Network Status**" UI\_CONTROL class=15 guid='`1073741854`' section=root.9<br>
 **RESOURCE** "**Struggle Button**" UI\_CONTROL class=15 guid='`1073741855`' section=root.9<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL class=15 guid='`1073741856`' section=root.9<br>
-**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL class=15 guid='`1073741857`' section=root.9<br>
+**RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL class=15 guid='`1073741857`' section=root.9
+
+### Variables
+
 **GRAPH\_VARIABLE** '*Graph*' '**Graph\_Var**' : *Ety* = null
 
 ## FILE `stage_1.gil`
 
+### Graphs
+
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=7<br>
 **GRAPH** /(default)/'<u>\<composite\></u>*Create Composite Node*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741826`' kind=21002 service=20000 nodes=1 decl='`1073741825`'<br>
-**GRAPH** /(default)/'<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741827`' kind=21002 service=20000 nodes=7 decl='`1073741826`'<br>
+**GRAPH** /(default)/'<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741827`' kind=21002 service=20000 nodes=7 decl='`1073741826`'
+
+### Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template(Edit Character)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -864,11 +984,19 @@ FOLDER /(default)/ graphs=11 resources=7
 
 ## FILE `stage_2.gil`
 
+### Declarations
+
 **DECL** "**Signal\_2**" SIGNAL\_NODE\_DECL class=14 guid='`1073741829`' category=SEND\_SIGNAL<br>
-**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL class=14 guid='`1073741826`' category=SEND\_SIGNAL<br>
+**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL class=14 guid='`1073741826`' category=SEND\_SIGNAL
+
+### Graphs
+
 **GRAPH** /(default)/'*Both*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741827`' kind=21001 service=20000 nodes=4<br>
 **GRAPH** /(default)/'*Receive*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=3<br>
-**GRAPH** /(default)/'*Send*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741826`' kind=21001 service=20000 nodes=3<br>
+**GRAPH** /(default)/'*Send*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741826`' kind=21001 service=20000 nodes=3
+
+### Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -911,7 +1039,12 @@ FOLDER /(default)/ graphs=11 resources=7
 
 ## FILE `stage_3.gil`
 
-**GRAPH** /(default)/'*Structs*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=7<br>
+### Graphs
+
+**GRAPH** /(default)/'*Structs*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=7
+
+### Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -954,8 +1087,13 @@ FOLDER /(default)/ graphs=11 resources=7
 
 ## FILE `stage_6.gil`
 
+### Graphs
+
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=2<br>
-**GRAPH** /(default)/'*New Node Graph\_1*' ITEM\_NODE\_GRAPH class=46 guid='`1073741826`' kind=21001 service=20005 nodes=2<br>
+**GRAPH** /(default)/'*New Node Graph\_1*' ITEM\_NODE\_GRAPH class=46 guid='`1073741826`' kind=21001 service=20005 nodes=2
+
+### Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -999,13 +1137,18 @@ FOLDER /(default)/ graphs=11 resources=7
 
 ## FILE `stage_7.gil`
 
+### Graphs
+
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Skill Node Graph*' SKILL\_NODE\_GRAPH class=11 guid='`1082130435`' kind=21001 service=20002 nodes=5 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Skill Node Graph*' CREATION\_SKILL\_GRAPH class=52 guid='`1082130436`' kind=21001 service=20008 nodes=3 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Node Graph*' CREATION\_STATUS\_GRAPH class=53 guid='`1082130437`' kind=21001 service=20009 nodes=2 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Decision Node Graph*' CREATION\_STATUS\_DECISION\_GRAPH class=51 guid='`1082130439`' kind=21001 service=20007 nodes=3 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Control Skill Node Graph*' CHARACTER\_CONTROL\_SKILL\_GRAPH class=64 guid='`1082130438`' kind=21001 service=20010 nodes=2 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130433`' kind=21001 service=20001 nodes=3 entry\_slot=1 evaluation\_interval=0.3<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130434`' kind=21001 service=20006 nodes=3 entry\_slot=1 evaluation\_interval=0.1<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130434`' kind=21001 service=20006 nodes=3 entry\_slot=1 evaluation\_interval=0.1
+
+### Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Шаблон по умолчанию(Редактор персонажа)**" CHARACTER\_TEMPLATE class=19 guid='`1090519041`' section=root.4<br>
@@ -1048,7 +1191,12 @@ FOLDER /(default)/ graphs=11 resources=7
 
 ## FILE `stage_9.gil`
 
-**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL class=14 guid='`1073741825`' category=SEND\_SIGNAL<br>
+### Declarations
+
+**DECL** "**Signal\_1**" SIGNAL\_NODE\_DECL class=14 guid='`1073741825`' category=SEND\_SIGNAL
+
+### Graphs
+
 **GRAPH** /(default)/'*New Node Graph*' ENTITY\_NODE\_GRAPH class=9 guid='`1073741825`' kind=21001 service=20000 nodes=0<br>
 **GRAPH** /(default)/'<u>\<status\></u>*New Node Graph\_1*' STATUS\_NODE\_GRAPH class=22 guid='`1073741826`' kind=21001 service=20003 nodes=0<br>
 **GRAPH** /(default)/'<u>\<class\></u>*New Node Graph\_2*' CLASS\_NODE\_GRAPH class=23 guid='`1073741827`' kind=21001 service=20004 nodes=0<br>
@@ -1059,7 +1207,10 @@ FOLDER /(default)/ graphs=11 resources=7
 **GRAPH** /(default)/'<u>\<creation\></u>*New Creation Status Decision Node Graph*' CREATION\_STATUS\_DECISION\_GRAPH class=51 guid='`1082130439`' kind=21001 service=20007 nodes=1 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<skill\></u>*New Character Control Skill Node Graph*' CHARACTER\_CONTROL\_SKILL\_GRAPH class=64 guid='`1082130438`' kind=21001 service=20010 nodes=1 entry\_slot=1<br>
 **GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph*' BOOLEAN\_FILTER\_GRAPH class=10 guid='`1082130433`' kind=21001 service=20001 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
-**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130434`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3<br>
+**GRAPH** /(default)/'<u>\<filter\></u>*New Filter Node Graph\_1*' INTEGER\_FILTER\_GRAPH class=47 guid='`1082130434`' kind=21001 service=20006 nodes=1 entry\_slot=1 evaluation\_interval=0.3
+
+### Resources
+
 **RESOURCE** "**Сущность уровня**" GIL\_LEVEL\_ENTITY class=- guid='`1094713345`' section=root.5<br>
 **RESOURCE** "**Шаблон по умолчанию**" PLAYER\_TEMPLATE class=18 guid='`1086324737`' section=root.4<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE class=18 guid='`1086324738`' section=root.4<br>
@@ -1160,20 +1311,121 @@ FOLDER /(default)/ graphs=11 resources=7
 
 ---
 
+# ATTR
+
+## FILE `stage_0.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `stage_012379.gil`
+
+### Statuses
+
+1077936129 /Import Assets/"**New Status**" *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values<br>
+stack=N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Maximum Stack Layers (default 1)<br>
+no-upd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a stack over the maximum is discarded (no Overlapping Data Update)<br>
+shared(ext=S,max=M)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on<br>
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)<br>
+no-record&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+---
+
+## FILE `stage_1.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `stage_2.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `stage_3.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `stage_6.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `stage_7.gil`
+
+### Statuses
+
+(none)
+
+---
+
+## FILE `stage_9.gil`
+
+### Statuses
+
+1077936129 /(default)/"**New Status**" *-* 1.00s *-*&nbsp;&nbsp;*-*&nbsp;&nbsp;*-*
+
+#### notes
+
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values<br>
+stack=N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Maximum Stack Layers (default 1)<br>
+no-upd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a stack over the maximum is discarded (no Overlapping Data Update)<br>
+shared(ext=S,max=M)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on<br>
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)<br>
+no-record&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
+---
+
 # REFS
 
+### `composite`
+
 `composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Create Composite Node**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **4** call: \['*New Node Graph*'\]<br>
-`composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Create Composite Node(1)**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** call: \['*New Node Graph*'\]<br>
-`custom_variable`  "**test**" (*Int*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** get: \['<u>\<filter\></u>*New Filter Node Graph\_1*'\], **0** set: \[\]<br>
+`composite`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Create Composite Node(1)**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** call: \['*New Node Graph*'\]
+
+### `custom_variable`
+
+`custom_variable`  "**test**" (*Int*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** get: \['<u>\<filter\></u>*New Filter Node Graph\_1*'\], **0** set: \[\]
+
+### `graph_variable`
+
 `graph_variable`&nbsp;&nbsp; "**Graph\_Var**" (*Ety*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*Graph*'\]: **1** get, **0** set<br>
-`graph_variable`&nbsp;&nbsp; "**Graph\_Var**" (*Ety*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*Graph*'\]: **1** get, **0** set<br>
+`graph_variable`&nbsp;&nbsp; "**Graph\_Var**" (*Ety*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \['*Graph*'\]: **1** get, **0** set
+
+### `literal_id`
+
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Cfg:1082130437**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** Ref: \['<u>\<creation\></u>*New Creation Status Decision Node Graph*'\]<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Cfg:2**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** Ref: \['<u>\<skill\></u>*New Character Skill Node Graph*'\]<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Cfg:6**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** Ref: \['*Send*'\]<br>
-`literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:5**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** Ref: \['*Send*'\]<br>
+`literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:5**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** Ref: \['*Send*'\]
+
+### `signal`
+
 `signal`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Signal\_1**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **4** listen: \['*Both*'; '*Receive*'\], **4** send: \['*Both*'; '*Send*'\]<br>
 `signal`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Signal\_2**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **4** listen: \['*Both*'; '*Receive*'\], **4** send: \['*Both*'; '*Send*'\]<br>
-`signal`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Signal\_3**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** listen: \[\], **0** send: \[\]<br>
+`signal`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Signal\_3**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **0** listen: \[\], **0** send: \[\]
+
+### `struct`
+
 `struct`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Structure**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; defined guid=1077936129 fields=Add variable 1<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**2** field-type: Structure\_1.Add variable 3; Structure\_1.Add variable 4<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**1** modify: \['*Structs*'\]<br>
@@ -1193,7 +1445,10 @@ FOLDER /(default)/ graphs=11 resources=7
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**1** modify: \['*Structs*'\]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**1** assemble: \['*Structs*'\]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**1** split: \['*Structs*'\]<br>
-`struct`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Structure**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; defined guid=1077936129 fields=<br>
+`struct`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Structure**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; defined guid=1077936129 fields=
+
+### `timer`
+
 `timer`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**\* (listener for any name)**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **2** listen: \['*Send*'\]
 
 ---
@@ -1202,35 +1457,19 @@ FOLDER /(default)/ graphs=11 resources=7
 
 ## FILE `stage_0.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
+### composite calls
 
 (none)
-
-## event nodes
-
-**When\_Entity\_Is\_Created**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> Double\_Branch\$0004; used: Event\_Source\_Entity; dropped: Event\_Source\_GUID
-
-## execution node calls
-
-**Destroy\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= Double\_Branch\$0004 out(No); Target\_Entity \<= Get\_Node\_Graph\_Variable\<"Graph\_Var"\>\$0008&nbsp;&nbsp;out(0) =\> *void*<br>
-**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= When\_Entity\_Is\_Created\$0001; Condition \<= Equal\$0003&nbsp;&nbsp;out(Yes) =\> Print\_String\$0005; out(No) =\> Destroy\_Entity\$0006<br>
-**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  in(0) \<= Double\_Branch\$0004 out(Yes); String = "`Created`"&nbsp;&nbsp;out(0) =\> *void*
-
-## data node reads
-
-**Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  Input\_1 \<= Get\_Self\_Entity\$0002; Input\_2 \<= When\_Entity\_Is\_Created\$0001.Event\_Source\_Entity&nbsp;&nbsp;used: Result<br>
-**Get\_Node\_Graph\_Variable**\<"Graph\_Var"\>&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0008  Variable\_Name = "`Graph_Var`"&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Self\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  &nbsp;&nbsp;used: Self\_Entity
 
 ---
 
 ## FILE `stage_012379.gil`
 
-## signal calls
+### signal calls
 
 send&nbsp;&nbsp; **Signal\_1**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004<br>
 send&nbsp;&nbsp; **Signal\_1**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*Send*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002<br>
@@ -1241,125 +1480,31 @@ send&nbsp;&nbsp; **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n
 listen **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  used: Parameter\_9; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Parameter\_1, Parameter\_2, Parameter\_3, Parameter\_4, Parameter\_5, Parameter\_6, Parameter\_7, Parameter\_8, Parameter\_10<br>
 listen **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Receive*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  used: Parameter\_10; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Parameter\_1, Parameter\_2, Parameter\_3, Parameter\_4, Parameter\_5, Parameter\_6, Parameter\_7, Parameter\_8, Parameter\_9
 
-## composite calls
+### composite calls
 
 **Create Composite Node**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  &nbsp;&nbsp;used: Value<br>
 **Create Composite Node**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  &nbsp;&nbsp;used: Value<br>
 **Create Composite Node(1)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0015  in(0) \<= Multiple\_Branches\$0009 out(1); Input \<= '*Create Composite Node*'\$0001; \_3D\_Vector = *Vec*(1, 2, 3)&nbsp;&nbsp;out(Yes) =\> Set\_Preset\_Status\$0004; out(No) =\> *void*; used: X\_Component; dropped: Z\_Component
-
-## event nodes
-
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0001  out(1) =\> *void*; out(2) =\> Multiple\_Branches\$0002<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph\_1*' \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph*' \$0001  out(1) =\> Tactic\_Ground\_Escape\$0002<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph\_1*' \$0001<br>
-**Monitor\_Signal**\<"Signal\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  out(0) =\> Send\_Signal\<"Signal\_1"\>\$0004; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity<br>
-**Monitor\_Signal**\<"Signal\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Receive*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  out(0) =\> *void*; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity<br>
-**Monitor\_Signal**\<"Signal\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  out(0) =\> Send\_Signal\<"Signal\_2"\>\$0006; used: Parameter\_9; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Parameter\_1, Parameter\_2, Parameter\_3, Parameter\_4, Parameter\_5, Parameter\_6, Parameter\_7, Parameter\_8, Parameter\_10<br>
-**Monitor\_Signal**\<"Signal\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Receive*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  out(0) =\> Print\_String\$0006; used: Parameter\_10; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Parameter\_1, Parameter\_2, Parameter\_3, Parameter\_4, Parameter\_5, Parameter\_6, Parameter\_7, Parameter\_8, Parameter\_9<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Control Skill Node Graph*' \$0001  out(0) =\> Complete\_Current\_Pre\_Aim\$0002<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Control Skill Node Graph\_1*' \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0001  out(0) =\> Play\_Timed\_Effects\$0003<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph\_1*' \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Skill Node Graph*' \$0001  out(0) =\> Taunt\_Target\$0002<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Skill Node Graph\_1*' \$0001  out(0) =\> *void*<br>
-**When\_Entering\_Collision\_Trigger**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0006  out(0) =\> Print\_String\$0001; used: Trigger\_ID; dropped: Entering\_Entity, Entering\_Entity\_GUID, Trigger\_Entity, Trigger\_Entity\_GUID<br>
-**When\_Entity\_Is\_Created**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> Double\_Branch\$0004; used: Event\_Source\_Entity; dropped: Event\_Source\_GUID<br>
-**When\_Entity\_Is\_Removed\_Destroyed**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0008  out(0) =\> Modify\_Structure\<"Structure"\>\$0002; dropped: Event\_Source\_GUID<br>
-**When\_Exiting\_Collision\_Trigger**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0008  out(0) =\> Double\_Branch\$0011; dropped: Exiting\_Entity, Exiting\_Entity\_GUID, Trigger\_Entity, Trigger\_Entity\_GUID, Trigger\_ID<br>
-**When\_Tab\_Is\_Selected**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  out(0) =\> Multiple\_Branches\$0009; used: Event\_Source\_Entity, Tab\_ID; dropped: Event\_Source\_GUID, Selector\_Entity, GUID<br>
-**When\_Timer\_Is\_Triggered**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Send*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  out(0) =\> Send\_Signal\<"Signal\_2"\>\$0004; used: Event\_Source\_Entity, Event\_Source\_GUID, Timer\_Name, Timer\_Sequence\_ID; dropped: Number\_of\_Loops, context\_GUID
-
-## execution node calls
-
-**Complete\_Current\_Pre\_Aim**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Control Skill Node Graph*' \$0002  in(0) \<= Node\_Graph\_Starts\$0001&nbsp;&nbsp;out(0) =\> *void*<br>
-**Destroy\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= Double\_Branch\$0004 out(No); Target\_Entity \<= Get\_Node\_Graph\_Variable\<"Graph\_Var"\>\$0008&nbsp;&nbsp;out(0) =\> *void*<br>
-**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0011  in(0) \<= When\_Exiting\_Collision\_Trigger\$0008, entry(0); Condition \<= Equal\$0010&nbsp;&nbsp;out(Yes) =\> exit(Yes); out(No) =\> exit(No)<br>
-**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= When\_Entity\_Is\_Created\$0001; Condition \<= Equal\$0003&nbsp;&nbsp;out(Yes) =\> Print\_String\$0005; out(No) =\> Destroy\_Entity\$0006<br>
-**Modify\_Structure**\<"Structure"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= When\_Entity\_Is\_Removed\_Destroyed\$0008; Structure \<= Assemble\_Structure\<"Structure"\>\$0004; Add\_variable\_1 = "" (default); 是否设置\_Add\_variable\_1 \<= Split\_Structure\<"Structure"\>\$0006; 是否设置\_Add\_variable\_1\_2 = true&nbsp;&nbsp;out(0) =\> Modify\_Structure\<"Structure\_1"\>\$0010<br>
-**Modify\_Structure**\<"Structure\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0010  in(0) \<= Modify\_Structure\<"Structure"\>\$0002; Structure\_1 = {} (default); Add\_variable\_1 = \[\] (default); 是否设置\_Add\_variable\_1 \<= Split\_Structure\<"Structure\_1"\>\$0014.Add\_variable\_1; Add\_variable\_2 = true; 是否设置\_Add\_variable\_2 = *Enum*(No) (default); Add\_variable\_3 = false; 是否设置\_Add\_variable\_3 \<= Assemble\_Structure\<"Structure"\>\$0004; Add\_variable\_4 = true; 是否设置\_Add\_variable\_4 = *Enum*(No) (default); 是否设置\_Add\_variable\_4\_2 = false&nbsp;&nbsp;out(0) =\> *void*<br>
-**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0002  in(0) \<= Execute\_only\_by\_sequence\$0001 out(2); Control\_Expression = undefined (default); valid\_pin\_list = undefined (default)&nbsp;&nbsp;out(Default) =\> Switch\_to\_self\_execution\_status\$0003; out(1) =\> *void*; out(2) =\> *void*; out(3) =\> *void*; out(4) =\> *void*; out(5) =\> *void*; out(6) =\> *void*; out(7) =\> *void*; out(8) =\> *void*; out(9) =\> *void*; out(10) =\> *void*<br>
-**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0009  in(0) \<= When\_Tab\_Is\_Selected\$0003; Control\_Expression \<= When\_Tab\_Is\_Selected\$0003.Tab\_ID&nbsp;&nbsp;out(Default) =\> *void*; out(1) =\> '*Create Composite Node(1)*'\$0015<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean \<= Less\_Than\$0002; Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph\_2*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer \<= Get\_Custom\_Variable\<"test"\>\$0002; Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph\_1\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Play\_Timed\_Effects**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0003  in(0) \<= Node\_Graph\_Starts\$0001; Special\_Effects\_Asset\_Configuration\_ID = 2; Location \<= \_3D\_Vector\_Zoom\_\_sic\_\_Scaling\$0004; Rotate \<= Get\_Ray\_Detection\_Result\$0005.On\_Hit\_Location; Zoom\_Multiplier = 0.00 (default); Special\_Effects\_Asset = 0 (default); Play\_Default\_Sound\_Effect = true (default)&nbsp;&nbsp;out(0) =\> *void*<br>
-**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= When\_Entering\_Collision\_Trigger\$0006, entry(0); String \<= Data\_Type\_Conversion\$0002&nbsp;&nbsp;out(0) =\> exit(Yes)<br>
-**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  in(0) \<= Double\_Branch\$0004 out(Yes); String = "`Created`"&nbsp;&nbsp;out(0) =\> *void*<br>
-**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Receive*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= Monitor\_Signal\<"Signal\_2"\>\$0005; String \<= Monitor\_Signal\<"Signal\_2"\>\$0005.Parameter\_10&nbsp;&nbsp;out(0) =\> *void*<br>
-**Send\_Signal**\<"Signal\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= Monitor\_Signal\<"Signal\_1"\>\$0002&nbsp;&nbsp;out(0) =\> Send\_Signal\<"Signal\_2"\>\$0006<br>
-**Send\_Signal**\<"Signal\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*Send*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= *void*&nbsp;&nbsp;out(0) =\> *void*<br>
-**Send\_Signal**\<"Signal\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= Send\_Signal\<"Signal\_1"\>\$0004, Monitor\_Signal\<"Signal\_2"\>\$0007; Parameter\_1 = 0 (default); Parameter\_2 = 0.00 (default); Parameter\_3 = *Vec*(0, 0, 0) (default); Parameter\_4 = false (default); Parameter\_5 = null (default); Parameter\_6 = null (default); Parameter\_7 = null (default); Parameter\_8 = null (default); Parameter\_9 \<= Monitor\_Signal\<"Signal\_2"\>\$0007.Parameter\_9; Parameter\_10 = "" (default)&nbsp;&nbsp;out(0) =\> *void*<br>
-**Send\_Signal**\<"Signal\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Send*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= When\_Timer\_Is\_Triggered\$0005; Parameter\_1 \<= When\_Timer\_Is\_Triggered\$0005.Timer\_Sequence\_ID; Parameter\_2 = 4.00; Parameter\_3 = *Vec*(1, 2, 3); Parameter\_4 = true; Parameter\_5 \<= When\_Timer\_Is\_Triggered\$0005.Event\_Source\_GUID; Parameter\_6 \<= When\_Timer\_Is\_Triggered\$0005.Event\_Source\_Entity; Parameter\_7 = 5; Parameter\_8 = 6; Parameter\_9 = \[\] (default); Parameter\_10 \<= When\_Timer\_Is\_Triggered\$0005.Timer\_Name&nbsp;&nbsp;out(0) =\> *void*<br>
-**Set\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0016  in(0) \<= Set\_Preset\_Status\$0004; Local\_Variable = undefined (default); Value \<= '*Create Composite Node(1)*'\$0015.X\_Component&nbsp;&nbsp;out(0) =\> *void*<br>
-**Set\_Preset\_Status**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= '*Create Composite Node(1)*'\$0015 out(Yes); Target\_Entity \<= When\_Tab\_Is\_Selected\$0003.Event\_Source\_Entity; Preset\_Status\_Index \<= '*Create Composite Node*'\$0005; Preset\_Status\_Value \<= '*Create Composite Node*'\$0005&nbsp;&nbsp;out(0) =\> Set\_Local\_Variable\$0016<br>
-**Switch\_to\_self\_execution\_status**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0003  in(0) \<= Multiple\_Branches\$0002 out(Default); Execute = true (default); Status\_Node\_Graph\_Configuration\_ID = 1082130437; Autonomous\_Logic\_Parameter\_ID = 0&nbsp;&nbsp;out(Failed\_Execution) =\> *void*<br>
-**Tactic\_Ground\_Escape**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph*' \$0002  in(0) \<= Execute\_only\_by\_sequence\$0001 out(1); Execute = true (default); Escape\_Trigger\_Distance = 0.00 (default); Movement\_Speed = *Enum*(Walk) (default); Maximum\_Escape\_Angle = 0.00 (default); Minimum\_Escape\_Segments = 0 (default); Maximum\_Escape\_Segments = 0 (default); Minimum\_Escape\_Distance = 0.00 (default); Maximum\_Escape\_Distance = 0.00 (default); Escape\_Trigger\_CD = 1.00 (default); Clear\_aggro\_and\_cancel\_tactic\_after\_countdown = 0.00 (default); Whether\_restricted\_by\_territory = true (default); Tactical\_Context = "" (default); Can\_skill\_be\_interrupted = false (default)&nbsp;&nbsp;out(Failed\_Execution) =\> *void*<br>
-**Taunt\_Target**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Skill Node Graph*' \$0002  in(0) \<= Node\_Graph\_Starts\$0001; Taunter\_Entity \<= Traverse\_Entity\_List\$0004; Target\_Entity = null (default)&nbsp;&nbsp;out(0) =\> *void*<br>
-**Traverse\_Entity\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Skill Node Graph*' \$0004  in(0) \<= *void*; Entity\_List = \[\] (default)&nbsp;&nbsp;out(0) =\> *void*; out(Execute) =\> *void*; used: Current\_Entity
-
-## data node reads
-
-**\_3D\_Vector\_Zoom\_\_sic\_\_Scaling**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0004  Zoom\_Multiplier = 0.00 (default); \_3D\_Vector = *Vec*(0, 0, 0) (default)&nbsp;&nbsp;used: Result<br>
-**Assemble\_Structure**\<"Structure"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  Add\_variable\_1 = "`9`"&nbsp;&nbsp;used: Structure<br>
-**Assemble\_Structure**\<"Structure\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0013  Add\_variable\_1 = \[\] (default); Add\_variable\_2 = 8; Add\_variable\_3 = {} (default); Add\_variable\_4 = \[\] (default)&nbsp;&nbsp;used: Structure\_1<br>
-**Data\_Type\_Conversion**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0002  Input \<= In.Input&nbsp;&nbsp;used: Output<br>
-**Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0010  Input\_1 \<= When\_Entering\_Collision\_Trigger\$0006.Trigger\_ID; Input\_2 \<= In.Input&nbsp;&nbsp;used: Result<br>
-**Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  Input\_1 \<= Get\_Self\_Entity\$0002; Input\_2 \<= When\_Entity\_Is\_Created\$0001.Event\_Source\_Entity&nbsp;&nbsp;used: Result<br>
-**Get\_Custom\_Variable**\<"test"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  Target\_Entity \<= Get\_Self\_Entity\$0003; Variable\_Name = "`test`"&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_List\_Length**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  Input\_List = undefined (default)&nbsp;&nbsp;used: Length<br>
-**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Initial\_Value = 42&nbsp;&nbsp;used: Value; dropped: Local\_Variable<br>
-**Get\_Node\_Graph\_Variable**\<"Graph\_Var"\>&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0008  Variable\_Name = "`Graph_Var`"&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_Ray\_Detection\_Result**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0005  Detect\_Initiator\_Entity \<= Get\_Self\_Entity\$0006; Launch\_Location = *Vec*(0, 0, 0) (default); Launch\_Direction = *Vec*(0, 0, 0) (default); Max\_Ray\_Length = 0.00 (default); Faction\_Filter = *Enum*(No \| Default \| None) (default); Entity\_Type\_Filter = \[\] (default); Hit\_Layer\_Filter = \[\] (default)&nbsp;&nbsp;used: On\_Hit\_Location; dropped: On\_Hit\_Entity<br>
-**Get\_Self\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  &nbsp;&nbsp;used: Self\_Entity<br>
-**Get\_Self\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0006  &nbsp;&nbsp;used: Self\_Entity<br>
-**Get\_Self\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  &nbsp;&nbsp;used: Self\_Entity<br>
-**Less\_Than**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  \_1 \<= Get\_List\_Length\$0003; \_2 = 0&nbsp;&nbsp;used: Result<br>
-**Split\_3D\_Vector**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0021  \_3D\_Vector \<= In.\_3D\_Vector&nbsp;&nbsp;used: X\_Component, Z\_Component; dropped: Y\_Component<br>
-**Split\_Structure**\<"Structure"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  Structure \<= Assemble\_Structure\<"Structure"\>\$0004&nbsp;&nbsp;used: Add\_variable\_1<br>
-**Split\_Structure**\<"Structure\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0014  Structure\_1 \<= Assemble\_Structure\<"Structure\_1"\>\$0013&nbsp;&nbsp;used: Add\_variable\_1; dropped: Add\_variable\_2, Add\_variable\_3, Add\_variable\_4
 
 ---
 
 ## FILE `stage_1.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
+### composite calls
 
 **Create Composite Node**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  &nbsp;&nbsp;used: Value<br>
 **Create Composite Node**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  &nbsp;&nbsp;used: Value<br>
 **Create Composite Node(1)**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0015  in(0) \<= Multiple\_Branches\$0009 out(1); Input \<= '*Create Composite Node*'\$0001; \_3D\_Vector = *Vec*(1, 2, 3)&nbsp;&nbsp;out(Yes) =\> Set\_Preset\_Status\$0004; out(No) =\> *void*; used: X\_Component; dropped: Z\_Component
 
-## event nodes
-
-**When\_Entering\_Collision\_Trigger**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0006  out(0) =\> Print\_String\$0001; used: Trigger\_ID; dropped: Entering\_Entity, Entering\_Entity\_GUID, Trigger\_Entity, Trigger\_Entity\_GUID<br>
-**When\_Exiting\_Collision\_Trigger**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0008  out(0) =\> Double\_Branch\$0011; dropped: Exiting\_Entity, Exiting\_Entity\_GUID, Trigger\_Entity, Trigger\_Entity\_GUID, Trigger\_ID<br>
-**When\_Tab\_Is\_Selected**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  out(0) =\> Multiple\_Branches\$0009; used: Event\_Source\_Entity, Tab\_ID; dropped: Event\_Source\_GUID, Selector\_Entity, GUID
-
-## execution node calls
-
-**Double\_Branch**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0011  in(0) \<= When\_Exiting\_Collision\_Trigger\$0008, entry(0); Condition \<= Equal\$0010&nbsp;&nbsp;out(Yes) =\> exit(Yes); out(No) =\> exit(No)<br>
-**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0009  in(0) \<= When\_Tab\_Is\_Selected\$0003; Control\_Expression \<= When\_Tab\_Is\_Selected\$0003.Tab\_ID&nbsp;&nbsp;out(Default) =\> *void*; out(1) =\> '*Create Composite Node(1)*'\$0015<br>
-**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0001  in(0) \<= When\_Entering\_Collision\_Trigger\$0006, entry(0); String \<= Data\_Type\_Conversion\$0002&nbsp;&nbsp;out(0) =\> exit(Yes)<br>
-**Set\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0016  in(0) \<= Set\_Preset\_Status\$0004; Local\_Variable = undefined (default); Value \<= '*Create Composite Node(1)*'\$0015.X\_Component&nbsp;&nbsp;out(0) =\> *void*<br>
-**Set\_Preset\_Status**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= '*Create Composite Node(1)*'\$0015 out(Yes); Target\_Entity \<= When\_Tab\_Is\_Selected\$0003.Event\_Source\_Entity; Preset\_Status\_Index \<= '*Create Composite Node*'\$0005; Preset\_Status\_Value \<= '*Create Composite Node*'\$0005&nbsp;&nbsp;out(0) =\> Set\_Local\_Variable\$0016
-
-## data node reads
-
-**Data\_Type\_Conversion**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0002  Input \<= In.Input&nbsp;&nbsp;used: Output<br>
-**Equal**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0010  Input\_1 \<= When\_Entering\_Collision\_Trigger\$0006.Trigger\_ID; Input\_2 \<= In.Input&nbsp;&nbsp;used: Result<br>
-**Get\_Local\_Variable**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Initial\_Value = 42&nbsp;&nbsp;used: Value; dropped: Local\_Variable<br>
-**Split\_3D\_Vector**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<composite\></u>*Create Composite Node(1)*'&nbsp;&nbsp;&nbsp; \$0021  \_3D\_Vector \<= In.\_3D\_Vector&nbsp;&nbsp;used: X\_Component, Z\_Component; dropped: Y\_Component
-
 ---
 
 ## FILE `stage_2.gil`
 
-## signal calls
+### signal calls
 
 send&nbsp;&nbsp; **Signal\_1**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004<br>
 send&nbsp;&nbsp; **Signal\_1**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*Send*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002<br>
@@ -1370,27 +1515,7 @@ send&nbsp;&nbsp; **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n
 listen **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  used: Parameter\_9; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Parameter\_1, Parameter\_2, Parameter\_3, Parameter\_4, Parameter\_5, Parameter\_6, Parameter\_7, Parameter\_8, Parameter\_10<br>
 listen **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Receive*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  used: Parameter\_10; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Parameter\_1, Parameter\_2, Parameter\_3, Parameter\_4, Parameter\_5, Parameter\_6, Parameter\_7, Parameter\_8, Parameter\_9
 
-## composite calls
-
-(none)
-
-## event nodes
-
-**Monitor\_Signal**\<"Signal\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  out(0) =\> Send\_Signal\<"Signal\_1"\>\$0004; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity<br>
-**Monitor\_Signal**\<"Signal\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Receive*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  out(0) =\> *void*; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity<br>
-**Monitor\_Signal**\<"Signal\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0007  out(0) =\> Send\_Signal\<"Signal\_2"\>\$0006; used: Parameter\_9; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Parameter\_1, Parameter\_2, Parameter\_3, Parameter\_4, Parameter\_5, Parameter\_6, Parameter\_7, Parameter\_8, Parameter\_10<br>
-**Monitor\_Signal**\<"Signal\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Receive*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  out(0) =\> Print\_String\$0006; used: Parameter\_10; dropped: Event\_Source\_Entity, Event\_Source\_GUID, Signal\_Source\_Entity, Parameter\_1, Parameter\_2, Parameter\_3, Parameter\_4, Parameter\_5, Parameter\_6, Parameter\_7, Parameter\_8, Parameter\_9<br>
-**When\_Timer\_Is\_Triggered**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Send*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  out(0) =\> Send\_Signal\<"Signal\_2"\>\$0004; used: Event\_Source\_Entity, Event\_Source\_GUID, Timer\_Name, Timer\_Sequence\_ID; dropped: Number\_of\_Loops, context\_GUID
-
-## execution node calls
-
-**Print\_String**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Receive*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= Monitor\_Signal\<"Signal\_2"\>\$0005; String \<= Monitor\_Signal\<"Signal\_2"\>\$0005.Parameter\_10&nbsp;&nbsp;out(0) =\> *void*<br>
-**Send\_Signal**\<"Signal\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= Monitor\_Signal\<"Signal\_1"\>\$0002&nbsp;&nbsp;out(0) =\> Send\_Signal\<"Signal\_2"\>\$0006<br>
-**Send\_Signal**\<"Signal\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '*Send*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= *void*&nbsp;&nbsp;out(0) =\> *void*<br>
-**Send\_Signal**\<"Signal\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Both*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  in(0) \<= Send\_Signal\<"Signal\_1"\>\$0004, Monitor\_Signal\<"Signal\_2"\>\$0007; Parameter\_1 = 0 (default); Parameter\_2 = 0.00 (default); Parameter\_3 = *Vec*(0, 0, 0) (default); Parameter\_4 = false (default); Parameter\_5 = null (default); Parameter\_6 = null (default); Parameter\_7 = null (default); Parameter\_8 = null (default); Parameter\_9 \<= Monitor\_Signal\<"Signal\_2"\>\$0007.Parameter\_9; Parameter\_10 = "" (default)&nbsp;&nbsp;out(0) =\> *void*<br>
-**Send\_Signal**\<"Signal\_2"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Send*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= When\_Timer\_Is\_Triggered\$0005; Parameter\_1 \<= When\_Timer\_Is\_Triggered\$0005.Timer\_Sequence\_ID; Parameter\_2 = 4.00; Parameter\_3 = *Vec*(1, 2, 3); Parameter\_4 = true; Parameter\_5 \<= When\_Timer\_Is\_Triggered\$0005.Event\_Source\_GUID; Parameter\_6 \<= When\_Timer\_Is\_Triggered\$0005.Event\_Source\_Entity; Parameter\_7 = 5; Parameter\_8 = 6; Parameter\_9 = \[\] (default); Parameter\_10 \<= When\_Timer\_Is\_Triggered\$0005.Timer\_Name&nbsp;&nbsp;out(0) =\> *void*
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1398,53 +1523,23 @@ listen **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 ## FILE `stage_3.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
+### composite calls
 
 (none)
-
-## event nodes
-
-**When\_Entity\_Is\_Removed\_Destroyed**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0008  out(0) =\> Modify\_Structure\<"Structure"\>\$0002; dropped: Event\_Source\_GUID
-
-## execution node calls
-
-**Modify\_Structure**\<"Structure"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= When\_Entity\_Is\_Removed\_Destroyed\$0008; Structure \<= Assemble\_Structure\<"Structure"\>\$0004; Add\_variable\_1 = "" (default); 是否设置\_Add\_variable\_1 \<= Split\_Structure\<"Structure"\>\$0006; 是否设置\_Add\_variable\_1\_2 = true&nbsp;&nbsp;out(0) =\> Modify\_Structure\<"Structure\_1"\>\$0010<br>
-**Modify\_Structure**\<"Structure\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0010  in(0) \<= Modify\_Structure\<"Structure"\>\$0002; Structure\_1 = {} (default); Add\_variable\_1 = \[\] (default); 是否设置\_Add\_variable\_1 \<= Split\_Structure\<"Structure\_1"\>\$0014.Add\_variable\_1; Add\_variable\_2 = true; 是否设置\_Add\_variable\_2 = *Enum*(No) (default); Add\_variable\_3 = false; 是否设置\_Add\_variable\_3 \<= Assemble\_Structure\<"Structure"\>\$0004; Add\_variable\_4 = true; 是否设置\_Add\_variable\_4 = *Enum*(No) (default); 是否设置\_Add\_variable\_4\_2 = false&nbsp;&nbsp;out(0) =\> *void*
-
-## data node reads
-
-**Assemble\_Structure**\<"Structure"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  Add\_variable\_1 = "`9`"&nbsp;&nbsp;used: Structure<br>
-**Assemble\_Structure**\<"Structure\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0013  Add\_variable\_1 = \[\] (default); Add\_variable\_2 = 8; Add\_variable\_3 = {} (default); Add\_variable\_4 = \[\] (default)&nbsp;&nbsp;used: Structure\_1<br>
-**Split\_Structure**\<"Structure"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  Structure \<= Assemble\_Structure\<"Structure"\>\$0004&nbsp;&nbsp;used: Add\_variable\_1<br>
-**Split\_Structure**\<"Structure\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Structs*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0014  Structure\_1 \<= Assemble\_Structure\<"Structure\_1"\>\$0013&nbsp;&nbsp;used: Add\_variable\_1; dropped: Add\_variable\_2, Add\_variable\_3, Add\_variable\_4
 
 ---
 
 ## FILE `stage_6.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-**When\_All\_Player\_s\_Characters\_Are\_Revived** '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> Revive\_the\_active\_character\$0002; used: Player\_Entity<br>
-**When\_Floating\_Interaction\_Page\_is\_Triggered** '*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  out(0) =\> Teleport\_Player\_Classic\_Mode\$0002; used: Player\_Entity; dropped: Player\_GUID, Floating\_Interaction\_Page\_Index, Interactive\_Item\_Index, List\_Index, Selected\_List\_Item
-
-## execution node calls
-
-**Revive\_the\_active\_character**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= When\_All\_Player\_s\_Characters\_Are\_Revived\$0001; Player\_Entity \<= When\_All\_Player\_s\_Characters\_Are\_Revived\$0001&nbsp;&nbsp;out(0) =\> *void*<br>
-**Teleport\_Player\_Classic\_Mode**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*New Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  in(0) \<= When\_Floating\_Interaction\_Page\_is\_Triggered\$0001; Player\_Entity \<= When\_Floating\_Interaction\_Page\_is\_Triggered\$0001.Player\_Entity; Target\_Location = *Vec*(1, 1, 1); Target\_Rotation = *Vec*(2, 2, 2)&nbsp;&nbsp;out(0) =\> *void*
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1452,70 +1547,23 @@ listen **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 ## FILE `stage_7.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
+### composite calls
 
 (none)
-
-## event nodes
-
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0001  out(1) =\> *void*; out(2) =\> Multiple\_Branches\$0002<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph*' \$0001  out(1) =\> Tactic\_Ground\_Escape\$0002<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Control Skill Node Graph*' \$0001  out(0) =\> Complete\_Current\_Pre\_Aim\$0002<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0001  out(0) =\> Play\_Timed\_Effects\$0003<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Skill Node Graph*' \$0001  out(0) =\> Taunt\_Target\$0002
-
-## execution node calls
-
-**Complete\_Current\_Pre\_Aim**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Control Skill Node Graph*' \$0002  in(0) \<= Node\_Graph\_Starts\$0001&nbsp;&nbsp;out(0) =\> *void*<br>
-**Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0002  in(0) \<= Execute\_only\_by\_sequence\$0001 out(2); Control\_Expression = undefined (default); valid\_pin\_list = undefined (default)&nbsp;&nbsp;out(Default) =\> Switch\_to\_self\_execution\_status\$0003; out(1) =\> *void*; out(2) =\> *void*; out(3) =\> *void*; out(4) =\> *void*; out(5) =\> *void*; out(6) =\> *void*; out(7) =\> *void*; out(8) =\> *void*; out(9) =\> *void*; out(10) =\> *void*<br>
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean \<= Less\_Than\$0002; Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer \<= Get\_Custom\_Variable\<"test"\>\$0002; Filter\_Return\_Type = *Enum*(Return Integer) (default)<br>
-**Play\_Timed\_Effects**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0003  in(0) \<= Node\_Graph\_Starts\$0001; Special\_Effects\_Asset\_Configuration\_ID = 2; Location \<= \_3D\_Vector\_Zoom\_\_sic\_\_Scaling\$0004; Rotate \<= Get\_Ray\_Detection\_Result\$0005.On\_Hit\_Location; Zoom\_Multiplier = 0.00 (default); Special\_Effects\_Asset = 0 (default); Play\_Default\_Sound\_Effect = true (default)&nbsp;&nbsp;out(0) =\> *void*<br>
-**Switch\_to\_self\_execution\_status**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0003  in(0) \<= Multiple\_Branches\$0002 out(Default); Execute = true (default); Status\_Node\_Graph\_Configuration\_ID = 1082130437; Autonomous\_Logic\_Parameter\_ID = 0&nbsp;&nbsp;out(Failed\_Execution) =\> *void*<br>
-**Tactic\_Ground\_Escape**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph*' \$0002  in(0) \<= Execute\_only\_by\_sequence\$0001 out(1); Execute = true (default); Escape\_Trigger\_Distance = 0.00 (default); Movement\_Speed = *Enum*(Walk) (default); Maximum\_Escape\_Angle = 0.00 (default); Minimum\_Escape\_Segments = 0 (default); Maximum\_Escape\_Segments = 0 (default); Minimum\_Escape\_Distance = 0.00 (default); Maximum\_Escape\_Distance = 0.00 (default); Escape\_Trigger\_CD = 1.00 (default); Clear\_aggro\_and\_cancel\_tactic\_after\_countdown = 0.00 (default); Whether\_restricted\_by\_territory = true (default); Tactical\_Context = "" (default); Can\_skill\_be\_interrupted = false (default)&nbsp;&nbsp;out(Failed\_Execution) =\> *void*<br>
-**Taunt\_Target**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Skill Node Graph*' \$0002  in(0) \<= Node\_Graph\_Starts\$0001; Taunter\_Entity \<= Traverse\_Entity\_List\$0004; Target\_Entity = null (default)&nbsp;&nbsp;out(0) =\> *void*<br>
-**Traverse\_Entity\_List**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **UNUSED** '<u>\<creation\></u>*New Creation Skill Node Graph*' \$0004  in(0) \<= *void*; Entity\_List = \[\] (default)&nbsp;&nbsp;out(0) =\> *void*; out(Execute) =\> *void*; used: Current\_Entity
-
-## data node reads
-
-**\_3D\_Vector\_Zoom\_\_sic\_\_Scaling**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0004  Zoom\_Multiplier = 0.00 (default); \_3D\_Vector = *Vec*(0, 0, 0) (default)&nbsp;&nbsp;used: Result<br>
-**Get\_Custom\_Variable**\<"test"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  Target\_Entity \<= Get\_Self\_Entity\$0003; Variable\_Name = "`test`"&nbsp;&nbsp;used: Variable\_Value<br>
-**Get\_List\_Length**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  Input\_List = undefined (default)&nbsp;&nbsp;used: Length<br>
-**Get\_Ray\_Detection\_Result**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0005  Detect\_Initiator\_Entity \<= Get\_Self\_Entity\$0006; Launch\_Location = *Vec*(0, 0, 0) (default); Launch\_Direction = *Vec*(0, 0, 0) (default); Max\_Ray\_Length = 0.00 (default); Faction\_Filter = *Enum*(No \| Default \| None) (default); Entity\_Type\_Filter = \[\] (default); Hit\_Layer\_Filter = \[\] (default)&nbsp;&nbsp;used: On\_Hit\_Location; dropped: On\_Hit\_Entity<br>
-**Get\_Self\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0006  &nbsp;&nbsp;used: Self\_Entity<br>
-**Get\_Self\_Entity**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0003  &nbsp;&nbsp;used: Self\_Entity<br>
-**Less\_Than**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0002  \_1 \<= Get\_List\_Length\$0003; \_2 = 0&nbsp;&nbsp;used: Result
 
 ---
 
 ## FILE `stage_9.gil`
 
-## signal calls
+### signal calls
 
 (none)
 
-## composite calls
-
-(none)
-
-## event nodes
-
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Decision Node Graph*' \$0001<br>
-**Execute\_only\_by\_sequence**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Status Node Graph*' \$0001<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Control Skill Node Graph*' \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*New Character Skill Node Graph*'  \$0001  out(0) =\> *void*<br>
-**Node\_Graph\_Starts**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<creation\></u>*New Creation Skill Node Graph*' \$0001  out(0) =\> *void*
-
-## execution node calls
-
-**Node\_Graph\_End\_Boolean**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Boolean = false (default); Filter\_Return\_Type = *Enum*(Return Boolean) (default)<br>
-**Node\_Graph\_End\_Integer**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<filter\></u>*New Filter Node Graph\_1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Output\_Result\_Integer = 0 (default); Filter\_Return\_Type = *Enum*(Return Integer) (default)
-
-## data node reads
+### composite calls
 
 (none)
 
@@ -1523,7 +1571,7 @@ listen **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 # WARNS
 
-## findings
+### findings
 
 *INFO*  catch-all-listener: \[5\] **When Timer Is Triggered** in graph '*Send*' also runs code for every name: \[4\] **Send Signal** runs for every name (not a name switch) \[`stage_012379.gil`\]<br>
 *INFO*  catch-all-listener: \[5\] **When Timer Is Triggered** in graph '*Send*' also runs code for every name: \[4\] **Send Signal** runs for every name (not a name switch) \[`stage_2.gil`\]<br>
@@ -1536,7 +1584,7 @@ listen **Signal\_2**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 ---
 
-## unused resources
+### unused resources
 
 OBJECT (prefab) guid='`1077936131`' "**Wooden Bridge**" \[`stage_012379.gil`\]<br>
 OBJECT (prefab) guid='`1077936130`' "**Arrow Sign**" \[`stage_012379.gil`\]<br>
@@ -1591,7 +1639,7 @@ INTEGER\_FILTER\_GRAPH guid='`1082130434`' '<u>\<filter\></u>*New Filter Node Gr
 
 ---
 
-## limits
+### limits
 
 composites: 4/1000 declared<br>
 signals: 3/99 declared<br>
@@ -1609,8 +1657,7 @@ static entities: **2**
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '*New Node Graph*': 16/3000 nodes \[`stage_012379.gil`\]<br>
 '*New Node Graph*': 16/3000 nodes \[`stage_1.gil`\]<br>
 '*Graph*': 7/3000 nodes \[`stage_0.gil`\]<br>

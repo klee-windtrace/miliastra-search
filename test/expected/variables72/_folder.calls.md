@@ -12,11 +12,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -34,11 +34,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -56,11 +56,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -78,11 +78,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -100,11 +100,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -122,11 +122,11 @@
 
 **When\_Entity\_Is\_Created**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Player*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0005  out(0) =\> Multiple\_Branches\$0004; dropped: Event\_Source\_Entity, Event\_Source\_GUID
 
-## execution node calls
+## execution nodes
 
 **Multiple\_Branches**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Player*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0004  in(0) \<= When\_Entity\_Is\_Created\$0005; Control\_Expression \<= Addition\$0006&nbsp;&nbsp;out(Default) =\> *void*
 
-## data node reads
+## data nodes
 
 **Addition**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Player*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0006  \_0 \<= Get\_List\_Length\$0003; \_1 \<= Get\_List\_Length\$0007&nbsp;&nbsp;used: Result<br>
 **Get\_Custom\_Variable**\<"1\_chip\_1"\>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '*Player*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \$0001  Target\_Entity \<= Get\_Self\_Entity\$0002; Variable\_Name = "`1_chip_1`"&nbsp;&nbsp;used: Variable\_Value<br>

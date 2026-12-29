@@ -1,0 +1,38 @@
+# FILE attr_status_fix2.gia
+## signal calls
+(none)
+## composite calls
+(none)
+## event nodes
+(none)
+## execution nodes
+Node_Graph_End_Boolean                   '<filter>F1'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F2'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F3'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F4'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F5'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F6'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F7'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F8'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F9'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+## data nodes
+(none)
+# FILE attr_status_fix2.gil
+## signal calls
+(none)
+## composite calls
+(none)
+## event nodes
+(none)
+## execution nodes
+Node_Graph_End_Boolean                   '<filter>F1'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F2'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F3'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F4'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F5'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F6'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F7'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F8'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+Node_Graph_End_Boolean                   '<filter>F9'                             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
+## data nodes
+(none)

@@ -15,8 +15,7 @@
 //     a value stores the value it ends up with (the prefab's, if it did not change it), so a mount without `2` is a mount of the graph's defaults.
 //     A player / character *template* is two separate root-4 entries (band 3 / band 4 of the GUID), so there the host
 //     itself says which one it is.
-//   * Status graph (config type 1): component kind 6 -> field 21 -> 1 -> 1 -> 2 = { 1: 1, 2: <guid>, 501: 20003 };
-//     a status without a graph has the same message with only `501: 20003`.
+//   * Unit status (config type 1): its graph, settings and effects, and the filters its effects choose, are read by status.mjs.
 //   * Skill (config types 6, 28, 36; .gia classes 8, 54, 65): the graphs its timeline calls, in timeline order, and its type; see skills.mjs.
 //   * Local filter reference (entities, prefabs, projectiles, scan tag configs): a component of a kind that offers a Boolean / integer filter
 //       carries `{ 1: 1, 2: <graph guid> }` at a fixed place of its payload and the filter type next to it (see FILTER_SITES); a filter that is not
@@ -27,6 +26,7 @@
 import { walkRaw } from './decode.mjs';
 import { scanVariables, readVariable } from './varscan.mjs';
 import { scanSkill, SKILL_BY_CONFIG_TYPE, SKILL_BY_CLASS } from './skills.mjs';
+import { scanStatus, statusFilters } from './status.mjs';
 
 const safe = (b) => { try { return walkRaw(b); } catch { return []; } };
 const first = (items, f) => items.find((x) => x.field === f);
@@ -44,7 +44,7 @@ export function isDynamic(f, dynField) {
 const parentOf = (f) => { const p = first(f, 2); return p?.wire === 2 ? first(safe(p.value), 1)?.value ?? null : null; };
 
 /** Resource classes of a .gia whose definition is an entity (field 12) or a template (field 11); both are `{ 1: guid, 2: parent, 5-8: components }` (see scanGiaDefinitions). */
-const GIA_ENTITY_CLASSES = new Set([3, 4]), GIA_TEMPLATE_CLASSES = new Set([1, 2, 18, 19, 25]);
+const GIA_ENTITY_CLASSES = new Set([3, 4]), GIA_TEMPLATE_CLASSES = new Set([1, 2, 18, 19, 25]), GIA_STATUS_CLASS = 7;
 
 /**
  * The same facts for a .gia: an entity resource (class 3 object entity, 4 creation entity) carries the entity definition in its field 12 and a
@@ -54,8 +54,8 @@ const GIA_ENTITY_CLASSES = new Set([3, 4]), GIA_TEMPLATE_CLASSES = new Set([1, 2
  * Returns one value per resource in the order the decoder lists them (all `resources`, then all `dependencies`):
  * `{ dynamic, parent, variables, graphs, filters }` for an entity and `{ dynamic: null, parent: null, variables, graphs, filters }` for a template (`dynamic` is only
  * told for an object entity: a creation entity is always dynamic; `graphs` = the mounted graphs as in scanSection), `{ ..., variables: null, graphs, skillType }`
- * for a skill (class 8, 54 or 65; `graphs` = the graphs its timeline calls, see skills.mjs), `{ ..., variables: null, graphs: [], filters }` for any other config that uses
- * a filter (scan tag, unit status, effect tool), null for everything else.
+ * for a skill (class 8, 54 or 65; `graphs` = the graphs its timeline calls, see skills.mjs), `{ ..., variables: null, graphs, filters, status }` for a unit status
+ * (class 7; see status.mjs), `{ ..., variables: null, graphs: [], filters }` for any other config that uses a filter (scan tag, effect tool), null for everything else.
  */
 export function scanGiaDefinitions(payload) {
   const root = walkRaw(payload);
@@ -69,8 +69,14 @@ export function scanGiaDefinitions(payload) {
       const skill = scanSkill(cfg, [4], family);
       return { dynamic: null, parent: null, variables: null, graphs: skill.graphs.map((guid) => ({ guid, service: family.service, label: null, edits: [] })), filters: [], skillType: skill.type };
     }
+    if (cls === GIA_STATUS_CLASS) {
+      const status = scanStatus(safe(first(safe(first(f, 15)?.value ?? new Uint8Array()), 1)?.value ?? new Uint8Array()), [4, 5]);
+      if (!status) return null;
+      const graphs = status.graph ? [{ ...status.graph, label: null, edits: [] }] : [];
+      return { dynamic: null, parent: null, variables: null, graphs, filters: statusFilters(status), status };
+    }
     const entity = GIA_ENTITY_CLASSES.has(cls);
-    if (!entity && !GIA_TEMPLATE_CLASSES.has(cls)) { // any other config (scan tag, unit status, effect tool, ...): its config is `15 -> 1` too
+    if (!entity && !GIA_TEMPLATE_CLASSES.has(cls)) { // any other config (scan tag, effect tool, ...): its config is `15 -> 1` too
       const filters = filtersIn(safe(first(safe(first(f, 15)?.value ?? new Uint8Array()), 1)?.value ?? new Uint8Array()), [4, 5], 'config');
       return filters.length ? { dynamic: null, parent: null, variables: null, graphs: [], filters } : null;
     }
@@ -117,15 +123,8 @@ function mountsIn(f, compFields) {
 // `items` is the path (repeated fields) from the component payload to the message that holds the reference (empty: the payload itself),
 // `ref` the path from there to the reference, `type` the field next to it with the type of filter that was selected, which is the folder family of
 // the graph (13 Boolean filters, 57 integer filters; FOLDER_BY_SERVICE) and so tells the graph's service domain. A site without `type` accepts one kind of
-// filter only, the domain of which is `service`. A site with `slots` has items that are effects `{ 1: effect id, 2: parameter* }`: only the parameter
-// at index `slots[effect id]` holds a filter, the other parameters of an effect refer to other things (a VFX, a VFX tool, a skill) in the same
-// message layout. Of an effect that `slots` does not list, the parameters of the filter parameter type (FILTER_PARAM_TYPE) are the filters.
+// filter only, the domain of which is `service`. The filters of unit status effects are read with the effects (statusFilters in status.mjs).
 // `space`: the component kinds of entities, prefabs and projectiles (`entity`) and of root-15 configs (`config`) are numbered apart.
-// The parameter of each unit status effect that selects a Boolean filter: 380001 create VFX, 2110001 cast skill, 2160001 and 2170001 (the two effects that
-// have no other reference).
-// Parameter type (field 1 of a parameter) of a filter selection.
-const FILTER_PARAM_TYPE = 10;
-const UNIT_STATUS_FILTER_SLOTS = { 380001: 8, 2110001: 3, 2160001: 2, 2170001: 2 };
 const FILTER_SITES = [
   { what: 'tab',                 space: 'entity', kind: 17, payload: 27, items: [2],        ref: [6],   type: 504 },
   { what: 'text bubble',         space: 'entity', kind: 28, payload: 39, items: [501],      ref: [504], type: 605 },
@@ -136,7 +135,6 @@ const FILTER_SITES = [
   { what: 'character disruptor', space: 'entity', kind: 15, payload: 25, items: [1],        ref: [5],   type: 505 },
   { what: 'creation disruptor',  space: 'entity', kind: 48, payload: 58, items: [1],        ref: [3],   type: 505 },
   { what: 'scan tag',            space: 'config', kind: 55, payload: 67, items: [1, 501],   ref: [501], type: 512 },
-  { what: 'unit status effect',  space: 'config', kind: 6,  payload: 21, items: [1, 3, 1],    ref: [12],  service: 20001, slots: UNIT_STATUS_FILTER_SLOTS },
   { what: 'effect tool track',   space: 'config', kind: 90, payload: 82, items: [1, 1, 11, 3, 12], ref: [3], type: 2 },
 ];
 const FILTER_SERVICE_BY_TYPE = { 13: 20001, 57: 20006 };
@@ -157,14 +155,6 @@ export function filtersIn(f, compFields, space) {
     if (payload?.wire !== 2) continue;
     let items = [payload.value];
     for (const field of site.items) items = children(items, field);
-    if (site.slots) {
-      items = items.flatMap((effect) => {
-        const slot = site.slots[first(safe(effect), 1)?.value];
-        const params = children([effect], 2);
-        if (slot != null) return params[slot] ? [params[slot]] : [];
-        return params.filter((p) => first(safe(p), 1)?.value === FILTER_PARAM_TYPE);
-      });
-    }
     for (const item of items) {
       let refs = [item];
       for (const field of site.ref) refs = children(refs, field);
@@ -185,8 +175,9 @@ export function filtersIn(f, compFields, space) {
  * @param compFields  which fields of an entry are component lists (graph mounts are searched in all of them)
  * @param dynField    the field holding the dynamic component list (null if the section has none)
  * @param configs     the section holds configs (root 15): their status graph and skill timeline are read too
- * Returns Map(guid -> { graphs: [{guid, service, label, edits}], filters: [{guid, service}] (see filtersIn), dynamic: boolean|null, parent: id|null, statusGraph: {guid,service}|null|undefined,
- *   variables: [custom variable] | null (a section without a dynamic list: see varscan.mjs), skill: { type, graphs: [guid] } | undefined (a skill config, see skills.mjs) }).
+ * Returns Map(guid -> { graphs: [{guid, service, label, edits}], filters: [{guid, service}] (see filtersIn and statusFilters), dynamic: boolean|null, parent: id|null,
+ *   variables: [custom variable] | null (a section without a dynamic list: see varscan.mjs), skill: { type, graphs: [guid] } | undefined (a skill config, see skills.mjs),
+ *   status: object | null (a config with a status component, see status.mjs) }).
  */
 export function scanSection(rootItems, section, { compFields, dynField = null, configs = false }) {
   const out = new Map();
@@ -195,19 +186,10 @@ export function scanSection(rootItems, section, { compFields, dynField = null, c
       const f = safe(e.value);
       const guid = first(f, 1)?.value;
       if (guid == null) continue;
-      let statusGraph;
-      for (const c of f.filter((x) => compFields.includes(x.field) && x.wire === 2)) {
-        const comp = safe(c.value);
-        const kind = first(comp, 1)?.value;
-        if (configs && kind === 6) {
-          const p = first(comp, 21);
-          const ref = p?.wire === 2 ? first(safe(first(safe(first(safe(p.value), 1)?.value ?? new Uint8Array()), 1)?.value ?? new Uint8Array()), 2) : null;
-          if (ref?.wire === 2) { const r = safe(ref.value); const g = first(r, 2)?.value; statusGraph = g != null ? { guid: g, service: first(r, 501)?.value ?? null } : null; }
-        }
-      }
+      const status = configs ? scanStatus(f, compFields) : null;
       const dynamic = dynField == null ? null : isDynamic(f, dynField);
       const family = configs ? SKILL_BY_CONFIG_TYPE.get(first(f, 2)?.value) : null;
-      out.set(guid, { parent: parentOf(f), graphs: mountsIn(f, compFields), filters: filtersIn(f, compFields, configs ? 'config' : 'entity'), dynamic, statusGraph, skill: family ? scanSkill(f, compFields, family) : undefined,
+      out.set(guid, { parent: parentOf(f), graphs: mountsIn(f, compFields), filters: status ? statusFilters(status) : filtersIn(f, compFields, configs ? 'config' : 'entity'), dynamic, status, skill: family ? scanSkill(f, compFields, family) : undefined,
         variables: dynField == null ? null : scanVariables(f, dynField) });
     }
   }

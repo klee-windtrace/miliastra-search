@@ -1,9 +1,9 @@
 # FILE skill_bow.gia
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 (none)
-# event nodes
+## event nodes
 Node_Graph_Starts                        '<skill>1'                               $0001  out(0) => void
 Node_Graph_Starts                        '<skill>2'                               $0001  out(0) => void
 Node_Graph_Starts                        '<skill>3'                               $0001  out(0) => void
@@ -19,7 +19,7 @@ Node_Graph_Starts                        '<skill>Bow Rapid Shot 03'             
 Node_Graph_Starts                        '<skill>Charge Effect_Pyro 01'           $0001  out(0) => Play_Timed_Effects$0002
 Node_Graph_Starts                        '<skill>Charge Effect_Pyro 02'           $0001  out(0) => Play_Timed_Effects$0002
 Node_Graph_Starts                        '<skill>Charge Effect_Pyro 03'           $0001  out(0) => Play_Timed_Effects$0002
-# execution node calls
+## execution nodes
 Camera_Orientation_Detection_Data        '<skill>Bow Charged Rapid Shot 01'       $0003  in(0) <= Node_Graph_Starts$0001; Target_Type = Enum(All Except Self); Launch_Location <= Get_Target_Attachment_Point_Location$0005; Nearest_Distance = 0.00; Furthest_Distance = 1000.00  out(0) => Fixed_Point_Projectile_Launch$0002; used: Target_Rotation; dropped: Target_Location
 Camera_Orientation_Detection_Data        '<skill>Bow Charged Rapid Shot 02'       $0003  in(0) <= Node_Graph_Starts$0001; Target_Type = Enum(All Except Self); Launch_Location <= Get_Target_Attachment_Point_Location$0005; Nearest_Distance = 0.00; Furthest_Distance = 1000.00  out(0) => Fixed_Point_Projectile_Launch$0002; used: Target_Rotation; dropped: Target_Location
 Double_Branch                            '<skill>Bow Combo: Turn Towards Target'  $0009  in(0) <= Node_Graph_Starts$0001; Condition <= Query_If_Entity_Is_on_the_Field$0012  out(Yes) => Double_Branch$0014; out(No) => Player_Turning$0013
@@ -44,7 +44,7 @@ Player_Turning                           '<skill>Bow Combo: Turn Towards Target'
 Player_Turning                           '<skill>Bow Rapid Shot 01'               $0012  in(0) <= Double_Branch$0009 out(Yes); Turning_Mode = Enum(Target Orientation)  out(0) => Fixed_Point_Projectile_Launch$0010
 Player_Turning                           '<skill>Bow Rapid Shot 02'               $0012  in(0) <= Double_Branch$0009 out(Yes); Turning_Mode = Enum(Target Orientation)  out(0) => Fixed_Point_Projectile_Launch$0010
 Player_Turning                           '<skill>Bow Rapid Shot 03'               $0012  in(0) <= Double_Branch$0009 out(Yes); Turning_Mode = Enum(Target Orientation)  out(0) => Fixed_Point_Projectile_Launch$0010
-# data node reads
+## data nodes
 _3D_Vector_Modulo_Operation__sic__Magnitude '<skill>Bow Combo: Turn Towards Target'  $0003  _3D_Vector <= Create_3D_Vector$0004  used: Result
 _3D_Vector_Subtraction                   '<skill>Bow Combo: Turn Towards Target'  $0006  _3D_Vector_1 <= Get_Entity_Location$0008; _3D_Vector_2 <= Get_Entity_Location$0007  used: Calculation_Result
 Create_3D_Vector                         '<skill>Bow Combo: Turn Towards Target'  $0004  X_Component <= Split_3D_Vector$0005.X_Component; Y_Component = 0.00; Z_Component <= Split_3D_Vector$0005.Z_Component  used: _3D_Vector
@@ -89,11 +89,11 @@ Query_If_Entity_Is_on_the_Field          '<skill>Bow Rapid Shot 02'             
 Query_If_Entity_Is_on_the_Field          '<skill>Bow Rapid Shot 03'               $0008  Target_Entity <= Get_Unit_Attack_Target$0002  used: On_the_Field
 Split_3D_Vector                          '<skill>Bow Combo: Turn Towards Target'  $0005  _3D_Vector <= _3D_Vector_Subtraction$0006  used: X_Component, Z_Component; dropped: Y_Component
 # FILE skill_graphs.gia
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 (none)
-# event nodes
+## event nodes
 Node_Graph_Starts                        '<skill>1'                               $0001  out(0) => void
 Node_Graph_Starts                        '<skill>2'                               $0001  out(0) => void
 Node_Graph_Starts                        '<skill>3'                               $0001  out(0) => void
@@ -106,7 +106,7 @@ Node_Graph_Starts                        '<skill>Control3'                      
 Node_Graph_Starts                        '<creation>Creation1'                    $0001  out(0) => void
 Node_Graph_Starts                        '<creation>Creation2'                    $0001  out(0) => void
 Node_Graph_Starts                        '<creation>Creation3'                    $0001  out(0) => void
-# execution node calls
+## execution nodes
 (none)
-# data node reads
+## data nodes
 (none)

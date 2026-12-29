@@ -21,6 +21,7 @@ export const FILE_VARIANTS = {
   info: ['info'],
   'info-tag': ['info', '--show-tag'],
   dump: ['dump'],
+  attr: ['attr'],
   code: ['code'],
   'code-all': ['code', '--all-pins'],
   refs: ['refs'],
@@ -46,6 +47,8 @@ export const CODEGEN_VARIANTS = {
 export const FOLDER_RUNS = {
   info: ['info'],
   'info-grep': ['info', '--search', 'class=', '--match', '^CLASS'],
+  attr: ['attr'],
+  'attr-grep': ['attr', '--search', 'Shield'],
   refs: ['refs'],
   calls: ['calls'],
   'calls-grep': ['calls', '--search', 'Signal'],
@@ -61,7 +64,7 @@ export const FOLDER_RUNS = {
 };
 // Unified document outputs, one per format for each category folder.
 export const DOC_FORMATS = ['md', 'markdown', 'htm', 'html'];
-export const DOC_COMMANDS = { info: ['info'], dump: ['dump'], code: ['code'], refs: ['refs'], calls: ['calls'], warns: ['warns'], all: ['all'] };
+export const DOC_COMMANDS = { info: ['info'], dump: ['dump'], attr: ['attr'], code: ['code'], refs: ['refs'], calls: ['calls'], warns: ['warns'], all: ['all'] };
 
 /** Run the CLI in-process (cwd = project root, so file labels are stable relative paths). Returns stdout. */
 export function run(args) {

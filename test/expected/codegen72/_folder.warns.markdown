@@ -32,7 +32,7 @@ Scanned 1 file:
 
 ---
 
-## Top graphs by node count
+### Top graphs by node count
 
 | Graph | Effective nodes |
 | --- | ---: |

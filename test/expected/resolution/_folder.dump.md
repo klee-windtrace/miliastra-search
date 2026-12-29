@@ -1,5 +1,7 @@
 ﻿# FILE `string_resolution.gil`
 
+## Graphs
+
 **GRAPH** /(default)/'*Badwired*' ENTITY\_NODE\_GRAPH guid='`1073741835`' nodes=15<br>
 **GRAPH** /(default)/'*Chain*' ENTITY\_NODE\_GRAPH guid='`1073741828`' nodes=8<br>
 **GRAPH** /(default)/'*Compose*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=20<br>
@@ -15,7 +17,10 @@
 **GRAPH** /(default)/'<u>\<composite\></u>*Test1*' ENTITY\_NODE\_GRAPH guid='`1610612740`' nodes=4<br>
 **GRAPH** /(default)/'<u>\<composite\></u>*Test2*' ENTITY\_NODE\_GRAPH guid='`1610612741`' nodes=2<br>
 **GRAPH** /(default)/'<u>\<composite\></u>*Test4*' ENTITY\_NODE\_GRAPH guid='`1610612742`' nodes=1<br>
-**GRAPH** /(default)/'<u>\<composite\></u>*Test5*' ENTITY\_NODE\_GRAPH guid='`1610612743`' nodes=4<br>
+**GRAPH** /(default)/'<u>\<composite\></u>*Test5*' ENTITY\_NODE\_GRAPH guid='`1610612743`' nodes=4
+
+## Resources
+
 **RESOURCE** "**Stage Entity**" GIL\_LEVEL\_ENTITY guid='`1094713345`'<br>
 MOUNT '*Mount\_2*' -\> GIL\_LEVEL\_ENTITY "**Stage Entity**" entity<br>
 **RESOURCE** "**Default Template**" PLAYER\_TEMPLATE guid='`1086324737`'<br>
@@ -70,7 +75,10 @@ MOUNT '*Mount\_3*' -\> OBJECT "**Empty Model**" entity<br>
 **RESOURCE** "**Elemental Sight**" UI\_CONTROL guid='`1073741840`'<br>
 **RESOURCE** "**Voice Chat Button**" UI\_CONTROL guid='`1073741841`'<br>
 **RESOURCE** "**Voice Chat Hint Queue**" UI\_CONTROL guid='`1073741842`'<br>
-**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741843`'<br>
+**RESOURCE** "**Function Button Area**" UI\_CONTROL guid='`1073741843`'
+
+## Variables
+
 **GRAPH\_VARIABLE** '*Badwired*' '**Var\_1**' : *Str* = '`Correct_1`'<br>
 **GRAPH\_VARIABLE** '*Badwired*' '**Var\_2**' : *Str* = ''<br>
 **GRAPH\_VARIABLE** '*Compose*' '**G\_Const**' : *Str* = '`Init`'<br>
@@ -97,18 +105,31 @@ MOUNT '*Mount\_3*' -\> OBJECT "**Empty Model**" entity<br>
 
 # FILE `test_All_Static.gia`
 
+## Declarations
+
 **DECL** "**Static\_1**" SIGNAL\_NODE\_DECL guid='`1610612737`' role=dependency<br>
-**DECL** "**Static\_2**" SIGNAL\_NODE\_DECL guid='`1610612741`' role=dependency<br>
-**GRAPH** '*All\_Static*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=26<br>
+**DECL** "**Static\_2**" SIGNAL\_NODE\_DECL guid='`1610612741`' role=dependency
+
+## Graphs
+
+**GRAPH** '*All\_Static*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=26
+
+## Variables
+
 **GRAPH\_VARIABLE** '*All\_Static*' '**Static\_Graph**' : *L\<Gid\>* = \[\]
 
 # FILE `test_resolution.gia`
+
+## Graphs
 
 **GRAPH** '*Dynamic*' ENTITY\_NODE\_GRAPH guid='`1073741826`' nodes=30<br>
 **GRAPH** '*Indirect*' ENTITY\_NODE\_GRAPH guid='`1073741827`' nodes=10<br>
 **GRAPH** '*Static*' ENTITY\_NODE\_GRAPH guid='`1073741825`' nodes=28<br>
 **GRAPH** '<u>\<composite\></u>*Create Composite Node*' ENTITY\_NODE\_GRAPH guid='`1610612737`' nodes=2 role=dependency<br>
-**GRAPH** '<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1610612738`' nodes=1 role=dependency<br>
+**GRAPH** '<u>\<composite\></u>*Create Composite Node(1)*' ENTITY\_NODE\_GRAPH guid='`1610612738`' nodes=1 role=dependency
+
+## Variables
+
 **GRAPH\_VARIABLE** '*Dynamic*' '**name**' : *Str* = '`gvar3`'<br>
 **GRAPH\_VARIABLE** '*Indirect*' '**test2**' : *Str* = '`test4`'<br>
 **GRAPH\_VARIABLE** '*Static*' '**name**' : *Str* = '`gvar3`'

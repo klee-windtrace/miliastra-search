@@ -25,7 +25,7 @@ export function unresolvedBlocks(unresolved) {
   const kw = S('keyword', 'UNRESOLVED');
   return [
     { t: 'hr', text: null },
-    { t: 'heading', level: 2, spans: 'Unresolved nodes', text: [[S('heading', 'UNRESOLVED')]] },
+    { t: 'heading', level: 2, spans: 'Unresolved nodes', text: [[marker('# '), S('section', 'Unresolved nodes')]] },
     {
       t: 'table', cols: [{ title: 'Node' }, { title: 'Count', align: 'right' }, { title: 'Where' }],
       rows: unresolved.map((u) => [u.what, S('count', u.count), u.where.join(', ')]),

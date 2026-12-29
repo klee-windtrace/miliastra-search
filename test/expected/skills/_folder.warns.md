@@ -25,8 +25,7 @@ SKILL: 9/100
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '<u>\<skill\></u>*Bow Combo: Turn Towards Target*': 16/3000 nodes \[`skill_bow.gia`\]<br>
 '<u>\<skill\></u>*Bow Rapid Shot 01*': 12/3000 nodes \[`skill_bow.gia`\]<br>
 '<u>\<skill\></u>*Bow Rapid Shot 02*': 12/3000 nodes \[`skill_bow.gia`\]<br>

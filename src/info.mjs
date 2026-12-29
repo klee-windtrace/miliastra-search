@@ -17,7 +17,7 @@ export const SECTION_DESCRIPTIONS = {
   'root.10.3': 'composite palette: the folders of the composites',
   'root.10.5': 'signal table',
   'root.11': 'level settings',
-  'root.16': 'skill timelines: a second copy of the timeline of each skill in root.15',
+  'root.16': 'config drafts: the editor\'s working copy of configs of root.15; unsaved edits exist only here',
   'root.22': 'component names',
   'root.25': 'peripheral systems: score groups, achievements, leaderboards',
   'root.29': 'editor info',

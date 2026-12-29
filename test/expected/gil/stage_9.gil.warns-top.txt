@@ -1,7 +1,7 @@
-# findings
+## findings
 INFO  signal-never-used: signal "Signal_1" is declared but never sent or listened to in the scanned graphs
 
-# unused resources
+## unused resources
 OBJECT (prefab) guid='1077936131' "Wooden Bridge"
 OBJECT (prefab) guid='1077936130' "Arrow Sign"
 OBJECT (prefab) guid='1077936132' "Challenge Coin Loot"
@@ -15,7 +15,7 @@ CHARACTER_CONTROL_SKILL_GRAPH guid='1082130438' '<skill>New Character Control Sk
 BOOLEAN_FILTER_GRAPH guid='1082130433' '<filter>New Filter Node Graph'
 INTEGER_FILTER_GRAPH guid='1082130434' '<filter>New Filter Node Graph_1'
 
-# limits
+## limits
 signals: 1/99 declared
 prefabs (OBJECT): 5/1000
 dynamic entities (OBJECT_ENTITY): 3/3000

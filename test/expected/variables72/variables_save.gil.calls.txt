@@ -1,12 +1,12 @@
-# signal calls
+## signal calls
 (none)
-# composite calls
+## composite calls
 (none)
-# event nodes
+## event nodes
 When_Entity_Is_Created                   'Player'                                 $0005  out(0) => Multiple_Branches$0004; dropped: Event_Source_Entity, Event_Source_GUID
-# execution node calls
+## execution nodes
 Multiple_Branches                        'Player'                                 $0004  in(0) <= When_Entity_Is_Created$0005; Control_Expression <= Addition$0006  out(Default) => void
-# data node reads
+## data nodes
 Addition                                 'Player'                                 $0006  _0 <= Get_List_Length$0003; _1 <= Get_List_Length$0007  used: Result
 Get_Custom_Variable<"1_chip_1">          'Player'                                 $0001  Target_Entity <= Get_Self_Entity$0002; Variable_Name = "1_chip_1"  used: Variable_Value
 Get_Custom_Variable<"Norm1">             'Player'                                 $0008  Target_Entity <= Get_Self_Entity$0002; Variable_Name = "Norm1"  used: Variable_Value

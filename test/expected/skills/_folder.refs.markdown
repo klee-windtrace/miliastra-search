@@ -5,9 +5,7 @@ Scanned 2 files:
 - `skill_bow.gia`
 - `skill_graphs.gia`
 
-## References
-
-### `literal_id` (7)
+## `literal_id` (7)
 
 | literal\_id | Ref |
 | --- | --- |
@@ -19,7 +17,7 @@ Scanned 2 files:
 | "**Pfb:1077936131**" | **1**<br>'<u>\<skill\></u>*Bow Charged Rapid Shot 02*' |
 | "**Pfb:1077936132**" | **1**<br>'<u>\<skill\></u>*Bow Charged Rapid Shot 01*' |
 
-### `mount` (21)
+## `mount` (21)
 
 | mount | skill |
 | --- | --- |

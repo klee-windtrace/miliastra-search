@@ -1,5 +1,5 @@
 # INFO
-# FILE filters_b.gia
+## FILE filters_b.gia
 format                 gia
 detected_by            header
 file_size              5441
@@ -8,6 +8,7 @@ engine_version         7.2.0
 mode                   beyond
 export_name            filters_b.gia
 node_db_version        7.3.0
+### Contents
 resources              19
 primary                19
 dependencies           0
@@ -18,6 +19,7 @@ declarations           0
 structs                0
 mounts                 0
 unresolved_node_types  0
+### Resources
 CLASS UNIT_STATUS class=7 count=3 size=0.77 kb (14.57%)
 CLASS BOOLEAN_FILTER_GRAPH class=10 count=10 size=1.85 kb (34.85%)
 CLASS SCAN_TAG class=45 count=3 size=1.18 kb (22.15%)
@@ -25,6 +27,7 @@ CLASS INTEGER_FILTER_GRAPH class=47 count=1 size=0.17 kb (3.18%)
 CLASS VFX_TOOL class=58 count=2 size=1.26 kb (23.80%)
 
 # DUMP
+### Graphs
 GRAPH '<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH class=10 guid='1082130461' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Character Hidden' BOOLEAN_FILTER_GRAPH class=10 guid='1082130458' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Creation Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130456' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
@@ -36,6 +39,7 @@ GRAPH '<filter>Object Invisible' BOOLEAN_FILTER_GRAPH class=10 guid='1082130457'
 GRAPH '<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130435' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Timed_Bool' BOOLEAN_FILTER_GRAPH class=10 guid='1082130454' kind=21001 service=20001 nodes=1 entry_slot=1 evaluation_interval=0.3
 GRAPH '<filter>Scan_Int' INTEGER_FILTER_GRAPH class=47 guid='1082130436' kind=21001 service=20006 nodes=1 entry_slot=1 evaluation_interval=0.3
+### Resources
 RESOURCE "Status_Crea" UNIT_STATUS class=7 guid='1077936129'
 MOUNT '<filter>Creation Invisible' -> UNIT_STATUS "Status_Crea" filter
 MOUNT '<filter>Enable Outline Effect' -> UNIT_STATUS "Status_Crea" filter
@@ -56,7 +60,21 @@ MOUNT '<filter>Timed_Bool' -> VFX_TOOL "Tool_Timed" filter
 RESOURCE "Tool_Looped" VFX_TOOL class=58 guid='1199570946'
 MOUNT '<filter>Looped_Bool' -> VFX_TOOL "Tool_Looped" filter
 
+# ATTR
+### Statuses
+1077936129 "Status_Crea" Filters: 'Creation Invisible', 'Enable Outline Effect', 'Enable Transparency Effect', 'Attack DMG Adjustment', 'DMG Taken Adjustment' 1.00s -  -  Creation Invisible (filter='Creation Invisible'); Enable Outline Effect (faction color, filter='Enable Outline Effect'); Enable Transparency Effect (faction color, filter='Enable Transparency Effect'); Attack DMG Adjustment (filter='Attack DMG Adjustment'); DMG Taken Adjustment (filter='DMG Taken Adjustment')
+1077936130 "Status_Char" Filters: 'Character Hidden'                                                                                                           1.00s -  -  Character Hidden (filter='Character Hidden', mute_audio=false, hide_vfx=false)
+1077936131 "Status_Obj"  Filters: 'Object Invisible'                                                                                                           1.00s -  -  Object Invisible (filter='Object Invisible')
+#### notes
+Columns: guid /folder/"title", mounted Status Node Graph + any Local Filter Graphs, status duration, list of statuses yielding (having one blocks an application of this status) and replacing (this status removes them when applied), properties of status behavior, list of its effects and their values
+stack=N                  Maximum Stack Layers (default 1)
+no-upd                   a stack over the maximum is discarded (no Overlapping Data Update)
+shared(ext=S,max=M)      Stack Shared Duration: all stacks end together. ext: Extended Duration, the seconds a new stack adds to the time remaining. max: Maximum Extended Duration Limit, the time remaining is extended up to M seconds; written when the limit is on
+no-mix(limit=N,strategy) different appliers cannot stack. limit: Coexistence Limit, how many appliers can each hold a status of their own. Same Name Status Update Strategy: no-update (Cannot Update), min-time (Minimum Time Remaining), oldest-update (Earliest Update Time), oldest-apply (Earliest Application Time)
+no-record                first applier is not overwritten (Record Latest Applier is off; without no-mix)
+
 # REFS
+### mount
 mount            '<filter>Attack DMG Adjustment'    1 filter: UNIT_STATUS:"Status_Crea"
 mount            '<filter>Character Hidden'         1 filter: UNIT_STATUS:"Status_Char"
 mount            '<filter>Creation Invisible'       1 filter: UNIT_STATUS:"Status_Crea"
@@ -70,35 +88,19 @@ mount            '<filter>Timed_Bool'               1 filter: VFX_TOOL:"Tool_Tim
 mount            '<filter>Scan_Int'                 1 filter: SCAN_TAG:"Scan3"
 
 # CALLS
-# signal calls
+### signal calls
 (none)
-# composite calls
-(none)
-# event nodes
-(none)
-# execution node calls
-Node_Graph_End_Boolean                   '<filter>Attack DMG Adjustment'          $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Character Hidden'               $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Creation Invisible'             $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>DMG Taken Adjustment'           $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Enable Outline Effect'          $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Enable Transparency Effect'     $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Looped_Bool'                    $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Object Invisible'               $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Scan_Bool'                      $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Boolean                   '<filter>Timed_Bool'                     $0001  Output_Result_Boolean = false (default); Filter_Return_Type = Enum(Return Boolean) (default)
-Node_Graph_End_Integer                   '<filter>Scan_Int'                       $0001  Output_Result_Integer = 0 (default); Filter_Return_Type = Enum(Return Integer) (default)
-# data node reads
+### composite calls
 (none)
 
 # WARNS
-# findings
+### findings
 (no findings)
 
-# unused resources
+### unused resources
 (no unused graphs or prefabs)
 
-# limits
+### limits
 UNIT_STATUS: 3/1000
 
 top graphs by node count:

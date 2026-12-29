@@ -743,7 +743,7 @@ test('all: the code part comes last, and takes --pseudocode and --optimize', () 
   const text = run(['all', ONE, '--with-code', '--format', 'text']);
   const at = (h) => text.search(new RegExp(`^# ${h}$`, 'm'));
   assert.ok(at('INFO') >= 0 && at('INFO') < at('DUMP') && at('DUMP') < at('REFS') && at('REFS') < at('WARNS') && at('WARNS') < at('CODE'));
-  assert.deepEqual(JSON.parse(run(['all', ONE, '--with-code', '--format', 'json'])).all, ['info', 'dump', 'refs', 'calls', 'warns', 'code']);
+  assert.deepEqual(JSON.parse(run(['all', ONE, '--with-code', '--format', 'json'])).all, ['info', 'dump', 'attr', 'refs', 'calls', 'warns', 'code']);
   const pseudo_ = run(['all', ONE, '--with-code', '--pseudocode', '--optimize', '--format', 'text']);
   assert.match(pseudo_, /ServerGraphs\['New Node Graph'\] = async function/);
   assert.match(pseudo_, /Ety\(Get_Self_Entity\$0004\(\{\}\)\.Self_Entity\)/);

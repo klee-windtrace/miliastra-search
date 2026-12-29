@@ -1,3 +1,4 @@
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
@@ -40,6 +41,7 @@ RESOURCE "Network Status" UI_CONTROL guid='1073741836'
 RESOURCE "Struggle Button" UI_CONTROL guid='1073741837'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741838'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741839'
+## Variables
 VARIABLE Stage 1094713345:"Stage Entity" 'Sky' : Int = 1186988033 {ENVIRONMENT_CONFIGURATION:"Environment Configuration"}
 VARIABLE Stage 1094713345:"Stage Entity" 'UI' : Int = 1073741825 {INTERFACE_LAYOUT:"Default Layout"}
 VARIABLE Stage 1094713345:"Stage Entity" 'List' : L<Int> = [1186988033 {ENVIRONMENT_CONFIGURATION:"Environment Configuration"}, 1073741825 {INTERFACE_LAYOUT:"Default Layout"}]

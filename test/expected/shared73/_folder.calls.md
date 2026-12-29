@@ -12,11 +12,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -34,11 +34,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -56,11 +56,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -78,11 +78,11 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)
 
@@ -100,10 +100,10 @@
 
 (none)
 
-## execution node calls
+## execution nodes
 
 (none)
 
-## data node reads
+## data nodes
 
 (none)

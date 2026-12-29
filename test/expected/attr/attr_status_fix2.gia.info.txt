@@ -1,0 +1,40 @@
+# FILE attr_status_fix2.gia
+format                 gia
+detected_by            header
+file_size              29078
+container_file_type    gia
+engine_version         7.3.0
+mode                   beyond
+export_name            attr_status.gia
+node_db_version        7.3.0
+## Contents
+resources              80
+primary                63
+dependencies           17
+graphs                 10
+nodes                  9
+composite_bodies       0
+declarations           0
+structs                0
+mounts                 1
+unresolved_node_types  0
+## Resources
+CLASS TERRAIN_ENTITY class=5 count=1 size=3.59 kb (12.64%)
+CLASS PRESET_POINT class=6 count=1 size=0.08 kb (0.26%)
+CLASS UNIT_STATUS class=7 count=37 size=10.39 kb (36.59%)
+CLASS SKILL class=8 count=2 size=1.05 kb (3.71%)
+CLASS BOOLEAN_FILTER_GRAPH class=10 count=9 size=1.41 kb (4.95%)
+CLASS CAMERA class=13 count=1 size=0.11 kb (0.39%)
+CLASS UI_CONTROL class=15 count=16 size=4.14 kb (14.57%)
+CLASS CLASS class=17 count=1 size=1.70 kb (5.97%)
+CLASS PLAYER_TEMPLATE class=18 count=1 size=0.26 kb (0.90%)
+CLASS CHARACTER_TEMPLATE class=19 count=1 size=1.07 kb (3.77%)
+CLASS INTERFACE_LAYOUT class=20 count=1 size=0.44 kb (1.56%)
+CLASS STATUS_NODE_GRAPH class=22 count=1 size=0.07 kb (0.23%)
+CLASS SHIELD class=39 count=1 size=0.16 kb (0.55%)
+CLASS SCAN_TAG class=45 count=1 size=0.40 kb (1.41%)
+CLASS ENVIRONMENT_CONFIGURATION class=49 count=1 size=2.66 kb (9.35%)
+CLASS class#59 class=59 count=2 size=0.17 kb (0.58%)
+CLASS class#66 class=66 count=1 size=0.21 kb (0.73%)
+CLASS class#67 class=67 count=1 size=0.05 kb (0.18%)
+CLASS class#68 class=68 count=1 size=0.39 kb (1.36%)

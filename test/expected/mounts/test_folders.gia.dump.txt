@@ -1,4 +1,6 @@
+## Declarations
 DECL "Signal_Name" SIGNAL_NODE_DECL guid='1610613129'
+## Graphs
 GRAPH 'Saved to custom (New Folder)' ENTITY_NODE_GRAPH guid='1073741827' nodes=0
 GRAPH 'Saved to default (Uncategorized Tab)' ENTITY_NODE_GRAPH guid='1073741825' nodes=0
 GRAPH 'Saved to folder (My)' ENTITY_NODE_GRAPH guid='1073741826' nodes=0
@@ -24,6 +26,7 @@ GRAPH '<filter>Boolean filter, custom' BOOLEAN_FILTER_GRAPH guid='1082130444' no
 GRAPH '<filter>Boolean filter, default' BOOLEAN_FILTER_GRAPH guid='1082130443' nodes=1
 GRAPH '<filter>Integer filter, custom' INTEGER_FILTER_GRAPH guid='1082130446' nodes=1
 GRAPH '<filter>Integer filter, default' INTEGER_FILTER_GRAPH guid='1082130445' nodes=1
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
 RESOURCE "Custom Class" CLASS guid='1090519041'

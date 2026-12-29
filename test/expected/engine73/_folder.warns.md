@@ -43,8 +43,7 @@ static entities: **9**
 
 ---
 
-## top graphs by node count:
-
+**top graphs by node count**:<br>
 '*Graph*': 30/3000 nodes \[`nested_signals.gia`\]<br>
 '*New Node Graph*': 20/3000 nodes \[`save_mirror.gil`\]<br>
 '<u>\<filter\></u>*0*': 1/3000 nodes \[`status_vfx.gia`\]<br>

@@ -1,7 +1,7 @@
-# findings
+## findings
 (no findings)
 
-# unused resources
+## unused resources
 OBJECT (prefab) guid='1077936130' "Cuboid" [1073741918.gilh+gis]
 OBJECT (prefab) guid='1077936131' "Teen Male" [1073741918.gilh+gis]
 OBJECT (prefab) guid='1077936132' "Challenge Coin Loot" [1073741918.gilh+gis]
@@ -17,7 +17,7 @@ OBJECT (prefab) guid='1077936133' "Prefab Group" [1073741919.gilh+gis]
 OBJECT (prefab) guid='1077936129' "Chubby Adult Female" [1074331650.gil]
 OBJECT (prefab) guid='1077936129' "Chubby Adult Female" [1074331650.gilh+gis]
 
-# limits
+## limits
 prefabs (OBJECT): 16/1000
 dynamic entities (OBJECT_ENTITY): 23/3000
 ENTITY_DEPLOYMENT_GROUP: 6/500

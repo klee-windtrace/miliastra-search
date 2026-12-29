@@ -9,9 +9,7 @@ Scanned 6 files:
 - `test_remap.gia`
 - `var_change.gia`
 
-## References
-
-### `composite` (39)
+## `composite` (39)
 
 | composite | call |
 | --- | --- |
@@ -55,7 +53,7 @@ Scanned 6 files:
 | "**VAR\_TEST\_2**" | **1**<br>'*VAR\_TEST*' |
 | "**VAR\_TEST\_3**" | **1**<br>'*VAR\_TEST*' |
 
-### `custom_variable` (3)
+## `custom_variable` (3)
 
 | custom\_variable | Type | get | set | trigger | listen |
 | --- | --- | --- | --- | --- | --- |
@@ -63,13 +61,13 @@ Scanned 6 files:
 | "**Var1**" | *Int* | **0** | **0** | **1**<br>'*VAR\_TEST*' | **1**<br>'*VAR\_TEST*' |
 | "**Var2**" | *Str* | **0** | **0** | **1**<br>'<u>\<composite\></u>*VAR\_TEST\_2*' | **1**<br>'<u>\<composite\></u>*VAR\_TEST\_3*' |
 
-### `global_timer` (1)
+## `global_timer` (1)
 
 | global\_timer | start | stop | listen |
 | --- | --- | --- | --- |
 | "**Static\_Global**" | **1**<br>'<u>\<composite\></u>*Create Composite Node(5)*' | **1**<br>'*All\_Composite*' | **1**<br>'*All\_Composite*' |
 
-### `graph_variable` (3)
+## `graph_variable` (3)
 
 | graph\_variable | Type | Graph | get | set | trigger | listen |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -77,7 +75,7 @@ Scanned 6 files:
 | "**Var\_1**" | *Int* | '*New Node Graph*' | **2** | **2** |   |   |
 | "**Var\_1**" | *Int* | '*New Node Graph*' | **2** | **2** |   |   |
 
-### `literal_id` (4)
+## `literal_id` (4)
 
 | literal\_id | Resolved | Ref |
 | --- | --- | --- |
@@ -86,20 +84,20 @@ Scanned 6 files:
 | "**Int: 1073741825**" | INTERFACE\_LAYOUT:"**Default Layout**" | **2**<br>'*New Node Graph*' |
 | "**Pfb:10005018**" |   | **2**<br>'*New Node Graph*' |
 
-### `mount` (1)
+## `mount` (1)
 
 | mount | entity |
 | --- | --- |
 | '*Flows*' | **3**<br>OBJECT\_ENTITY:"**Empty Model**" (x3) |
 
-### `signal` (2)
+## `signal` (2)
 
 | signal | listen | send |
 | --- | --- | --- |
 | "**Static\_1**" | **1**<br>'*All\_Composite*' | **1**<br>'*All\_Composite*' |
 | "**Static\_2**" | **1**<br>'*All\_Composite*' | **1**<br>'*All\_Composite*' |
 
-### `timer` (1)
+## `timer` (1)
 
 | timer | Type | start | stop | listen |
 | --- | --- | --- | --- | --- |

@@ -13,9 +13,9 @@ import { printFileDocs } from './files.mjs';
 export const CALL_TABLES = [
   { key: 'signals', title: 'Signal calls' },
   { key: 'composites', title: 'Composite calls' },
-  { key: 'event_nodes', title: 'Event nodes' },
-  { key: 'exec_nodes', title: 'Execution node calls' },
-  { key: 'data_nodes', title: 'Data node reads' },
+  { key: 'event_nodes', native: true, title: 'Event nodes' },
+  { key: 'exec_nodes', native: true, title: 'Execution nodes' },
+  { key: 'data_nodes', native: true, title: 'Data nodes' },
 ];
 // widths of the padded columns of a line
 const ROLE_COL = 6, NAME_COL = 40, GRAPH_COL = 40, ID_COL = 6;
@@ -149,17 +149,17 @@ export function callSection({ key, title }, item, opts) {
 }
 
 /** The calls document of one file. */
-export function callsBlocks(item, { allPins = false, fileLine = false } = {}) {
+export function callsBlocks(item, { allPins = false, fileLine = false, natives = true } = {}) {
   const blocks = openingBlocks(item, { fileLine });
-  for (const table of CALL_TABLES) blocks.push(...callSection(table, item, { allPins }));
+  for (const table of CALL_TABLES.filter((t) => natives || !t.native)) blocks.push(...callSection(table, item, { allPins }));
   blocks.push(...unresolvedBlocks(item.unresolved_nodes));
   return blocks;
 }
 
-/** The calls report as documents, one per file: [{ file, blocks }]. `allPins` = the rendering option of that name. */
-export function callsDocs(report, { allPins = false } = {}) {
+/** The calls report as documents, one per file: [{ file, blocks }]. `allPins` = the rendering option of that name; `natives` false leaves out the tables of native nodes. */
+export function callsDocs(report, { allPins = false, natives = true } = {}) {
   const fileLine = report.header.files.length > 1;
-  return report.calls.map((c) => ({ file: c.file, blocks: callsBlocks(c, { allPins, fileLine }) }));
+  return report.calls.map((c) => ({ file: c.file, blocks: callsBlocks(c, { allPins, fileLine, natives }) }));
 }
 
 /** Print the calls report: the whole document, or only the lines matching --search / --match. */

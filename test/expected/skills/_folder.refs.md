@@ -1,12 +1,17 @@
 ﻿# Reference index
 
+## `literal_id`
+
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Cfg:10002007**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Ref: \['<u>\<skill\></u>*Charge Effect\_Pyro 01*'\]<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Cfg:10002008**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Ref: \['<u>\<skill\></u>*Charge Effect\_Pyro 02*'\]<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Cfg:10002009**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Ref: \['<u>\<skill\></u>*Charge Effect\_Pyro 03*'\]<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:1077936129**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **3** Ref: \['<u>\<skill\></u>*Bow Rapid Shot 01*'; '<u>\<skill\></u>*Bow Rapid Shot 02*'; '<u>\<skill\></u>*Bow Rapid Shot 03*'\]<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:1077936130**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **3** Ref: \['<u>\<skill\></u>*Bow Rapid Shot 01*'; '<u>\<skill\></u>*Bow Rapid Shot 02*'; '<u>\<skill\></u>*Bow Rapid Shot 03*'\]<br>
 `literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:1077936131**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Ref: \['<u>\<skill\></u>*Bow Charged Rapid Shot 02*'\]<br>
-`literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:1077936132**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Ref: \['<u>\<skill\></u>*Bow Charged Rapid Shot 01*'\]<br>
+`literal_id`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "**Pfb:1077936132**"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **1** Ref: \['<u>\<skill\></u>*Bow Charged Rapid Shot 01*'\]
+
+## `mount`
+
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*1*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **9** skill: SKILL:"**Bow Combo**"; SKILL:"**Bow Aiming**"; SKILL:"**Instant**"; SKILL:"**Combo**"; SKILL:"**Normal**"; SKILL:"**Aiming**"; SKILL:"**Set**"; SKILL:"**Air**"; SKILL:"**Hold**"<br>
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*2*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **9** skill: SKILL:"**Bow Combo**"; SKILL:"**Bow Aiming**"; SKILL:"**Instant**"; SKILL:"**Combo**"; SKILL:"**Normal**"; SKILL:"**Aiming**"; SKILL:"**Set**"; SKILL:"**Air**"; SKILL:"**Hold**"<br>
 `mount`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '<u>\<skill\></u>*3*'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **9** skill: SKILL:"**Bow Combo**"; SKILL:"**Bow Aiming**"; SKILL:"**Instant**"; SKILL:"**Combo**"; SKILL:"**Normal**"; SKILL:"**Aiming**"; SKILL:"**Set**"; SKILL:"**Air**"; SKILL:"**Hold**"<br>

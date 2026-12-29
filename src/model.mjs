@@ -1,7 +1,7 @@
 ﻿// L2: semantic model, independent of protobuf field names.
 //
 //   Bundle   { file, header, fileSize, format, formatDetectedBy, level, engineVersion, modeFlag, exportTag, resources[], census, warnings[] }
-//   Resource { role:'primary'|'dependency', idx, classId, className, section, folder, folderRank, folderPos, parentId, variables[]|null, skillType|null, mounts[], name, guid, identity, refs[],
+//   Resource { role:'primary'|'dependency', idx, classId, className, section, folder, folderRank, folderPos, parentId, variables[]|null, skillType|null, status|null, mounts[], name, guid, identity, refs[],
 //              kind:'graph'|'interface'|'struct'|'opaque', graph?, iface?, struct?, gkey? }
 //   Graph    { name, guid, identity, kind, service, nodes[], edges[], anomalies[], variables[], comments[], portMappings[], affiliations[] }
 //   Node     { index, shell:Loc, kernel:Loc|null, x, y, pins[], comment, signalVersion, statusExt, ctxDecl, usingStructs[] ({ source, structId, keyType }) }
@@ -311,8 +311,8 @@ export function folderLabel(r) {
   return r.folder ?? null;
 }
 
-// the `slot` of a mount on a player / character template or on a skill of a .gia (a .gil says it by the GUID band or the config type, see gil.mjs)
-const GIA_TEMPLATE_SLOT = { 18: 'player', 19: 'character', 8: 'skill', 54: 'skill', 65: 'skill' };
+// the `slot` of a mount on a player / character template, a status or a skill of a .gia (a .gil says it by the GUID band or the config type, see gil.mjs)
+const GIA_TEMPLATE_SLOT = { 18: 'player', 19: 'character', 7: 'status', 8: 'skill', 54: 'skill', 65: 'skill' };
 
 export function parseBundle(buf, { file = '<memory>', lenient = false, format = null } = {}) {
   const root = loadSchema();
@@ -387,6 +387,8 @@ function makeBundle({ root, file, fileSize, header, problems, det, payload, shar
       variables: (r._gil?.variables ?? giaDefinitions[i]?.variables)?.map(buildVariable) ?? null,
       // skills only: the type of the skill as shown, `normal`, `control_instant`, `creation_normal`, ... (see skills.mjs)
       skillType: r._gil?.skillType ?? giaDefinitions[i]?.skillType ?? null,
+      // unit statuses only: the settings and effects (see status.mjs)
+      status: r._gil?.status ?? giaDefinitions[i]?.status ?? null,
       // saves and the like (.gil only): the structs the resource refers to, [{ structId, role, note }]
       structRefs: r._gil?.structRefs ?? [],
       // graphs mounted on this resource: [{ slot, graph (guid), service, edits }]; `edits` = the published graph variables the host sets itself, as variables (see mounts.mjs)

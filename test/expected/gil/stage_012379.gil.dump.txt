@@ -1,6 +1,8 @@
+## Declarations
 DECL "Signal_2" SIGNAL_NODE_DECL guid='1073741831'
 DECL "Signal_1" SIGNAL_NODE_DECL guid='1073741828'
 DECL "Signal_3" SIGNAL_NODE_DECL guid='1073741851'
+## Graphs
 GRAPH /Import Assets/'Both' ENTITY_NODE_GRAPH guid='1073741832' nodes=4
 GRAPH /Import Assets/'Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=7
 GRAPH /Import Assets/'New Node Graph' ENTITY_NODE_GRAPH guid='1073741827' nodes=7
@@ -28,6 +30,7 @@ GRAPH /Import Assets/'<filter>New Filter Node Graph' BOOLEAN_FILTER_GRAPH guid='
 GRAPH /Import Assets/'<filter>New Filter Node Graph_2' BOOLEAN_FILTER_GRAPH guid='1082130440' nodes=1
 GRAPH /Import Assets/'<filter>New Filter Node Graph_1' INTEGER_FILTER_GRAPH guid='1082130434' nodes=3
 GRAPH /Import Assets/'<filter>New Filter Node Graph_1_1' INTEGER_FILTER_GRAPH guid='1082130441' nodes=1
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY guid='1094713345'
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 RESOURCE "Default Template_1" PLAYER_TEMPLATE guid='1086324738'
@@ -125,4 +128,5 @@ RESOURCE "Network Status" UI_CONTROL guid='1073741854'
 RESOURCE "Struggle Button" UI_CONTROL guid='1073741855'
 RESOURCE "Voice Chat Button" UI_CONTROL guid='1073741856'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL guid='1073741857'
+## Variables
 GRAPH_VARIABLE 'Graph' 'Graph_Var' : Ety = null

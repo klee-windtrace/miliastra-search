@@ -1,10 +1,10 @@
-# findings
+## findings
 (no findings)
 
-# unused resources
+## unused resources
 ENTITY_NODE_GRAPH guid='1073741825' 'All_Static'
 
-# limits
+## limits
 signals: 2/99 declared
 
 top graphs by node count:

@@ -4,9 +4,7 @@ Scanned 1 file:
 
 - `client_var_types.gia`
 
-## References
-
-### `custom_variable` (22)
+## `custom_variable` (22)
 
 | custom\_variable | Type | get | set |
 | --- | --- | --- | --- |

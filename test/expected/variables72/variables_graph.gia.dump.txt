@@ -1,6 +1,8 @@
+## Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH guid='1073741825' nodes=0
 GRAPH 'Test5' ENTITY_NODE_GRAPH guid='1073741826' nodes=0
 GRAPH '<status>Status' STATUS_NODE_GRAPH guid='1073741827' nodes=0
+## Resources
 RESOURCE "Default Template" PLAYER_TEMPLATE guid='1086324737'
 MOUNT 'New Node Graph' -> PLAYER_TEMPLATE "Default Template" player
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE guid='1090519041'
@@ -20,6 +22,7 @@ RESOURCE "Prefab_edited" OBJECT_ENTITY guid='1077936138' parent=(1077936131:"Pre
 MOUNT 'New Node Graph' -> OBJECT_ENTITY "Prefab_edited" entity
 RESOURCE "Entity_edited" OBJECT_ENTITY guid='1077936139' parent=(1077936131:"Prefab_edited")
 MOUNT 'New Node Graph' -> OBJECT_ENTITY "Entity_edited" entity
+## Variables
 GRAPH_VARIABLE 'New Node Graph' 'String' : Str (public) = 'graph'
 GRAPH_VARIABLE 'New Node Graph' 'Integer' : Int (public) = 0
 GRAPH_VARIABLE 'New Node Graph' 'Faction' : Fct (public) = id:1

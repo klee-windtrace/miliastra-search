@@ -1,3 +1,4 @@
+## Graphs
 GRAPH '<filter>Attack DMG Adjustment' BOOLEAN_FILTER_GRAPH guid='1082130461' nodes=1
 GRAPH '<filter>Character Hidden' BOOLEAN_FILTER_GRAPH guid='1082130458' nodes=1
 GRAPH '<filter>Creation Invisible' BOOLEAN_FILTER_GRAPH guid='1082130456' nodes=1
@@ -9,6 +10,7 @@ GRAPH '<filter>Object Invisible' BOOLEAN_FILTER_GRAPH guid='1082130457' nodes=1
 GRAPH '<filter>Scan_Bool' BOOLEAN_FILTER_GRAPH guid='1082130435' nodes=1
 GRAPH '<filter>Timed_Bool' BOOLEAN_FILTER_GRAPH guid='1082130454' nodes=1
 GRAPH '<filter>Scan_Int' INTEGER_FILTER_GRAPH guid='1082130436' nodes=1
+## Resources
 RESOURCE "Status_Crea" UNIT_STATUS guid='1077936129'
 MOUNT '<filter>Creation Invisible' -> UNIT_STATUS "Status_Crea" filter
 MOUNT '<filter>Enable Outline Effect' -> UNIT_STATUS "Status_Crea" filter

@@ -9,8 +9,8 @@
 |---|---|
 | Machine-readable description | [`schema/report.schema.json`](schema/report.schema.json) (JSON Schema 2020-12; only `$ref`, `type`, `enum`, `const`, `properties`, `required`, `additionalProperties`, `items`, `oneOf` are used) |
 | Validate without dependencies | `node scripts/render-json.mjs report.json --validate`, or `validate(report, schema)` from `src/present/validate.mjs` |
-| Modes with a report | `info`, `dump`, `code`, `refs`, `calls`, `warns`, `check`, `raw`, and `all` (several of them in one object) |
-| As input | `miliastra-search <mode> report.json` renders a saved report (see README); `info`, `dump`, `code`, `refs`, `calls`, `warns` and `all` reports, and those parts of an `all` report |
+| Modes with a report | `info`, `dump`, `attr`, `code`, `refs`, `calls`, `warns`, `check`, `raw`, and `all` (several of them in one object) |
+| As input | `miliastra-search <mode> report.json` renders a saved report (see README); `info`, `dump`, `attr`, `code`, `refs`, `calls`, `warns` and `all` reports, and those parts of an `all` report |
 
 Conventions that hold everywhere:
 
@@ -36,7 +36,7 @@ Conventions that hold everywhere:
 |---|---|
 | `software` | Always `"miliastra-search"`. |
 | `version` | The version of the tool that wrote the report (`package.json`). |
-| `mode` | `info`, `dump`, `code`, `refs`, `calls`, `warns`, `check`, `raw` or `all`. Names the other top-level key, which holds the payload (for `all`: the keys listed in `all`). |
+| `mode` | `info`, `dump`, `attr`, `code`, `refs`, `calls`, `warns`, `check`, `raw` or `all`. Names the other top-level key, which holds the payload (for `all`: the keys listed in `all`). |
 | `files` | The files the report is about, by file name, in command-line order (directories expanded). |
 | `options` | The command-line options that decided what the data contains, with their effective values. See below. |
 
@@ -47,7 +47,7 @@ Conventions that hold everywhere:
 |---|---|
 | `check` | `lang` (the names language, `"EN"` by default), `node_db` (`--db` path or null), `input` (`"gia"`, `"gil"` or null), `lenient` (boolean) |
 | `info` | the above plus `show_tag` (boolean: the export tag is in the data) |
-| `dump`, `calls` | the first four only |
+| `dump`, `attr`, `calls` | the first four only |
 | `code` | the first four plus `expand` (boolean: the pseudocode writes composite calls as the nodes of the composite's body) |
 | `refs` | the first four plus `kind`, `name` (`--kind`, `--name`, or null) and `sort_desc` (boolean) |
 | `calls` | the first four plus `name` (`--name`, or null): only the rows with this name, or this `name<"subtitle">`, are listed |
@@ -105,6 +105,29 @@ The numeric facts the editor does not show (`class_id`, `section`, `kind`, `serv
 | `prefabs` | One row per variable a prefab declares: `{ owner, graph, name, type, struct, value }`; `graph` is null. `owner` = `{ kind, guid, name, class_name }`, `kind` one of `stage` (the stage entity), `player` / `character` (a player / character template) and `prefab` (a prefab, a creation or a projectile); the rows come in that order, each kind in the order of the resources. The variables of the level's in-game saves (lists of structs with no content) are rows of every player template, after its own custom variables, and are declared by the player entities alike. `type` is the datatype word (`Str`, `L<Int>`, `Struct`, `Dict<Int,Str>`: a dictionary names its key and value types); `struct` = `{ id, name }` for a struct or a list of structs (`name` null when the file has no such struct), else null; `value` is a value object (see `code`; a dictionary is a `map` of `pair`s, a struct a `struct` of its fields in order, a `bool` a Boolean, an entity / GUID / config / prefab / faction an `id`; an `int` or `id` value that points at a resource of the file, matched as `refs` matches literal ids, also has `resource` = `{ class_name, name }`, which is the only place a value object carries it). After the variables of a prefab come its **graph variable** rows: for each graph mounted on it, every published variable whose value the prefab sets to another value than the graph's, with `graph` set to the graph reference (`type` / `struct` are the graph variable's, `value` is the prefab's). |
 | `entities` | One row per way an entity differs from the prefab it was created from, in the order of the prefab's variables (the removed and changed ones), then the added ones: `{ entity, prefab, graph, name, change, type, struct, value }`; `graph` is null for a custom variable. `entity` = `{ guid, name, class_name }`; `prefab` = `{ guid, name }` (`name` null when the file has no such prefab, e.g. for a native object), null when the entity names none; a missing prefab counts as one without variables. `change` is `add` (a variable the prefab does not have), `delete` (the prefab's variable is gone: `type` is the prefab's, `value` null), `newtype` (another type than the prefab's: `type` / `value` are the entity's) or `edit` (same type, another value: the entity's). An entity that changes nothing has no row; the stage is among the `prefabs`, not here. After its custom variables come its graph variable rows: `change` is `edit` and `graph` the graph reference, for each published variable of a graph mounted on the entity whose value differs from the one the entity's prefab has for that graph (the graph's own value when the prefab does not mount it or the entity has no prefab in the file). |
 `unresolved_nodes` = `[{ what, count, where }]` (node types without a name in the database, as in `check`); with `node_db_version` and `engine_version` a renderer can say that the database is for another game version.
+
+## `attr`
+
+`attr` is a list with one item per decoded file: `{ file, container_warnings, engine_version, node_db_version, statuses }`, the attributes set in the editor.
+
+`statuses` lists the unit statuses of the file in the editor's order. Every stored setting is there, also one that another setting switches off (the duration of an infinite status, the coexistence limit of a status that stacks across appliers).
+
+| Key of a status | Meaning |
+|---|---|
+| `guid`, `name`, `folder` | As in `dump`. |
+| `graph`, `graph_guid` | The status graph (graph reference without `<tag>`) and its GUID; both null without a graph, `graph` alone null when the file has no such graph. |
+| `filters` | The filter graphs the effects choose, each once: `[{ guid, graph }]`, `graph` null when the file has no such graph. |
+| `duration`, `infinite` | Initial duration in seconds; Infinite Duration. |
+| `max_stacks`, `overlap_update` | Maximum Stack Layers; Overlapping Data Update. |
+| `shared_duration`, `extended_duration`, `limit_extended`, `max_duration` | Stack Shared Duration; Extended Duration (seconds); Maximum Extended Duration Limit; Maximum Duration (seconds). |
+| `stack_sources`, `record_applier` | Stack from different Applier sources; Record Latest Applier. |
+| `coexistence_limit`, `update_strategy` | Coexistence Limit; Same Name Status Update Strategy: `cannot_update`, `minimum_time_remaining`, `earliest_update_time` or `earliest_application_time`. |
+| `yields`, `replaces` | Yielding Status List and Replacement Status List: `[{ guid, name }]`, `name` null when the file has no such status. |
+| `effects` | The effect list, in the editor's order. |
+
+An effect is `{ id, effect, title, dynamic, option, params }`: `id` is the stored number (`effect * 10000 + option number`), `title` the name of the effect (null for one this version does not know), `dynamic` true for the variant of a value effect that a dictionary key overrides. `option` = `{ name, number, value }` is the choice of the effect's dropdown (element, reaction, event target, color kind, ...), null for an effect without one; `value` is null when the name of that number is not known.
+
+`params` = `[{ name, value, graph, key }]` are the settings of the effect: `value` is a value object (see `code`; a referenced resource has `resource` = `{ class_name, name }`), null when the setting is not set; `graph` is the filter graph of a `filter` (null when the file has no such graph); `key` is the dictionary key that overrides the value while the game runs, else null. The parameters of an unknown effect are named `#0`, `#1`, ... by their position.
 
 ## `code`
 
@@ -261,10 +284,10 @@ level sections listed but not interpreted); `opaque_fields` = `[{ path, count }]
 ## `all`
 
 ```json
-{ "header": { "mode": "all", … }, "all": ["info", "dump", "refs", "warns"], "info": [...], "dump": [...], "code": null, "refs": {...}, "warns": {...} }
+{ "header": { "mode": "all", … }, "all": ["info", "dump", "attr", "refs", "calls", "warns"], "info": [...], "dump": [...], "attr": [...], "code": null, "refs": {...}, "calls": [...], "warns": {...} }
 ```
 
-`all` lists the parts that are there, in this order (`code` only when the option `with_code` was given); each of `info`, `dump`, `code`, `refs`, `warns` is exactly the payload of the single-mode report, and a part that is not listed is `null`. The single-mode report of a part is the part with `header.mode` set to it and the options that mode has.
+`all` lists the parts that are there, in this order (`code` only when the option `with_code` was given; `calls` holds every call either way, and the option decides whether a renderer prints the tables of native nodes); each of `info`, `dump`, `attr`, `code`, `refs`, `calls`, `warns` is exactly the payload of the single-mode report, and a part that is not listed is `null`. The single-mode report of a part is the part with `header.mode` set to it and the options that mode has.
 
 ## When something goes wrong
 

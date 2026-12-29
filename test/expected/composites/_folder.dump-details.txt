@@ -1,4 +1,5 @@
 # FILE composite_order.gia
+## Graphs
 GRAPH 'Flows' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=8
 GRAPH '<composite>C1' ENTITY_NODE_GRAPH class=9 guid='1610612737' kind=21002 service=20000 nodes=1 role=dependency decl='1610612737'
 GRAPH '<composite>C2' ENTITY_NODE_GRAPH class=9 guid='1610612738' kind=21002 service=20000 nodes=1 role=dependency decl='1610612738'
@@ -7,6 +8,7 @@ GRAPH '<composite>C4' ENTITY_NODE_GRAPH class=9 guid='1610612740' kind=21002 ser
 GRAPH '<composite>C5' ENTITY_NODE_GRAPH class=9 guid='1610612741' kind=21002 service=20000 nodes=1 role=dependency decl='1610612741'
 GRAPH '<composite>C6' ENTITY_NODE_GRAPH class=9 guid='1610612742' kind=21002 service=20000 nodes=1 role=dependency decl='1610612742'
 GRAPH '<composite>C7' ENTITY_NODE_GRAPH class=9 guid='1610612743' kind=21002 service=20000 nodes=1 role=dependency decl='1610612743'
+## Resources
 RESOURCE "Empty Model" OBJECT_ENTITY class=3 guid='1077936129' parent=(10005018)
 MOUNT 'Flows' -> OBJECT_ENTITY "Empty Model" entity
 RESOURCE "Empty Model" OBJECT_ENTITY class=3 guid='1077936130' parent=(10005018)
@@ -14,8 +16,10 @@ MOUNT 'Flows' -> OBJECT_ENTITY "Empty Model" entity
 RESOURCE "Empty Model" OBJECT_ENTITY class=3 guid='1077936131' parent=(10005018)
 MOUNT 'Flows' -> OBJECT_ENTITY "Empty Model" entity
 # FILE test_All_Composite.gia
+## Declarations
 DECL "Static_2" SIGNAL_NODE_DECL class=14 guid='1610612741' category=SEND_SIGNAL role=dependency
 DECL "Static_1" SIGNAL_NODE_DECL class=14 guid='1610612737' category=SEND_SIGNAL role=dependency
+## Graphs
 GRAPH 'All_Composite' ENTITY_NODE_GRAPH class=9 guid='1073741826' kind=21001 service=20000 nodes=26
 GRAPH '<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1610612737' kind=21002 service=20000 nodes=1 role=dependency decl='1610612745'
 GRAPH '<composite>Create Composite Node(2)' ENTITY_NODE_GRAPH class=9 guid='1610612739' kind=21002 service=20000 nodes=1 role=dependency decl='1610612747'
@@ -43,11 +47,14 @@ GRAPH '<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1610
 GRAPH '<composite>Create Composite Node(5)' ENTITY_NODE_GRAPH class=9 guid='1610612742' kind=21002 service=20000 nodes=1 role=dependency decl='1610612750'
 GRAPH '<composite>Create Composite Node(3)' ENTITY_NODE_GRAPH class=9 guid='1610612740' kind=21002 service=20000 nodes=1 role=dependency decl='1610612748'
 GRAPH '<composite>Create Composite Node(7)' ENTITY_NODE_GRAPH class=9 guid='1610612744' kind=21002 service=20000 nodes=1 role=dependency decl='1610612752'
+## Variables
 GRAPH_VARIABLE 'All_Composite' 'Static_Graph' : L<Gid> = []
 # FILE test_composite.gia
+## Graphs
 GRAPH 'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH '<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1610612900' kind=21002 service=20000 nodes=4 role=dependency decl='1610613134'
 GRAPH '<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1610612901' kind=21002 service=20000 nodes=1 role=dependency decl='1610613135'
+## Resources
 RESOURCE "test_skill" SKILL class=8 guid='1098907649' parent=[normal]
 RESOURCE "prefab_test" OBJECT class=1 guid='1077936129' parent=(entities: 1)
 RESOURCE "entity_test" OBJECT_ENTITY class=3 guid='1077936131' parent=(1077936129:"prefab_test")
@@ -66,11 +73,14 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836'
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837'
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838'
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839'
+## Variables
 GRAPH_VARIABLE 'New Node Graph' 'Var_1' : Int = 1
 # FILE test_composite.gil
+## Graphs
 GRAPH /(default)/'New Node Graph' ENTITY_NODE_GRAPH class=9 guid='1073741825' kind=21001 service=20000 nodes=7
 GRAPH /(default)/'<composite>Create Composite Node' ENTITY_NODE_GRAPH class=9 guid='1610612900' kind=21002 service=20000 nodes=4 decl='1610613134'
 GRAPH /(default)/'<composite>Create Composite Node(1)' ENTITY_NODE_GRAPH class=9 guid='1610612901' kind=21002 service=20000 nodes=1 decl='1610613135'
+## Resources
 RESOURCE "Stage Entity" GIL_LEVEL_ENTITY class=- guid='1094713345' section=root.5
 RESOURCE "Default Template" PLAYER_TEMPLATE class=18 guid='1086324737' section=root.4
 RESOURCE "Default Template(Edit Character)" CHARACTER_TEMPLATE class=19 guid='1090519041' section=root.4
@@ -115,12 +125,15 @@ RESOURCE "Network Status" UI_CONTROL class=15 guid='1073741836' section=root.9
 RESOURCE "Struggle Button" UI_CONTROL class=15 guid='1073741837' section=root.9
 RESOURCE "Voice Chat Button" UI_CONTROL class=15 guid='1073741838' section=root.9
 RESOURCE "Voice Chat Hint Queue" UI_CONTROL class=15 guid='1073741839' section=root.9
+## Variables
 GRAPH_VARIABLE 'New Node Graph' 'Var_1' : Int = 1
 # FILE test_remap.gia
+## Graphs
 GRAPH '<composite>Test_Double' ENTITY_NODE_GRAPH class=9 guid='1610612765' kind=21002 service=20000 nodes=3 role=dependency decl='1610612761'
 GRAPH '<composite>Test_Remap' ENTITY_NODE_GRAPH class=9 guid='1610612748' kind=21002 service=20000 nodes=2 role=dependency decl='1610612753'
 GRAPH '<composite>Test_Triple' ENTITY_NODE_GRAPH class=9 guid='1610612756' kind=21002 service=20000 nodes=3 role=dependency decl='1610612760'
 # FILE var_change.gia
+## Graphs
 GRAPH 'VAR_TEST' ENTITY_NODE_GRAPH class=9 guid='1073741841' kind=21001 service=20000 nodes=7
 GRAPH '<composite>VAR_TEST_1' ENTITY_NODE_GRAPH class=9 guid='1610612743' kind=21002 service=20000 nodes=1 role=dependency decl='1610612743'
 GRAPH '<composite>VAR_TEST_2' ENTITY_NODE_GRAPH class=9 guid='1610612744' kind=21002 service=20000 nodes=1 role=dependency decl='1610612744'

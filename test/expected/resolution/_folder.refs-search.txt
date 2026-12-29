@@ -6,10 +6,11 @@ custom_variable  "test1"                            1 get: ['Indirect'], 0 set: 
 custom_variable  "var1"                             0 get: [], 0 set: [], 2 listen: ['Dynamic'; 'Static']
 custom_variable  "var2"                             0 get: [], 0 set: [], 2 listen: ['Dynamic'; 'Static']
 custom_variable  "var3"                             0 get: [], 0 set: [], 2 listen: ['Dynamic'; 'Static']
-global_timer     "* (listener for any name)"        1 listen: ['Dynamic']
+## global_timer
 --
 global_timer     "Static_Global"                    1 start: ['All_Static'], 1 stop: ['All_Static'], 1 listen: ['All_Static']
 global_timer     "test3"                            1 get-time: ['Indirect']
+## graph_variable
 graph_variable   "G_Const" (Str)                    ['Source']: 1 get, 0 set
 graph_variable   "G_Diff" (Str)                     ['Source']: 1 get, 2 set
 graph_variable   "G_Disagree" (Str)                 ['Source']: 1 get, 1 set
@@ -42,4 +43,4 @@ graph_variable   "* (listener for any name)"        1 listen: ['Dynamic']
 graph_variable   "gvar1"                            ['Dynamic']: 0 get, 0 set, 1 listen
 graph_variable   "name" (Str)                       ['Dynamic']: 1 get, 0 set
 graph_variable   "test2" (Str)                      ['Indirect']: 2 get, 0 set
-mount            'Mount_2'                          1 entity: GIL_LEVEL_ENTITY:"Stage Entity"
+## mount

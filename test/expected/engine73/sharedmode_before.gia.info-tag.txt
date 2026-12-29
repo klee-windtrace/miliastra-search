@@ -11,6 +11,7 @@ export_tag             909814789-1797681550-1073741915-\sharedmode_before.gia
 uid                    909814789
 time                   1797681550
 file_id                1073741915
+## Contents
 resources              112
 primary                69
 dependencies           43
@@ -21,6 +22,7 @@ declarations           9
 structs                1
 mounts                 1
 unresolved_node_types  0
+## Resources
 CLASS OBJECT class=1 count=4 size=2.72 kb (5.55%)
 CLASS CREATION class=2 count=1 size=0.89 kb (1.81%)
 CLASS OBJECT_ENTITY class=3 count=7 size=5.18 kb (10.56%)
